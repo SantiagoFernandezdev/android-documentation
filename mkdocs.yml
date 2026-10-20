@@ -1,0 +1,77 @@
+site_name: Documentación Android
+site_description: Apuntes de Android con Kotlin y Jetpack Compose
+# Cambia esto por la URL de tu GitHub Pages: https://<usuario>.github.io/<repo>/
+# site_url: https://usuario.github.io/documentacion-android/
+
+theme:
+  name: material
+  language: es
+  icon:
+    logo: material/android
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: amber
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: amber
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang: es
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Inicio: index.md
+  - Arquitectura:
+      - Estructura de carpetas (MVVM): 01-estructura-mvvm.md
+      - ViewModel: 02-viewmodel.md
+      - Estado del ViewModel a la pantalla: 10-estado-en-compose.md
+  - Red:
+      - Retrofit: 03-retrofit.md
+      - Parámetros y URLs: 12-retrofit-parametros.md
+  - Hilt:
+      - Hilt + KSP + Coil: 04-hilt.md
+  - Datos locales:
+      - Room: 05-room.md
+      - DataStore: 06-datastore.md
+  - Interfaz:
+      - Navegación (Navigation 3): 07-navegacion.md
+      - Diseños responsivos: 08-disenos-responsivos.md
+      - Componentes de Material 3: 09-componentes-material3.md
+      - Tema y colores: 11-tema-y-colores.md
