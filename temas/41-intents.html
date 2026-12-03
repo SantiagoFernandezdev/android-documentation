@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intents: hablar con otras apps y con Android · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 10 · Conectar con otras apps <span>/</span> Intents</p><h1>Intents: hablar con otras apps y con Android</h1>
+<blockquote>
+<p>Un <strong>Intent</strong> es un <strong>mensaje</strong> que le dice a Android "quiero hacer esto". Con ellos abres otra pantalla de tu app, llamas por teléfono, abres WhatsApp, compartes una foto, abres Google Maps, mandas un correo, eliges un contacto o abres los Ajustes.
+Vemos qué es un Intent, los dos tipos (<strong>explícito</strong> e <strong>implícito</strong>), cómo pasar datos, cómo recibir una respuesta, un <strong>catálogo</strong> de los Intents más útiles con su significado, cómo hacer que <strong>tu app</strong> reciba Intents de otras, qué es un <code>PendingIntent</code> y las reglas de seguridad.
+Al final, una <strong>pantalla de contacto del restaurante</strong> con botones para llamar, WhatsApp, cómo llegar, correo, compartir y añadir al calendario.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>De dónde viene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Intent</code>, <code>PendingIntent</code>, <code>Uri</code></td>
+<td>Android (sin dependencias)</td>
+</tr>
+<tr>
+<td><code>rememberLauncherForActivityResult</code>, <code>ActivityResultContracts</code></td>
+<td><code>androidx.activity:activity-compose</code> (ya la tienes)</td>
+</tr>
+<tr>
+<td><code>ShareCompat</code>, <code>IntentCompat</code></td>
+<td><code>androidx.core</code> (ya la tienes)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-la-idea-un-mensaje-con-una-intencion">1. La idea: un mensaje con una intención<a class="anchor" href="#1-la-idea-un-mensaje-con-una-intencion" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un Intent tiene, como mucho, estas partes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué dice</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Acción</strong> (<code>action</code>)</td>
+<td><strong>Qué</strong> quieres hacer</td>
+<td><code>Intent.ACTION_VIEW</code> ("ver"), <code>ACTION_SEND</code> ("enviar"), <code>ACTION_DIAL</code> ("marcar")</td>
+</tr>
+<tr>
+<td><strong>Datos</strong> (<code>data</code>)</td>
+<td><strong>Sobre qué</strong>, como un <code>Uri</code></td>
+<td><code>tel:3001234567</code>, <code>https://...</code>, <code>geo:4.6,-74.08</code></td>
+</tr>
+<tr>
+<td><strong>Tipo</strong> (<code>type</code>)</td>
+<td>El tipo MIME de los datos</td>
+<td><code>text/plain</code>, <code>image/*</code>, <code>application/pdf</code></td>
+</tr>
+<tr>
+<td><strong>Componente</strong></td>
+<td><strong>Quién</strong> exactamente lo hace</td>
+<td><code>DetalleActivity::class.java</code></td>
+</tr>
+<tr>
+<td><strong>Extras</strong></td>
+<td>Datos adicionales (clave → valor)</td>
+<td><code>putExtra("pedidoId", 42)</code></td>
+</tr>
+<tr>
+<td><strong>Categoría</strong></td>
+<td>Información extra para elegir la app</td>
+<td><code>CATEGORY_BROWSABLE</code></td>
+</tr>
+<tr>
+<td><strong>Flags</strong></td>
+<td>Cómo abrirlo</td>
+<td><code>FLAG_ACTIVITY_NEW_TASK</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Android lee el mensaje y busca <strong>quién</strong> puede atenderlo. Si hay varias apps, muestra el selector "Abrir con…".</p>
+<hr />
+<h2 id="2-explicitos-e-implicitos">2. Explícitos e implícitos<a class="anchor" href="#2-explicitos-e-implicitos" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Explícito</th>
+<th>Implícito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dice…</td>
+<td>"Que lo haga <strong>esta clase</strong>"</td>
+<td>"Que lo haga <strong>quien sepa</strong>"</td>
+</tr>
+<tr>
+<td>Para</td>
+<td>Abrir pantallas o servicios <strong>de tu app</strong></td>
+<td>Pedir algo a <strong>otras apps</strong> (cámara, mapas, teléfono)</td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td><code>Intent(context, DetalleActivity::class.java)</code></td>
+<td><code>Intent(Intent.ACTION_VIEW, Uri.parse("https://..."))</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="21-explicito">2.1 Explícito<a class="anchor" href="#21-explicito" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">DetalleActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="s">"pedidoId"</span><span class="p">,</span><span class="w"> </span><span class="m">42</span><span class="p">)</span>
+<span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p>Con Compose y <a href="07-navegacion.html">Navigation 3</a> casi nunca abrirás otra <code>Activity</code> de tu app: navegas entre pantallas dentro de una sola. Los Intents explícitos los usarás sobre todo para <strong>servicios</strong>, <strong>receptores</strong> y <strong>notificaciones</strong>.</p>
+</blockquote>
+<h3 id="22-implicito">2.2 Implícito<a class="anchor" href="#22-implicito" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"https://tatisnela.com/menu"</span><span class="p">))</span>
+<span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span><span class="w">        </span><span class="c1">// se abre el navegador</span></code></pre></div>
+<hr />
+<h2 id="3-pasar-y-leer-datos-extras">3. Pasar y leer datos (extras)<a class="anchor" href="#3-pasar-y-leer-datos-extras" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Enviar</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">DetalleActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="s">"pedidoId"</span><span class="p">,</span><span class="w"> </span><span class="m">42</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="s">"plato"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="s">"urgente"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putStringArrayListExtra</span><span class="p">(</span><span class="s">"ingredientes"</span><span class="p">,</span><span class="w"> </span><span class="n">arrayListOf</span><span class="p">(</span><span class="s">"papa"</span><span class="p">,</span><span class="w"> </span><span class="s">"pollo"</span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="c1">// Leer (en la otra Activity)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getIntExtra</span><span class="p">(</span><span class="s">"pedidoId"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span><span class="w">              </span><span class="c1">// -1 si no viene</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getStringExtra</span><span class="p">(</span><span class="s">"plato"</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"?"</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">urgente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getBooleanExtra</span><span class="p">(</span><span class="s">"urgente"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span></code></pre></div>
+<p>Para objetos, haz tu clase <code>Parcelable</code> con el plugin <code>kotlin-parcelize</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Parcelize</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pedido</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Parcelable</span>
+
+<span class="n">i</span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="s">"pedido"</span><span class="p">,</span><span class="w"> </span><span class="n">Pedido</span><span class="p">(</span><span class="m">42</span><span class="p">,</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="p">))</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IntentCompat</span><span class="p">.</span><span class="na">getParcelableExtra</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span><span class="w"> </span><span class="s">"pedido"</span><span class="p">,</span><span class="w"> </span><span class="n">Pedido</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p>Los extras viajan por el sistema y tienen un límite (unos <strong>500 KB</strong> en total). Pasa <strong>ids</strong>, no listas enormes ni imágenes. Para eso está la base de datos.</p>
+</blockquote>
+<hr />
+<h2 id="4-comprobar-que-alguien-puede-abrirlo">4. Comprobar que alguien puede abrirlo<a class="anchor" href="#4-comprobar-que-alguien-puede-abrirlo" aria-label="Enlace a esta sección">#</a></h2>
+<p>Si ninguna app sabe atender un Intent implícito, <code>startActivity</code> lanza <code>ActivityNotFoundException</code> y tu app se cierra. Atrápalo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">abrir</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">,</span><span class="w"> </span><span class="n">siNoHay</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"No hay ninguna app para esto"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">startActivity</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">ActivityNotFoundException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Toast</span><span class="p">.</span><span class="na">makeText</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">siNoHay</span><span class="p">,</span><span class="w"> </span><span class="n">Toast</span><span class="p">.</span><span class="na">LENGTH_SHORT</span><span class="p">).</span><span class="na">show</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="visibilidad-de-paquetes-android-11">Visibilidad de paquetes (Android 11+)<a class="anchor" href="#visibilidad-de-paquetes-android-11" aria-label="Enlace a esta sección">#</a></h3>
+<p>Desde Android 11, tu app <strong>no ve</strong> qué otras apps hay instalada salvo que lo declares. <code>startActivity</code> funciona igual, pero si quieres <strong>preguntar antes</strong> (<code>resolveActivity</code>, <code>queryIntentActivities</code>) o saber si WhatsApp está instalado, declara en el manifest:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;queries&gt;</span>
+<span class="w">        </span><span class="nt">&lt;package</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"com.whatsapp"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;intent&gt;</span>
+<span class="w">            </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.VIEW"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:scheme=</span><span class="s">"geo"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/intent&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/queries&gt;</span>
+<span class="nt">&lt;/manifest&gt;</span></code></pre></div>
+<hr />
+<h2 id="5-recibir-una-respuesta-activity-result">5. Recibir una respuesta: Activity Result<a class="anchor" href="#5-recibir-una-respuesta-activity-result" aria-label="Enlace a esta sección">#</a></h2>
+<p>Algunos Intents <strong>devuelven</strong> algo (una foto, un contacto, un archivo). En Compose se usa <code>rememberLauncherForActivityResult</code> con un <strong>contrato</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">elegirImagen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">GetContent</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri?</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">uri</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">foto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">elegirImagen</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="s">"image/*"</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Elegir imagen"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Contratos ya hechos:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Contrato</th>
+<th>Hace</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PickVisualMedia()</code></td>
+<td>Selector de fotos y videos del sistema (sin permisos)</td>
+<td><code>Uri?</code></td>
+</tr>
+<tr>
+<td><code>PickMultipleVisualMedia(5)</code></td>
+<td>Hasta 5 fotos</td>
+<td><code>List&lt;Uri&gt;</code></td>
+</tr>
+<tr>
+<td><code>GetContent()</code></td>
+<td>Elegir un archivo de un tipo</td>
+<td><code>Uri?</code></td>
+</tr>
+<tr>
+<td><code>OpenDocument()</code> / <code>CreateDocument(mime)</code></td>
+<td>Abrir / "Guardar como…" (SAF)</td>
+<td><code>Uri?</code></td>
+</tr>
+<tr>
+<td><code>OpenDocumentTree()</code></td>
+<td>Elegir una carpeta</td>
+<td><code>Uri?</code></td>
+</tr>
+<tr>
+<td><code>TakePicture()</code> / <code>CaptureVideo()</code></td>
+<td>Cámara del sistema</td>
+<td><code>Boolean</code></td>
+</tr>
+<tr>
+<td><code>PickContact()</code></td>
+<td>Elegir un contacto</td>
+<td><code>Uri?</code></td>
+</tr>
+<tr>
+<td><code>RequestPermission()</code> / <code>RequestMultiplePermissions()</code></td>
+<td>Permisos</td>
+<td><code>Boolean</code> / <code>Map</code></td>
+</tr>
+<tr>
+<td><code>StartActivityForResult()</code></td>
+<td>Cualquier Intent con respuesta</td>
+<td><code>ActivityResult</code></td>
+</tr>
+<tr>
+<td><code>StartIntentSenderForResult()</code></td>
+<td>Diálogos de Google Play Services</td>
+<td><code>ActivityResult</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los ves en acción en <a href="24-almacenamiento.html">Almacenamiento</a>, <a href="32-camarax-fotos.html">CameraX</a> y <a href="27-permisos.html">Permisos</a>.</p>
+<hr />
+<h2 id="6-catalogo-lo-que-puedes-hacer-con-intents">6. Catálogo: lo que puedes hacer con Intents<a class="anchor" href="#6-catalogo-lo-que-puedes-hacer-con-intents" aria-label="Enlace a esta sección">#</a></h2>
+<p>Cada uno con lo que <strong>significa</strong> y cuándo usarlo. Ninguno necesita permisos, salvo donde se indica.</p>
+<h3 id="61-telefono-sms-y-whatsapp">6.1 Teléfono, SMS y WhatsApp<a class="anchor" href="#61-telefono-sms-y-whatsapp" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Abrir el marcador con el número escrito (el usuario pulsa llamar). SIN permiso.</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_DIAL</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"tel:3001234567"</span><span class="p">))</span>
+
+<span class="c1">// Llamar directamente. Necesita CALL_PHONE (peligroso). Casi nunca hace falta: usa DIAL.</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_CALL</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"tel:3001234567"</span><span class="p">))</span>
+
+<span class="c1">// SMS con texto preparado</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_SENDTO</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"smsto:3001234567"</span><span class="p">)).</span><span class="na">putExtra</span><span class="p">(</span><span class="s">"sms_body"</span><span class="p">,</span><span class="w"> </span><span class="s">"Hola, quiero reservar"</span><span class="p">)</span>
+
+<span class="c1">// WhatsApp con mensaje (número con código de país, sin + ni espacios)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"https://wa.me/573001234567?text="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">encode</span><span class="p">(</span><span class="s">"Hola, ¿tienen ajiaco hoy?"</span><span class="p">)))</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ACTION_DIAL</code></td>
+<td>"Marca este número, pero déjame decidir si llamo"</td>
+</tr>
+<tr>
+<td><code>ACTION_CALL</code></td>
+<td>"Llama ya" (requiere permiso)</td>
+</tr>
+<tr>
+<td><code>ACTION_SENDTO</code> + <code>smsto:</code></td>
+<td>"Escribe un SMS a este número"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="62-navegador-y-mapas">6.2 Navegador y mapas<a class="anchor" href="#62-navegador-y-mapas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Página web</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"https://tatisnela.com"</span><span class="p">))</span>
+
+<span class="c1">// Un punto en el mapa con etiqueta</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"geo:0,0?q=4.6097,-74.0817(TatisNela Cocina)"</span><span class="p">))</span>
+
+<span class="c1">// Buscar un lugar</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"geo:0,0?q="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">encode</span><span class="p">(</span><span class="s">"restaurantes cerca"</span><span class="p">)))</span>
+
+<span class="c1">// Navegación paso a paso en Google Maps (d = carro, w = caminando, b = bici)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"google.navigation:q=4.6097,-74.0817&amp;mode=d"</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setPackage</span><span class="p">(</span><span class="s">"com.google.android.apps.maps"</span><span class="p">)</span>
+
+<span class="c1">// Cómo llegar, funciona aunque no tenga Google Maps (abre el navegador)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"https://www.google.com/maps/dir/?api=1&amp;destination=4.6097,-74.0817"</span><span class="p">))</span></code></pre></div>
+<blockquote>
+<p>Para abrir una web <strong>dentro</strong> de tu app con la barra de Chrome, usa <strong>Custom Tabs</strong> (<code>androidx.browser</code>): <code>CustomTabsIntent.Builder().build().launchUrl(context, uri)</code>. Se ve integrado y comparte las sesiones del navegador.</p>
+</blockquote>
+<h3 id="63-correo">6.3 Correo<a class="anchor" href="#63-correo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_SENDTO</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"mailto:"</span><span class="p">)</span><span class="w">                          </span><span class="c1">// solo apps de correo</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_EMAIL</span><span class="p">,</span><span class="w"> </span><span class="n">arrayOf</span><span class="p">(</span><span class="s">"reservas@tatisnela.com"</span><span class="p">))</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_SUBJECT</span><span class="p">,</span><span class="w"> </span><span class="s">"Reserva para el sábado"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_TEXT</span><span class="p">,</span><span class="w"> </span><span class="s">"Hola, somos 6 personas…"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="64-compartir">6.4 Compartir<a class="anchor" href="#64-compartir" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Texto</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">enviar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_SEND</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"text/plain"</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_TEXT</span><span class="p">,</span><span class="w"> </span><span class="s">"¡Prueba el ajiaco de TatisNela! https://tatisnela.com"</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">createChooser</span><span class="p">(</span><span class="n">enviar</span><span class="p">,</span><span class="w"> </span><span class="s">"Compartir con…"</span><span class="p">))</span>
+
+<span class="c1">// Una imagen de tu app (con FileProvider, ver CameraX)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">compartirFoto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_SEND</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"image/jpeg"</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_STREAM</span><span class="p">,</span><span class="w"> </span><span class="n">uriDeLaFoto</span><span class="p">)</span>
+<span class="w">    </span><span class="n">addFlags</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_GRANT_READ_URI_PERMISSION</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Varias</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_SEND_MULTIPLE</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"image/*"</span>
+<span class="w">    </span><span class="n">putParcelableArrayListExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_STREAM</span><span class="p">,</span><span class="w"> </span><span class="n">ArrayList</span><span class="p">(</span><span class="n">uris</span><span class="p">))</span>
+<span class="w">    </span><span class="n">addFlags</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_GRANT_READ_URI_PERMISSION</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p><code>Intent.createChooser</code> muestra <strong>siempre</strong> la hoja de compartir del sistema, aunque el usuario haya elegido una app "siempre".</p>
+<h3 id="65-calendario-alarmas-y-contactos">6.5 Calendario, alarmas y contactos<a class="anchor" href="#65-calendario-alarmas-y-contactos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Añadir un evento al calendario (el usuario confirma). SIN permiso.</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_INSERT</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">Events</span><span class="p">.</span><span class="na">CONTENT_URI</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">Events</span><span class="p">.</span><span class="na">TITLE</span><span class="p">,</span><span class="w"> </span><span class="s">"Reserva en TatisNela"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">Events</span><span class="p">.</span><span class="na">EVENT_LOCATION</span><span class="p">,</span><span class="w"> </span><span class="s">"Cra. 7 #24-89, Bogotá"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">EXTRA_EVENT_BEGIN_TIME</span><span class="p">,</span><span class="w"> </span><span class="n">inicioMillis</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">EXTRA_EVENT_END_TIME</span><span class="p">,</span><span class="w"> </span><span class="n">inicioMillis</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">3</span><span class="n">_600_000</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Poner una alarma en el reloj del teléfono (permiso normal SET_ALARM)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">AlarmClock</span><span class="p">.</span><span class="na">ACTION_SET_ALARM</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">AlarmClock</span><span class="p">.</span><span class="na">EXTRA_HOUR</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">AlarmClock</span><span class="p">.</span><span class="na">EXTRA_MINUTES</span><span class="p">,</span><span class="w"> </span><span class="m">30</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">AlarmClock</span><span class="p">.</span><span class="na">EXTRA_MESSAGE</span><span class="p">,</span><span class="w"> </span><span class="s">"Sacar el pan"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Temporizador del reloj</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">AlarmClock</span><span class="p">.</span><span class="na">ACTION_SET_TIMER</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">AlarmClock</span><span class="p">.</span><span class="na">EXTRA_LENGTH</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="p">)</span><span class="w">          </span><span class="c1">// segundos</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">AlarmClock</span><span class="p">.</span><span class="na">EXTRA_MESSAGE</span><span class="p">,</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">AlarmClock</span><span class="p">.</span><span class="na">EXTRA_SKIP_UI</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Crear un contacto con datos rellenados</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">ContactsContract</span><span class="p">.</span><span class="na">Intents</span><span class="p">.</span><span class="na">Insert</span><span class="p">.</span><span class="na">ACTION</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContactsContract</span><span class="p">.</span><span class="na">RawContacts</span><span class="p">.</span><span class="na">CONTENT_TYPE</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">ContactsContract</span><span class="p">.</span><span class="na">Intents</span><span class="p">.</span><span class="na">Insert</span><span class="p">.</span><span class="na">NAME</span><span class="p">,</span><span class="w"> </span><span class="s">"TatisNela Cocina"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="n">ContactsContract</span><span class="p">.</span><span class="na">Intents</span><span class="p">.</span><span class="na">Insert</span><span class="p">.</span><span class="na">PHONE</span><span class="p">,</span><span class="w"> </span><span class="s">"3001234567"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="66-ajustes-del-sistema">6.6 Ajustes del sistema<a class="anchor" href="#66-ajustes-del-sistema" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Ajustes de TU app (permisos, notificaciones, almacenamiento)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_APPLICATION_DETAILS_SETTINGS</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">fromParts</span><span class="p">(</span><span class="s">"package"</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">))</span>
+
+<span class="c1">// Notificaciones de tu app (Android 8+)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_APP_NOTIFICATION_SETTINGS</span><span class="p">).</span><span class="na">putExtra</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">EXTRA_APP_PACKAGE</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="p">)</span>
+
+<span class="c1">// Otros</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_WIFI_SETTINGS</span><span class="p">)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_BLUETOOTH_SETTINGS</span><span class="p">)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_LOCATION_SOURCE_SETTINGS</span><span class="p">)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_NFC_SETTINGS</span><span class="p">)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_SECURITY_SETTINGS</span><span class="p">)</span><span class="w">                 </span><span class="c1">// para configurar la huella</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_BIOMETRIC_ENROLL</span><span class="p">)</span><span class="w">                  </span><span class="c1">// Android 11+: registrar huella/rostro</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_APP_LOCALE_SETTINGS</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">fromParts</span><span class="p">(</span><span class="s">"package"</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">))</span><span class="w">  </span><span class="c1">// idioma de la app (13+)</span>
+
+<span class="c1">// Panel flotante de internet (Android 10+)</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">Panel</span><span class="p">.</span><span class="na">ACTION_INTERNET_CONNECTIVITY</span><span class="p">)</span></code></pre></div>
+<h3 id="67-google-play-y-otras-apps">6.7 Google Play y otras apps<a class="anchor" href="#67-google-play-y-otras-apps" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Ficha de tu app en Play (para "Califícanos")</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"market://details?id=</span><span class="si">${</span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="si">}</span><span class="s">"</span><span class="p">))</span>
+<span class="c1">// Si no hay Play Store, cae al navegador:</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"https://play.google.com/store/apps/details?id=</span><span class="si">${</span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="si">}</span><span class="s">"</span><span class="p">))</span>
+
+<span class="c1">// Abrir otra app por su paquete</span>
+<span class="n">context</span><span class="p">.</span><span class="na">packageManager</span><span class="p">.</span><span class="na">getLaunchIntentForPackage</span><span class="p">(</span><span class="s">"com.instagram.android"</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">context</span><span class="o">::</span><span class="n">startActivity</span><span class="p">)</span>
+
+<span class="c1">// Abrir un PDF con el visor que tenga el usuario</span>
+<span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">setDataAndType</span><span class="p">(</span><span class="n">uriDelPdf</span><span class="p">,</span><span class="w"> </span><span class="s">"application/pdf"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">addFlags</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_GRANT_READ_URI_PERMISSION</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="68-tabla-rapida">6.8 Tabla rápida<a class="anchor" href="#68-tabla-rapida" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Acción</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver una web</td>
+<td><code>ACTION_VIEW</code></td>
+<td><code>https://...</code></td>
+</tr>
+<tr>
+<td>Ver un mapa</td>
+<td><code>ACTION_VIEW</code></td>
+<td><code>geo:lat,lng?q=...</code></td>
+</tr>
+<tr>
+<td>Navegar</td>
+<td><code>ACTION_VIEW</code></td>
+<td><code>google.navigation:q=lat,lng</code></td>
+</tr>
+<tr>
+<td>Marcar</td>
+<td><code>ACTION_DIAL</code></td>
+<td><code>tel:numero</code></td>
+</tr>
+<tr>
+<td>SMS</td>
+<td><code>ACTION_SENDTO</code></td>
+<td><code>smsto:numero</code></td>
+</tr>
+<tr>
+<td>Correo</td>
+<td><code>ACTION_SENDTO</code></td>
+<td><code>mailto:</code> + extras</td>
+</tr>
+<tr>
+<td>Compartir</td>
+<td><code>ACTION_SEND</code></td>
+<td><code>type</code> + <code>EXTRA_TEXT</code> / <code>EXTRA_STREAM</code></td>
+</tr>
+<tr>
+<td>Evento de calendario</td>
+<td><code>ACTION_INSERT</code></td>
+<td><code>CalendarContract.Events.CONTENT_URI</code></td>
+</tr>
+<tr>
+<td>Alarma / temporizador</td>
+<td><code>AlarmClock.ACTION_SET_ALARM</code> / <code>ACTION_SET_TIMER</code></td>
+<td>extras</td>
+</tr>
+<tr>
+<td>Abrir un archivo</td>
+<td><code>ACTION_VIEW</code></td>
+<td><code>setDataAndType(uri, mime)</code></td>
+</tr>
+<tr>
+<td>Ajustes de mi app</td>
+<td><code>Settings.ACTION_APPLICATION_DETAILS_SETTINGS</code></td>
+<td><code>package:</code></td>
+</tr>
+<tr>
+<td>Ficha en Play</td>
+<td><code>ACTION_VIEW</code></td>
+<td><code>market://details?id=...</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-que-tu-app-reciba-intents-intent-filter">7. Que tu app reciba Intents: <code>&lt;intent-filter&gt;</code><a class="anchor" href="#7-que-tu-app-reciba-intents-intent-filter" aria-label="Enlace a esta sección">#</a></h2>
+<p>Hasta ahora <strong>enviamos</strong>. Para que <strong>otras apps</strong> puedan enviarte cosas a ti (por ejemplo, que tu app aparezca en "Compartir con…"), declara un <strong>filtro</strong> en el manifest:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;activity</span><span class="w"> </span><span class="na">android:name=</span><span class="s">".CompartirActivity"</span><span class="w"> </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- Aparecer al compartir texto o imágenes --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.SEND"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.DEFAULT"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:mimeType=</span><span class="s">"text/plain"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:mimeType=</span><span class="s">"image/*"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="nt">&lt;/activity&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CompartirActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">intent</span><span class="p">.</span><span class="na">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"text/plain"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getStringExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_TEXT</span><span class="p">)</span><span class="w">    </span><span class="c1">// p. ej. una receta compartida desde Chrome</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">intent</span><span class="p">.</span><span class="na">type</span><span class="o">?.</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"image/"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IntentCompat</span><span class="p">.</span><span class="na">getParcelableExtra</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span><span class="w"> </span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_STREAM</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* pantalla para guardar la receta */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>El filtro que ya tienes en tu <code>MainActivity</code> es también uno de estos: <code>MAIN</code> + <code>LAUNCHER</code> significa "ponme un icono en el cajón de apps".</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">    </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.MAIN"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.LAUNCHER"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/intent-filter&gt;</span></code></pre></div>
+<p>Un filtro con <code>ACTION_VIEW</code> + <code>https</code> + tu dominio es un <strong>deep link</strong>: lo ves en el siguiente tema, <a href="42-deep-links.html">Deep links y App Links</a>.</p>
+<blockquote>
+<p><strong><code>android:exported</code></strong> es obligatorio desde Android 12 en todo componente con <code>&lt;intent-filter&gt;</code>. <code>true</code> = otras apps pueden abrirlo; <code>false</code> = solo tu app. Pon <code>false</code> a todo lo que no tenga por qué recibir nada de fuera.</p>
+</blockquote>
+<hr />
+<h2 id="8-pendingintent-un-intent-para-mas-tarde">8. <code>PendingIntent</code>: un Intent para más tarde<a class="anchor" href="#8-pendingintent-un-intent-para-mas-tarde" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un <code>PendingIntent</code> es un Intent <strong>envuelto</strong> que le das a <strong>otro</strong> (el sistema de notificaciones, <code>AlarmManager</code>, un widget) para que lo ejecute <strong>en tu nombre</strong> más tarde, aunque tu app esté cerrada.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Creado con</th>
+<th>Al dispararse…</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PendingIntent.getActivity(...)</code></td>
+<td>Abre una pantalla</td>
+<td>Tocar una notificación</td>
+</tr>
+<tr>
+<td><code>PendingIntent.getBroadcast(...)</code></td>
+<td>Llama a un <code>BroadcastReceiver</code></td>
+<td>Una alarma, un botón "Posponer"</td>
+</tr>
+<tr>
+<td><code>PendingIntent.getService(...)</code></td>
+<td>Arranca un servicio</td>
+<td>Botón "Parar" de un cronómetro</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span>
+<span class="w">    </span><span class="n">context</span><span class="p">,</span>
+<span class="w">    </span><span class="m">42</span><span class="p">,</span><span class="w">                                     </span><span class="c1">// requestCode: identifica este PendingIntent</span>
+<span class="w">    </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">MainActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">putExtra</span><span class="p">(</span><span class="s">"pedidoId"</span><span class="p">,</span><span class="w"> </span><span class="m">42</span><span class="p">),</span>
+<span class="w">    </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="p">)</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FLAG_IMMUTABLE</code></td>
+<td>Nadie puede cambiar el Intent de dentro. <strong>Úsalo siempre</strong> (obligatorio indicar uno de los dos en Android 12+)</td>
+</tr>
+<tr>
+<td><code>FLAG_MUTABLE</code></td>
+<td>Otro puede rellenarlo (solo para respuestas en notificaciones con <code>RemoteInput</code>, burbujas…)</td>
+</tr>
+<tr>
+<td><code>FLAG_UPDATE_CURRENT</code></td>
+<td>Si ya existe uno igual, actualiza sus extras</td>
+</tr>
+<tr>
+<td><code>FLAG_NO_CREATE</code></td>
+<td>Si no existe, devuelve <code>null</code> (sirve para saber si hay una alarma)</td>
+</tr>
+<tr>
+<td><code>FLAG_ONE_SHOT</code></td>
+<td>Solo se puede usar una vez</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Dos <code>PendingIntent</code> son "el mismo" si tienen el mismo <code>requestCode</code> y el mismo Intent (acción, datos, componente). <strong>Los extras no cuentan.</strong> Por eso, para varias notificaciones con distinto pedido, cambia el <code>requestCode</code>.</p>
+</blockquote>
+<p>Lo usas en <a href="31-notificaciones-push-fcm.html">Notificaciones</a>, <a href="29-alarmas-segundo-plano.html">Alarmas</a> y <a href="30-widgets-glance.html">Widgets</a>.</p>
+<hr />
+<h2 id="9-broadcasts-intents-a-muchos">9. Broadcasts: Intents a muchos<a class="anchor" href="#9-broadcasts-intents-a-muchos" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un <strong>broadcast</strong> es un Intent que Android envía <strong>a todas las apps que escuchen</strong>: "se apagó el Bluetooth", "batería baja", "cambió el idioma". Lo recibes con un <code>BroadcastReceiver</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">DisposableEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">receptor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">BroadcastReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onReceive</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">nivel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="na">getIntExtra</span><span class="p">(</span><span class="n">BatteryManager</span><span class="p">.</span><span class="na">EXTRA_LEVEL</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">registerReceiver</span><span class="p">(</span>
+<span class="w">        </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">receptor</span><span class="p">,</span><span class="w"> </span><span class="n">IntentFilter</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_BATTERY_CHANGED</span><span class="p">),</span><span class="w"> </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">RECEIVER_NOT_EXPORTED</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="n">onDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">unregisterReceiver</span><span class="p">(</span><span class="n">receptor</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Broadcast</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ACTION_BOOT_COMPLETED</code></td>
+<td>El teléfono terminó de encender (en el manifest)</td>
+</tr>
+<tr>
+<td><code>ACTION_BATTERY_LOW</code> / <code>ACTION_POWER_CONNECTED</code></td>
+<td>Batería baja / se conectó el cargador</td>
+</tr>
+<tr>
+<td><code>ACTION_AIRPLANE_MODE_CHANGED</code></td>
+<td>Modo avión</td>
+</tr>
+<tr>
+<td><code>ACTION_LOCALE_CHANGED</code></td>
+<td>Cambió el idioma</td>
+</tr>
+<tr>
+<td><code>BluetoothAdapter.ACTION_STATE_CHANGED</code></td>
+<td>Encendieron o apagaron el Bluetooth</td>
+</tr>
+<tr>
+<td><code>ACTION_TIMEZONE_CHANGED</code></td>
+<td>Cambió la zona horaria</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Desde Android 8, casi ningún broadcast del sistema se puede recibir declarándolo en el manifest (la excepción más usada es <code>BOOT_COMPLETED</code>). Regístralos en código mientras tu pantalla está viva.</p>
+</blockquote>
+<hr />
+<h2 id="10-seguridad-con-intents">10. Seguridad con Intents<a class="anchor" href="#10-seguridad-con-intents" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong><code>FLAG_IMMUTABLE</code></strong> en todos los <code>PendingIntent</code> que no necesiten ser mutables.</li>
+<li><strong><code>exported="false"</code></strong> en todo lo que no deba recibir Intents de fuera.</li>
+<li><strong>No te fíes de los extras</strong> que llegan de otras apps: valídalos como si los escribiera un desconocido (<code>toIntOrNull</code>, longitudes, rangos).</li>
+<li><strong>No pases datos sensibles</strong> (tokens, contraseñas) en Intents implícitos: cualquier app con el filtro adecuado podría recibirlos.</li>
+<li><strong>Para dar acceso a un archivo</strong>, usa un <code>Uri</code> de <code>FileProvider</code> con <code>FLAG_GRANT_READ_URI_PERMISSION</code>, nunca una ruta <code>file://</code> (desde Android 7 da <code>FileUriExposedException</code>).</li>
+<li><strong>Intents explícitos</strong> para tus propios servicios y receptores: así nadie más los intercepta.</li>
+</ul>
+<hr />
+<h2 id="11-proyecto-pantalla-de-contacto-del-restaurante">11. Proyecto: pantalla de contacto del restaurante<a class="anchor" href="#11-proyecto-pantalla-de-contacto-del-restaurante" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una pantalla con botones que lanzan Intents implícitos, todo desde un ViewModel que <strong>no</strong> conoce el <code>Context</code>: emite "acciones" y la pantalla las convierte en Intents.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>presentation/contacto/
+├── AccionContacto.kt
+├── ContactoViewModel.kt
+└── ContactoScreen.kt</code></pre></div>
+<h3 id="accioncontactokt"><code>AccionContacto.kt</code><a class="anchor" href="#accioncontactokt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Restaurante</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TatisNela Cocina"</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">telefono</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"3001234567"</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">whatsapp</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"573001234567"</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">correo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"reservas@tatisnela.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">web</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://tatisnela.com"</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lat</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.6097</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lng</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">74.0817</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">direccion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Cra. 7 #24-89, Bogotá"</span>
+<span class="p">)</span>
+
+<span class="cm">/** Lo que el usuario quiere hacer. No sabe nada de Android. */</span>
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">AccionContacto</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Llamar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">WhatsApp</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">ComoLlegar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Correo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">asunto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cuerpo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Compartir</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Reservar</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">inicio</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Web</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Calificar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span>
+<span class="p">}</span>
+
+<span class="cm">/** Traduce cada acción a un Intent. Aquí sí hay Android. */</span>
+<span class="kd">fun</span><span class="w"> </span><span class="n">AccionContacto</span><span class="p">.</span><span class="nf">aIntent</span><span class="p">(</span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="n">Restaurante</span><span class="p">,</span><span class="w"> </span><span class="n">paquete</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Llamar</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_DIAL</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"tel:</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">telefono</span><span class="si">}</span><span class="s">"</span><span class="p">))</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">WhatsApp</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"https://wa.me/</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">whatsapp</span><span class="si">}</span><span class="s">?text=</span><span class="si">${</span><span class="n">Uri</span><span class="p">.</span><span class="na">encode</span><span class="p">(</span><span class="n">mensaje</span><span class="p">)</span><span class="si">}</span><span class="s">"</span><span class="p">))</span>
+<span class="w">    </span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">ComoLlegar</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"https://www.google.com/maps/dir/?api=1&amp;destination=</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">lat</span><span class="si">}</span><span class="s">,</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">lng</span><span class="si">}</span><span class="s">"</span><span class="p">))</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Correo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_SENDTO</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"mailto:"</span><span class="p">)).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_EMAIL</span><span class="p">,</span><span class="w"> </span><span class="n">arrayOf</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">correo</span><span class="p">))</span>
+<span class="w">        </span><span class="n">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_SUBJECT</span><span class="p">,</span><span class="w"> </span><span class="n">asunto</span><span class="p">)</span>
+<span class="w">        </span><span class="n">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">cuerpo</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Compartir</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Intent</span><span class="p">.</span><span class="na">createChooser</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_SEND</span><span class="p">).</span><span class="na">setType</span><span class="p">(</span><span class="s">"text/plain"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">EXTRA_TEXT</span><span class="p">,</span><span class="w"> </span><span class="s">"¡Come en </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">nombre</span><span class="si">}</span><span class="s">! </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">direccion</span><span class="si">}</span><span class="s"> · </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">web</span><span class="si">}</span><span class="s">"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"Recomendar a un amigo"</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Reservar</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_INSERT</span><span class="p">,</span><span class="w"> </span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">Events</span><span class="p">.</span><span class="na">CONTENT_URI</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">putExtra</span><span class="p">(</span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">Events</span><span class="p">.</span><span class="na">TITLE</span><span class="p">,</span><span class="w"> </span><span class="s">"Reserva en </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">nombre</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">putExtra</span><span class="p">(</span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">Events</span><span class="p">.</span><span class="na">EVENT_LOCATION</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">direccion</span><span class="p">)</span>
+<span class="w">        </span><span class="n">putExtra</span><span class="p">(</span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">EXTRA_EVENT_BEGIN_TIME</span><span class="p">,</span><span class="w"> </span><span class="n">inicio</span><span class="p">)</span>
+<span class="w">        </span><span class="n">putExtra</span><span class="p">(</span><span class="n">CalendarContract</span><span class="p">.</span><span class="na">EXTRA_EVENT_END_TIME</span><span class="p">,</span><span class="w"> </span><span class="n">inicio</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">3</span><span class="n">_600_000</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Web</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">web</span><span class="p">))</span>
+<span class="w">    </span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Calificar</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"market://details?id=</span><span class="si">$</span><span class="n">paquete</span><span class="s">"</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="contactoviewmodelkt"><code>ContactoViewModel.kt</code><a class="anchor" href="#contactoviewmodelkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ContactoUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">restaurante</span><span class="p">:</span><span class="w"> </span><span class="n">Restaurante</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Restaurante</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">accionPendiente</span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">       </span><span class="c1">// se consume una vez</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">error</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ContactoViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_ui</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">ContactoUiState</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">ContactoUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pedir</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="n">AccionContacto</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">accionPendiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">accionHecha</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">accionPendiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">sinApp</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">accionPendiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"No hay una app para esto"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">errorMostrado</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">reservarSabado</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">sabado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">now</span><span class="p">().</span><span class="na">with</span><span class="p">(</span><span class="n">TemporalAdjusters</span><span class="p">.</span><span class="na">next</span><span class="p">(</span><span class="n">DayOfWeek</span><span class="p">.</span><span class="na">SATURDAY</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">atTime</span><span class="p">(</span><span class="m">13</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">).</span><span class="na">atZone</span><span class="p">(</span><span class="n">ZoneId</span><span class="p">.</span><span class="na">systemDefault</span><span class="p">()).</span><span class="na">toInstant</span><span class="p">().</span><span class="na">toEpochMilli</span><span class="p">()</span>
+<span class="w">        </span><span class="n">pedir</span><span class="p">(</span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Reservar</span><span class="p">(</span><span class="n">sabado</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="contactoscreenkt"><code>ContactoScreen.kt</code><a class="anchor" href="#contactoscreenkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ContactoScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">ContactoViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">snackbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHostState</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Convertir la acción en Intent y lanzarla UNA vez</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">accionPendiente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">accion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">.</span><span class="na">accionPendiente</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@LaunchedEffect</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span><span class="n">accion</span><span class="p">.</span><span class="na">aIntent</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">restaurante</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="p">))</span>
+<span class="w">            </span><span class="n">viewModel</span><span class="p">.</span><span class="na">accionHecha</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">ActivityNotFoundException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">viewModel</span><span class="p">.</span><span class="na">sinApp</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ui</span><span class="p">.</span><span class="na">error</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">snackbar</span><span class="p">.</span><span class="na">showSnackbar</span><span class="p">(</span><span class="nb">it</span><span class="p">);</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">errorMostrado</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">.</span><span class="na">restaurante</span>
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span><span class="n">snackbarHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHost</span><span class="p">(</span><span class="n">snackbar</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">LazyVerticalGrid</span><span class="p">(</span>
+<span class="w">            </span><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GridCells</span><span class="p">.</span><span class="na">Adaptive</span><span class="p">(</span><span class="m">150.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">item</span><span class="p">(</span><span class="n">span</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">GridItemSpan</span><span class="p">(</span><span class="n">maxLineSpan</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Column</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineSmall</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">direccion</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodyMedium</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Boton</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Call</span><span class="p">,</span><span class="w"> </span><span class="s">"Llamar"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Llamar</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Boton</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">AutoMirrored</span><span class="p">.</span><span class="na">Filled</span><span class="p">.</span><span class="na">Chat</span><span class="p">,</span><span class="w"> </span><span class="s">"WhatsApp"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">WhatsApp</span><span class="p">(</span><span class="s">"Hola, ¿tienen ajiaco hoy?"</span><span class="p">))</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Boton</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Directions</span><span class="p">,</span><span class="w"> </span><span class="s">"Cómo llegar"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">ComoLlegar</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Boton</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Email</span><span class="p">,</span><span class="w"> </span><span class="s">"Correo"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Correo</span><span class="p">(</span><span class="s">"Reserva"</span><span class="p">,</span><span class="w"> </span><span class="s">"Hola, quisiera reservar para…"</span><span class="p">))</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Boton</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Event</span><span class="p">,</span><span class="w"> </span><span class="s">"Reservar el sábado"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">reservarSabado</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Boton</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Share</span><span class="p">,</span><span class="w"> </span><span class="s">"Recomendar"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Compartir</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Boton</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Language</span><span class="p">,</span><span class="w"> </span><span class="s">"Web"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Web</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Boton</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Star</span><span class="p">,</span><span class="w"> </span><span class="s">"Califícanos"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">AccionContacto</span><span class="p">.</span><span class="na">Calificar</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Boton</span><span class="p">(</span><span class="n">icono</span><span class="p">:</span><span class="w"> </span><span class="n">ImageVector</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ElevatedCard</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onClick</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">height</span><span class="p">(</span><span class="m">96.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span><span class="p">,</span><span class="w"> </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Icon</span><span class="p">(</span><span class="n">icono</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">tint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primary</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">labelLarge</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Por qué así: el ViewModel se puede <strong>probar</strong> sin Android (solo comprueba que <code>pedir(Llamar)</code> deja <code>accionPendiente = Llamar</code>), y la traducción a Intents queda en un solo sitio.</p>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir una pantalla de mi app</td>
+<td><code>Intent(context, X::class.java)</code></td>
+</tr>
+<tr>
+<td>Pedir algo a otra app</td>
+<td><code>Intent(ACTION_..., Uri.parse(...))</code></td>
+</tr>
+<tr>
+<td>Pasar datos</td>
+<td><code>putExtra(clave, valor)</code> / <code>getXxxExtra(clave, defecto)</code></td>
+</tr>
+<tr>
+<td>Evitar que se cierre si no hay app</td>
+<td><code>try { startActivity } catch (ActivityNotFoundException)</code></td>
+</tr>
+<tr>
+<td>Recibir un resultado</td>
+<td><code>rememberLauncherForActivityResult(contrato)</code></td>
+</tr>
+<tr>
+<td>Compartir</td>
+<td><code>ACTION_SEND</code> + <code>Intent.createChooser</code></td>
+</tr>
+<tr>
+<td>Que otras apps me envíen cosas</td>
+<td><code>&lt;intent-filter&gt;</code> + <code>exported="true"</code></td>
+</tr>
+<tr>
+<td>Un Intent para más tarde</td>
+<td><code>PendingIntent.getActivity/Broadcast/Service</code> + <code>FLAG_IMMUTABLE</code></td>
+</tr>
+<tr>
+<td>Escuchar eventos del sistema</td>
+<td><code>BroadcastReceiver</code> + <code>registerReceiver</code></td>
+</tr>
+<tr>
+<td>Ver si otra app está instalada</td>
+<td><code>&lt;queries&gt;</code> en el manifest</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong><code>ActivityNotFoundException</code></strong>: no hay app para ese Intent (por ejemplo, un emulador sin app de correo). Atrápalo.</li>
+<li><strong><code>FileUriExposedException</code></strong>: compartiste un <code>file://</code>. Usa <code>FileProvider</code>.</li>
+<li><strong>La otra app no puede abrir tu archivo</strong>: falta <code>FLAG_GRANT_READ_URI_PERMISSION</code>.</li>
+<li><strong>Todas las notificaciones abren el mismo pedido</strong>: mismo <code>requestCode</code> en el <code>PendingIntent</code>. Los extras no los distinguen.</li>
+<li><strong>Olvidar <code>FLAG_IMMUTABLE</code>/<code>FLAG_MUTABLE</code></strong>: la app se cae en Android 12+.</li>
+<li><strong><code>resolveActivity</code> devuelve <code>null</code> aunque la app está</strong>: falta <code>&lt;queries&gt;</code> (Android 11+). O simplemente usa <code>try/catch</code>.</li>
+<li><strong>Extras enormes</strong>: <code>TransactionTooLargeException</code>. Pasa ids.</li>
+<li><strong><code>ACTION_CALL</code> sin permiso</strong>: <code>SecurityException</code>. Usa <code>ACTION_DIAL</code>.</li>
+<li><strong>Llamar a <code>startActivity</code> en el cuerpo de un composable</strong>: se lanza en cada recomposición. Hazlo en un <code>onClick</code> o en un <code>LaunchedEffect</code> que consuma la acción.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Llamar al domiciliario.</strong> En la lista de pedidos, añade un botón que abra el marcador con el teléfono del cliente.</li>
+<li><strong>Compartir el pedido.</strong> Un botón que comparta el resumen del pedido como texto ("2 × Ajiaco, total $ 36.000").</li>
+<li><strong>Recibir recetas.</strong> Haz que tu app aparezca en "Compartir con…" para texto y guarda lo recibido como una receta nueva.</li>
+<li><strong>Temporizador del reloj.</strong> Junto a cada plato en cocina, un botón que cree un temporizador en la app Reloj con <code>ACTION_SET_TIMER</code>.</li>
+<li><strong>PDF.</strong> Genera un PDF del pedido en <code>cacheDir</code> (investiga <code>PdfDocument</code>) y ábrelo con <code>ACTION_VIEW</code> y <code>FileProvider</code>.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/guide/components/intents-filters" target="_blank" rel="noopener">Intents e intent filters</a></li>
+<li><a href="https://developer.android.com/guide/components/intents-common" target="_blank" rel="noopener">Intents comunes (catálogo oficial)</a></li>
+<li><a href="https://developer.android.com/training/sharing/send" target="_blank" rel="noopener">Enviar datos a otras apps (compartir)</a></li>
+<li><a href="https://developer.android.com/training/sharing/receive" target="_blank" rel="noopener">Recibir datos de otras apps</a></li>
+<li><a href="https://developer.android.com/training/basics/intents/result" target="_blank" rel="noopener">Obtener un resultado de una Activity</a></li>
+<li><a href="https://developer.android.com/reference/android/app/PendingIntent" target="_blank" rel="noopener"><code>PendingIntent</code></a></li>
+<li><a href="https://developer.android.com/develop/background-work/background-tasks/broadcasts" target="_blank" rel="noopener">Broadcasts</a></li>
+<li><a href="https://developer.android.com/training/package-visibility" target="_blank" rel="noopener">Visibilidad de paquetes (Android 11)</a></li>
+<li><a href="https://developer.android.com/privacy-and-security/risks/pending-intent" target="_blank" rel="noopener">Riesgos de seguridad con Intents</a></li>
+<li><a href="https://developer.chrome.com/docs/android/custom-tabs" target="_blank" rel="noopener">Custom Tabs</a></li>
+</ul><nav class="pager"><a class="prev" href="30-widgets-glance.html"><small>← Anterior</small><span>Widgets con Glance</span></a><a class="next" href="42-deep-links.html"><small>Siguiente →</small><span>Deep links y App Links</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-un-mensaje-con-una-intencion">1. La idea: un mensaje con una intención</a><a class="lvl-2" href="#2-explicitos-e-implicitos">2. Explícitos e implícitos</a><a class="lvl-3" href="#21-explicito">2.1 Explícito</a><a class="lvl-3" href="#22-implicito">2.2 Implícito</a><a class="lvl-2" href="#3-pasar-y-leer-datos-extras">3. Pasar y leer datos (extras)</a><a class="lvl-2" href="#4-comprobar-que-alguien-puede-abrirlo">4. Comprobar que alguien puede abrirlo</a><a class="lvl-3" href="#visibilidad-de-paquetes-android-11">Visibilidad de paquetes (Android 11+)</a><a class="lvl-2" href="#5-recibir-una-respuesta-activity-result">5. Recibir una respuesta: Activity Result</a><a class="lvl-2" href="#6-catalogo-lo-que-puedes-hacer-con-intents">6. Catálogo: lo que puedes hacer con Intents</a><a class="lvl-3" href="#61-telefono-sms-y-whatsapp">6.1 Teléfono, SMS y WhatsApp</a><a class="lvl-3" href="#62-navegador-y-mapas">6.2 Navegador y mapas</a><a class="lvl-3" href="#63-correo">6.3 Correo</a><a class="lvl-3" href="#64-compartir">6.4 Compartir</a><a class="lvl-3" href="#65-calendario-alarmas-y-contactos">6.5 Calendario, alarmas y contactos</a><a class="lvl-3" href="#66-ajustes-del-sistema">6.6 Ajustes del sistema</a><a class="lvl-3" href="#67-google-play-y-otras-apps">6.7 Google Play y otras apps</a><a class="lvl-3" href="#68-tabla-rapida">6.8 Tabla rápida</a><a class="lvl-2" href="#7-que-tu-app-reciba-intents-intent-filter">7. Que tu app reciba Intents: &lt;intent-filter&gt;</a><a class="lvl-2" href="#8-pendingintent-un-intent-para-mas-tarde">8. PendingIntent: un Intent para más tarde</a><a class="lvl-2" href="#9-broadcasts-intents-a-muchos">9. Broadcasts: Intents a muchos</a><a class="lvl-2" href="#10-seguridad-con-intents">10. Seguridad con Intents</a><a class="lvl-2" href="#11-proyecto-pantalla-de-contacto-del-restaurante">11. Proyecto: pantalla de contacto del restaurante</a><a class="lvl-3" href="#accioncontactokt">AccionContacto.kt</a><a class="lvl-3" href="#contactoviewmodelkt">ContactoViewModel.kt</a><a class="lvl-3" href="#contactoscreenkt">ContactoScreen.kt</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

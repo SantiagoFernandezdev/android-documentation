@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android TV 1: fundamentos y primer proyecto · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 13 · Android TV <span>/</span> TV: fundamentos</p><h1>Android TV 1: fundamentos y primer proyecto</h1>
+<blockquote>
+<p><strong>Android TV</strong> es Android en la tele: televisores con Google TV, el Chromecast con Google TV, el Google TV Streamer y muchas cajas de otras marcas. Es el mismo Android que conoces, con <strong>otra forma de usarse</strong>: no hay pantalla táctil, el usuario está a <strong>3 metros</strong> y lo controla todo con un <strong>mando de cruceta</strong> (D-pad).
+En este primer tema vemos qué cambia respecto al móvil, Android TV frente a Google TV, cómo preparar el <strong>manifest</strong> (launcher de TV, banner, funciones opcionales), las librerías de <strong>Compose para TV</strong>, el diseño "a 3 metros" (tamaños, márgenes seguros, tema oscuro), el <strong>emulador</strong> y cómo instalar en una tele real con <code>adb</code>.
+Al final, el <strong>esqueleto de "TatisNela TV"</strong>: un módulo nuevo que se instala en la tele, aparece en el inicio con su banner y muestra una primera pantalla navegable con el mando. Lo iremos completando en los siguientes temas de TV.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Dependencia</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Componentes de TV (Material 3 con foco)</td>
+<td><code>androidx.tv:tv-material</code></td>
+<td>1.1.0</td>
+</tr>
+<tr>
+<td>Compose (lo de siempre)</td>
+<td>BoM de Compose, <code>activity-compose</code></td>
+<td>Las de tu proyecto</td>
+</tr>
+<tr>
+<td>Imágenes</td>
+<td>Coil 3</td>
+<td>3.6.3 (ya la tienes)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La ruta de Android TV</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué aprendes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Fundamentos</strong> (este)</td>
+<td>Manifest, banner, Compose para TV, emulador, diseño a 3 metros</td>
+</tr>
+<tr>
+<td><a href="50-tv-foco-componentes.html">2. Foco y componentes</a></td>
+<td>Cómo se mueve el foco con el mando y los componentes de <code>tv-material</code></td>
+</tr>
+<tr>
+<td><a href="51-tv-pantallas.html">3. Pantallas de catálogo</a></td>
+<td>Menú lateral, carrusel, filas de contenido, detalle, búsqueda y ajustes</td>
+</tr>
+<tr>
+<td><a href="52-tv-reproduccion.html">4. Reproducir vídeo</a></td>
+<td>Media3 en la tele, controles con el mando, MediaSession y PiP</td>
+</tr>
+<tr>
+<td><a href="53-tv-integracion-publicar.html">5. Integración y publicación</a></td>
+<td>"Seguir viendo" en el inicio, voz, calidad y publicar en Play</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-que-cambia-en-la-tele">1. Qué cambia en la tele<a class="anchor" href="#1-que-cambia-en-la-tele" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Móvil</th>
+<th>Tele</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distancia</td>
+<td>30 cm</td>
+<td><strong>3 metros</strong> ("interfaz de 10 pies")</td>
+</tr>
+<tr>
+<td>Entrada</td>
+<td>Dedo</td>
+<td><strong>Mando con cruceta</strong>: arriba, abajo, izquierda, derecha, OK, Atrás, Inicio</td>
+</tr>
+<tr>
+<td>Táctil</td>
+<td>Siempre</td>
+<td><strong>Nunca</strong></td>
+</tr>
+<tr>
+<td>Cámara, GPS, sensores, NFC, teléfono</td>
+<td>Casi siempre</td>
+<td><strong>Casi nunca</strong></td>
+</tr>
+<tr>
+<td>Orientación</td>
+<td>Vertical u horizontal</td>
+<td><strong>Siempre horizontal</strong></td>
+</tr>
+<tr>
+<td>Uso típico</td>
+<td>Tareas cortas</td>
+<td>Ver contenido: vídeos, música, juegos</td>
+</tr>
+<tr>
+<td>Pantalla</td>
+<td>360 × 800 dp aprox.</td>
+<td><strong>960 × 540 dp</strong> (una tele 1080p con densidad 2.0)</td>
+</tr>
+<tr>
+<td>Quién la usa</td>
+<td>Una persona</td>
+<td>Toda la familia</td>
+</tr>
+</tbody>
+</table></div>
+<p>La consecuencia más importante: <strong>siempre hay un elemento con el foco</strong>. El usuario no toca: mueve un "resaltado" con las flechas y pulsa OK. Si tu app no deja claro <strong>dónde está el foco</strong>, es inusable. Lo vemos a fondo en el <a href="50-tv-foco-componentes.html">tema 2</a>.</p>
+<hr />
+<h2 id="2-android-tv-y-google-tv">2. Android TV y Google TV<a class="anchor" href="#2-android-tv-y-google-tv" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Android TV</th>
+<th>Google TV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué es</td>
+<td>El sistema operativo</td>
+<td>Una <strong>interfaz</strong> de Google encima de Android TV</td>
+</tr>
+<tr>
+<td>Pantalla de inicio</td>
+<td>Filas de apps y "canales" de cada app</td>
+<td>Recomendaciones de todas las apps juntas, perfiles, "Seguir viendo"</td>
+</tr>
+<tr>
+<td>Dónde</td>
+<td>Teles y cajas de varias marcas (muchas en hoteles, operadores)</td>
+<td>Teles Sony, TCL, Hisense, Chromecast, Google TV Streamer…</td>
+</tr>
+<tr>
+<td>Para tu app</td>
+<td>Lo mismo: <strong>una sola app</strong> funciona en las dos</td>
+<td>Lo mismo</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Para ti, como desarrollador, son la misma plataforma. Las diferencias aparecen en cómo tu contenido llega al <strong>inicio</strong> del televisor, que vemos en el <a href="53-tv-integracion-publicar.html">tema 5</a>.</p>
+</blockquote>
+<h3 id="21-leanback-o-compose">2.1 ¿Leanback o Compose?<a class="anchor" href="#21-leanback-o-compose" aria-label="Enlace a esta sección">#</a></h3>
+<p>Durante años, las apps de TV se hacían con <strong>Leanback</strong> (Fragments y Views). Hoy Google recomienda <strong>Compose para TV</strong> (<code>androidx.tv</code>), y Leanback solo recibe mantenimiento. Si ves tutoriales con <code>BrowseSupportFragment</code>, <code>Presenter</code> o <code>ArrayObjectAdapter</code>, son de Leanback: no empieces por ahí.</p>
+<hr />
+<h2 id="3-organizar-el-proyecto">3. Organizar el proyecto<a class="anchor" href="#3-organizar-el-proyecto" aria-label="Enlace a esta sección">#</a></h2>
+<p>Tienes dos opciones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Cómo</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Una app para todo</strong></td>
+<td>Mismo módulo <code>app</code>, la interfaz cambia según el dispositivo</td>
+<td>Apps sencillas, pocos cambios</td>
+</tr>
+<tr>
+<td><strong>Un módulo para TV</strong></td>
+<td>Módulo <code>tv</code> (una app aparte) que comparte con el móvil los módulos de datos</td>
+<td>Lo habitual: la UI de TV es muy distinta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recomendado para TatisNela:</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>TatisNelaExcercise/
+├── app/            ← móvil (lo que ya tienes)
+├── tv/             ← app de TV (nueva)
+├── wear/           ← reloj (temas de Wear OS)
+└── core/
+    ├── data/       ← repositorios, Retrofit, Room (compartido)
+    └── model/      ← clases Plato, Receta, Pedido (compartido)</code></pre></div>
+<blockquote>
+<p>Los dos módulos de app pueden tener <strong>el mismo <code>applicationId</code></strong> y subirse a Play en la misma ficha (Play entrega a cada dispositivo el AAB que le corresponde), o ids distintos. Con el mismo id, compartes valoraciones, compras y la ficha. Lo vemos en el <a href="53-tv-integracion-publicar.html">tema 5</a>.</p>
+</blockquote>
+<p>Si todavía no quieres separar en <code>core/</code>, empieza con el módulo <code>tv</code> solo y copia lo que necesites. Separar en módulos lo puedes hacer después.</p>
+<h3 id="31-crear-el-modulo">3.1 Crear el módulo<a class="anchor" href="#31-crear-el-modulo" aria-label="Enlace a esta sección">#</a></h3>
+<p><strong>File → New → New Module → Television (Android TV) → Empty Activity</strong> (la plantilla ya usa Compose para TV). Ponle nombre <code>tv</code> y el paquete <code>com.example.tatisnelaexcercise</code> (o <code>.tv</code> si quieres id distinto).</p>
+<hr />
+<h2 id="4-el-manifest-de-tv">4. El manifest de TV<a class="anchor" href="#4-el-manifest-de-tv" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- 1. Es una app de TV, pero no la excluyas de otros dispositivos --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.software.leanback"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- 2. La tele NO tiene pantalla táctil: declárala opcional --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.touchscreen"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- 3. Otras funciones que una tele no tiene, si alguna librería las pide --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.camera"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.location.gps"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.microphone"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.INTERNET"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;application</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">".TvApp"</span>
+<span class="w">        </span><span class="na">android:banner=</span><span class="s">"@drawable/banner_tv"</span>
+<span class="w">        </span><span class="na">android:icon=</span><span class="s">"@mipmap/ic_launcher"</span>
+<span class="w">        </span><span class="na">android:label=</span><span class="s">"@string/app_name"</span>
+<span class="w">        </span><span class="na">android:theme=</span><span class="s">"@style/Theme.TatisNelaTv"</span><span class="nt">&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;activity</span>
+<span class="w">            </span><span class="na">android:name=</span><span class="s">".TvActivity"</span>
+<span class="w">            </span><span class="na">android:exported=</span><span class="s">"true"</span>
+<span class="w">            </span><span class="na">android:screenOrientation=</span><span class="s">"landscape"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">                </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.MAIN"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                </span><span class="cm">&lt;!-- 4. Lo que hace que aparezca en el inicio de la tele --&gt;</span>
+<span class="w">                </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.LEANBACK_LAUNCHER"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/activity&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/application&gt;</span>
+<span class="nt">&lt;/manifest&gt;</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Punto</th>
+<th>Si lo olvidas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>android.software.leanback</code></td>
+<td>Play no la ofrece como app de TV</td>
+</tr>
+<tr>
+<td><code>touchscreen required="false"</code></td>
+<td><strong>Play no la muestra en teles</strong> (todas las apps piden táctil por defecto)</td>
+</tr>
+<tr>
+<td>Otras funciones <code>required="false"</code></td>
+<td>Una sola función obligatoria que la tele no tenga oculta la app en Play</td>
+</tr>
+<tr>
+<td><code>LEANBACK_LAUNCHER</code></td>
+<td>La app se instala pero <strong>no aparece</strong> en el inicio de la tele</td>
+</tr>
+<tr>
+<td><code>android:banner</code></td>
+<td>Aparece un icono pequeño y feo, o Play la rechaza</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Cuidado con los permisos que implican funciones.</strong> Pedir <code>CAMERA</code> hace que Android asuma <code>android.hardware.camera</code> obligatorio. Por eso declaramos esas funciones como opcionales aunque no las uses directamente: alguna librería podría pedir el permiso.</p>
+<p>Si tu app de TV y la de móvil están en <strong>un solo módulo</strong>, añade también la categoría <code>LAUNCHER</code> normal en el mismo <code>intent-filter</code> (o en otra Activity) para que aparezca en el móvil.</p>
+</blockquote>
+<h3 id="41-el-banner">4.1 El banner<a class="anchor" href="#41-el-banner" aria-label="Enlace a esta sección">#</a></h3>
+<p>Es la imagen rectangular que se ve en la fila de apps del inicio.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamaño</td>
+<td><strong>320 × 180 px</strong> en <code>drawable-xhdpi</code> (es decir, 160 × 90 dp)</td>
+</tr>
+<tr>
+<td>Contenido</td>
+<td>Logo <strong>y</strong> nombre de la app, legibles</td>
+</tr>
+<tr>
+<td>Fondo</td>
+<td>Opaco (sin transparencias)</td>
+</tr>
+<tr>
+<td>Idiomas</td>
+<td>Si el nombre cambia por idioma, un banner por idioma (<code>drawable-es-xhdpi</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-tema-sin-barra-de-acciones">4.2 Tema sin barra de acciones<a class="anchor" href="#42-tema-sin-barra-de-acciones" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- res/values/themes.xml del módulo tv --&gt;</span>
+<span class="nt">&lt;style</span><span class="w"> </span><span class="na">name=</span><span class="s">"Theme.TatisNelaTv"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"@android:style/Theme.DeviceDefault.NoActionBar"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"android:windowBackground"</span><span class="nt">&gt;</span>@android:color/black<span class="nt">&lt;/item&gt;</span>
+<span class="nt">&lt;/style&gt;</span></code></pre></div>
+<hr />
+<h2 id="5-compose-para-tv">5. Compose para TV<a class="anchor" href="#5-compose-para-tv" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="51-dependencias">5.1 Dependencias<a class="anchor" href="#51-dependencias" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># libs.versions.toml</span>
+<span class="k">[versions]</span>
+<span class="n">tvMaterial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.1.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-tv-material</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.tv"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"tv-material"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"tvMaterial"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// tv/build.gradle.kts</span>
+<span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">android</span><span class="p">.</span><span class="na">application</span><span class="p">)</span>
+<span class="w">    </span><span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">kotlin</span><span class="p">.</span><span class="na">android</span><span class="p">)</span>
+<span class="w">    </span><span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">kotlin</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="w">    </span><span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">ksp</span><span class="p">)</span>
+<span class="w">    </span><span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">hilt</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="n">android</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">namespace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"com.example.tatisnelaexcercise.tv"</span>
+<span class="w">    </span><span class="n">compileSdk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">36</span>
+<span class="w">    </span><span class="n">defaultConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">applicationId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"com.example.tatisnelaexcercise"</span>
+<span class="w">        </span><span class="n">minSdk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">26</span>
+<span class="w">        </span><span class="n">targetSdk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">36</span>
+<span class="w">        </span><span class="n">versionCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="n">versionName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1.0.0"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">buildFeatures</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">compose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">platform</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">bom</span><span class="p">))</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">activity</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">tooling</span><span class="p">.</span><span class="na">preview</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">tv</span><span class="p">.</span><span class="na">material</span><span class="p">)</span><span class="w">            </span><span class="c1">// componentes de TV</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">viewmodel</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">runtime</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">hilt</span><span class="p">.</span><span class="na">android</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ksp</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">hilt</span><span class="p">.</span><span class="na">compiler</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">coil</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">coil</span><span class="p">.</span><span class="na">network</span><span class="p">.</span><span class="na">okhttp</span><span class="p">)</span>
+<span class="w">    </span><span class="n">debugImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">tooling</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="52-que-libreria-usar-para-cada-cosa">5.2 Qué librería usar para cada cosa<a class="anchor" href="#52-que-libreria-usar-para-cada-cosa" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Necesito</th>
+<th>Uso</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Botones, tarjetas, listas, pestañas, menú lateral, carrusel</td>
+<td><strong><code>androidx.tv.material3</code></strong></td>
+<td>Saben reaccionar al <strong>foco</strong>: se agrandan, cambian de color, tienen borde</td>
+</tr>
+<tr>
+<td>Listas y filas (<code>LazyRow</code>, <code>LazyColumn</code>, <code>LazyVerticalGrid</code>)</td>
+<td><strong><code>androidx.compose.foundation</code></strong> (las normales)</td>
+<td>Ya funcionan bien con el foco</td>
+</tr>
+<tr>
+<td>Layouts (<code>Row</code>, <code>Column</code>, <code>Box</code>), <code>Modifier</code>, <code>Image</code></td>
+<td>Compose normal</td>
+<td>Igual que en el móvil</td>
+</tr>
+<tr>
+<td>Material 3 del móvil (<code>androidx.compose.material3</code>)</td>
+<td><strong>Evítalo</strong> en la tele</td>
+<td>Sus componentes no muestran bien el foco</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong><code>tv-foundation</code> ya no hace falta.</strong> Antes traía <code>TvLazyRow</code> y <code>TvLazyColumn</code>; se quitaron porque las listas normales de Compose ya manejan el foco. Si un tutorial los usa, cámbialos por <code>LazyRow</code> y <code>LazyColumn</code>.</p>
+<p><strong>Ojo con los imports.</strong> <code>Text</code>, <code>Button</code>, <code>Card</code>, <code>Surface</code>, <code>MaterialTheme</code>, <code>Icon</code>… existen en los dos paquetes. En el módulo de TV importa los de <code>androidx.tv.material3</code>. Si mezclas, verás elementos que no se resaltan al recibir el foco.</p>
+</blockquote>
+<h3 id="53-la-activity">5.3 La Activity<a class="anchor" href="#53-la-activity" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">TvActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+<span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TatisNelaTvTheme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Surface</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+<span class="w">                    </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RectangleShape</span><span class="p">,</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">TvApp</span><span class="p">()</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>El <code>Surface</code> de <code>androidx.tv.material3</code> sin <code>onClick</code> es el fondo (no recibe foco). Con <code>onClick</code> se convierte en algo pulsable que sí recibe foco.</p>
+</blockquote>
+<h3 id="54-el-tema">5.4 El tema<a class="anchor" href="#54-el-tema" aria-label="Enlace a esta sección">#</a></h3>
+<p>Las teles se ven casi siempre a oscuras y en salón: el tema <strong>oscuro</strong> es la norma.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">androidx.tv.material3.MaterialTheme</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.tv.material3.darkColorScheme</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">Verde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF3DDC84</span><span class="p">)</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">EsquemaTv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">darkColorScheme</span><span class="p">(</span>
+<span class="w">    </span><span class="n">primary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Verde</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onPrimary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF00390F</span><span class="p">),</span>
+<span class="w">    </span><span class="n">secondary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFFFB86B</span><span class="p">),</span>
+<span class="w">    </span><span class="n">background</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF101412</span><span class="p">),</span>
+<span class="w">    </span><span class="n">surface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF1A1F1C</span><span class="p">),</span>
+<span class="w">    </span><span class="n">onSurface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFE2E3DF</span><span class="p">),</span>
+<span class="w">    </span><span class="n">border</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF8B938A</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">TatisNelaTvTheme</span><span class="p">(</span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MaterialTheme</span><span class="p">(</span>
+<span class="w">        </span><span class="n">colorScheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EsquemaTv</span><span class="p">,</span>
+<span class="w">        </span><span class="n">typography</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">,</span><span class="w">   </span><span class="c1">// la tipografía de TV ya viene a escala de tele</span>
+<span class="w">        </span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">content</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Evita el <strong>blanco puro</strong> de fondo y los colores muy saturados: en una tele grande deslumbran y "sangran". Usa grises oscuros y un color de acento.</p>
+</blockquote>
+<hr />
+<h2 id="6-disenar-para-3-metros">6. Diseñar para 3 metros<a class="anchor" href="#6-disenar-para-3-metros" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="61-tamanos">6.1 Tamaños<a class="anchor" href="#61-tamanos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>En la tele</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto de cuerpo</td>
+<td><strong>Mínimo 14 sp</strong>, mejor 16-18 sp</td>
+</tr>
+<tr>
+<td>Títulos</td>
+<td>24-36 sp</td>
+</tr>
+<tr>
+<td>Botones y tarjetas</td>
+<td>Grandes, con mucho espacio entre ellos</td>
+</tr>
+<tr>
+<td>Cantidad de texto</td>
+<td><strong>Poca</strong>. Nadie lee párrafos en la tele</td>
+</tr>
+<tr>
+<td>Elementos por fila</td>
+<td>Que quepan 4-6 tarjetas, y se vea que hay <strong>más</strong> a la derecha (la última asoma cortada)</td>
+</tr>
+</tbody>
+</table></div>
+<p>La tipografía de <code>androidx.tv.material3.MaterialTheme</code> ya está pensada para la distancia; úsala (<code>MaterialTheme.typography.headlineMedium</code>, <code>titleLarge</code>, <code>bodyLarge</code>…).</p>
+<h3 id="62-margenes-seguros-overscan">6.2 Márgenes seguros (overscan)<a class="anchor" href="#62-margenes-seguros-overscan" aria-label="Enlace a esta sección">#</a></h3>
+<p>Algunas teles <strong>recortan los bordes</strong> de la imagen. Deja un margen alrededor de todo lo importante:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">TvMargenes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">48.</span><span class="n">dp</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">27.</span><span class="n">dp</span>
+<span class="p">}</span>
+
+<span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">horizontal</span><span class="p">,</span><span class="w"> </span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">vertical</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// contenido importante</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Los <strong>fondos</strong> (imágenes, colores) sí deben llegar hasta el borde. Solo el <strong>contenido</strong> (textos, botones) va dentro del margen.</p>
+</blockquote>
+<h3 id="63-previews-de-tv">6.3 Previews de TV<a class="anchor" href="#63-previews-de-tv" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Preview</span><span class="p">(</span><span class="n">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Devices</span><span class="p">.</span><span class="na">TV_1080p</span><span class="p">,</span><span class="w"> </span><span class="n">showBackground</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="n">xFF101412</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">InicioPreview</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TatisNelaTvTheme</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">InicioTv</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>Devices.TV_1080p</code> y <code>Devices.TV_720p</code> dan el tamaño correcto (960 × 540 dp y 640 × 360 dp).</p>
+<hr />
+<h2 id="7-probar-emulador-y-tele-real">7. Probar: emulador y tele real<a class="anchor" href="#7-probar-emulador-y-tele-real" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-emulador">7.1 Emulador<a class="anchor" href="#71-emulador" aria-label="Enlace a esta sección">#</a></h3>
+<p><strong>Device Manager → Create Virtual Device → TV → "Television (1080p)"</strong> y una imagen de sistema <strong>Google TV</strong> (para ver la interfaz moderna) o <strong>Android TV</strong>.</p>
+<p>Con el emulador abierto, usa las <strong>flechas del teclado</strong> como cruceta, <strong>Enter</strong> como OK y <strong>Esc</strong> como Atrás. También tienes un mando virtual en los controles extendidos.</p>
+<h3 id="72-una-tele-o-un-chromecast-reales">7.2 Una tele o un Chromecast reales<a class="anchor" href="#72-una-tele-o-un-chromecast-reales" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>En la tele: <strong>Ajustes → Sistema → Información → Compilación del SO de Android TV</strong>, pulsa OK <strong>7 veces</strong> para activar las opciones de desarrollador.</li>
+<li><strong>Ajustes → Sistema → Opciones para desarrolladores → Depuración por USB</strong> (y, si existe, <strong>Depuración inalámbrica</strong>).</li>
+<li>Busca la IP de la tele en <strong>Ajustes → Red</strong>.</li>
+<li>En tu ordenador:</li>
+</ol>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>adb<span class="w"> </span>connect<span class="w"> </span><span class="m">192</span>.168.1.50:5555<span class="w">          </span><span class="c1"># la IP de tu tele</span>
+adb<span class="w"> </span>devices<span class="w">                            </span><span class="c1"># debe aparecer</span>
+./gradlew<span class="w"> </span>:tv:installDebug<span class="w">             </span><span class="c1"># instala el módulo tv</span></code></pre></div>
+<p>La primera vez, la tele pide <strong>permitir la depuración</strong>: acepta con el mando.</p>
+<blockquote>
+<p>En el Chromecast con Google TV y el Google TV Streamer la depuración inalámbrica usa <strong>emparejamiento</strong> como en los móviles: <code>adb pair IP:PUERTO</code> con el código que muestra la tele, y luego <code>adb connect</code>.</p>
+</blockquote>
+<h3 id="73-simular-el-mando-desde-la-terminal">7.3 Simular el mando desde la terminal<a class="anchor" href="#73-simular-el-mando-desde-la-terminal" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>adb<span class="w"> </span>shell<span class="w"> </span>input<span class="w"> </span>keyevent<span class="w"> </span>KEYCODE_DPAD_RIGHT
+adb<span class="w"> </span>shell<span class="w"> </span>input<span class="w"> </span>keyevent<span class="w"> </span>KEYCODE_DPAD_CENTER<span class="w">   </span><span class="c1"># OK</span>
+adb<span class="w"> </span>shell<span class="w"> </span>input<span class="w"> </span>keyevent<span class="w"> </span>KEYCODE_BACK
+adb<span class="w"> </span>shell<span class="w"> </span>input<span class="w"> </span>keyevent<span class="w"> </span>KEYCODE_MEDIA_PLAY_PAUSE</code></pre></div>
+<hr />
+<h2 id="8-proyecto-esqueleto-de-tatisnela-tv">8. Proyecto: esqueleto de TatisNela TV<a class="anchor" href="#8-proyecto-esqueleto-de-tatisnela-tv" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="81-que-vamos-a-hacer">8.1 Qué vamos a hacer<a class="anchor" href="#81-que-vamos-a-hacer" aria-label="Enlace a esta sección">#</a></h3>
+<p>TatisNela TV será una app de <strong>recetas en vídeo</strong> del restaurante: el cliente o el personal de cocina la abre en la tele, navega por categorías (sopas, platos fuertes, postres), ve el detalle de una receta y reproduce el vídeo. En este tema:</p>
+<ul>
+<li>Módulo <code>tv</code> con manifest, banner y tema.</li>
+<li>Aparece en el inicio de la tele.</li>
+<li>Una pantalla de bienvenida con tres botones navegables con el mando.</li>
+</ul>
+<h3 id="82-modelo-compartido">8.2 Modelo compartido<a class="anchor" href="#82-modelo-compartido" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// core/model (o, por ahora, dentro de tv/)</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Receta</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">categoria</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">descripcion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">imagenUrl</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fondoUrl</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">videoUrl</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="83-datos-de-prueba">8.3 Datos de prueba<a class="anchor" href="#83-datos-de-prueba" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">RecetasDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">VIDEO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://storage.googleapis.com/exoplayer-test-media-0/BigBuckBunny_320x180.mp4"</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">todas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Receta</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Ajiaco santafereño"</span><span class="p">,</span><span class="w"> </span><span class="s">"Sopas"</span><span class="p">,</span><span class="w"> </span><span class="s">"Tres papas, pollo y guascas."</span><span class="p">,</span><span class="w"> </span><span class="m">90</span><span class="p">,</span>
+<span class="w">            </span><span class="s">"https://picsum.photos/seed/ajiaco/400/225"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/ajiaco/1280/720"</span><span class="p">,</span><span class="w"> </span><span class="n">VIDEO</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Receta</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"Sancocho de gallina"</span><span class="p">,</span><span class="w"> </span><span class="s">"Sopas"</span><span class="p">,</span><span class="w"> </span><span class="s">"Gallina criolla, yuca y mazorca."</span><span class="p">,</span><span class="w"> </span><span class="m">120</span><span class="p">,</span>
+<span class="w">            </span><span class="s">"https://picsum.photos/seed/sancocho/400/225"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/sancocho/1280/720"</span><span class="p">,</span><span class="w"> </span><span class="n">VIDEO</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Receta</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja paisa"</span><span class="p">,</span><span class="w"> </span><span class="s">"Platos fuertes"</span><span class="p">,</span><span class="w"> </span><span class="s">"Frijoles, chicharrón, arepa y más."</span><span class="p">,</span><span class="w"> </span><span class="m">75</span><span class="p">,</span>
+<span class="w">            </span><span class="s">"https://picsum.photos/seed/bandeja/400/225"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/bandeja/1280/720"</span><span class="p">,</span><span class="w"> </span><span class="n">VIDEO</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Receta</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="s">"Posta negra"</span><span class="p">,</span><span class="w"> </span><span class="s">"Platos fuertes"</span><span class="p">,</span><span class="w"> </span><span class="s">"Carne en salsa de panela."</span><span class="p">,</span><span class="w"> </span><span class="m">150</span><span class="p">,</span>
+<span class="w">            </span><span class="s">"https://picsum.photos/seed/posta/400/225"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/posta/1280/720"</span><span class="p">,</span><span class="w"> </span><span class="n">VIDEO</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Receta</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="s">"Arroz con leche"</span><span class="p">,</span><span class="w"> </span><span class="s">"Postres"</span><span class="p">,</span><span class="w"> </span><span class="s">"Canela, clavos y leche condensada."</span><span class="p">,</span><span class="w"> </span><span class="m">45</span><span class="p">,</span>
+<span class="w">            </span><span class="s">"https://picsum.photos/seed/arroz/400/225"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/arroz/1280/720"</span><span class="p">,</span><span class="w"> </span><span class="n">VIDEO</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Receta</span><span class="p">(</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="s">"Postre de natas"</span><span class="p">,</span><span class="w"> </span><span class="s">"Postres"</span><span class="p">,</span><span class="w"> </span><span class="s">"Clásico bogotano."</span><span class="p">,</span><span class="w"> </span><span class="m">60</span><span class="p">,</span>
+<span class="w">            </span><span class="s">"https://picsum.photos/seed/natas/400/225"</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/natas/1280/720"</span><span class="p">,</span><span class="w"> </span><span class="n">VIDEO</span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>En el <a href="51-tv-pantallas.html">tema 3</a> lo cambiaremos por un repositorio con Hilt que puede leer de Retrofit o de <a href="46-firebase.html">Firebase</a>.</p>
+</blockquote>
+<h3 id="84-primera-pantalla">8.4 Primera pantalla<a class="anchor" href="#84-primera-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">TvApp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">background</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">horizontal</span><span class="p">,</span><span class="w"> </span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">vertical</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterStart</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"TatisNela TV"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">displayMedium</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span>
+<span class="w">                </span><span class="s">"Recetas en vídeo de nuestra cocina"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleLarge</span><span class="p">,</span>
+<span class="w">                </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">onSurface</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.7f</span><span class="p">),</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">32.</span><span class="n">dp</span><span class="p">))</span>
+
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">primero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FocusRequester</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">primero</span><span class="p">.</span><span class="na">requestFocus</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// el foco empieza aquí</span>
+
+<span class="w">            </span><span class="n">Row</span><span class="p">(</span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* tema 3 */</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">focusRequester</span><span class="p">(</span><span class="n">primero</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Ver recetas"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Buscar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Ajustes"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Instala con <code>./gradlew :tv:installDebug</code>, abre la app desde el inicio de la tele y muévete con las flechas: el botón con foco se agranda y cambia de color. Eso lo hace <code>tv-material</code> sin que escribas nada.</p>
+<h3 id="85-comprobar-que-play-la-veria-como-app-de-tv">8.5 Comprobar que Play la vería como app de TV<a class="anchor" href="#85-comprobar-que-play-la-veria-como-app-de-tv" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>./gradlew<span class="w"> </span>:tv:bundleRelease
+<span class="c1"># En Android Studio: Build → Analyze APK… sobre el AAB y revisa el manifest:</span>
+<span class="c1"># - leanback, touchscreen required="false"</span>
+<span class="c1"># - LEANBACK_LAUNCHER</span>
+<span class="c1"># - android:banner</span></code></pre></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que aparezca en el inicio de la tele</td>
+<td><code>LEANBACK_LAUNCHER</code> en el <code>intent-filter</code></td>
+</tr>
+<tr>
+<td>Que Play la ofrezca en teles</td>
+<td><code>android.software.leanback</code> + <code>touchscreen required="false"</code></td>
+</tr>
+<tr>
+<td>Banner del inicio</td>
+<td><code>android:banner</code>, 320 × 180 px en <code>drawable-xhdpi</code></td>
+</tr>
+<tr>
+<td>Componentes que muestran el foco</td>
+<td><code>androidx.tv:tv-material</code> (<code>androidx.tv.material3.*</code>)</td>
+</tr>
+<tr>
+<td>Listas</td>
+<td><code>LazyRow</code> / <code>LazyColumn</code> normales</td>
+</tr>
+<tr>
+<td>Tema</td>
+<td><code>darkColorScheme</code> de <code>androidx.tv.material3</code></td>
+</tr>
+<tr>
+<td>Márgenes seguros</td>
+<td>~48 dp a los lados y ~27 dp arriba y abajo</td>
+</tr>
+<tr>
+<td>Preview</td>
+<td><code>@Preview(device = Devices.TV_1080p)</code></td>
+</tr>
+<tr>
+<td>Instalar en la tele</td>
+<td><code>adb connect IP</code> + <code>./gradlew :tv:installDebug</code></td>
+</tr>
+<tr>
+<td>Simular el mando</td>
+<td><code>adb shell input keyevent KEYCODE_DPAD_*</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>La app se instala pero no aparece en el inicio</strong>: falta <code>LEANBACK_LAUNCHER</code>.</li>
+<li><strong>Play dice que la app no es compatible con teles</strong>: falta <code>touchscreen required="false"</code>, o hay un permiso (cámara, ubicación) que implica una función obligatoria.</li>
+<li><strong>Los botones no se resaltan al moverse</strong>: importaste <code>androidx.compose.material3.Button</code> en vez de <code>androidx.tv.material3.Button</code>.</li>
+<li><strong>Nada tiene foco al abrir la pantalla</strong>: pide el foco inicial con un <code>FocusRequester</code> (lo vemos a fondo en el tema 2).</li>
+<li><strong>El texto se corta por los bordes en algunas teles</strong>: no respetaste los márgenes seguros.</li>
+<li><strong>Todo se ve diminuto</strong>: usaste tamaños de móvil. Usa la tipografía de <code>tv.material3</code> y tarjetas grandes.</li>
+<li><strong><code>TvLazyRow</code> no existe</strong>: se quitó de <code>tv-foundation</code>. Usa <code>LazyRow</code>.</li>
+<li><strong>No conecta <code>adb connect</code></strong>: la tele y el ordenador deben estar en la misma red y la depuración activada; en Google TV moderno hay que <strong>emparejar</strong> primero.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Banner propio.</strong> Diseña un banner de 320 × 180 px para TatisNela TV con logo y nombre, y ponlo en <code>drawable-xhdpi</code>.</li>
+<li><strong>Dos idiomas.</strong> Añade <code>values-en/strings.xml</code> y un banner en inglés. Cambia el idioma de la tele y comprueba que ambos cambian.</li>
+<li><strong>Preview 720p.</strong> Añade una preview con <code>Devices.TV_720p</code> y comprueba que la pantalla de bienvenida cabe.</li>
+<li><strong>Tele real.</strong> Instala la app en una tele o un Chromecast con <code>adb connect</code> y navega con el mando de verdad.</li>
+<li><strong>Módulo <code>core</code>.</strong> Mueve <code>Receta</code> y <code>RecetasDemo</code> a un módulo <code>core:model</code> y úsalo desde <code>tv</code>.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/training/tv/start" target="_blank" rel="noopener">Empezar con apps de TV</a></li>
+<li><a href="https://developer.android.com/training/tv/start/start" target="_blank" rel="noopener">Crear y ejecutar una app de TV</a></li>
+<li><a href="https://developer.android.com/training/tv/start/hardware" target="_blank" rel="noopener">Manejar las funciones de hardware de la TV</a></li>
+<li><a href="https://developer.android.com/training/tv/playback/compose" target="_blank" rel="noopener">Usar Jetpack Compose en Android TV</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/tv" target="_blank" rel="noopener">Notas de versión de Compose para TV</a></li>
+<li><a href="https://developer.android.com/design/ui/tv" target="_blank" rel="noopener">Diseño para TV (Material para TV)</a></li>
+<li><a href="https://developer.android.com/docs/quality-guidelines/tv-app-quality" target="_blank" rel="noopener">Calidad de las apps de TV</a></li>
+<li><a href="https://developer.android.com/training/tv/start/start#run" target="_blank" rel="noopener">Depurar en Android TV con adb</a></li>
+</ul><nav class="pager"><a class="prev" href="48-publicar-play.html"><small>← Anterior</small><span>Publicar en Google Play</span></a><a class="next" href="50-tv-foco-componentes.html"><small>Siguiente →</small><span>TV: foco y componentes</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-que-cambia-en-la-tele">1. Qué cambia en la tele</a><a class="lvl-2" href="#2-android-tv-y-google-tv">2. Android TV y Google TV</a><a class="lvl-3" href="#21-leanback-o-compose">2.1 ¿Leanback o Compose?</a><a class="lvl-2" href="#3-organizar-el-proyecto">3. Organizar el proyecto</a><a class="lvl-3" href="#31-crear-el-modulo">3.1 Crear el módulo</a><a class="lvl-2" href="#4-el-manifest-de-tv">4. El manifest de TV</a><a class="lvl-3" href="#41-el-banner">4.1 El banner</a><a class="lvl-3" href="#42-tema-sin-barra-de-acciones">4.2 Tema sin barra de acciones</a><a class="lvl-2" href="#5-compose-para-tv">5. Compose para TV</a><a class="lvl-3" href="#51-dependencias">5.1 Dependencias</a><a class="lvl-3" href="#52-que-libreria-usar-para-cada-cosa">5.2 Qué librería usar para cada cosa</a><a class="lvl-3" href="#53-la-activity">5.3 La Activity</a><a class="lvl-3" href="#54-el-tema">5.4 El tema</a><a class="lvl-2" href="#6-disenar-para-3-metros">6. Diseñar para 3 metros</a><a class="lvl-3" href="#61-tamanos">6.1 Tamaños</a><a class="lvl-3" href="#62-margenes-seguros-overscan">6.2 Márgenes seguros (overscan)</a><a class="lvl-3" href="#63-previews-de-tv">6.3 Previews de TV</a><a class="lvl-2" href="#7-probar-emulador-y-tele-real">7. Probar: emulador y tele real</a><a class="lvl-3" href="#71-emulador">7.1 Emulador</a><a class="lvl-3" href="#72-una-tele-o-un-chromecast-reales">7.2 Una tele o un Chromecast reales</a><a class="lvl-3" href="#73-simular-el-mando-desde-la-terminal">7.3 Simular el mando desde la terminal</a><a class="lvl-2" href="#8-proyecto-esqueleto-de-tatisnela-tv">8. Proyecto: esqueleto de TatisNela TV</a><a class="lvl-3" href="#81-que-vamos-a-hacer">8.1 Qué vamos a hacer</a><a class="lvl-3" href="#82-modelo-compartido">8.2 Modelo compartido</a><a class="lvl-3" href="#83-datos-de-prueba">8.3 Datos de prueba</a><a class="lvl-3" href="#84-primera-pantalla">8.4 Primera pantalla</a><a class="lvl-3" href="#85-comprobar-que-play-la-veria-como-app-de-tv">8.5 Comprobar que Play la vería como app de TV</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Auto: la app en el carro · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link active" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 16 · Audio y Android Auto <span>/</span> Android Auto</p><h1>Android Auto: la app en el carro</h1>
+<blockquote>
+<p><strong>Android Auto</strong> muestra apps del teléfono en la pantalla del carro. Pero <strong>no</strong> cualquier app: por seguridad, Google solo deja ciertos tipos y <strong>tú no dibujas la pantalla</strong>. Mandas datos (listas, botones, metadatos) y el carro los pinta con sus propias plantillas, grandes y fáciles de usar sin distraerse.
+Vemos qué se permite, y lo hacemos con TatisNela de dos formas: <strong>Radio TatisNela</strong> en el carro (el reproductor del <a href="63-media3-segundo-plano.html">tema anterior</a> convertido en biblioteca navegable con <code>MediaLibraryService</code>, búsqueda por voz incluida) y <strong>mensajes para el domiciliario</strong> ("Pedido 12 listo para recoger") que el carro lee en voz alta y que se responden hablando. También un vistazo a la <strong>Car App Library</strong> (plantillas para navegación, puntos de interés y más), cómo probar con el <strong>Desktop Head Unit</strong> y cómo publicar.
+Tema anterior: <a href="63-media3-segundo-plano.html">Música en segundo plano con Media3</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-el-carro-pinta-tu-das-los-datos">1. La idea: el carro pinta, tú das los datos<a class="anchor" href="#1-la-idea-el-carro-pinta-tu-das-los-datos" aria-label="Enlace a esta sección">#</a></h2>
+<figure class="diagrama"><img src="../assets/img/android-auto.svg" alt="El teléfono manda datos al carro; el carro decide cómo mostrarlos con sus plantillas" loading="lazy"><figcaption>El teléfono manda datos al carro; el carro decide cómo mostrarlos con sus plantillas</figcaption></figure>
+<h3 id="11-android-auto-vs-android-automotive-os">1.1 Android Auto vs Android Automotive OS<a class="anchor" href="#11-android-auto-vs-android-automotive-os" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Android Auto</strong></th>
+<th><strong>Android Automotive OS</strong> (AAOS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dónde corre la app</td>
+<td>En el <strong>teléfono</strong>; el carro es una pantalla externa</td>
+<td><strong>Dentro del carro</strong>, que ya tiene Android</td>
+</tr>
+<tr>
+<td>Conexión</td>
+<td>Cable USB o inalámbrica</td>
+<td>No necesita teléfono</td>
+</tr>
+<tr>
+<td>Cómo se instala</td>
+<td>Con tu app normal del teléfono</td>
+<td>Desde Play Store del carro (otro APK/módulo)</td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td>La mayoría de carros modernos</td>
+<td>Volvo, Polestar, algunos GM, Renault…</td>
+</tr>
+</tbody>
+</table></div>
+<p>Este tema es sobre <strong>Android Auto</strong>. Casi todo (sobre todo lo de música) sirve también para AAOS.</p>
+<h3 id="12-que-tipos-de-app-se-permiten">1.2 Qué tipos de app se permiten<a class="anchor" href="#12-que-tipos-de-app-se-permiten" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Cómo se hace</th>
+<th>¿TatisNela?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Audio</strong> (música, pódcast, radio, audiolibros)</td>
+<td><code>MediaLibraryService</code> de Media3</td>
+<td>✅ Radio TatisNela</td>
+</tr>
+<tr>
+<td><strong>Mensajes</strong></td>
+<td>Notificaciones <code>MessagingStyle</code> con responder y marcar leído</td>
+<td>✅ Avisos al domiciliario</td>
+</tr>
+<tr>
+<td>Navegación</td>
+<td>Car App Library (plantillas + mapa)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Puntos de interés (parqueaderos, carga eléctrica, gasolina)</td>
+<td>Car App Library</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Internet de las cosas (abrir el garaje…)</td>
+<td>Car App Library</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Clima</td>
+<td>Car App Library</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Video y juegos</td>
+<td>Solo <strong>estacionado</strong>, y solo en AAOS</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un restaurante <strong>no</strong> es una categoría por sí mismo: no puedes hacer "la carta de TatisNela" en el carro. Pero sí puedes entrar por <strong>audio</strong> y <strong>mensajes</strong>, que es lo que hacemos.</p>
+<blockquote>
+<p>Las apps para carros pasan por una <strong>revisión extra</strong> en Play. Si no cumplen las reglas de calidad y distracción, no se publican para el carro.</p>
+</blockquote>
+<hr />
+<h2 id="2-radio-tatisnela-en-el-carro">2. Radio TatisNela en el carro<a class="anchor" href="#2-radio-tatisnela-en-el-carro" aria-label="Enlace a esta sección">#</a></h2>
+<p>En el teléfono, la persona ve <strong>tu</strong> pantalla. En el carro, ve una <strong>lista</strong> que el sistema arma pidiéndole a tu servicio: "¿qué hay en la raíz?", "¿qué hay dentro de <em>Recetas</em>?". Eso es un <strong>árbol de contenido</strong>.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>raíz
+├── 🍲 Recetas        (navegable)
+│   ├── El secreto del ajiaco     (reproducible)
+│   └── Arepas que no se rompen   (reproducible)
+├── 🍮 Postres        (navegable)
+│   └── Postres con arequipe      (reproducible)
+└── ⭐ Favoritos      (navegable)</code></pre></div>
+<ul>
+<li><strong>Navegable</strong> (<em>browsable</em>): una carpeta, al tocarla muestra sus hijos.</li>
+<li><strong>Reproducible</strong> (<em>playable</em>): al tocarlo, suena.</li>
+</ul>
+<h3 id="21-de-mediasessionservice-a-medialibraryservice">2.1 De <code>MediaSessionService</code> a <code>MediaLibraryService</code><a class="anchor" href="#21-de-mediasessionservice-a-medialibraryservice" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>MediaLibraryService</code> es un <code>MediaSessionService</code> que, además, <strong>sirve un catálogo</strong>. Cambia el servicio del tema anterior:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// playback/RadioService.kt</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RadioService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">sesion</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibrarySession?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">reproductor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ExoPlayer</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setAudioAttributes</span><span class="p">(</span>
+<span class="w">                </span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setUsage</span><span class="p">(</span><span class="n">C</span><span class="p">.</span><span class="na">USAGE_MEDIA</span><span class="p">).</span><span class="na">setContentType</span><span class="p">(</span><span class="n">C</span><span class="p">.</span><span class="na">AUDIO_CONTENT_TYPE_SPEECH</span><span class="p">).</span><span class="na">build</span><span class="p">(),</span>
+<span class="w">                </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setHandleAudioBecomingNoisy</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setWakeMode</span><span class="p">(</span><span class="n">C</span><span class="p">.</span><span class="na">WAKE_MODE_NETWORK</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaLibrarySession</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">reproductor</span><span class="p">,</span><span class="w"> </span><span class="n">RadioLibreria</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSessionActivity</span><span class="p">(</span>
+<span class="w">                </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">MainActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">),</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onGetSession</span><span class="p">(</span><span class="n">controllerInfo</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">):</span><span class="w"> </span><span class="n">MediaLibrarySession?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sesion</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onTaskRemoved</span><span class="p">(</span><span class="n">rootIntent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent?</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pauseAllPlayersAndStopSelf</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDestroy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sesion</span><span class="o">?.</span><span class="na">run</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="na">release</span><span class="p">();</span><span class="w"> </span><span class="n">release</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onDestroy</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="22-el-arbol-en-el-catalogo">2.2 El árbol en el catálogo<a class="anchor" href="#22-el-arbol-en-el-catalogo" aria-label="Enlace a esta sección">#</a></h3>
+<p>Ampliamos <code>CatalogoAudio</code> con categorías y carpetas:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// data/audio/CatalogoAudio.kt</span>
+<span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CategoriaAudio</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">RECETAS</span><span class="p">(</span><span class="s">"cat_recetas"</span><span class="p">,</span><span class="w"> </span><span class="s">"Recetas"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">POSTRES</span><span class="p">(</span><span class="s">"cat_postres"</span><span class="p">,</span><span class="w"> </span><span class="s">"Postres"</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Episodio</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cocinero</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">url</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">portada</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">categoria</span><span class="p">:</span><span class="w"> </span><span class="n">CategoriaAudio</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kd">object</span><span class="w"> </span><span class="nc">CatalogoAudio</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">RAIZ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"raiz"</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">FAVORITOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cat_favoritos"</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">AUDIO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://storage.googleapis.com/exoplayer-test-media-0/play.mp3"</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">episodios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Episodio</span><span class="p">(</span><span class="s">"ep1"</span><span class="p">,</span><span class="w"> </span><span class="s">"El secreto del ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Tati"</span><span class="p">,</span><span class="w"> </span><span class="n">AUDIO</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/ajiaco/512"</span><span class="p">,</span><span class="w"> </span><span class="n">CategoriaAudio</span><span class="p">.</span><span class="na">RECETAS</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Episodio</span><span class="p">(</span><span class="s">"ep2"</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepas que no se rompen"</span><span class="p">,</span><span class="w"> </span><span class="s">"Nela"</span><span class="p">,</span><span class="w"> </span><span class="n">AUDIO</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/arepa/512"</span><span class="p">,</span><span class="w"> </span><span class="n">CategoriaAudio</span><span class="p">.</span><span class="na">RECETAS</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Episodio</span><span class="p">(</span><span class="s">"ep3"</span><span class="p">,</span><span class="w"> </span><span class="s">"Postres con arequipe"</span><span class="p">,</span><span class="w"> </span><span class="s">"Tati"</span><span class="p">,</span><span class="w"> </span><span class="n">AUDIO</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/arequipe/512"</span><span class="p">,</span><span class="w"> </span><span class="n">CategoriaAudio</span><span class="p">.</span><span class="na">POSTRES</span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">favoritos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableSetOf</span><span class="p">(</span><span class="s">"ep1"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">episodios</span><span class="p">.</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscarTexto</span><span class="p">(</span><span class="n">consulta</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Episodio</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">episodios</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">it</span><span class="p">.</span><span class="na">titulo</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="n">consulta</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">cocinero</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="n">consulta</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">raiz</span><span class="p">():</span><span class="w"> </span><span class="n">MediaItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">carpeta</span><span class="p">(</span><span class="n">RAIZ</span><span class="p">,</span><span class="w"> </span><span class="s">"Radio TatisNela"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">hijos</span><span class="p">(</span><span class="n">padreId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">padreId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">RAIZ</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CategoriaAudio</span><span class="p">.</span><span class="na">entries</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">carpeta</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">titulo</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">carpeta</span><span class="p">(</span><span class="n">FAVORITOS</span><span class="p">,</span><span class="w"> </span><span class="s">"Favoritos"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">FAVORITOS</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">episodios</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">favoritos</span><span class="w"> </span><span class="p">}.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">aMediaItem</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CategoriaAudio</span><span class="p">.</span><span class="na">entries</span><span class="p">.</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">padreId</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">episodios</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="p">}.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">aMediaItem</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">carpeta</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaItem</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setMediaId</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setMediaMetadata</span><span class="p">(</span>
+<span class="w">            </span><span class="n">MediaMetadata</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setIsBrowsable</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setIsPlayable</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setMediaType</span><span class="p">(</span><span class="n">MediaMetadata</span><span class="p">.</span><span class="na">MEDIA_TYPE_FOLDER_PODCASTS</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="n">Episodio</span><span class="p">.</span><span class="nf">aMediaItem</span><span class="p">():</span><span class="w"> </span><span class="n">MediaItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaItem</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setMediaId</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setUri</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setMediaMetadata</span><span class="p">(</span>
+<span class="w">            </span><span class="n">MediaMetadata</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setArtist</span><span class="p">(</span><span class="n">cocinero</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setAlbumTitle</span><span class="p">(</span><span class="n">categoria</span><span class="p">.</span><span class="na">titulo</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setArtworkUri</span><span class="p">(</span><span class="n">portada</span><span class="p">.</span><span class="na">toUri</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setIsBrowsable</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setIsPlayable</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setMediaType</span><span class="p">(</span><span class="n">MediaMetadata</span><span class="p">.</span><span class="na">MEDIA_TYPE_PODCAST_EPISODE</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="23-el-callback-de-la-biblioteca">2.3 El callback de la biblioteca<a class="anchor" href="#23-el-callback-de-la-biblioteca" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// playback/RadioLibreria.kt</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RadioLibreria</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">MediaLibrarySession</span><span class="p">.</span><span class="na">Callback</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// 1. El carro se conecta y pide la raíz</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onGetLibraryRoot</span><span class="p">(</span>
+<span class="w">        </span><span class="n">session</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">MediaLibrarySession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">browser</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">        </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">LibraryParams</span><span class="o">?</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">LibraryResult</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">estilos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Bundle</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">putInt</span><span class="p">(</span><span class="n">MediaConstants</span><span class="p">.</span><span class="na">EXTRAS_KEY_CONTENT_STYLE_BROWSABLE</span><span class="p">,</span><span class="w"> </span><span class="n">MediaConstants</span><span class="p">.</span><span class="na">EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM</span><span class="p">)</span>
+<span class="w">            </span><span class="n">putInt</span><span class="p">(</span><span class="n">MediaConstants</span><span class="p">.</span><span class="na">EXTRAS_KEY_CONTENT_STYLE_PLAYABLE</span><span class="p">,</span><span class="w"> </span><span class="n">MediaConstants</span><span class="p">.</span><span class="na">EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">paramsRaiz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">LibraryParams</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setExtras</span><span class="p">(</span><span class="n">estilos</span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">LibraryResult</span><span class="p">.</span><span class="na">ofItem</span><span class="p">(</span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">raiz</span><span class="p">(),</span><span class="w"> </span><span class="n">paramsRaiz</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 2. El carro abre una carpeta</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onGetChildren</span><span class="p">(</span>
+<span class="w">        </span><span class="n">session</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">MediaLibrarySession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">browser</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">        </span><span class="n">parentId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">        </span><span class="n">page</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">        </span><span class="n">pageSize</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">        </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">LibraryParams</span><span class="o">?</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">LibraryResult</span><span class="o">&lt;</span><span class="n">ImmutableList</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">hijos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">hijos</span><span class="p">(</span><span class="n">parentId</span><span class="p">)</span>
+<span class="w">            </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">LibraryResult</span><span class="p">.</span><span class="na">ofError</span><span class="p">(</span><span class="n">SessionError</span><span class="p">.</span><span class="na">ERROR_BAD_VALUE</span><span class="p">))</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pagina</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hijos</span><span class="p">.</span><span class="na">drop</span><span class="p">(</span><span class="n">page</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pageSize</span><span class="p">).</span><span class="na">take</span><span class="p">(</span><span class="n">pageSize</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">LibraryResult</span><span class="p">.</span><span class="na">ofItemList</span><span class="p">(</span><span class="n">pagina</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 3. Piden un elemento concreto (por ejemplo, al retomar)</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onGetItem</span><span class="p">(</span>
+<span class="w">        </span><span class="n">session</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">MediaLibrarySession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">browser</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">        </span><span class="n">mediaId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">LibraryResult</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">buscar</span><span class="p">(</span><span class="n">mediaId</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">with</span><span class="p">(</span><span class="n">CatalogoAudio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">aMediaItem</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">LibraryResult</span><span class="p">.</span><span class="na">ofError</span><span class="p">(</span><span class="n">SessionError</span><span class="p">.</span><span class="na">ERROR_BAD_VALUE</span><span class="p">))</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">LibraryResult</span><span class="p">.</span><span class="na">ofItem</span><span class="p">(</span><span class="n">item</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 4. Tocar un episodio, o pedirlo por voz</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAddMediaItems</span><span class="p">(</span>
+<span class="w">        </span><span class="n">mediaSession</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">        </span><span class="n">mediaItems</span><span class="p">:</span><span class="w"> </span><span class="n">MutableList</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">MutableList</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">resueltos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mediaItems</span><span class="p">.</span><span class="na">flatMap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">consulta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">.</span><span class="na">requestMetadata</span><span class="p">.</span><span class="na">searchQuery</span>
+<span class="w">            </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">item</span><span class="p">.</span><span class="na">mediaId</span><span class="p">.</span><span class="na">isNotEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">listOfNotNull</span><span class="p">(</span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">buscar</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="na">mediaId</span><span class="p">))</span>
+<span class="w">                </span><span class="n">consulta</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">buscarTexto</span><span class="p">(</span><span class="n">consulta</span><span class="p">).</span><span class="na">ifEmpty</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">episodios</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">with</span><span class="p">(</span><span class="n">CatalogoAudio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">aMediaItem</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">resueltos</span><span class="p">.</span><span class="na">toMutableList</span><span class="p">())</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 5. Buscar desde la pantalla del carro</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onSearch</span><span class="p">(</span>
+<span class="w">        </span><span class="n">session</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">MediaLibrarySession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">browser</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">        </span><span class="n">query</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">        </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">LibraryParams</span><span class="o">?</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">LibraryResult</span><span class="o">&lt;</span><span class="n">Void</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">session</span><span class="p">.</span><span class="na">notifySearchResultChanged</span><span class="p">(</span><span class="n">browser</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">buscarTexto</span><span class="p">(</span><span class="n">query</span><span class="p">).</span><span class="na">size</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">LibraryResult</span><span class="p">.</span><span class="na">ofVoid</span><span class="p">())</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onGetSearchResult</span><span class="p">(</span>
+<span class="w">        </span><span class="n">session</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">MediaLibrarySession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">browser</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">        </span><span class="n">query</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">        </span><span class="n">page</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">        </span><span class="n">pageSize</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">        </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">MediaLibraryService</span><span class="p">.</span><span class="na">LibraryParams</span><span class="o">?</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">LibraryResult</span><span class="o">&lt;</span><span class="n">ImmutableList</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">resultados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">buscarTexto</span><span class="p">(</span><span class="n">query</span><span class="p">).</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">with</span><span class="p">(</span><span class="n">CatalogoAudio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">aMediaItem</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">LibraryResult</span><span class="p">.</span><span class="na">ofItemList</span><span class="p">(</span><span class="n">resultados</span><span class="p">.</span><span class="na">drop</span><span class="p">(</span><span class="n">page</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pageSize</span><span class="p">).</span><span class="na">take</span><span class="p">(</span><span class="n">pageSize</span><span class="p">),</span><span class="w"> </span><span class="n">params</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Cómo se usa cada uno:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pasa en el carro</th>
+<th>Método</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abres la app</td>
+<td><code>onGetLibraryRoot</code> y luego <code>onGetChildren("raiz")</code></td>
+</tr>
+<tr>
+<td>Tocas <em>Recetas</em></td>
+<td><code>onGetChildren("cat_recetas")</code></td>
+</tr>
+<tr>
+<td>Tocas un episodio</td>
+<td><code>onAddMediaItems</code> con su <code>mediaId</code></td>
+</tr>
+<tr>
+<td>"Ok Google, pon el ajiaco en Radio TatisNela"</td>
+<td><code>onAddMediaItems</code> con <code>requestMetadata.searchQuery = "el ajiaco"</code></td>
+</tr>
+<tr>
+<td>Buscas con la lupa</td>
+<td><code>onSearch</code> y luego <code>onGetSearchResult</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>EXTRAS_KEY_CONTENT_STYLE_*</code> le sugiere al carro cómo pintar: carpetas como <strong>cuadrícula</strong> y episodios como <strong>lista</strong>.</p>
+<blockquote>
+<p><strong>Límites del carro:</strong> la raíz se muestra como <strong>pestañas</strong> (unas 4 como máximo) y las listas profundas distraen. Mantén el árbol <strong>ancho y poco profundo</strong>: raíz → categoría → episodio.</p>
+</blockquote>
+<h3 id="24-el-manifiesto">2.4 El manifiesto<a class="anchor" href="#24-el-manifiesto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- 1. Avisar que la app es para el carro --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;meta-data</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">"com.google.android.gms.car.application"</span>
+<span class="w">        </span><span class="na">android:resource=</span><span class="s">"@xml/automotive_app_desc"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- 2. El servicio, ahora como biblioteca --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;service</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">".playback.RadioService"</span>
+<span class="w">        </span><span class="na">android:foregroundServiceType=</span><span class="s">"mediaPlayback"</span>
+<span class="w">        </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">            </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"androidx.media3.session.MediaLibraryService"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.media.browse.MediaBrowserService"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/service&gt;</span>
+<span class="nt">&lt;/application&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- res/xml/automotive_app_desc.xml --&gt;</span>
+<span class="nt">&lt;automotiveApp&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses</span><span class="w"> </span><span class="na">name=</span><span class="s">"media"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses</span><span class="w"> </span><span class="na">name=</span><span class="s">"notification"</span><span class="w"> </span><span class="nt">/&gt;</span><span class="w">   </span><span class="cm">&lt;!-- para los mensajes de la sección 3 --&gt;</span>
+<span class="nt">&lt;/automotiveApp&gt;</span></code></pre></div>
+<ul>
+<li>La acción <code>android.media.browse.MediaBrowserService</code> es la que <strong>Android Auto</strong> busca. Media3 la soporta sola.</li>
+<li>La acción de Media3 es la "moderna". Pon <strong>las dos</strong>.</li>
+<li>El icono que se ve en el carro es el de la app (<code>android:icon</code>). Puedes poner otro solo para el servicio con <code>android:icon</code> en el <code>&lt;service&gt;</code>.</li>
+</ul>
+<h3 id="25-retomar-con-ok-google-play">2.5 Retomar con "Ok Google, play"<a class="anchor" href="#25-retomar-con-ok-google-play" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si la persona sube al carro y dice "reproduce" sin abrir tu app, el sistema puede pedirte <strong>lo último que sonaba</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onPlaybackResumption</span><span class="p">(</span>
+<span class="w">    </span><span class="n">mediaSession</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">,</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">MediaSession</span><span class="p">.</span><span class="na">MediaItemsWithStartPosition</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Lo ideal: leer de DataStore el último mediaId y la posición</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ultimo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">episodios</span><span class="p">.</span><span class="na">first</span><span class="p">()</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span>
+<span class="w">        </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">MediaItemsWithStartPosition</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">with</span><span class="p">(</span><span class="n">CatalogoAudio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ultimo</span><span class="p">.</span><span class="na">aMediaItem</span><span class="p">()</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">0L</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Si Android Studio marca la firma en rojo, deja que genere el <code>override</code> por ti: en versiones recientes de Media3 este método recibe además un parámetro <code>isForPlayback</code>.</p>
+</blockquote>
+<h3 id="26-portadas-en-el-carro">2.6 Portadas en el carro<a class="anchor" href="#26-portadas-en-el-carro" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si las portadas no aparecen en el carro, revisa la guía oficial de <a href="https://developer.android.com/training/cars/media/create-media-browser/content-styles" target="_blank" rel="noopener">estilos de contenido y carátulas</a>: el carro prefiere <code>content://</code> servidas por un <code>ContentProvider</code> de tu app, que descargue y guarde en caché las imágenes de internet. Para empezar, prueba primero con URLs <code>https://</code> y revisa en el Desktop Head Unit.</p>
+<blockquote>
+<p><strong>Seguridad (Media3 1.11):</strong> si sobrescribes <code>onConnect</code> para aceptar comandos propios (como el "Favorito" del tema anterior), recuerda aceptar también a Android Auto. Si no lo sobrescribes, Media3 confía por defecto en los controladores del sistema.</p>
+</blockquote>
+<hr />
+<h2 id="3-mensajes-para-el-domiciliario">3. Mensajes para el domiciliario<a class="anchor" href="#3-mensajes-para-el-domiciliario" aria-label="Enlace a esta sección">#</a></h2>
+<p>El domiciliario de TatisNela va manejando. Cuando la cocina marca un domicilio como listo, le llega una notificación de <strong>mensaje</strong>. Android Auto la <strong>lee en voz alta</strong> y él puede <strong>responder hablando</strong>: "Voy en cinco minutos".</p>
+<p>Android Auto solo acepta notificaciones de mensajes si cumplen <strong>todo</strong> esto:</p>
+<ol>
+<li>Usan <code>MessagingStyle</code> con personas (<code>Person</code>).</li>
+<li>Tienen una acción <strong>Responder</strong> con <code>SEMANTIC_ACTION_REPLY</code>, <strong>un</strong> <code>RemoteInput</code>, que <strong>no</strong> abre pantalla y con <code>PendingIntent</code> <code>FLAG_MUTABLE</code>.</li>
+<li>Tienen una acción <strong>Marcar como leído</strong> con <code>SEMANTIC_ACTION_MARK_AS_READ</code>, que no abre pantalla.</li>
+<li>Las acciones las procesa un componente <strong>en segundo plano</strong> (un <code>BroadcastReceiver</code> o un servicio), <strong>nunca</strong> una Activity.</li>
+</ol>
+<h3 id="31-construir-la-notificacion">3.1 Construir la notificación<a class="anchor" href="#31-construir-la-notificacion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// notificaciones/AvisosDomicilio.kt</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">AvisosDomicilio</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">CANAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"domicilios"</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">CLAVE_RESPUESTA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"respuesta"</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">EXTRA_PEDIDO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pedidoId"</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">yo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setName</span><span class="p">(</span><span class="s">"Yo"</span><span class="p">).</span><span class="na">setKey</span><span class="p">(</span><span class="s">"domiciliario"</span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cocina</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Person</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setName</span><span class="p">(</span><span class="s">"Cocina TatisNela"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setKey</span><span class="p">(</span><span class="s">"cocina"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setIcon</span><span class="p">(</span><span class="n">IconCompat</span><span class="p">.</span><span class="na">createWithResource</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_cocina</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pedidoListo</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">direccion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">estilo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">MessagingStyle</span><span class="p">(</span><span class="n">yo</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setConversationTitle</span><span class="p">(</span><span class="s">"Pedido </span><span class="si">$</span><span class="n">pedidoId</span><span class="s">"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setGroupConversation</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addMessage</span><span class="p">(</span><span class="s">"El pedido </span><span class="si">$</span><span class="n">pedidoId</span><span class="s"> está listo para recoger. Va para </span><span class="si">$</span><span class="n">direccion</span><span class="s">."</span><span class="p">,</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">(),</span><span class="w"> </span><span class="n">cocina</span><span class="p">)</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">notificacion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">CANAL</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_moto</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setStyle</span><span class="p">(</span><span class="n">estilo</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setCategory</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">CATEGORY_MESSAGE</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">accionResponder</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addInvisibleAction</span><span class="p">(</span><span class="n">accionLeido</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">))</span><span class="w">   </span><span class="c1">// no se ve en el teléfono, pero Auto la necesita</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">notify</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">,</span><span class="w"> </span><span class="n">notificacion</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">accionResponder</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Action</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">RespuestaDomicilioReceiver</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setAction</span><span class="p">(</span><span class="s">"RESPONDER"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">EXTRA_PEDIDO</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getBroadcast</span><span class="p">(</span>
+<span class="w">            </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">,</span><span class="w"> </span><span class="n">intent</span><span class="p">,</span>
+<span class="w">            </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_MUTABLE</span><span class="p">,</span><span class="w">   </span><span class="c1">// MUTABLE: Auto mete el texto aquí</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Action</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_responder</span><span class="p">,</span><span class="w"> </span><span class="s">"Responder"</span><span class="p">,</span><span class="w"> </span><span class="n">pending</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSemanticAction</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Action</span><span class="p">.</span><span class="na">SEMANTIC_ACTION_REPLY</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setShowsUserInterface</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addRemoteInput</span><span class="p">(</span><span class="n">RemoteInput</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">CLAVE_RESPUESTA</span><span class="p">).</span><span class="na">setLabel</span><span class="p">(</span><span class="s">"Respuesta"</span><span class="p">).</span><span class="na">build</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">accionLeido</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Action</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">RespuestaDomicilioReceiver</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setAction</span><span class="p">(</span><span class="s">"LEIDO"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">EXTRA_PEDIDO</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getBroadcast</span><span class="p">(</span>
+<span class="w">            </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">100</span><span class="n">_000</span><span class="p">,</span><span class="w"> </span><span class="n">intent</span><span class="p">,</span>
+<span class="w">            </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Action</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_leido</span><span class="p">,</span><span class="w"> </span><span class="s">"Marcar como leído"</span><span class="p">,</span><span class="w"> </span><span class="n">pending</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSemanticAction</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Action</span><span class="p">.</span><span class="na">SEMANTIC_ACTION_MARK_AS_READ</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setShowsUserInterface</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Recuerda crear el canal <code>domicilios</code> y pedir <code>POST_NOTIFICATIONS</code> como en <a href="31-notificaciones-push-fcm.html">Notificaciones</a>.</p>
+<h3 id="32-recibir-la-respuesta">3.2 Recibir la respuesta<a class="anchor" href="#32-recibir-la-respuesta" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// notificaciones/RespuestaDomicilioReceiver.kt</span>
+<span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RespuestaDomicilioReceiver</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">BroadcastReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">socket</span><span class="p">:</span><span class="w"> </span><span class="n">CocinaSocket</span><span class="w">                 </span><span class="c1">// del tema de WebSockets (o tu API)</span>
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="nd">@AppScope</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">appScope</span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="w">    </span><span class="c1">// un scope que vive con la app</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onReceive</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidoId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getIntExtra</span><span class="p">(</span><span class="n">AvisosDomicilio</span><span class="p">.</span><span class="na">EXTRA_PEDIDO</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">gestor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="na">action</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"RESPONDER"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RemoteInput</span><span class="p">.</span><span class="na">getResultsFromIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span>
+<span class="w">                    </span><span class="o">?.</span><span class="na">getCharSequence</span><span class="p">(</span><span class="n">AvisosDomicilio</span><span class="p">.</span><span class="na">CLAVE_RESPUESTA</span><span class="p">)</span><span class="o">?.</span><span class="na">toString</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">pendiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">goAsync</span><span class="p">()</span><span class="w">                       </span><span class="c1">// nos da unos segundos para trabajar</span>
+<span class="w">                </span><span class="n">appScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">socket</span><span class="p">.</span><span class="na">enviar</span><span class="p">(</span><span class="n">MensajeCliente</span><span class="p">.</span><span class="na">RespuestaDomiciliario</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">))</span>
+<span class="w">                    </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">gestor</span><span class="p">.</span><span class="na">cancel</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">pendiente</span><span class="p">.</span><span class="na">finish</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="s">"LEIDO"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">gestor</span><span class="p">.</span><span class="na">cancel</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;receiver</span><span class="w"> </span><span class="na">android:name=</span><span class="s">".notificaciones.RespuestaDomicilioReceiver"</span><span class="w"> </span><span class="na">android:exported=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<ul>
+<li><code>goAsync()</code> permite terminar trabajo corto (un envío) después de <code>onReceive</code>. Para trabajo largo, usa WorkManager (<a href="29-alarmas-segundo-plano.html">Alarmas y segundo plano</a>).</li>
+<li><code>MensajeCliente.RespuestaDomiciliario</code> es un mensaje nuevo que añades a la <code>sealed interface</code> de <a href="62-websockets.html">WebSockets</a>.</li>
+<li><code>@AppScope</code> es un <code>CoroutineScope</code> que proporcionas con Hilt (<code>CoroutineScope(SupervisorJob() + Dispatchers.Default)</code> como <code>@Singleton</code>).</li>
+</ul>
+<hr />
+<h2 id="4-car-app-library-vistazo">4. Car App Library (vistazo)<a class="anchor" href="#4-car-app-library-vistazo" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para <strong>navegación, puntos de interés, IoT y clima</strong>, Google tiene la <strong>Car App Library</strong>: construyes pantallas con <strong>plantillas</strong> (<code>ListTemplate</code>, <code>GridTemplate</code>, <code>PaneTemplate</code>, <code>MapWithContentTemplate</code>…) y el carro las dibuja.</p>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">carApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.7.0"</span><span class="w">     </span><span class="c1"># estable; 1.8.0 está en RC y 1.9.0 en alpha</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-car-app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.car.app"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"app"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"carApp"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-car-app-projected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.car.app"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"app-projected"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"carApp"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-car-app-testing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.car.app"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"app-testing"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"carApp"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Las piezas:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">ParqueaderosCarService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CarAppService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">createHostValidator</span><span class="p">():</span><span class="w"> </span><span class="n">HostValidator</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">BuildConfig</span><span class="p">.</span><span class="na">DEBUG</span><span class="p">)</span><span class="w"> </span><span class="n">HostValidator</span><span class="p">.</span><span class="na">ALLOW_ALL_HOSTS_VALIDATOR</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">HostValidator</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">applicationContext</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addAllowedHosts</span><span class="p">(</span><span class="n">androidx</span><span class="p">.</span><span class="na">car</span><span class="p">.</span><span class="na">app</span><span class="p">.</span><span class="na">R</span><span class="p">.</span><span class="na">array</span><span class="p">.</span><span class="na">hosts_allowlist_sample</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreateSession</span><span class="p">():</span><span class="w"> </span><span class="n">Session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Session</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreateScreen</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">):</span><span class="w"> </span><span class="n">Screen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ParqueaderosScreen</span><span class="p">(</span><span class="n">carContext</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">ParqueaderosScreen</span><span class="p">(</span><span class="n">carContext</span><span class="p">:</span><span class="w"> </span><span class="n">CarContext</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Screen</span><span class="p">(</span><span class="n">carContext</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onGetTemplate</span><span class="p">():</span><span class="w"> </span><span class="n">Template</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ItemList</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addItem</span><span class="p">(</span><span class="n">Row</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setTitle</span><span class="p">(</span><span class="s">"Parqueadero Calle 85"</span><span class="p">).</span><span class="na">addText</span><span class="p">(</span><span class="s">"A 200 m · 12 cupos"</span><span class="p">).</span><span class="na">build</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addItem</span><span class="p">(</span><span class="n">Row</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setTitle</span><span class="p">(</span><span class="s">"Parqueadero Zona T"</span><span class="p">).</span><span class="na">addText</span><span class="p">(</span><span class="s">"A 450 m · 3 cupos"</span><span class="p">).</span><span class="na">build</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ListTemplate</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSingleList</span><span class="p">(</span><span class="n">lista</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setHeader</span><span class="p">(</span><span class="n">Header</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setTitle</span><span class="p">(</span><span class="s">"Parqueaderos cerca"</span><span class="p">).</span><span class="na">setStartHeaderAction</span><span class="p">(</span><span class="n">Action</span><span class="p">.</span><span class="na">APP_ICON</span><span class="p">).</span><span class="na">build</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;service</span>
+<span class="w">    </span><span class="na">android:name=</span><span class="s">".car.ParqueaderosCarService"</span>
+<span class="w">    </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"androidx.car.app.CarAppService"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"androidx.car.app.category.POI"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="nt">&lt;/service&gt;</span>
+
+<span class="nt">&lt;meta-data</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"androidx.car.app.minCarApiLevel"</span><span class="w"> </span><span class="na">android:value=</span><span class="s">"1"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<p>Y en <code>automotive_app_desc.xml</code>, <code>&lt;uses name="template" /&gt;</code>.</p>
+<p>Reglas importantes de las plantillas:</p>
+<ul>
+<li>Pocas filas (normalmente máximo 6 en la lista mientras se maneja).</li>
+<li>Pocos pasos: el sistema limita cuántas pantallas seguidas puedes apilar.</li>
+<li>Nada de texto largo ni de teclado mientras el carro se mueve.</li>
+</ul>
+<blockquote>
+<p>Aunque TatisNela no encaja en estas categorías, aprender las plantillas te sirve si algún día haces una app de parqueaderos, carga eléctrica o domótica. Las versiones nuevas (1.8 y 1.9) añaden plantillas para medios, secciones y pestañas.</p>
+</blockquote>
+<hr />
+<h2 id="5-probar-con-el-desktop-head-unit-dhu">5. Probar con el Desktop Head Unit (DHU)<a class="anchor" href="#5-probar-con-el-desktop-head-unit-dhu" aria-label="Enlace a esta sección">#</a></h2>
+<p>El <strong>DHU</strong> es un "carro de mentiras" en tu computador.</p>
+<ol>
+<li>En Android Studio: <strong>SDK Manager → SDK Tools → Android Auto Desktop Head Unit Emulator</strong>.</li>
+<li>En el teléfono, abre la app <strong>Android Auto</strong> (en Ajustes → Dispositivos conectados → Android Auto). Toca varias veces la <strong>versión</strong> hasta activar el <strong>modo desarrollador</strong>.</li>
+<li>En el menú de tres puntos, elige <strong>Iniciar servidor de unidad principal</strong> (<em>Start head unit server</em>).</li>
+<li>Conecta el teléfono por USB y ejecuta:</li>
+</ol>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>adb<span class="w"> </span>forward<span class="w"> </span>tcp:5277<span class="w"> </span>tcp:5277
+<span class="nb">cd</span><span class="w"> </span><span class="nv">$ANDROID_SDK_ROOT</span>/extras/google/auto
+./desktop-head-unit<span class="w">          </span><span class="c1"># en Windows: desktop-head-unit.exe</span></code></pre></div>
+<p>En macOS o Linux, la primera vez: <code>chmod +x ./desktop-head-unit</code>. Las versiones 2.x también se conectan con <code>./desktop-head-unit --usb</code>.</p>
+<p>Qué probar:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Qué debe pasar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir Radio TatisNela</td>
+<td>Pestañas Recetas, Postres y Favoritos</td>
+</tr>
+<tr>
+<td>Tocar un episodio</td>
+<td>Suena y aparece la pantalla de reproducción</td>
+</tr>
+<tr>
+<td>Comando de voz en el DHU: <code>mic</code> y luego "pon el ajiaco"</td>
+<td><code>onAddMediaItems</code> recibe la búsqueda</td>
+</tr>
+<tr>
+<td>Mandar un <code>pedidoListo(12, "Cra 15 # 85-20")</code></td>
+<td>El carro muestra el mensaje y ofrece leerlo</td>
+</tr>
+<tr>
+<td>Responder</td>
+<td>Llega la respuesta al <code>RespuestaDomicilioReceiver</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Para <strong>Android Automotive OS</strong> hay un emulador aparte en el Device Manager de Android Studio (perfiles "Automotive").</p>
+</blockquote>
+<hr />
+<h2 id="6-publicar-para-el-carro">6. Publicar para el carro<a class="anchor" href="#6-publicar-para-el-carro" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li>Cumple las <a href="https://developer.android.com/docs/quality-guidelines/car-app-quality" target="_blank" rel="noopener">pautas de calidad para carros</a> (por ejemplo: la reproducción debe responder a la voz, nada de anuncios que distraigan, mensajes de error claros).</li>
+<li>En <strong>Play Console</strong>, en <strong>Configuración avanzada → Factores de forma</strong>, añade <strong>Android Auto</strong> y acepta las condiciones.</li>
+<li>Sube la versión. Google la revisa <strong>también en el carro</strong>; si rechazan algo, te dicen qué regla falló.</li>
+</ol>
+<p>Más sobre publicar en <a href="48-publicar-play.html">Publicar en Google Play</a>.</p>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que mi app de audio salga en el carro</td>
+<td><code>MediaLibraryService</code> + <code>MediaLibrarySession</code></td>
+</tr>
+<tr>
+<td>Mostrar la raíz</td>
+<td><code>onGetLibraryRoot</code> → <code>LibraryResult.ofItem(raiz, params)</code></td>
+</tr>
+<tr>
+<td>Mostrar una carpeta</td>
+<td><code>onGetChildren</code> → <code>LibraryResult.ofItemList(…)</code></td>
+</tr>
+<tr>
+<td>Carpeta o episodio</td>
+<td><code>setIsBrowsable(true)</code> / <code>setIsPlayable(true)</code></td>
+</tr>
+<tr>
+<td>Cuadrícula o lista</td>
+<td><code>MediaConstants.EXTRAS_KEY_CONTENT_STYLE_*</code> en los extras de la raíz</td>
+</tr>
+<tr>
+<td>Reproducir por voz</td>
+<td><code>onAddMediaItems</code> con <code>requestMetadata.searchQuery</code></td>
+</tr>
+<tr>
+<td>Buscar</td>
+<td><code>onSearch</code> + <code>notifySearchResultChanged</code> + <code>onGetSearchResult</code></td>
+</tr>
+<tr>
+<td>Retomar sin abrir la app</td>
+<td><code>onPlaybackResumption</code></td>
+</tr>
+<tr>
+<td>Declarar la app para el carro</td>
+<td><code>com.google.android.gms.car.application</code> + <code>automotive_app_desc.xml</code></td>
+</tr>
+<tr>
+<td>Mensajes en el carro</td>
+<td><code>MessagingStyle</code> + responder (<code>SEMANTIC_ACTION_REPLY</code>, <code>RemoteInput</code>, <code>FLAG_MUTABLE</code>) + leído</td>
+</tr>
+<tr>
+<td>Navegación, POI, IoT, clima</td>
+<td>Car App Library (<code>CarAppService</code>, <code>Screen</code>, plantillas)</td>
+</tr>
+<tr>
+<td>Probar</td>
+<td>Desktop Head Unit + <code>adb forward tcp:5277 tcp:5277</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>No aparece en el carro</strong>: falta el <code>meta-data</code> <code>com.google.android.gms.car.application</code>, el <code>automotive_app_desc.xml</code> o la acción <code>android.media.browse.MediaBrowserService</code>.</li>
+<li><strong>La lista sale vacía</strong>: <code>onGetChildren</code> devuelve <code>null</code> o un error para la raíz. Revisa que el <code>mediaId</code> de la raíz coincida.</li>
+<li><strong>Al tocar un episodio no suena</strong>: no implementaste <code>onAddMediaItems</code>, y el carro solo manda el <code>mediaId</code>.</li>
+<li><strong>"Ok Google, pon…" no hace nada</strong>: no manejas <code>requestMetadata.searchQuery</code>. Si no encuentras nada, reproduce algo razonable en vez de fallar.</li>
+<li><strong>El mensaje no aparece en el carro</strong>: falta la acción de marcar leído, la de responder no tiene <code>SEMANTIC_ACTION_REPLY</code>, o el <code>PendingIntent</code> no es <code>FLAG_MUTABLE</code>.</li>
+<li><strong>Manejar la respuesta en una Activity</strong>: Android Auto puede bloquear la app. Usa un <code>BroadcastReceiver</code> o un servicio.</li>
+<li><strong>Árboles muy profundos</strong> o listas enormes: el carro los corta y la revisión de Play lo rechaza por distracción.</li>
+<li><strong>Probar solo en el teléfono</strong>: muchas cosas (pestañas, voz, portadas) solo se ven en el DHU.</li>
+<li><strong>Usar <code>ALLOW_ALL_HOSTS_VALIDATOR</code> en release</strong> (Car App Library): cualquiera podría conectarse. Úsalo solo en debug.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Biblioteca.</strong> Añade una categoría "Bebidas" con dos episodios y comprueba en el DHU que aparece como pestaña.</li>
+<li><strong>Favoritos.</strong> Haz que el botón "Favorito" del tema anterior actualice la carpeta Favoritos y llama a <code>session.notifyChildrenChanged(…)</code> para que el carro la refresque.</li>
+<li><strong>Voz.</strong> Prueba con el DHU: "pon postres en Radio TatisNela" y haz que reproduzca toda la categoría Postres.</li>
+<li><strong>Retomar.</strong> Guarda en DataStore el último episodio y la posición, y úsalos en <code>onPlaybackResumption</code>.</li>
+<li><strong>Mensajes.</strong> Cuando el domiciliario responda "voy", cambia el estado del pedido a <code>EN_CAMINO</code> y avisa a la cocina por WebSocket.</li>
+<li><strong>Car App Library.</strong> Haz una pantalla de prueba con <code>PaneTemplate</code> que muestre el resumen de un pedido con dos botones ("Recogido", "Llamar").</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/media/implement/surfaces/cars" target="_blank" rel="noopener">Extender tu app de medios a Android para carros</a></li>
+<li><a href="https://developer.android.com/training/cars/media" target="_blank" rel="noopener">Apps de medios para carros: visión general</a></li>
+<li><a href="https://developer.android.com/training/cars/media/configure-manifest" target="_blank" rel="noopener">Configurar el manifiesto</a></li>
+<li><a href="https://developer.android.com/training/cars/media/create-media-browser/content-styles" target="_blank" rel="noopener">Estilos de contenido</a></li>
+<li><a href="https://developer.android.com/training/cars/media/voice-actions" target="_blank" rel="noopener">Acciones de voz</a></li>
+<li><a href="https://developer.android.com/media/media3/session/serve-content" target="_blank" rel="noopener">Servir contenido con MediaLibraryService</a></li>
+<li><a href="https://developer.android.com/training/cars/communication/notification-messaging" target="_blank" rel="noopener">Mensajes en Android Auto</a></li>
+<li><a href="https://developer.android.com/training/cars/apps" target="_blank" rel="noopener">Car App Library</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/car-app" target="_blank" rel="noopener">Notas de versión de Car App</a></li>
+<li><a href="https://developer.android.com/training/cars/testing/dhu" target="_blank" rel="noopener">Probar con el Desktop Head Unit</a></li>
+<li><a href="https://developer.android.com/docs/quality-guidelines/car-app-quality" target="_blank" rel="noopener">Calidad de apps para carros</a></li>
+</ul><nav class="pager"><a class="prev" href="63-media3-segundo-plano.html"><small>← Anterior</small><span>Música en segundo plano con Media3</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-el-carro-pinta-tu-das-los-datos">1. La idea: el carro pinta, tú das los datos</a><a class="lvl-3" href="#11-android-auto-vs-android-automotive-os">1.1 Android Auto vs Android Automotive OS</a><a class="lvl-3" href="#12-que-tipos-de-app-se-permiten">1.2 Qué tipos de app se permiten</a><a class="lvl-2" href="#2-radio-tatisnela-en-el-carro">2. Radio TatisNela en el carro</a><a class="lvl-3" href="#21-de-mediasessionservice-a-medialibraryservice">2.1 De MediaSessionService a MediaLibraryService</a><a class="lvl-3" href="#22-el-arbol-en-el-catalogo">2.2 El árbol en el catálogo</a><a class="lvl-3" href="#23-el-callback-de-la-biblioteca">2.3 El callback de la biblioteca</a><a class="lvl-3" href="#24-el-manifiesto">2.4 El manifiesto</a><a class="lvl-3" href="#25-retomar-con-ok-google-play">2.5 Retomar con &quot;Ok Google, play&quot;</a><a class="lvl-3" href="#26-portadas-en-el-carro">2.6 Portadas en el carro</a><a class="lvl-2" href="#3-mensajes-para-el-domiciliario">3. Mensajes para el domiciliario</a><a class="lvl-3" href="#31-construir-la-notificacion">3.1 Construir la notificación</a><a class="lvl-3" href="#32-recibir-la-respuesta">3.2 Recibir la respuesta</a><a class="lvl-2" href="#4-car-app-library-vistazo">4. Car App Library (vistazo)</a><a class="lvl-2" href="#5-probar-con-el-desktop-head-unit-dhu">5. Probar con el Desktop Head Unit (DHU)</a><a class="lvl-2" href="#6-publicar-para-el-carro">6. Publicar para el carro</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

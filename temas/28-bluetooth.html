@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluetooth: clásico y BLE · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link active" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 8 · Ubicación y conectividad <span>/</span> Bluetooth clásico y BLE</p><h1>Bluetooth: clásico y BLE</h1>
+<blockquote>
+<p>Cómo habla tu app con otros aparatos por Bluetooth: encender el Bluetooth, ver los dispositivos emparejados, buscar nuevos, conectarse y enviar datos.
+Vemos los <strong>dos tipos</strong>: el <strong>Bluetooth clásico</strong> (para enviar mucho dato seguido, como un chat o una impresora) y el <strong>Bluetooth de baja energía (BLE)</strong> (para pulseras, sensores, básculas, luces).
+Al final hacemos un <strong>lector de ritmo cardiaco BLE</strong> con MVVM, Hilt y <code>callbackFlow</code>, que puedes probar con otro teléfono.
+Todo viene con Android (<code>android.bluetooth</code>). No hay que añadir dependencias.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-dos-bluetooth-distintos">1. La idea: dos Bluetooth distintos<a class="anchor" href="#1-la-idea-dos-bluetooth-distintos" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bluetooth clásico</th>
+<th>Bluetooth Low Energy (BLE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para qué</td>
+<td>Mucho dato continuo: audio, impresoras, chat, módulos HC-05</td>
+<td>Datos pequeños de vez en cuando: sensores, relojes, luces, ESP32</td>
+</tr>
+<tr>
+<td>Gasto de batería</td>
+<td>Alto</td>
+<td>Muy bajo</td>
+</tr>
+<tr>
+<td>Cómo se habla</td>
+<td>Un <strong>socket</strong>: un tubo por el que mandas bytes (como un archivo)</td>
+<td><strong>GATT</strong>: el aparato publica <em>servicios</em> con <em>características</em> que lees, escribes o escuchas</td>
+</tr>
+<tr>
+<td>Clases de Android</td>
+<td><code>BluetoothSocket</code>, <code>BluetoothServerSocket</code></td>
+<td><code>BluetoothLeScanner</code>, <code>BluetoothGatt</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Las piezas comunes a los dos:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BluetoothManager</code></td>
+<td>El servicio del sistema. Lo pides con <code>getSystemService</code>.</td>
+</tr>
+<tr>
+<td><code>BluetoothAdapter</code></td>
+<td>La antena de <strong>tu</strong> teléfono: está encendida, buscar, emparejados.</td>
+</tr>
+<tr>
+<td><code>BluetoothDevice</code></td>
+<td><strong>El otro</strong> aparato: nombre, dirección MAC (<code>AA:BB:CC:11:22:33</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>El emulador no tiene Bluetooth.</strong> Para este tema necesitas un teléfono real (y, para el proyecto, un segundo teléfono o una placa como ESP32).</p>
+</blockquote>
+<hr />
+<h2 id="2-permisos-lo-mas-importante-del-tema">2. Permisos (lo más importante del tema)<a class="anchor" href="#2-permisos-lo-mas-importante-del-tema" aria-label="Enlace a esta sección">#</a></h2>
+<p>Los permisos de Bluetooth cambiaron en <strong>Android 12 (API 31)</strong>. Antes había que pedir <strong>ubicación</strong> para buscar dispositivos; ahora hay permisos propios.</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Hasta Android 11 --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BLUETOOTH"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"30"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BLUETOOTH_ADMIN"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"30"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.ACCESS_FINE_LOCATION"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"30"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Android 12 en adelante --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BLUETOOTH_SCAN"</span>
+<span class="w">        </span><span class="na">android:usesPermissionFlags=</span><span class="s">"neverForLocation"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BLUETOOTH_CONNECT"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Solo si tu app se anuncia para que otros la encuentren --&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- &lt;uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" /&gt; --&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Si la app funciona también sin Bluetooth, pon required="false" --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.bluetooth"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"true"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.bluetooth_le"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"true"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Permiso</th>
+<th>Para</th>
+<th>Pide diálogo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLUETOOTH_SCAN</code></td>
+<td>Buscar dispositivos</td>
+<td>Sí ("Dispositivos cercanos")</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH_CONNECT</code></td>
+<td>Conectarse, leer el nombre, ver emparejados, encender el Bluetooth</td>
+<td>Sí (mismo diálogo)</td>
+</tr>
+<tr>
+<td><code>BLUETOOTH_ADVERTISE</code></td>
+<td>Que tu teléfono se anuncie</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>ACCESS_FINE_LOCATION</code> (≤ API 30)</td>
+<td>Buscar en Android 11 o menos</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>neverForLocation</code> le promete a Android que <strong>no usas</strong> el escaneo para saber dónde está el usuario. Así no te hace falta pedir ubicación en Android 12+. (Si lo pones, algunos <em>beacons</em> se filtran de los resultados; para apps normales no importa).</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">permisosBluetooth</span><span class="p">():</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">arrayOf</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">BLUETOOTH_SCAN</span><span class="p">,</span><span class="w"> </span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">BLUETOOTH_CONNECT</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">arrayOf</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACCESS_FINE_LOCATION</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span></code></pre></div>
+<p>Se piden con el gestor del tema <a href="27-permisos.html">Permisos</a>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">PedirPermisos</span><span class="p">(</span>
+<span class="w">    </span><span class="n">SolicitudPermiso</span><span class="p">(</span>
+<span class="w">        </span><span class="n">permisos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">permisosBluetooth</span><span class="p">().</span><span class="na">toList</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Dispositivos cercanos"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">porQue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Para encontrar y conectar tu pulsera."</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PantallaBluetooth</span><span class="p">()</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Casi todas las funciones de Bluetooth están marcadas con <code>@RequiresPermission</code>. Android Studio te subraya en rojo si no compruebas el permiso. En los ejemplos ponemos <code>@SuppressLint("MissingPermission")</code> en funciones que <strong>solo se llaman después</strong> de haber comprobado el permiso.</p>
+</blockquote>
+<hr />
+<h2 id="3-encender-el-bluetooth">3. Encender el Bluetooth<a class="anchor" href="#3-encender-el-bluetooth" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">bluetoothManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">BluetoothManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">adapter</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothAdapter?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bluetoothManager</span><span class="p">.</span><span class="na">adapter</span><span class="w">   </span><span class="c1">// null = el aparato no tiene Bluetooth</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">encendido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="o">?.</span><span class="na">isEnabled</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span></code></pre></div>
+<p>Tu app <strong>no puede</strong> encender el Bluetooth sola (desde Android 13 <code>adapter.enable()</code> ya no funciona). Le pides al usuario que lo active con un diálogo del sistema:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">pedirEncender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">StartActivityForResult</span><span class="p">()</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resultado</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">resultado</span><span class="p">.</span><span class="na">resultCode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Activity</span><span class="p">.</span><span class="na">RESULT_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* encendido */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pedirEncender</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Intent</span><span class="p">(</span><span class="n">BluetoothAdapter</span><span class="p">.</span><span class="na">ACTION_REQUEST_ENABLE</span><span class="p">))</span>
+<span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Encender Bluetooth"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="saber-si-lo-apagan-mientras-usas-la-app">Saber si lo apagan mientras usas la app<a class="anchor" href="#saber-si-lo-apagan-mientras-usas-la-app" aria-label="Enlace a esta sección">#</a></h3>
+<p>Android avisa con un <strong>broadcast</strong>. En Compose lo escuchas con un <code>DisposableEffect</code> (se registra al entrar y se quita al salir):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">rememberBluetoothEncendido</span><span class="p">(</span><span class="n">adapter</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothAdapter?</span><span class="p">):</span><span class="w"> </span><span class="n">State</span><span class="o">&lt;</span><span class="kt">Boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="n">adapter</span><span class="o">?.</span><span class="na">isEnabled</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">DisposableEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">receptor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">BroadcastReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onReceive</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getIntExtra</span><span class="p">(</span><span class="n">BluetoothAdapter</span><span class="p">.</span><span class="na">EXTRA_STATE</span><span class="p">,</span><span class="w"> </span><span class="n">BluetoothAdapter</span><span class="p">.</span><span class="na">ERROR</span><span class="p">)</span>
+<span class="w">                </span><span class="n">estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BluetoothAdapter</span><span class="p">.</span><span class="na">STATE_ON</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">registerReceiver</span><span class="p">(</span>
+<span class="w">            </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">receptor</span><span class="p">,</span>
+<span class="w">            </span><span class="n">IntentFilter</span><span class="p">(</span><span class="n">BluetoothAdapter</span><span class="p">.</span><span class="na">ACTION_STATE_CHANGED</span><span class="p">),</span>
+<span class="w">            </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">RECEIVER_EXPORTED</span><span class="w">      </span><span class="c1">// el aviso viene del sistema</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="n">onDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">unregisterReceiver</span><span class="p">(</span><span class="n">receptor</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">estado</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="4-bluetooth-clasico">4. Bluetooth clásico<a class="anchor" href="#4-bluetooth-clasico" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-los-dispositivos-emparejados">4.1 Los dispositivos emparejados<a class="anchor" href="#41-los-dispositivos-emparejados" aria-label="Enlace a esta sección">#</a></h3>
+<p>Los que el usuario ya emparejó en <em>Ajustes → Bluetooth</em> están en <code>bondedDevices</code>. No hace falta buscar.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span><span class="w">   </span><span class="c1">// ya comprobamos BLUETOOTH_CONNECT</span>
+<span class="kd">fun</span><span class="w"> </span><span class="n">BluetoothAdapter</span><span class="p">.</span><span class="nf">emparejados</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">DispositivoBt</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">bondedDevices</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">DispositivoBt</span><span class="p">(</span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Sin nombre"</span><span class="p">,</span><span class="w"> </span><span class="n">direccion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">address</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">DispositivoBt</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">direccion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span></code></pre></div>
+<h3 id="42-buscar-dispositivos-nuevos">4.2 Buscar dispositivos nuevos<a class="anchor" href="#42-buscar-dispositivos-nuevos" aria-label="Enlace a esta sección">#</a></h3>
+<p>La búsqueda clásica (<em>discovery</em>) dura unos <strong>12 segundos</strong>. Cada aparato encontrado llega como un broadcast <code>ACTION_FOUND</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BuscarDispositivos</span><span class="p">(</span><span class="n">adapter</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothAdapter</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">encontrados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateListOf</span><span class="o">&lt;</span><span class="n">DispositivoBt</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">buscando</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">DisposableEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">receptor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">BroadcastReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onReceive</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="na">action</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">BluetoothDevice</span><span class="p">.</span><span class="na">ACTION_FOUND</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="kd">val</span><span class="w"> </span><span class="nv">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IntentCompat</span><span class="p">.</span><span class="na">getParcelableExtra</span><span class="p">(</span>
+<span class="w">                            </span><span class="n">intent</span><span class="p">,</span><span class="w"> </span><span class="n">BluetoothDevice</span><span class="p">.</span><span class="na">EXTRA_DEVICE</span><span class="p">,</span><span class="w"> </span><span class="n">BluetoothDevice</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span>
+<span class="w">                        </span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">                        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DispositivoBt</span><span class="p">(</span><span class="n">device</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Sin nombre"</span><span class="p">,</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="na">address</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">encontrados</span><span class="p">.</span><span class="na">none</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">direccion</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">nuevo</span><span class="p">.</span><span class="na">direccion</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="n">encontrados</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">nuevo</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="n">BluetoothAdapter</span><span class="p">.</span><span class="na">ACTION_DISCOVERY_FINISHED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">buscando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">filtro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IntentFilter</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">addAction</span><span class="p">(</span><span class="n">BluetoothDevice</span><span class="p">.</span><span class="na">ACTION_FOUND</span><span class="p">)</span>
+<span class="w">            </span><span class="n">addAction</span><span class="p">(</span><span class="n">BluetoothAdapter</span><span class="p">.</span><span class="na">ACTION_DISCOVERY_FINISHED</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">registerReceiver</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">receptor</span><span class="p">,</span><span class="w"> </span><span class="n">filtro</span><span class="p">,</span><span class="w"> </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">RECEIVER_EXPORTED</span><span class="p">)</span>
+<span class="w">        </span><span class="n">onDispose</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">adapter</span><span class="p">.</span><span class="na">cancelDiscovery</span><span class="p">()</span>
+<span class="w">            </span><span class="n">context</span><span class="p">.</span><span class="na">unregisterReceiver</span><span class="p">(</span><span class="n">receptor</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">buscando</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">encontrados</span><span class="p">.</span><span class="na">clear</span><span class="p">()</span>
+<span class="w">            </span><span class="n">buscando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="p">.</span><span class="na">startDiscovery</span><span class="p">()</span>
+<span class="w">        </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">buscando</span><span class="p">)</span><span class="w"> </span><span class="s">"Buscando…"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Buscar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">LazyColumn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">items</span><span class="p">(</span><span class="n">encontrados</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">direccion</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">ListItem</span><span class="p">(</span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="na">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="na">direccion</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>IntentCompat.getParcelableExtra</code> (de <code>androidx.core</code>) evita el aviso de "deprecated" de <code>getParcelableExtra</code> en Android 13+.</p>
+</blockquote>
+<h3 id="43-emparejar">4.3 Emparejar<a class="anchor" href="#43-emparejar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">emparejar</span><span class="p">(</span><span class="n">device</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothDevice</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">device</span><span class="p">.</span><span class="na">createBond</span><span class="p">()</span><span class="w">   </span><span class="c1">// Android muestra el diálogo del PIN</span>
+<span class="p">}</span>
+<span class="c1">// El resultado llega por el broadcast BluetoothDevice.ACTION_BOND_STATE_CHANGED</span></code></pre></div>
+<blockquote>
+<p><strong>Alternativa moderna:</strong> <code>CompanionDeviceManager</code> muestra un selector del sistema con los aparatos cercanos que coinciden con un filtro. El usuario elige uno y <strong>no necesitas <code>BLUETOOTH_SCAN</code></strong>. Recomendado si tu app trabaja con "su" aparato (una pulsera, una impresora).</p>
+</blockquote>
+<h3 id="44-conectarse-y-enviar-texto-bluetoothsocket">4.4 Conectarse y enviar texto: <code>BluetoothSocket</code><a class="anchor" href="#44-conectarse-y-enviar-texto-bluetoothsocket" aria-label="Enlace a esta sección">#</a></h3>
+<p>El Bluetooth clásico funciona como un <strong>tubo</strong>: abres un socket, y tienes un <code>InputStream</code> para leer y un <code>OutputStream</code> para escribir. Para módulos como HC-05/HC-06 o impresoras térmicas se usa el perfil <strong>SPP</strong> (puerto serie), que tiene un UUID fijo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">UUID_SPP</span><span class="p">:</span><span class="w"> </span><span class="n">UUID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UUID</span><span class="p">.</span><span class="na">fromString</span><span class="p">(</span><span class="s">"00001101-0000-1000-8000-00805F9B34FB"</span><span class="p">)</span></code></pre></div>
+<p>Conectar <strong>bloquea el hilo</strong> varios segundos, así que siempre va en <code>Dispatchers.IO</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">ConexionClasica</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">adapter</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothAdapter</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">socket</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothSocket?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">conectar</span><span class="p">(</span><span class="n">direccion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">adapter</span><span class="p">.</span><span class="na">cancelDiscovery</span><span class="p">()</span><span class="w">                         </span><span class="c1">// buscar hace lenta la conexión</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="p">.</span><span class="na">getRemoteDevice</span><span class="p">(</span><span class="n">direccion</span><span class="p">)</span>
+<span class="w">        </span><span class="n">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="na">createRfcommSocketToServiceRecord</span><span class="p">(</span><span class="n">UUID_SPP</span><span class="p">).</span><span class="na">also</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">connect</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">enviar</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">socket</span><span class="o">?.</span><span class="na">outputStream</span><span class="o">?.</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">write</span><span class="p">((</span><span class="n">texto</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="p">).</span><span class="na">toByteArray</span><span class="p">())</span>
+<span class="w">            </span><span class="n">flush</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="s">"No conectado"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Un Flow con cada línea que llega. Termina si se corta la conexión. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mensajes</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">socket</span><span class="o">?.</span><span class="na">inputStream</span><span class="o">?.</span><span class="na">bufferedReader</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="s">"No conectado"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">currentCoroutineContext</span><span class="p">().</span><span class="na">isActive</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">linea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">readLine</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">break</span><span class="w">        </span><span class="c1">// null = el otro lado cerró</span>
+<span class="w">            </span><span class="n">emit</span><span class="p">(</span><span class="n">linea</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">flowOn</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cerrar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">socket</span><span class="o">?.</span><span class="na">close</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Desde el ViewModel:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">conectar</span><span class="p">(</span><span class="n">direccion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Conectando…"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">conexion</span><span class="p">.</span><span class="na">conectar</span><span class="p">(</span><span class="n">direccion</span><span class="p">)</span>
+<span class="w">            </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Conectado"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">conexion</span><span class="p">.</span><span class="na">mensajes</span><span class="p">().</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">msg</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">mensajes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">mensajes</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"Él: </span><span class="si">$</span><span class="n">msg</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Desconectado"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"No se pudo conectar: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCleared</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexion</span><span class="p">.</span><span class="na">cerrar</span><span class="p">()</span></code></pre></div>
+<h3 id="45-ser-el-servidor-para-un-chat-entre-dos-telefonos">4.5 Ser el servidor (para un chat entre dos teléfonos)<a class="anchor" href="#45-ser-el-servidor-para-un-chat-entre-dos-telefonos" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un teléfono <strong>escucha</strong> y el otro <strong>se conecta</strong>. El que escucha usa <code>listenUsingRfcommWithServiceRecord</code> con un UUID inventado por ti (el mismo en los dos teléfonos):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">UUID_CHAT</span><span class="p">:</span><span class="w"> </span><span class="n">UUID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UUID</span><span class="p">.</span><span class="na">fromString</span><span class="p">(</span><span class="s">"8ce255c0-200a-11e0-ac64-0800200c9a66"</span><span class="p">)</span>
+
+<span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">esperarConexion</span><span class="p">(</span><span class="n">adapter</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothAdapter</span><span class="p">):</span><span class="w"> </span><span class="n">BluetoothSocket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">servidor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="p">.</span><span class="na">listenUsingRfcommWithServiceRecord</span><span class="p">(</span><span class="s">"ChatCocina"</span><span class="p">,</span><span class="w"> </span><span class="n">UUID_CHAT</span><span class="p">)</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">servidor</span><span class="p">.</span><span class="na">accept</span><span class="p">()</span><span class="w">          </span><span class="c1">// bloquea hasta que alguien se conecta</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">servidor</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w">           </span><span class="c1">// solo aceptamos un cliente</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>El otro teléfono usa <code>createRfcommSocketToServiceRecord(UUID_CHAT)</code> como en el punto 4.4. Después, los dos leen y escriben por sus streams igual.</p>
+<hr />
+<h2 id="5-bluetooth-low-energy-ble">5. Bluetooth Low Energy (BLE)<a class="anchor" href="#5-bluetooth-low-energy-ble" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="51-como-esta-organizado-un-aparato-ble-gatt">5.1 Cómo está organizado un aparato BLE (GATT)<a class="anchor" href="#51-como-esta-organizado-un-aparato-ble-gatt" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un aparato BLE (el <em>periférico</em>) es como una pequeña base de datos:</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Pulsera (periférico)
+├── Servicio &quot;Heart Rate&quot; (0x180D)
+│   ├── Característica &quot;Heart Rate Measurement&quot; (0x2A37)  → notify
+│   │   └── Descriptor CCCD (0x2902)  → activar avisos
+│   └── Característica &quot;Body Sensor Location&quot; (0x2A38)    → read
+└── Servicio &quot;Battery&quot; (0x180F)
+    └── Característica &quot;Battery Level&quot; (0x2A19)           → read, notify</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Servicio</strong></td>
+<td>Un grupo de datos con un UUID (por ejemplo, batería).</td>
+</tr>
+<tr>
+<td><strong>Característica</strong></td>
+<td>Un dato concreto. Se puede <strong>leer</strong>, <strong>escribir</strong> o <strong>notificar</strong> (te avisa cuando cambia).</td>
+</tr>
+<tr>
+<td><strong>Descriptor</strong></td>
+<td>Configuración de una característica. El más usado es el <strong>CCCD</strong> (<code>0x2902</code>), que activa las notificaciones.</td>
+</tr>
+<tr>
+<td><strong>UUID corto</strong></td>
+<td>Los servicios estándar usan 16 bits: <code>0x180D</code> es en realidad <code>0000180D-0000-1000-8000-00805F9B34FB</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">uuidCorto</span><span class="p">(</span><span class="n">corto</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">UUID</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">UUID</span><span class="p">.</span><span class="na">fromString</span><span class="p">(</span><span class="s">"0000%04X-0000-1000-8000-00805F9B34FB"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">corto</span><span class="p">))</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">SERVICIO_PULSO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uuidCorto</span><span class="p">(</span><span class="m">0</span><span class="n">x180D</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">CARACT_PULSO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uuidCorto</span><span class="p">(</span><span class="m">0</span><span class="n">x2A37</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">CCCD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uuidCorto</span><span class="p">(</span><span class="m">0</span><span class="n">x2902</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">SERVICIO_BATERIA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uuidCorto</span><span class="p">(</span><span class="m">0</span><span class="n">x180F</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">CARACT_BATERIA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uuidCorto</span><span class="p">(</span><span class="m">0</span><span class="n">x2A19</span><span class="p">)</span></code></pre></div>
+<h3 id="52-escanear">5.2 Escanear<a class="anchor" href="#52-escanear" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">scanner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="p">.</span><span class="na">bluetoothLeScanner</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">ScanCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onScanResult</span><span class="p">(</span><span class="n">callbackType</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="n">ScanResult</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="na">scanRecord</span><span class="o">?.</span><span class="na">deviceName</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Sin nombre"</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">mac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="na">device</span><span class="p">.</span><span class="na">address</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">rssi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="na">rssi</span><span class="w">              </span><span class="c1">// fuerza de la señal: -40 cerca, -90 lejos</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onScanFailed</span><span class="p">(</span><span class="n">errorCode</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 1 = ya escaneando, 2 = demasiados escaneos */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">scanner</span><span class="p">.</span><span class="na">startScan</span><span class="p">(</span><span class="n">callback</span><span class="p">)</span>
+<span class="c1">// ... ¡acuérdate de parar!</span>
+<span class="n">scanner</span><span class="p">.</span><span class="na">stopScan</span><span class="p">(</span><span class="n">callback</span><span class="p">)</span></code></pre></div>
+<p><strong>Filtrar</strong> para recibir solo lo que te interesa, y gastar menos batería:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">filtros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ScanFilter</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setServiceUuid</span><span class="p">(</span><span class="n">ParcelUuid</span><span class="p">(</span><span class="n">SERVICIO_PULSO</span><span class="p">)).</span><span class="na">build</span><span class="p">()</span>
+<span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">ajustes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ScanSettings</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setScanMode</span><span class="p">(</span><span class="n">ScanSettings</span><span class="p">.</span><span class="na">SCAN_MODE_LOW_LATENCY</span><span class="p">)</span><span class="w">   </span><span class="c1">// rápido mientras la pantalla está abierta</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="n">scanner</span><span class="p">.</span><span class="na">startScan</span><span class="p">(</span><span class="n">filtros</span><span class="p">,</span><span class="w"> </span><span class="n">ajustes</span><span class="p">,</span><span class="w"> </span><span class="n">callback</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p><strong>Límite de Android:</strong> si empiezas y paras el escaneo <strong>más de 5 veces en 30 segundos</strong>, Android deja de darte resultados un rato (sin error). Escanea durante 10-15 segundos y para.</p>
+</blockquote>
+<h3 id="53-escanear-con-un-flow-callbackflow">5.3 Escanear con un <code>Flow</code> (<code>callbackFlow</code>)<a class="anchor" href="#53-escanear-con-un-flow-callbackflow" aria-label="Enlace a esta sección">#</a></h3>
+<p>Los callbacks son incómodos en MVVM. <code>callbackFlow</code> convierte un callback en un <code>Flow</code>: cada resultado se emite con <code>trySend</code>, y <code>awaitClose</code> para el escaneo cuando alguien deja de escuchar.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="n">BluetoothLeScanner</span><span class="p">.</span><span class="nf">escanear</span><span class="p">(</span><span class="n">filtros</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ScanFilter</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">ScanResult</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">callbackFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">ScanCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onScanResult</span><span class="p">(</span><span class="n">callbackType</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="n">ScanResult</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">trySend</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onScanFailed</span><span class="p">(</span><span class="n">errorCode</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">close</span><span class="p">(</span><span class="n">IllegalStateException</span><span class="p">(</span><span class="s">"Error de escaneo </span><span class="si">$</span><span class="n">errorCode</span><span class="s">"</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ajustes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ScanSettings</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setScanMode</span><span class="p">(</span><span class="n">ScanSettings</span><span class="p">.</span><span class="na">SCAN_MODE_LOW_LATENCY</span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="n">startScan</span><span class="p">(</span><span class="n">filtros</span><span class="p">,</span><span class="w"> </span><span class="n">ajustes</span><span class="p">,</span><span class="w"> </span><span class="n">callback</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">awaitClose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">stopScan</span><span class="p">(</span><span class="n">callback</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// se ejecuta al cancelar el collect</span>
+<span class="p">}</span></code></pre></div>
+<p>Ahora en el ViewModel puedes hacer <code>escanear().take(...)</code>, <code>timeout</code>, <code>distinctBy</code>... y al cancelar el <code>Job</code>, el escaneo se para solo.</p>
+<h3 id="54-conectarse-connectgatt">5.4 Conectarse: <code>connectGatt</code><a class="anchor" href="#54-conectarse-connectgatt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="na">connectGatt</span><span class="p">(</span>
+<span class="w">    </span><span class="n">context</span><span class="p">,</span>
+<span class="w">    </span><span class="kc">false</span><span class="p">,</span><span class="w">                          </span><span class="c1">// autoConnect: false = conectar ya</span>
+<span class="w">    </span><span class="n">gattCallback</span><span class="p">,</span>
+<span class="w">    </span><span class="n">BluetoothDevice</span><span class="p">.</span><span class="na">TRANSPORT_LE</span>
+<span class="p">)</span></code></pre></div>
+<p>Todo lo que pasa llega al <code>BluetoothGattCallback</code>, en orden:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">gattCallback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">BluetoothGattCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// 1. Conectado o desconectado</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onConnectionStateChange</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">newState</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">newState</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BluetoothProfile</span><span class="p">.</span><span class="na">STATE_CONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">gatt</span><span class="p">.</span><span class="na">discoverServices</span><span class="p">()</span><span class="w">            </span><span class="c1">// 2. Preguntar qué servicios tiene</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">newState</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BluetoothProfile</span><span class="p">.</span><span class="na">STATE_DISCONNECTED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">gatt</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w">                       </span><span class="c1">// liberar SIEMPRE</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 3. Ya conocemos los servicios</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onServicesDiscovered</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pulso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gatt</span><span class="p">.</span><span class="na">getService</span><span class="p">(</span><span class="n">SERVICIO_PULSO</span><span class="p">)</span><span class="o">?.</span><span class="na">getCharacteristic</span><span class="p">(</span><span class="n">CARACT_PULSO</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 4. Respuesta a una lectura (Android 13+)</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCharacteristicRead</span><span class="p">(</span>
+<span class="w">        </span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 5. Llega una notificación (Android 13+)</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCharacteristicChanged</span><span class="p">(</span>
+<span class="w">        </span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>Android 13 cambió las firmas.</strong> Los métodos nuevos reciben <code>value: ByteArray</code> directamente. Los viejos (sin <code>value</code>, leyendo <code>characteristic.value</code>) siguen llamándose en Android 12 o menos. Si tu <code>minSdk</code> es menor que 33, <strong>implementa los dos</strong> y que ambos llamen a la misma función.</p>
+</blockquote>
+<h3 id="55-leer-escribir-y-activar-notificaciones">5.5 Leer, escribir y activar notificaciones<a class="anchor" href="#55-leer-escribir-y-activar-notificaciones" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">leerBateria</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gatt</span><span class="p">.</span><span class="na">getService</span><span class="p">(</span><span class="n">SERVICIO_BATERIA</span><span class="p">)</span><span class="o">?.</span><span class="na">getCharacteristic</span><span class="p">(</span><span class="n">CARACT_BATERIA</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="n">gatt</span><span class="p">.</span><span class="na">readCharacteristic</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w">            </span><span class="c1">// la respuesta llega a onCharacteristicRead</span>
+<span class="p">}</span>
+
+<span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">escribir</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">,</span><span class="w"> </span><span class="n">datos</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">gatt</span><span class="p">.</span><span class="na">writeCharacteristic</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">datos</span><span class="p">,</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">.</span><span class="na">WRITE_TYPE_DEFAULT</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nd">@Suppress</span><span class="p">(</span><span class="s">"DEPRECATION"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span>
+<span class="w">        </span><span class="nd">@Suppress</span><span class="p">(</span><span class="s">"DEPRECATION"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">gatt</span><span class="p">.</span><span class="na">writeCharacteristic</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">activarNotificaciones</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">gatt</span><span class="p">.</span><span class="na">setCharacteristicNotification</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">                 </span><span class="c1">// 1. en tu teléfono</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cccd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">getDescriptor</span><span class="p">(</span><span class="n">CCCD</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">valor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BluetoothGattDescriptor</span><span class="p">.</span><span class="na">ENABLE_NOTIFICATION_VALUE</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">gatt</span><span class="p">.</span><span class="na">writeDescriptor</span><span class="p">(</span><span class="n">cccd</span><span class="p">,</span><span class="w"> </span><span class="n">valor</span><span class="p">)</span><span class="w">                       </span><span class="c1">// 2. en el aparato</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nd">@Suppress</span><span class="p">(</span><span class="s">"DEPRECATION"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">cccd</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valor</span>
+<span class="w">        </span><span class="nd">@Suppress</span><span class="p">(</span><span class="s">"DEPRECATION"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">gatt</span><span class="p">.</span><span class="na">writeDescriptor</span><span class="p">(</span><span class="n">cccd</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>Una operación cada vez.</strong> GATT no acepta dos lecturas/escrituras a la vez: si lanzas la segunda antes de que llegue la respuesta de la primera, se pierde (devuelve <code>false</code> o un error 201). En apps grandes se usa una <strong>cola</strong> de operaciones o un <code>Mutex</code> + esperar al callback.</p>
+</blockquote>
+<h3 id="56-leer-los-bytes">5.6 Leer los bytes<a class="anchor" href="#56-leer-los-bytes" aria-label="Enlace a esta sección">#</a></h3>
+<p>Los datos BLE llegan como <code>ByteArray</code>. Cada característica estándar tiene su formato. El ritmo cardiaco (<code>0x2A37</code>):</p>
+<ul>
+<li><strong>Byte 0 (flags):</strong> si el bit 0 vale 0, el pulso ocupa 1 byte; si vale 1, ocupa 2 bytes.</li>
+<li><strong>Byte 1 (y 2):</strong> el pulso en latidos por minuto.</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">leerPulso</span><span class="p">(</span><span class="n">valor</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valor</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">dosBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flags</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="m">0</span><span class="n">x01</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dosBytes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">(</span><span class="n">valor</span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="m">0</span><span class="n">xFF</span><span class="p">)</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="p">((</span><span class="n">valor</span><span class="o">[</span><span class="m">2</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="m">0</span><span class="n">xFF</span><span class="p">)</span><span class="w"> </span><span class="n">shl</span><span class="w"> </span><span class="m">8</span><span class="p">)</span><span class="w">   </span><span class="c1">// little endian</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">valor</span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="m">0</span><span class="n">xFF</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">leerBateria</span><span class="p">(</span><span class="n">valor</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valor</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="m">0</span><span class="n">xFF</span><span class="w">   </span><span class="c1">// 0..100</span></code></pre></div>
+<blockquote>
+<p><code>and 0xFF</code> es necesario porque en Kotlin <code>Byte</code> va de -128 a 127. Un byte <code>0xC8</code> (200) se leería como -56 sin él.</p>
+</blockquote>
+<hr />
+<h2 id="6-proyecto-monitor-de-ritmo-cardiaco-ble-mvvm-hilt">6. Proyecto: monitor de ritmo cardiaco BLE (MVVM + Hilt)<a class="anchor" href="#6-proyecto-monitor-de-ritmo-cardiaco-ble-mvvm-hilt" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una app que busca pulseras o sensores con el servicio de ritmo cardiaco, se conecta, muestra las pulsaciones en vivo y el nivel de batería.</p>
+<p><strong>¿No tienes una pulsera?</strong> Instala <strong>nRF Connect</strong> (de Nordic) en otro teléfono. En la pestaña <em>Advertiser</em> / <em>Server</em> puedes crear un servidor GATT con el servicio <em>Heart Rate</em> y enviar valores. También sirve un ESP32 con el ejemplo <code>BLE_server</code>.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>data/bluetooth/
+├── BleRepository.kt
+└── BleModule.kt
+presentation/pulso/
+├── PulsoUiState.kt
+├── PulsoViewModel.kt
+└── PulsoScreen.kt</code></pre></div>
+<h3 id="databluetoothblerepositorykt"><code>data/bluetooth/BleRepository.kt</code><a class="anchor" href="#databluetoothblerepositorykt" aria-label="Enlace a esta sección">#</a></h3>
+<p>El repositorio esconde todo lo de GATT y expone <code>Flow</code> y funciones <code>suspend</code>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">DispositivoBle</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">direccion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rssi</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">EventoBle</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Conectado</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EventoBle</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Desconectado</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EventoBle</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pulso</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">bpm</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EventoBle</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Bateria</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">porcentaje</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EventoBle</span>
+<span class="p">}</span>
+
+<span class="nd">@Singleton</span>
+<span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span><span class="w">     </span><span class="c1">// la pantalla solo llega aquí con permisos concedidos</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">BleRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">adapter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">BluetoothManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span><span class="o">?.</span><span class="na">adapter</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">disponible</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">encendido</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="o">?.</span><span class="na">isEnabled</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscar</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">DispositivoBle</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">scanner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="o">?.</span><span class="na">bluetoothLeScanner</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">emptyFlow</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">filtro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ScanFilter</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setServiceUuid</span><span class="p">(</span><span class="n">ParcelUuid</span><span class="p">(</span><span class="n">SERVICIO_PULSO</span><span class="p">)).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">scanner</span><span class="p">.</span><span class="na">escanear</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">filtro</span><span class="p">)).</span><span class="na">map</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">DispositivoBle</span><span class="p">(</span>
+<span class="w">                </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">scanRecord</span><span class="o">?.</span><span class="na">deviceName</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Sensor sin nombre"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">direccion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">device</span><span class="p">.</span><span class="na">address</span><span class="p">,</span>
+<span class="w">                </span><span class="n">rssi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">rssi</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Conecta y emite eventos mientras alguien escuche. Al cancelar, desconecta. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">conectar</span><span class="p">(</span><span class="n">direccion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">EventoBle</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">callbackFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adapter</span><span class="o">?.</span><span class="na">getRemoteDevice</span><span class="p">(</span><span class="n">direccion</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">close</span><span class="p">();</span><span class="w"> </span><span class="k">return</span><span class="nd">@callbackFlow</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">BluetoothGattCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onConnectionStateChange</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">newState</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">newState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">BluetoothProfile</span><span class="p">.</span><span class="na">STATE_CONNECTED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">trySend</span><span class="p">(</span><span class="n">EventoBle</span><span class="p">.</span><span class="na">Conectado</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">gatt</span><span class="p">.</span><span class="na">discoverServices</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="n">BluetoothProfile</span><span class="p">.</span><span class="na">STATE_DISCONNECTED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">trySend</span><span class="p">(</span><span class="n">EventoBle</span><span class="p">.</span><span class="na">Desconectado</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">close</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onServicesDiscovered</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// Primero leemos la batería; al responder, activamos el pulso (una cosa cada vez)</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">bateria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gatt</span><span class="p">.</span><span class="na">getService</span><span class="p">(</span><span class="n">SERVICIO_BATERIA</span><span class="p">)</span><span class="o">?.</span><span class="na">getCharacteristic</span><span class="p">(</span><span class="n">CARACT_BATERIA</span><span class="p">)</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bateria</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">gatt</span><span class="p">.</span><span class="na">readCharacteristic</span><span class="p">(</span><span class="n">bateria</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">activarPulso</span><span class="p">(</span><span class="n">gatt</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCharacteristicRead</span><span class="p">(</span>
+<span class="w">                </span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">uuid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CARACT_BATERIA</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="na">isNotEmpty</span><span class="p">())</span><span class="w"> </span><span class="n">trySend</span><span class="p">(</span><span class="n">EventoBle</span><span class="p">.</span><span class="na">Bateria</span><span class="p">(</span><span class="n">leerBateria</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+<span class="w">                </span><span class="n">activarPulso</span><span class="p">(</span><span class="n">gatt</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCharacteristicChanged</span><span class="p">(</span>
+<span class="w">                </span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">uuid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CARACT_PULSO</span><span class="p">)</span><span class="w"> </span><span class="n">trySend</span><span class="p">(</span><span class="n">EventoBle</span><span class="p">.</span><span class="na">Pulso</span><span class="p">(</span><span class="n">leerPulso</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="c1">// Android 12 o menos: los métodos viejos</span>
+<span class="w">            </span><span class="nd">@Deprecated</span><span class="p">(</span><span class="s">"API &lt; 33"</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCharacteristicRead</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nd">@Suppress</span><span class="p">(</span><span class="s">"DEPRECATION"</span><span class="p">)</span><span class="w"> </span><span class="n">onCharacteristicRead</span><span class="p">(</span><span class="n">gatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">byteArrayOf</span><span class="p">(),</span><span class="w"> </span><span class="n">status</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="nd">@Deprecated</span><span class="p">(</span><span class="s">"API &lt; 33"</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCharacteristicChanged</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGattCharacteristic</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nd">@Suppress</span><span class="p">(</span><span class="s">"DEPRECATION"</span><span class="p">)</span><span class="w"> </span><span class="n">onCharacteristicChanged</span><span class="p">(</span><span class="n">gatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">byteArrayOf</span><span class="p">())</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">gatt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="na">connectGatt</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">callback</span><span class="p">,</span><span class="w"> </span><span class="n">BluetoothDevice</span><span class="p">.</span><span class="na">TRANSPORT_LE</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">awaitClose</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">gatt</span><span class="p">.</span><span class="na">disconnect</span><span class="p">()</span>
+<span class="w">            </span><span class="n">gatt</span><span class="p">.</span><span class="na">close</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">activarPulso</span><span class="p">(</span><span class="n">gatt</span><span class="p">:</span><span class="w"> </span><span class="n">BluetoothGatt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gatt</span><span class="p">.</span><span class="na">getService</span><span class="p">(</span><span class="n">SERVICIO_PULSO</span><span class="p">)</span><span class="o">?.</span><span class="na">getCharacteristic</span><span class="p">(</span><span class="n">CARACT_PULSO</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="n">activarNotificaciones</span><span class="p">(</span><span class="n">gatt</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="presentationpulsopulsouistatekt"><code>presentation/pulso/PulsoUiState.kt</code><a class="anchor" href="#presentationpulsopulsouistatekt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PulsoUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">buscando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">encontrados</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">DispositivoBle</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">conectadoA</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">conectando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bpm</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">historial</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span><span class="w">      </span><span class="c1">// para una gráfica con Canvas</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bateria</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">error</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="presentationpulsopulsoviewmodelkt"><code>presentation/pulso/PulsoViewModel.kt</code><a class="anchor" href="#presentationpulsopulsoviewmodelkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PulsoViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ble</span><span class="p">:</span><span class="w"> </span><span class="n">BleRepository</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_ui</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">PulsoUiState</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">PulsoUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">busqueda</span><span class="p">:</span><span class="w"> </span><span class="n">Job?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">conexion</span><span class="p">:</span><span class="w"> </span><span class="n">Job?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ble</span><span class="p">.</span><span class="na">encendido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Enciende el Bluetooth"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">return</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">busqueda</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">buscando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">encontrados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">busqueda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">withTimeoutOrNull</span><span class="p">(</span><span class="m">15</span><span class="n">_000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                         </span><span class="c1">// buscar solo 15 segundos</span>
+<span class="w">                </span><span class="n">ble</span><span class="p">.</span><span class="na">buscar</span><span class="p">().</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                        </span><span class="kd">val</span><span class="w"> </span><span class="nv">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">encontrados</span><span class="p">.</span><span class="na">filterNot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">direccion</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">direccion</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="p">)</span>
+<span class="w">                            </span><span class="p">.</span><span class="na">sortedByDescending</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">rssi</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// los más cercanos arriba</span>
+<span class="w">                        </span><span class="n">s</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">encontrados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lista</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">buscando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">conectar</span><span class="p">(</span><span class="n">d</span><span class="p">:</span><span class="w"> </span><span class="n">DispositivoBle</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">busqueda</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">conexion</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">buscando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">conectando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">conectadoA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">conexion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ble</span><span class="p">.</span><span class="na">conectar</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="na">direccion</span><span class="p">).</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">evento</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">evento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">EventoBle</span><span class="p">.</span><span class="na">Conectado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">conectando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">EventoBle</span><span class="p">.</span><span class="na">Desconectado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">conectadoA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">bpm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">conectando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">is</span><span class="w"> </span><span class="n">EventoBle</span><span class="p">.</span><span class="na">Bateria</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">bateria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">evento</span><span class="p">.</span><span class="na">porcentaje</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">is</span><span class="w"> </span><span class="n">EventoBle</span><span class="p">.</span><span class="na">Pulso</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">bpm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">evento</span><span class="p">.</span><span class="na">bpm</span><span class="p">,</span><span class="w"> </span><span class="n">historial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">historial</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">evento</span><span class="p">.</span><span class="na">bpm</span><span class="p">).</span><span class="na">takeLast</span><span class="p">(</span><span class="m">60</span><span class="p">))</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">desconectar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">conexion</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span><span class="w">                </span><span class="c1">// awaitClose cierra el GATT</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PulsoUiState</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">errorMostrado</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Fíjate: <strong>cancelar el <code>Job</code></strong> es todo lo que hay que hacer para parar el escaneo o desconectar. <code>awaitClose</code> se encarga del resto. Y cuando el ViewModel se destruye, <code>viewModelScope</code> cancela todo solo.</p>
+<h3 id="presentationpulsopulsoscreenkt"><code>presentation/pulso/PulsoScreen.kt</code><a class="anchor" href="#presentationpulsopulsoscreenkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PulsoRoute</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">PulsoViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PedirPermisos</span><span class="p">(</span>
+<span class="w">        </span><span class="n">SolicitudPermiso</span><span class="p">(</span><span class="n">permisosBluetooth</span><span class="p">().</span><span class="na">toList</span><span class="p">(),</span><span class="w"> </span><span class="s">"Dispositivos cercanos"</span><span class="p">,</span><span class="w"> </span><span class="s">"Para encontrar tu sensor de pulso."</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">        </span><span class="n">PulsoScreen</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">buscar</span><span class="p">,</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">conectar</span><span class="p">,</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">desconectar</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PulsoScreen</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">:</span><span class="w"> </span><span class="n">PulsoUiState</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onBuscar</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onConectar</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">DispositivoBle</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onDesconectar</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">conectadoA</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onBuscar</span><span class="p">,</span><span class="w"> </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">ui</span><span class="p">.</span><span class="na">buscando</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">buscando</span><span class="p">)</span><span class="w"> </span><span class="s">"Buscando…"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Buscar sensores"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">buscando</span><span class="p">)</span><span class="w"> </span><span class="n">LinearProgressIndicator</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span>
+<span class="w">            </span><span class="n">ui</span><span class="p">.</span><span class="na">error</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">LazyColumn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">items</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">encontrados</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">direccion</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="na">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">d</span><span class="p">.</span><span class="na">direccion</span><span class="si">}</span><span class="s"> · </span><span class="si">${</span><span class="n">d</span><span class="p">.</span><span class="na">rssi</span><span class="si">}</span><span class="s"> dBm"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">leadingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Bluetooth</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">clickable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onConectar</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">conectadoA</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleLarge</span><span class="p">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">conectando</span><span class="p">)</span><span class="w"> </span><span class="n">CircularProgressIndicator</span><span class="p">()</span>
+<span class="w">            </span><span class="n">Row</span><span class="p">(</span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Favorite</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">tint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFE53935</span><span class="p">),</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">48.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">bpm</span><span class="o">?.</span><span class="na">toString</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"--"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">displayLarge</span><span class="p">)</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">" lpm"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">ui</span><span class="p">.</span><span class="na">bateria</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Batería del sensor: </span><span class="si">$</span><span class="n">it</span><span class="s"> %"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">GraficaPulso</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">historial</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">height</span><span class="p">(</span><span class="m">160.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onDesconectar</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Desconectar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">GraficaPulso</span><span class="p">(</span><span class="n">valores</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primary</span>
+<span class="w">    </span><span class="n">Canvas</span><span class="p">(</span><span class="n">modifier</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">valores</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="nd">@Canvas</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40f</span><span class="p">;</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200f</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">paso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">valores</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">camino</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">()</span>
+<span class="w">        </span><span class="n">valores</span><span class="p">.</span><span class="na">forEachIndexed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">paso</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">min</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">max</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">min</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="na">height</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="n">camino</span><span class="p">.</span><span class="na">moveTo</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">camino</span><span class="p">.</span><span class="na">lineTo</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">drawPath</span><span class="p">(</span><span class="n">camino</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stroke</span><span class="p">(</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4f</span><span class="p">,</span><span class="w"> </span><span class="n">cap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StrokeCap</span><span class="p">.</span><span class="na">Round</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>La gráfica usa lo que viste en <a href="23-canvas.html">Canvas</a>.</p>
+</blockquote>
+<hr />
+<h2 id="7-que-hacer-si-quieres-seguir-conectado-con-la-app-cerrada">7. Qué hacer si quieres seguir conectado con la app cerrada<a class="anchor" href="#7-que-hacer-si-quieres-seguir-conectado-con-la-app-cerrada" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una conexión BLE vive mientras vive tu proceso. Si el usuario sale de la app, Android puede matarla. Para mantenerla (por ejemplo, registrar el pulso durante una carrera) necesitas un <strong>servicio en primer plano</strong> de tipo <code>connectedDevice</code>. Lo explica el tema <a href="29-alarmas-segundo-plano.html">Alarmas y segundo plano</a>.</p>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Clásico</th>
+<th>BLE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permisos (Android 12+)</td>
+<td><code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code></td>
+<td>Los mismos</td>
+</tr>
+<tr>
+<td>Permisos (Android 11−)</td>
+<td><code>ACCESS_FINE_LOCATION</code></td>
+<td>El mismo</td>
+</tr>
+<tr>
+<td>Encender</td>
+<td><code>Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)</code></td>
+<td>El mismo</td>
+</tr>
+<tr>
+<td>Ver emparejados</td>
+<td><code>adapter.bondedDevices</code></td>
+<td>(normalmente no se empareja)</td>
+</tr>
+<tr>
+<td>Buscar</td>
+<td><code>adapter.startDiscovery()</code> + broadcast <code>ACTION_FOUND</code></td>
+<td><code>bluetoothLeScanner.startScan(callback)</code></td>
+</tr>
+<tr>
+<td>Conectar</td>
+<td><code>device.createRfcommSocketToServiceRecord(uuid).connect()</code></td>
+<td><code>device.connectGatt(context, false, callback)</code></td>
+</tr>
+<tr>
+<td>Enviar</td>
+<td><code>socket.outputStream.write(bytes)</code></td>
+<td><code>gatt.writeCharacteristic(c, bytes, tipo)</code></td>
+</tr>
+<tr>
+<td>Recibir</td>
+<td><code>socket.inputStream.read()</code></td>
+<td>Notificaciones: <code>setCharacteristicNotification</code> + CCCD</td>
+</tr>
+<tr>
+<td>Cerrar</td>
+<td><code>socket.close()</code></td>
+<td><code>gatt.disconnect()</code> + <code>gatt.close()</code></td>
+</tr>
+<tr>
+<td>Llevarlo a MVVM</td>
+<td><code>flow { }</code> + <code>Dispatchers.IO</code></td>
+<td><code>callbackFlow { ... awaitClose { } }</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Probar en el emulador</strong>: no tiene Bluetooth. Usa un teléfono real.</li>
+<li><strong>Faltan permisos en una versión</strong>: en Android 11 o menos necesitas <code>ACCESS_FINE_LOCATION</code> <strong>y</strong> tener la ubicación del teléfono activada; si no, el escaneo no da resultados y tampoco da error.</li>
+<li><strong>No parar el escaneo</strong>: gasta batería y, si arrancas otro, <code>onScanFailed(1)</code>. Usa <code>awaitClose { stopScan() }</code>.</li>
+<li><strong>Escanear y parar muchas veces seguidas</strong>: más de 5 en 30 segundos y Android te ignora en silencio.</li>
+<li><strong>Conectar el socket en el hilo principal</strong>: la app se congela o da <code>NetworkOnMainThread</code>-like ANR. Usa <code>Dispatchers.IO</code>.</li>
+<li><strong>No llamar a <code>gatt.close()</code></strong>: Android tiene un número limitado de conexiones GATT (unas 7). Si no cierras, a la octava falla con <code>status 133</code>.</li>
+<li><strong>Lanzar dos operaciones GATT seguidas</strong>: la segunda se pierde. Espera al callback de la primera.</li>
+<li><strong>Olvidar el <code>and 0xFF</code></strong> al leer bytes: valores negativos raros.</li>
+<li><strong>Leer <code>characteristic.value</code> en Android 13+</strong>: viene vacío. Usa el parámetro <code>value</code> del callback.</li>
+<li><strong><code>status 133</code> al conectar</strong>: error genérico. Suele arreglarse cerrando el GATT anterior, esperando un segundo y reintentando, o con <code>autoConnect = true</code>.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Mis aparatos.</strong> Haz una pantalla que liste los dispositivos emparejados con su nombre, dirección y tipo (<code>device.type</code>: clásico, LE o dual).</li>
+<li><strong>Señal.</strong> En el escáner BLE, muestra la señal (<code>rssi</code>) con 1, 2 o 3 rayitas según la distancia y actualízala en vivo.</li>
+<li><strong>Chat.</strong> Con el punto 4.5, haz un chat entre dos teléfonos: uno pulsa "Esperar" y el otro "Conectar".</li>
+<li><strong>Batería en vivo.</strong> En el proyecto, activa también las notificaciones de la batería (<code>0x2A19</code>) para que se actualice sola. Recuerda: una operación GATT cada vez.</li>
+<li><strong>Luz LED.</strong> Con un ESP32, crea una característica escribible y enciende/apaga un LED desde un <code>Switch</code> en Compose.</li>
+<li><strong>Reconectar.</strong> Si llega <code>Desconectado</code> sin que el usuario lo pidiera, reintenta conectar 3 veces con <code>delay(2_000)</code> entre intentos (pista: <code>retryWhen</code>).</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth" target="_blank" rel="noopener">Bluetooth: visión general</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/bt-permissions" target="_blank" rel="noopener">Permisos de Bluetooth</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/setup" target="_blank" rel="noopener">Configurar Bluetooth</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/find-bluetooth-devices" target="_blank" rel="noopener">Buscar dispositivos (clásico)</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/connect-bluetooth-devices" target="_blank" rel="noopener">Conectar dispositivos (clásico)</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview" target="_blank" rel="noopener">Bluetooth Low Energy: visión general</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/ble/find-ble-devices" target="_blank" rel="noopener">Buscar dispositivos BLE</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/ble/connect-gatt-server" target="_blank" rel="noopener">Conectar a un servidor GATT</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/ble/transfer-ble-data" target="_blank" rel="noopener">Transferir datos BLE</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/companion-device-pairing" target="_blank" rel="noopener">Companion Device Manager</a></li>
+<li><a href="https://www.bluetooth.com/specifications/specs/" target="_blank" rel="noopener">Especificación de servicios GATT (Bluetooth SIG)</a></li>
+</ul><nav class="pager"><a class="prev" href="34-mapas-ubicacion.html"><small>← Anterior</small><span>Mapas y ubicación</span></a><a class="next" href="31-notificaciones-push-fcm.html"><small>Siguiente →</small><span>Notificaciones y push (FCM)</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-dos-bluetooth-distintos">1. La idea: dos Bluetooth distintos</a><a class="lvl-2" href="#2-permisos-lo-mas-importante-del-tema">2. Permisos (lo más importante del tema)</a><a class="lvl-2" href="#3-encender-el-bluetooth">3. Encender el Bluetooth</a><a class="lvl-3" href="#saber-si-lo-apagan-mientras-usas-la-app">Saber si lo apagan mientras usas la app</a><a class="lvl-2" href="#4-bluetooth-clasico">4. Bluetooth clásico</a><a class="lvl-3" href="#41-los-dispositivos-emparejados">4.1 Los dispositivos emparejados</a><a class="lvl-3" href="#42-buscar-dispositivos-nuevos">4.2 Buscar dispositivos nuevos</a><a class="lvl-3" href="#43-emparejar">4.3 Emparejar</a><a class="lvl-3" href="#44-conectarse-y-enviar-texto-bluetoothsocket">4.4 Conectarse y enviar texto: BluetoothSocket</a><a class="lvl-3" href="#45-ser-el-servidor-para-un-chat-entre-dos-telefonos">4.5 Ser el servidor (para un chat entre dos teléfonos)</a><a class="lvl-2" href="#5-bluetooth-low-energy-ble">5. Bluetooth Low Energy (BLE)</a><a class="lvl-3" href="#51-como-esta-organizado-un-aparato-ble-gatt">5.1 Cómo está organizado un aparato BLE (GATT)</a><a class="lvl-3" href="#52-escanear">5.2 Escanear</a><a class="lvl-3" href="#53-escanear-con-un-flow-callbackflow">5.3 Escanear con un Flow (callbackFlow)</a><a class="lvl-3" href="#54-conectarse-connectgatt">5.4 Conectarse: connectGatt</a><a class="lvl-3" href="#55-leer-escribir-y-activar-notificaciones">5.5 Leer, escribir y activar notificaciones</a><a class="lvl-3" href="#56-leer-los-bytes">5.6 Leer los bytes</a><a class="lvl-2" href="#6-proyecto-monitor-de-ritmo-cardiaco-ble-mvvm-hilt">6. Proyecto: monitor de ritmo cardiaco BLE (MVVM + Hilt)</a><a class="lvl-3" href="#databluetoothblerepositorykt">data/bluetooth/BleRepository.kt</a><a class="lvl-3" href="#presentationpulsopulsouistatekt">presentation/pulso/PulsoUiState.kt</a><a class="lvl-3" href="#presentationpulsopulsoviewmodelkt">presentation/pulso/PulsoViewModel.kt</a><a class="lvl-3" href="#presentationpulsopulsoscreenkt">presentation/pulso/PulsoScreen.kt</a><a class="lvl-2" href="#7-que-hacer-si-quieres-seguir-conectado-con-la-app-cerrada">7. Qué hacer si quieres seguir conectado con la app cerrada</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

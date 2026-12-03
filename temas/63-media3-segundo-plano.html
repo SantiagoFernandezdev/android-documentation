@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Música en segundo plano con Media3 · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 16 · Audio y Android Auto <span>/</span> Música en segundo plano con Media3</p><h1>Música en segundo plano con Media3</h1>
+<blockquote>
+<p>Un reproductor <strong>de verdad</strong>: sigue sonando con la app cerrada o el teléfono bloqueado, muestra controles en la <strong>notificación</strong> y en la <strong>pantalla de bloqueo</strong>, responde a los audífonos Bluetooth y al reloj, y se pausa solo si desconectas los audífonos o entra una llamada.
+Usamos <strong>Media3</strong>: <code>ExoPlayer</code> reproduce, <code>MediaSession</code> cuenta al sistema qué suena, <code>MediaSessionService</code> lo mantiene vivo en segundo plano, y <code>MediaController</code> conecta tu pantalla Compose con todo eso. Es también la base para <a href="64-android-auto.html">Android Auto</a>.
+Proyecto: <strong>Radio TatisNela</strong>, un pódcast de recetas con lista de episodios, mini reproductor y botones de ±15 segundos.
+Antes conviene haber visto <a href="33-video-y-audio.html">Video y audio</a> (ExoPlayer básico) y <a href="40-kotlin-flows.html">Flows</a>. Tema anterior: <a href="62-websockets.html">WebSockets</a>. Siguiente: <a href="64-android-auto.html">Android Auto</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-el-reproductor-vive-fuera-de-la-pantalla">1. La idea: el reproductor vive fuera de la pantalla<a class="anchor" href="#1-la-idea-el-reproductor-vive-fuera-de-la-pantalla" aria-label="Enlace a esta sección">#</a></h2>
+<p>Si el <code>ExoPlayer</code> vive en tu pantalla o en el ViewModel, la música <strong>se corta</strong> cuando la persona sale de la app: Android destruye la Activity y, después de un rato, el proceso. Para que siga sonando, el reproductor tiene que vivir en un <strong>servicio</strong>.</p>
+<figure class="diagrama"><img src="../assets/img/media3-sesion.svg" alt="La pantalla controla el reproductor a través de un MediaController; el servicio vive aparte y el sistema muestra los controles" loading="lazy"><figcaption>La pantalla controla el reproductor a través de un MediaController; el servicio vive aparte y el sistema muestra los controles</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué hace</th>
+<th>Dónde vive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ExoPlayer</code></td>
+<td>Reproduce el audio</td>
+<td>Dentro del servicio</td>
+</tr>
+<tr>
+<td><code>MediaSession</code></td>
+<td>Cuenta al sistema <strong>qué</strong> suena y <strong>qué</strong> se puede hacer (play, pausa, siguiente…)</td>
+<td>Dentro del servicio</td>
+</tr>
+<tr>
+<td><code>MediaSessionService</code></td>
+<td>Mantiene todo vivo en segundo plano y crea la <strong>notificación</strong> sola</td>
+<td>Un servicio de Android</td>
+</tr>
+<tr>
+<td><code>MediaController</code></td>
+<td>El "control remoto" que usa tu pantalla</td>
+<td>En tu ViewModel o pantalla</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lo bonito: el sistema (notificación, pantalla de bloqueo, audífonos, reloj, Android Auto) y tu pantalla usan <strong>la misma sesión</strong>. Si pausas desde la notificación, tu pantalla se entera sola.</p>
+<hr />
+<h2 id="2-dependencias">2. Dependencias<a class="anchor" href="#2-dependencias" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># gradle/libs.versions.toml</span>
+<span class="k">[versions]</span>
+<span class="n">media3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.11.1"</span>
+<span class="n">coroutinesGuava</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.10.2"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-media3-exoplayer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.media3"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"media3-exoplayer"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"media3"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-media3-session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.media3"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"media3-session"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"media3"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-media3-ui-compose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.media3"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"media3-ui-compose"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"media3"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">kotlinx-coroutines-guava</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"org.jetbrains.kotlinx"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"kotlinx-coroutines-guava"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"coroutinesGuava"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">media3</span><span class="p">.</span><span class="na">exoplayer</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">media3</span><span class="p">.</span><span class="na">session</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">media3</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">kotlinx</span><span class="p">.</span><span class="na">coroutines</span><span class="p">.</span><span class="na">guava</span><span class="p">)</span><span class="w">    </span><span class="c1">// para .await() en ListenableFuture</span>
+<span class="p">}</span></code></pre></div>
+<p>Media3 usa <code>ListenableFuture</code> (de Guava) en muchas APIs. Con <code>kotlinx-coroutines-guava</code> las esperas con <code>.await()</code>, como haces con los <code>Task</code> de Firebase.</p>
+<hr />
+<h2 id="3-el-catalogo-de-audio">3. El catálogo de audio<a class="anchor" href="#3-el-catalogo-de-audio" aria-label="Enlace a esta sección">#</a></h2>
+<p>Empezamos por los datos: los episodios del pódcast. Lo usarán el servicio, la pantalla y, en el próximo tema, Android Auto.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// data/audio/CatalogoAudio.kt</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Episodio</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cocinero</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">url</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">portada</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kd">object</span><span class="w"> </span><span class="nc">CatalogoAudio</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">AUDIO_PRUEBA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://storage.googleapis.com/exoplayer-test-media-0/play.mp3"</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">episodios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Episodio</span><span class="p">(</span><span class="s">"ep1"</span><span class="p">,</span><span class="w"> </span><span class="s">"El secreto del ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Tati"</span><span class="p">,</span><span class="w"> </span><span class="n">AUDIO_PRUEBA</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/ajiaco/512"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Episodio</span><span class="p">(</span><span class="s">"ep2"</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepas que no se rompen"</span><span class="p">,</span><span class="w"> </span><span class="s">"Nela"</span><span class="p">,</span><span class="w"> </span><span class="n">AUDIO_PRUEBA</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/arepa/512"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Episodio</span><span class="p">(</span><span class="s">"ep3"</span><span class="p">,</span><span class="w"> </span><span class="s">"Postres con arequipe"</span><span class="p">,</span><span class="w"> </span><span class="s">"Tati"</span><span class="p">,</span><span class="w"> </span><span class="n">AUDIO_PRUEBA</span><span class="p">,</span><span class="w"> </span><span class="s">"https://picsum.photos/seed/arequipe/512"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Episodio?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">episodios</span><span class="p">.</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="n">Episodio</span><span class="p">.</span><span class="nf">aMediaItem</span><span class="p">():</span><span class="w"> </span><span class="n">MediaItem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaItem</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setMediaId</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setUri</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setMediaMetadata</span><span class="p">(</span>
+<span class="w">            </span><span class="n">MediaMetadata</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setArtist</span><span class="p">(</span><span class="n">cocinero</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setAlbumTitle</span><span class="p">(</span><span class="s">"Radio TatisNela"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setArtworkUri</span><span class="p">(</span><span class="n">portada</span><span class="p">.</span><span class="na">toUri</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setIsPlayable</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setIsBrowsable</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setMediaType</span><span class="p">(</span><span class="n">MediaMetadata</span><span class="p">.</span><span class="na">MEDIA_TYPE_PODCAST_EPISODE</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<p>Los <strong>metadatos</strong> (<code>MediaMetadata</code>) son lo que el sistema muestra en la notificación y en la pantalla de bloqueo: título, artista, portada. Si no los pones, la notificación sale vacía.</p>
+<blockquote>
+<p>El audio de prueba es de Google. Cambia las URL por las de tus episodios (o usa archivos en <code>res/raw</code>).</p>
+</blockquote>
+<hr />
+<h2 id="4-el-servicio">4. El servicio<a class="anchor" href="#4-el-servicio" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// playback/RadioService.kt</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RadioService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MediaSessionService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">sesion</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">()</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">reproductor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ExoPlayer</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setAudioAttributes</span><span class="p">(</span>
+<span class="w">                </span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">setUsage</span><span class="p">(</span><span class="n">C</span><span class="p">.</span><span class="na">USAGE_MEDIA</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">setContentType</span><span class="p">(</span><span class="n">C</span><span class="p">.</span><span class="na">AUDIO_CONTENT_TYPE_SPEECH</span><span class="p">)</span><span class="w">   </span><span class="c1">// es un pódcast (MUSIC para música)</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">build</span><span class="p">(),</span>
+<span class="w">                </span><span class="cm">/* handleAudioFocus = */</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">                      </span><span class="c1">// se pausa si entra una llamada</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setHandleAudioBecomingNoisy</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">                      </span><span class="c1">// se pausa si quitas los audífonos</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setWakeMode</span><span class="p">(</span><span class="n">C</span><span class="p">.</span><span class="na">WAKE_MODE_NETWORK</span><span class="p">)</span><span class="w">                       </span><span class="c1">// no se duerme mientras descarga</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSeekBackIncrementMs</span><span class="p">(</span><span class="m">15</span><span class="n">_000</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSeekForwardIncrementMs</span><span class="p">(</span><span class="m">15</span><span class="n">_000</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">abrirApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span>
+<span class="w">            </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Intent</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">MainActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">),</span>
+<span class="w">            </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">reproductor</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSessionActivity</span><span class="p">(</span><span class="n">abrirApp</span><span class="p">)</span><span class="w">                            </span><span class="c1">// tocar la notificación abre la app</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setCallback</span><span class="p">(</span><span class="n">RadioCallback</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// El sistema y tu pantalla piden la sesión aquí</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onGetSession</span><span class="p">(</span><span class="n">controllerInfo</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">):</span><span class="w"> </span><span class="n">MediaSession?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sesion</span>
+
+<span class="w">    </span><span class="c1">// La persona quitó la app de "recientes"</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onTaskRemoved</span><span class="p">(</span><span class="n">rootIntent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">pauseAllPlayersAndStopSelf</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDestroy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sesion</span><span class="o">?.</span><span class="na">run</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">player</span><span class="p">.</span><span class="na">release</span><span class="p">()</span>
+<span class="w">            </span><span class="n">release</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onDestroy</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Lo que te da <code>MediaSessionService</code> <strong>gratis</strong>:</p>
+<ul>
+<li>La <strong>notificación</strong> con portada, título, play/pausa y anterior/siguiente.</li>
+<li>Pasar a <strong>foreground service</strong> cuando suena y salir cuando se pausa.</li>
+<li>Los controles en la <strong>pantalla de bloqueo</strong>, los <strong>audífonos Bluetooth</strong>, el <strong>reloj</strong> y el <strong>Asistente</strong>.</li>
+</ul>
+<h3 id="41-el-callback-de-mediaid-a-url">4.1 El callback: de <code>mediaId</code> a URL<a class="anchor" href="#41-el-callback-de-mediaid-a-url" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cuando tu pantalla (o Android Auto) pide reproducir algo, solo manda el <strong><code>mediaId</code></strong> y los metadatos. El servicio busca la URL real. Así nadie de fuera puede inyectar una URL cualquiera.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// playback/RadioCallback.kt</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RadioCallback</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">Callback</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAddMediaItems</span><span class="p">(</span>
+<span class="w">        </span><span class="n">mediaSession</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">        </span><span class="n">mediaItems</span><span class="p">:</span><span class="w"> </span><span class="n">MutableList</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">MutableList</span><span class="o">&lt;</span><span class="n">MediaItem</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">resueltos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mediaItems</span><span class="p">.</span><span class="na">mapNotNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">buscar</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="na">mediaId</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">with</span><span class="p">(</span><span class="n">CatalogoAudio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">aMediaItem</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}.</span><span class="na">toMutableList</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">resueltos</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>Futures.immediateFuture</code> (de Guava, viene con Media3) devuelve un resultado ya listo. Si tuvieras que buscar en Room o en internet, usarías <code>SuspendToFutureAdapter.launchFuture { … }</code> de <code>androidx.concurrent:concurrent-futures-ktx:1.3.0</code> para escribir código <code>suspend</code>.</p>
+<hr />
+<h2 id="5-el-manifiesto">5. El manifiesto<a class="anchor" href="#5-el-manifiesto" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.INTERNET"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.FOREGROUND_SERVICE"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;service</span>
+<span class="w">            </span><span class="na">android:name=</span><span class="s">".playback.RadioService"</span>
+<span class="w">            </span><span class="na">android:foregroundServiceType=</span><span class="s">"mediaPlayback"</span>
+<span class="w">            </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">                </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"androidx.media3.session.MediaSessionService"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/service&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/application&gt;</span>
+<span class="nt">&lt;/manifest&gt;</span></code></pre></div>
+<ul>
+<li><code>exported="true"</code> permite que el sistema, los audífonos o el reloj se conecten.</li>
+<li><code>foregroundServiceType="mediaPlayback"</code> y su permiso son <strong>obligatorios</strong> desde Android 14.</li>
+<li>Las notificaciones de <strong>sesiones multimedia</strong> no necesitan el permiso <code>POST_NOTIFICATIONS</code> de Android 13+ para aparecer en la sección de medios. Si quieres que la notificación de tu app salga también en la lista normal, pídelo como en <a href="31-notificaciones-push-fcm.html">Notificaciones</a>.</li>
+</ul>
+<hr />
+<h2 id="6-conectar-la-pantalla-mediacontroller">6. Conectar la pantalla: <code>MediaController</code><a class="anchor" href="#6-conectar-la-pantalla-mediacontroller" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="61-construir-el-control-remoto">6.1 Construir el control remoto<a class="anchor" href="#61-construir-el-control-remoto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SessionToken</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentName</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">RadioService</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">))</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">controlador</span><span class="p">:</span><span class="w"> </span><span class="n">MediaController</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaController</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">token</span><span class="p">).</span><span class="na">buildAsync</span><span class="p">().</span><span class="na">await</span><span class="p">()</span></code></pre></div>
+<p>Al conectarse, si el servicio no estaba corriendo, <strong>Android lo arranca</strong>. <code>MediaController</code> implementa la interfaz <code>Player</code>, así que lo usas igual que un <code>ExoPlayer</code>: <code>play()</code>, <code>pause()</code>, <code>seekTo()</code>, <code>setMediaItems()</code>...</p>
+<blockquote>
+<p>Usa el <code>MediaController</code> siempre desde el <strong>hilo principal</strong>. <code>viewModelScope</code> ya corre ahí.</p>
+</blockquote>
+<h3 id="62-del-player-a-un-flow-de-estado">6.2 Del <code>Player</code> a un <code>Flow</code> de estado<a class="anchor" href="#62-del-player-a-un-flow-de-estado" aria-label="Enlace a esta sección">#</a></h3>
+<p>La pantalla necesita saber qué suena, si está pausado y en qué segundo va. Lo convertimos en <code>Flow</code> con <code>callbackFlow</code> (<a href="40-kotlin-flows.html">Flows</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">EstadoReproductor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">episodioId</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cocinero</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">portada</span><span class="p">:</span><span class="w"> </span><span class="n">Uri?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sonando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cargando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">duracionMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">hayAnterior</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">haySiguiente</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">Player</span><span class="p">.</span><span class="nf">estadoFlow</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">EstadoReproductor</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">callbackFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">publicar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">meta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mediaMetadata</span>
+<span class="w">        </span><span class="n">trySend</span><span class="p">(</span>
+<span class="w">            </span><span class="n">EstadoReproductor</span><span class="p">(</span>
+<span class="w">                </span><span class="n">episodioId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">currentMediaItem</span><span class="o">?.</span><span class="na">mediaId</span><span class="p">,</span>
+<span class="w">                </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">meta</span><span class="p">.</span><span class="na">title</span><span class="o">?.</span><span class="na">toString</span><span class="p">().</span><span class="na">orEmpty</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">cocinero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">meta</span><span class="p">.</span><span class="na">artist</span><span class="o">?.</span><span class="na">toString</span><span class="p">().</span><span class="na">orEmpty</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">portada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">meta</span><span class="p">.</span><span class="na">artworkUri</span><span class="p">,</span>
+<span class="w">                </span><span class="n">sonando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isPlaying</span><span class="p">,</span>
+<span class="w">                </span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">playbackState</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Player</span><span class="p">.</span><span class="na">STATE_BUFFERING</span><span class="p">,</span>
+<span class="w">                </span><span class="n">duracionMs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">duration</span><span class="p">.</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0</span><span class="p">),</span>
+<span class="w">                </span><span class="n">hayAnterior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hasPreviousMediaItem</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">haySiguiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hasNextMediaItem</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">escucha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="p">.</span><span class="na">Listener</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onEvents</span><span class="p">(</span><span class="n">player</span><span class="p">:</span><span class="w"> </span><span class="n">Player</span><span class="p">,</span><span class="w"> </span><span class="n">events</span><span class="p">:</span><span class="w"> </span><span class="n">Player</span><span class="p">.</span><span class="na">Events</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">publicar</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">publicar</span><span class="p">()</span>
+<span class="w">    </span><span class="n">addListener</span><span class="p">(</span><span class="n">escucha</span><span class="p">)</span>
+<span class="w">    </span><span class="n">awaitClose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">removeListener</span><span class="p">(</span><span class="n">escucha</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/** La posición no tiene evento propio: la leemos cada medio segundo. */</span>
+<span class="kd">fun</span><span class="w"> </span><span class="n">Player</span><span class="p">.</span><span class="nf">posicionFlow</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">Long</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">emit</span><span class="p">(</span><span class="n">currentPosition</span><span class="p">)</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">500</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>onEvents</code> se llama cuando cambia <strong>cualquier</strong> cosa (play, pausa, canción, metadatos…). Publicar el estado completo cada vez es más simple que escuchar cada evento por separado.</p>
+<hr />
+<h2 id="7-botones-extra-en-la-notificacion">7. Botones extra en la notificación<a class="anchor" href="#7-botones-extra-en-la-notificacion" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-15-segundos-con-comandos-del-reproductor">7.1 ±15 segundos con comandos del reproductor<a class="anchor" href="#71-15-segundos-con-comandos-del-reproductor" aria-label="Enlace a esta sección">#</a></h3>
+<p>Como configuramos <code>setSeekBackIncrementMs(15_000)</code> en el <code>ExoPlayer</code>, basta con pedir al sistema que muestre esos botones:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">atras15</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CommandButton</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">CommandButton</span><span class="p">.</span><span class="na">ICON_SKIP_BACK_15</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setDisplayName</span><span class="p">(</span><span class="s">"Atrás 15 s"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setPlayerCommand</span><span class="p">(</span><span class="n">Player</span><span class="p">.</span><span class="na">COMMAND_SEEK_BACK</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">adelante15</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CommandButton</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">CommandButton</span><span class="p">.</span><span class="na">ICON_SKIP_FORWARD_15</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setDisplayName</span><span class="p">(</span><span class="s">"Adelante 15 s"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setPlayerCommand</span><span class="p">(</span><span class="n">Player</span><span class="p">.</span><span class="na">COMMAND_SEEK_FORWARD</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="n">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">reproductor</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setSessionActivity</span><span class="p">(</span><span class="n">abrirApp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setCallback</span><span class="p">(</span><span class="n">RadioCallback</span><span class="p">())</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setMediaButtonPreferences</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">atras15</span><span class="p">,</span><span class="w"> </span><span class="n">adelante15</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span></code></pre></div>
+<p>Las <strong>preferencias</strong> son eso: preferencias. Cada sistema (notificación, reloj, carro) decide cuántos botones caben y dónde.</p>
+<h3 id="72-un-boton-propio-favorito">7.2 Un botón propio: "Favorito"<a class="anchor" href="#72-un-boton-propio-favorito" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para algo que no es del reproductor, defines un <strong>comando de sesión</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">RadioCallback</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">favoritos</span><span class="p">:</span><span class="w"> </span><span class="n">MutableSet</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableSetOf</span><span class="p">())</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">Callback</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">FAVORITO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SessionCommand</span><span class="p">(</span><span class="s">"tatisnela.FAVORITO"</span><span class="p">,</span><span class="w"> </span><span class="n">Bundle</span><span class="p">.</span><span class="na">EMPTY</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onConnect</span><span class="p">(</span>
+<span class="w">        </span><span class="n">session</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ConnectionResult</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">comandos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ConnectionResult</span><span class="p">.</span><span class="na">DEFAULT_SESSION_COMMANDS</span><span class="p">.</span><span class="na">buildUpon</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">FAVORITO</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ConnectionResult</span><span class="p">.</span><span class="na">AcceptedResultBuilder</span><span class="p">(</span><span class="n">session</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setAvailableSessionCommands</span><span class="p">(</span><span class="n">comandos</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCustomCommand</span><span class="p">(</span>
+<span class="w">        </span><span class="n">session</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">,</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">:</span><span class="w"> </span><span class="n">MediaSession</span><span class="p">.</span><span class="na">ControllerInfo</span><span class="p">,</span>
+<span class="w">        </span><span class="n">customCommand</span><span class="p">:</span><span class="w"> </span><span class="n">SessionCommand</span><span class="p">,</span>
+<span class="w">        </span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle</span><span class="p">,</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">SessionResult</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">customCommand</span><span class="p">.</span><span class="na">customAction</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FAVORITO</span><span class="p">.</span><span class="na">customAction</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">session</span><span class="p">.</span><span class="na">player</span><span class="p">.</span><span class="na">currentMediaItem</span><span class="o">?.</span><span class="na">mediaId</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">favoritos</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">id</span><span class="p">))</span><span class="w"> </span><span class="n">favoritos</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w">          </span><span class="c1">// alterna</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Futures</span><span class="p">.</span><span class="na">immediateFuture</span><span class="p">(</span><span class="n">SessionResult</span><span class="p">(</span><span class="n">SessionResult</span><span class="p">.</span><span class="na">RESULT_SUCCESS</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">super</span><span class="p">.</span><span class="na">onCustomCommand</span><span class="p">(</span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">controller</span><span class="p">,</span><span class="w"> </span><span class="n">customCommand</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// … onAddMediaItems de la sección 4.1</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">favorito</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CommandButton</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">CommandButton</span><span class="p">.</span><span class="na">ICON_HEART_UNFILLED</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setDisplayName</span><span class="p">(</span><span class="s">"Favorito"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setSessionCommand</span><span class="p">(</span><span class="n">RadioCallback</span><span class="p">.</span><span class="na">FAVORITO</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span></code></pre></div>
+<blockquote>
+<p><strong>Media3 1.11</strong> es más estricto con la seguridad: si no sobrescribes <code>onConnect</code> (ni <code>onConnectAsync</code>), las apps de terceros sin acceso a notificaciones no ven tu sesión. Si sobrescribes <code>onConnect</code>, <strong>tú</strong> decides a quién aceptar. Puedes revisar <code>controller.packageName</code> o usar <code>session.isMediaNotificationController(controller)</code> para dar comandos especiales solo a quien corresponde.</p>
+</blockquote>
+<hr />
+<h2 id="8-cosas-que-el-reproductor-hace-bien-solo-si-se-lo-pides">8. Cosas que el reproductor hace bien solo (si se lo pides)<a class="anchor" href="#8-cosas-que-el-reproductor-hace-bien-solo-si-se-lo-pides" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué pasa</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entra una llamada o suena otra app</td>
+<td>Se pausa y luego sigue</td>
+<td><code>handleAudioFocus = true</code></td>
+</tr>
+<tr>
+<td>Desconectas los audífonos</td>
+<td>Se pausa (no grita por el parlante)</td>
+<td><code>setHandleAudioBecomingNoisy(true)</code></td>
+</tr>
+<tr>
+<td>Pantalla apagada con descarga por wifi</td>
+<td>No se duerme el wifi</td>
+<td><code>setWakeMode(C.WAKE_MODE_NETWORK)</code></td>
+</tr>
+<tr>
+<td>Quitas la app de recientes</td>
+<td>Se pausa y se cierra el servicio</td>
+<td><code>pauseAllPlayersAndStopSelf()</code> en <code>onTaskRemoved</code></td>
+</tr>
+<tr>
+<td>Botones del Bluetooth o el reloj</td>
+<td>Play, pausa, siguiente</td>
+<td>Automático con <code>MediaSession</code></td>
+</tr>
+<tr>
+<td>Guardar dónde ibas</td>
+<td><strong>No</strong> es automático</td>
+<td>Guarda <code>mediaId</code> y posición en <a href="06-datastore.html">DataStore</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-proyecto-radio-tatisnela">9. Proyecto: Radio TatisNela<a class="anchor" href="#9-proyecto-radio-tatisnela" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="91-el-repositorio-del-reproductor">9.1 El repositorio del reproductor<a class="anchor" href="#91-el-repositorio-del-reproductor" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// data/audio/RadioRepository.kt</span>
+<span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RadioRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">futuro</span><span class="p">:</span><span class="w"> </span><span class="n">ListenableFuture</span><span class="o">&lt;</span><span class="n">MediaController</span><span class="o">&gt;?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="cm">/** Conecta la primera vez y reutiliza después. */</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">controlador</span><span class="p">():</span><span class="w"> </span><span class="n">MediaController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">futuro</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">MediaController</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span>
+<span class="w">            </span><span class="n">context</span><span class="p">,</span>
+<span class="w">            </span><span class="n">SessionToken</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentName</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">RadioService</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)),</span>
+<span class="w">        </span><span class="p">).</span><span class="na">buildAsync</span><span class="p">().</span><span class="na">also</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">futuro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="na">await</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">estado</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">EstadoReproductor</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emitAll</span><span class="p">(</span><span class="n">controlador</span><span class="p">().</span><span class="na">estadoFlow</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">posicion</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">Long</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emitAll</span><span class="p">(</span><span class="n">controlador</span><span class="p">().</span><span class="na">posicionFlow</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">reproducir</span><span class="p">(</span><span class="n">episodios</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Episodio</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">inicio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controlador</span><span class="p">()</span>
+<span class="w">        </span><span class="c1">// Solo mediaId y metadatos: el servicio resuelve la URL en onAddMediaItems</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">episodios</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ep</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">MediaItem</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setMediaId</span><span class="p">(</span><span class="n">ep</span><span class="p">.</span><span class="na">id</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setMediaMetadata</span><span class="p">(</span><span class="n">MediaMetadata</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setTitle</span><span class="p">(</span><span class="n">ep</span><span class="p">.</span><span class="na">titulo</span><span class="p">).</span><span class="na">setArtist</span><span class="p">(</span><span class="n">ep</span><span class="p">.</span><span class="na">cocinero</span><span class="p">).</span><span class="na">build</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">setMediaItems</span><span class="p">(</span><span class="n">items</span><span class="p">,</span><span class="w"> </span><span class="n">inicio</span><span class="p">,</span><span class="w"> </span><span class="cm">/* startPositionMs = */</span><span class="w"> </span><span class="m">0L</span><span class="p">)</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">prepare</span><span class="p">()</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">play</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">alternar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controlador</span><span class="p">().</span><span class="na">run</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isPlaying</span><span class="p">)</span><span class="w"> </span><span class="n">pause</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">play</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">siguiente</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controlador</span><span class="p">().</span><span class="na">seekToNext</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">anterior</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controlador</span><span class="p">().</span><span class="na">seekToPrevious</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">ir</span><span class="p">(</span><span class="n">ms</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controlador</span><span class="p">().</span><span class="na">seekTo</span><span class="p">(</span><span class="n">ms</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">atras15</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controlador</span><span class="p">().</span><span class="na">seekBack</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">adelante15</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controlador</span><span class="p">().</span><span class="na">seekForward</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">liberar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">futuro</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MediaController</span><span class="p">.</span><span class="na">releaseFuture</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">futuro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>MediaController.releaseFuture</code> libera el controlador (y cancela la conexión si aún no terminaba). Como el repositorio es <code>@Singleton</code>, se libera cuando ya no lo necesites (por ejemplo, al cerrar sesión).</p>
+<h3 id="92-el-viewmodel">9.2 El ViewModel<a class="anchor" href="#92-el-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RadioUi</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">episodios</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Episodio</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">episodios</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">reproductor</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoReproductor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EstadoReproductor</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">posicionMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RadioViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">radio</span><span class="p">:</span><span class="w"> </span><span class="n">RadioRepository</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">RadioUi</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">combine</span><span class="p">(</span><span class="n">radio</span><span class="p">.</span><span class="na">estado</span><span class="p">(),</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">posicion</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">rep</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">RadioUi</span><span class="p">(</span><span class="n">reproductor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rep</span><span class="p">,</span><span class="w"> </span><span class="n">posicionMs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pos</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">RadioUi</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">tocar</span><span class="p">(</span><span class="n">indice</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">reproducir</span><span class="p">(</span><span class="n">CatalogoAudio</span><span class="p">.</span><span class="na">episodios</span><span class="p">,</span><span class="w"> </span><span class="n">indice</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">alternar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">alternar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">siguiente</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">siguiente</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">anterior</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">anterior</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">ir</span><span class="p">(</span><span class="n">ms</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">ir</span><span class="p">(</span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">atras15</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">atras15</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">adelante15</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">adelante15</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Fíjate: cuando la pantalla deja de verse, <code>WhileSubscribed</code> deja de recolectar (y de preguntar la posición cada 500 ms), <strong>pero la música sigue</strong>, porque vive en el servicio.</p>
+<h3 id="93-la-pantalla">9.3 La pantalla<a class="anchor" href="#93-la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">RadioScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">RadioViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">bottomBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">reproductor</span><span class="p">.</span><span class="na">episodioId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">MiniReproductor</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">onAlternar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">alternar</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">onIr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">ir</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">onAtras15</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">atras15</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">onAdelante15</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">adelante15</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">onSiguiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">siguiente</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">onAnterior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">anterior</span><span class="p">,</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">LazyColumn</span><span class="p">(</span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">padding</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">itemsIndexed</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">episodios</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">ep</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ep</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ep</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">esActual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ep</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">reproductor</span><span class="p">.</span><span class="na">episodioId</span>
+<span class="w">                </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">ep</span><span class="p">.</span><span class="na">titulo</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"con </span><span class="si">${</span><span class="n">ep</span><span class="p">.</span><span class="na">cocinero</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">leadingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">AsyncImage</span><span class="p">(</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ep</span><span class="p">.</span><span class="na">portada</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">56.</span><span class="n">dp</span><span class="p">).</span><span class="na">clip</span><span class="p">(</span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)))</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">trailingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">esActual</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">reproductor</span><span class="p">.</span><span class="na">sonando</span><span class="p">)</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">GraphicEq</span><span class="p">,</span><span class="w"> </span><span class="s">"Sonando"</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">clickable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">tocar</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>AsyncImage</code> es de <strong>Coil</strong> (<code>io.coil-kt.coil3:coil-compose</code> + <code>coil-network-okhttp</code>). Si no lo tienes, usa un icono.</p>
+</blockquote>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">MiniReproductor</span><span class="p">(</span>
+<span class="w">    </span><span class="n">estado</span><span class="p">:</span><span class="w"> </span><span class="n">RadioUi</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onAlternar</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onIr</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onAtras15</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onAdelante15</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onSiguiente</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onAnterior</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">reproductor</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">arrastrando</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="kt">Float?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// mientras arrastras, no saltes</span>
+
+<span class="w">    </span><span class="n">Surface</span><span class="p">(</span><span class="n">tonalElevation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3.</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">).</span><span class="na">navigationBarsPadding</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">titulo</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleSmall</span><span class="p">,</span><span class="w"> </span><span class="n">maxLines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">cocinero</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodySmall</span><span class="p">)</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">duracionMs</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Slider</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arrastrando</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">posicionMs</span><span class="p">.</span><span class="na">toFloat</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">duracionMs</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">arrastrando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">onValueChangeFinished</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">arrastrando</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onIr</span><span class="p">((</span><span class="nb">it</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">duracionMs</span><span class="p">).</span><span class="na">toLong</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                        </span><span class="n">arrastrando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">                </span><span class="n">Row</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">posicionMs</span><span class="p">.</span><span class="na">comoTiempo</span><span class="p">(),</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">labelSmall</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">duracionMs</span><span class="p">.</span><span class="na">comoTiempo</span><span class="p">(),</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">labelSmall</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">Row</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">(),</span><span class="w"> </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">SpaceEvenly</span><span class="p">,</span><span class="w"> </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onAnterior</span><span class="p">,</span><span class="w"> </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">hayAnterior</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">SkipPrevious</span><span class="p">,</span><span class="w"> </span><span class="s">"Anterior"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onAtras15</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Replay10</span><span class="p">,</span><span class="w"> </span><span class="s">"Atrás 15 segundos"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">FilledIconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onAlternar</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">56.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">r</span><span class="p">.</span><span class="na">cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CircularProgressIndicator</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">strokeWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">r</span><span class="p">.</span><span class="na">sonando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Pause</span><span class="p">,</span><span class="w"> </span><span class="s">"Pausar"</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">PlayArrow</span><span class="p">,</span><span class="w"> </span><span class="s">"Reproducir"</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onAdelante15</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Forward10</span><span class="p">,</span><span class="w"> </span><span class="s">"Adelante 15 segundos"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onSiguiente</span><span class="p">,</span><span class="w"> </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">haySiguiente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">SkipNext</span><span class="p">,</span><span class="w"> </span><span class="s">"Siguiente"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="nf">comoTiempo</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">1000</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"%d:%02d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">60</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="m">60</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Los iconos <code>Replay10</code>, <code>Forward10</code> y <code>GraphicEq</code> están en <code>material-icons-extended</code>. También puedes usar iconos propios.</p>
+<p><strong>Atajo:</strong> Media3 1.11 trae en <code>media3-ui-compose-material3</code> un <code>MiniController</code> ya hecho (título, artista, portada, progreso y play/pausa). Construirlo tú, como aquí, te enseña cómo funciona por dentro.</p>
+</blockquote>
+<h3 id="94-probarlo">9.4 Probarlo<a class="anchor" href="#94-probarlo" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>Toca un episodio y sal de la app: sigue sonando y aparece la notificación.</li>
+<li>Bloquea el teléfono: los controles están en la pantalla de bloqueo.</li>
+<li>Pausa desde la notificación y vuelve: la pantalla muestra "pausado".</li>
+<li>Conecta audífonos Bluetooth, dale play y desconéctalos: se pausa.</li>
+<li>Para ver las sesiones activas desde la terminal:</li>
+</ol>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>adb<span class="w"> </span>shell<span class="w"> </span>dumpsys<span class="w"> </span>media_session</code></pre></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que suene con la app cerrada</td>
+<td><code>MediaSessionService</code> + <code>MediaSession</code> + <code>ExoPlayer</code></td>
+</tr>
+<tr>
+<td>Que el sistema sepa qué suena</td>
+<td><code>MediaMetadata</code> (título, artista, portada) en cada <code>MediaItem</code></td>
+</tr>
+<tr>
+<td>Pausar con llamadas y audífonos</td>
+<td><code>setAudioAttributes(…, true)</code> + <code>setHandleAudioBecomingNoisy(true)</code></td>
+</tr>
+<tr>
+<td>Cerrar al quitar la app</td>
+<td><code>pauseAllPlayersAndStopSelf()</code> en <code>onTaskRemoved</code></td>
+</tr>
+<tr>
+<td>Resolver la URL de forma segura</td>
+<td><code>onAddMediaItems</code> en el <code>MediaSession.Callback</code></td>
+</tr>
+<tr>
+<td>Declararlo</td>
+<td><code>&lt;service foregroundServiceType="mediaPlayback"&gt;</code> + permisos <code>FOREGROUND_SERVICE*</code></td>
+</tr>
+<tr>
+<td>Controlarlo desde la UI</td>
+<td><code>MediaController.Builder(context, token).buildAsync().await()</code></td>
+</tr>
+<tr>
+<td>Estado para Compose</td>
+<td><code>callbackFlow</code> con <code>Player.Listener.onEvents</code></td>
+</tr>
+<tr>
+<td>Botones ±15 s</td>
+<td><code>setSeekBackIncrementMs</code> + <code>CommandButton</code> con <code>COMMAND_SEEK_BACK</code> / <code>FORWARD</code></td>
+</tr>
+<tr>
+<td>Botón propio</td>
+<td><code>SessionCommand</code> + <code>onConnect</code> + <code>onCustomCommand</code></td>
+</tr>
+<tr>
+<td>Liberar</td>
+<td><code>MediaController.releaseFuture(futuro)</code></td>
+</tr>
+<tr>
+<td>Ver sesiones activas</td>
+<td><code>adb shell dumpsys media_session</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Poner el <code>ExoPlayer</code> en el ViewModel</strong> y esperar que siga sonando con la app cerrada: muere con el proceso. Va en un servicio.</li>
+<li><strong>Olvidar <code>foregroundServiceType="mediaPlayback"</code></strong> o su permiso: en Android 14+ la app se cierra con <code>MissingForegroundServiceTypeException</code> o <code>SecurityException</code>.</li>
+<li><strong>Olvidar el <code>intent-filter</code></strong> del servicio: el <code>MediaController</code> no lo encuentra y la notificación no aparece.</li>
+<li><strong>No poner metadatos</strong>: notificación vacía y pantalla de bloqueo sin título.</li>
+<li><strong>Pasar la URL desde el controlador sin <code>onAddMediaItems</code></strong>: la reproducción falla o no suena nada. El servicio debe resolver el <code>mediaId</code>.</li>
+<li><strong>Usar el <code>MediaController</code> desde otro hilo</strong>: <code>IllegalStateException</code>. Siempre en el hilo principal.</li>
+<li><strong>No liberar el controlador ni el reproductor</strong>: fugas de memoria y un servicio que no se cierra.</li>
+<li><strong>Leer <code>currentPosition</code> solo en <code>onEvents</code></strong>: la barra no avanza; la posición no tiene evento. Pregúntala cada medio segundo mientras se ve la pantalla.</li>
+<li><strong>No probar en un teléfono real</strong> con audífonos y llamadas: el emulador no muestra todos los casos.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Retomar.</strong> Guarda en DataStore el último <code>mediaId</code> y la posición cuando se pausa, y al abrir la app ofrece "Seguir escuchando".</li>
+<li><strong>Temporizador.</strong> Añade "Apagar en 15 minutos" que pause la reproducción pasado ese tiempo (pista: <code>delay</code> en una corrutina del servicio o del ViewModel).</li>
+<li><strong>Velocidad.</strong> Añade botones 1x, 1.25x y 1.5x con <code>setPlaybackSpeed</code>.</li>
+<li><strong>Favoritos.</strong> Muestra en la lista un corazón en los episodios marcados como favoritos desde la notificación (pista: guarda el conjunto en DataStore desde <code>onCustomCommand</code>).</li>
+<li><strong>Descargas.</strong> Investiga <code>DownloadService</code> de Media3 para escuchar episodios sin internet.</li>
+<li><strong>Proyecto.</strong> Prepara el servicio para el siguiente tema: cámbialo a <code>MediaLibraryService</code> y crea una lista "Recetas" y otra "Postres".</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/media/media3/session/background-playback" target="_blank" rel="noopener">Reproducción en segundo plano con MediaSessionService</a></li>
+<li><a href="https://developer.android.com/media/media3/session/control-playback" target="_blank" rel="noopener">Controlar y anunciar la reproducción con MediaSession</a></li>
+<li><a href="https://developer.android.com/media/media3/session/connect-to-media-app" target="_blank" rel="noopener">Conectarse con MediaController</a></li>
+<li><a href="https://developer.android.com/media/media3/session/serve-content" target="_blank" rel="noopener">Servir contenido con MediaLibraryService</a></li>
+<li><a href="https://developer.android.com/blog/posts/media3-1-11-whats-new" target="_blank" rel="noopener">Novedades de Media3 1.11</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/media3" target="_blank" rel="noopener">Notas de versión de Media3</a></li>
+<li><a href="https://developer.android.com/develop/background-work/services/fgs/service-types#media" target="_blank" rel="noopener">Tipos de servicio en primer plano: mediaPlayback</a></li>
+<li><a href="https://developer.android.com/reference/kotlin/androidx/concurrent/futures/SuspendToFutureAdapter" target="_blank" rel="noopener">SuspendToFutureAdapter</a></li>
+</ul><nav class="pager"><a class="prev" href="62-websockets.html"><small>← Anterior</small><span>WebSockets y tiempo real</span></a><a class="next" href="64-android-auto.html"><small>Siguiente →</small><span>Android Auto</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-el-reproductor-vive-fuera-de-la-pantalla">1. La idea: el reproductor vive fuera de la pantalla</a><a class="lvl-2" href="#2-dependencias">2. Dependencias</a><a class="lvl-2" href="#3-el-catalogo-de-audio">3. El catálogo de audio</a><a class="lvl-2" href="#4-el-servicio">4. El servicio</a><a class="lvl-3" href="#41-el-callback-de-mediaid-a-url">4.1 El callback: de mediaId a URL</a><a class="lvl-2" href="#5-el-manifiesto">5. El manifiesto</a><a class="lvl-2" href="#6-conectar-la-pantalla-mediacontroller">6. Conectar la pantalla: MediaController</a><a class="lvl-3" href="#61-construir-el-control-remoto">6.1 Construir el control remoto</a><a class="lvl-3" href="#62-del-player-a-un-flow-de-estado">6.2 Del Player a un Flow de estado</a><a class="lvl-2" href="#7-botones-extra-en-la-notificacion">7. Botones extra en la notificación</a><a class="lvl-3" href="#71-15-segundos-con-comandos-del-reproductor">7.1 ±15 segundos con comandos del reproductor</a><a class="lvl-3" href="#72-un-boton-propio-favorito">7.2 Un botón propio: &quot;Favorito&quot;</a><a class="lvl-2" href="#8-cosas-que-el-reproductor-hace-bien-solo-si-se-lo-pides">8. Cosas que el reproductor hace bien solo (si se lo pides)</a><a class="lvl-2" href="#9-proyecto-radio-tatisnela">9. Proyecto: Radio TatisNela</a><a class="lvl-3" href="#91-el-repositorio-del-reproductor">9.1 El repositorio del reproductor</a><a class="lvl-3" href="#92-el-viewmodel">9.2 El ViewModel</a><a class="lvl-3" href="#93-la-pantalla">9.3 La pantalla</a><a class="lvl-3" href="#94-probarlo">9.4 Probarlo</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

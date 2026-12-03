@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android TV 3: pantallas de catálogo · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link active" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 13 · Android TV <span>/</span> TV: pantallas de catálogo</p><h1>Android TV 3: pantallas de catálogo</h1>
+<blockquote>
+<p>Casi todas las apps de tele tienen las mismas pantallas: un <strong>menú lateral</strong>, un <strong>inicio</strong> con un carrusel de destacados y filas de contenido, una pantalla de <strong>detalle</strong>, una <strong>búsqueda</strong> y unos <strong>ajustes</strong>. En este tema las construimos con MVVM, Hilt y <a href="07-navegacion.html">Navigation 3</a>, cuidando el foco en cada paso.
+Vemos el <strong><code>NavigationDrawer</code></strong> (menú que se abre al ir a la izquierda), el <strong><code>Carousel</code></strong> de destacados, las <strong>filas</strong> con datos de un ViewModel, los estados de <strong>carga y error</strong> pensando en el foco, la pantalla de <strong>detalle</strong> con fondo a pantalla completa, la <strong>búsqueda</strong> con teclado en pantalla y <strong>voz</strong>, una <strong>cuadrícula</strong> de resultados y una pantalla de <strong>ajustes</strong>.
+Al final, <strong>TatisNela TV navegable</strong>: inicio, detalle, búsqueda, favoritos y ajustes, con datos que llegan de un repositorio.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Paquete o dependencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NavigationDrawer</code>, <code>ModalNavigationDrawer</code>, <code>Carousel</code>, <code>ListItem</code></td>
+<td><code>androidx.tv.material3</code> (<code>tv-material</code> 1.1.0)</td>
+</tr>
+<tr>
+<td><code>LazyRow</code>, <code>LazyColumn</code>, <code>LazyVerticalGrid</code></td>
+<td><code>androidx.compose.foundation</code></td>
+</tr>
+<tr>
+<td><code>NavDisplay</code>, <code>rememberNavBackStack</code></td>
+<td>Navigation 3 (1.2.0, ya la tienes)</td>
+</tr>
+<tr>
+<td><code>RecognizerIntent</code></td>
+<td>Android (voz, sin dependencias)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes, los temas <a href="49-tv-fundamentos.html">1</a> y <a href="50-tv-foco-componentes.html">2</a> de TV.</p>
+<hr />
+<h2 id="1-el-mapa-de-la-app">1. El mapa de la app<a class="anchor" href="#1-el-mapa-de-la-app" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>┌──────────┬──────────────────────────────────────┐
+│ ☰ menú   │  Inicio: carrusel + filas            │
+│  Inicio  │                                      │──OK──► Detalle ──OK──► Reproductor (tema 4)
+│  Buscar  │  Buscar: teclado/voz + cuadrícula    │──OK──► Detalle
+│  Favoritos│ Favoritos: cuadrícula               │──OK──► Detalle
+│  Ajustes │  Ajustes: lista de opciones          │
+└──────────┴──────────────────────────────────────┘</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Patrón de TV</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Menú lateral</strong> (drawer)</td>
+<td>Secciones principales. Se abre al ir a la izquierda del todo</td>
+</tr>
+<tr>
+<td><strong>Pestañas arriba</strong> (<code>TabRow</code>)</td>
+<td>Alternativa al menú lateral, cuando hay pocas secciones</td>
+</tr>
+<tr>
+<td><strong>Carrusel</strong></td>
+<td>3-6 destacados grandes arriba del inicio</td>
+</tr>
+<tr>
+<td><strong>Filas</strong></td>
+<td>Una por categoría, se recorren con ← →</td>
+</tr>
+<tr>
+<td><strong>Cuadrícula</strong></td>
+<td>Resultados de búsqueda, favoritos, "ver todo"</td>
+</tr>
+<tr>
+<td><strong>Detalle</strong></td>
+<td>Fondo grande, información y botones de acción</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-datos-repositorio-y-viewmodel">2. Datos: repositorio y ViewModel<a class="anchor" href="#2-datos-repositorio-y-viewmodel" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-repositorio">2.1 Repositorio<a class="anchor" href="#21-repositorio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">interface</span><span class="w"> </span><span class="nc">RecetasRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">observarTodas</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;&gt;</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">observarFavoritas</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">Set</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;&gt;</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">alternarFavorita</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">porId</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">Receta?</span>
+<span class="p">}</span>
+
+<span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RecetasRepositoryDemo</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RecetasRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">favoritas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">Set</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">emptySet</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">observarTodas</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">600</span><span class="p">)</span><span class="w">                       </span><span class="c1">// simula la red</span>
+<span class="w">        </span><span class="n">emit</span><span class="p">(</span><span class="n">RecetasDemo</span><span class="p">.</span><span class="na">todas</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">observarFavoritas</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">favoritas</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">alternarFavorita</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">favoritas</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">RecetasDemo</span><span class="p">.</span><span class="na">todas</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">titulo</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">porId</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RecetasDemo</span><span class="p">.</span><span class="na">todas</span><span class="p">.</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Module</span><span class="w"> </span><span class="nd">@InstallIn</span><span class="p">(</span><span class="n">SingletonComponent</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">TvDataModule</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Binds</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">recetas</span><span class="p">(</span><span class="n">impl</span><span class="p">:</span><span class="w"> </span><span class="n">RecetasRepositoryDemo</span><span class="p">):</span><span class="w"> </span><span class="n">RecetasRepository</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Cámbialo por una implementación con <a href="03-retrofit.html">Retrofit</a> o <a href="46-firebase.html">Firestore</a> cuando quieras. La UI no cambia.</p>
+</blockquote>
+<h3 id="22-viewmodel-del-inicio">2.2 ViewModel del inicio<a class="anchor" href="#22-viewmodel-del-inicio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">InicioTvUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cargando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">destacadas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">filas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">error</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">InicioTvViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="n">repo</span><span class="p">:</span><span class="w"> </span><span class="n">RecetasRepository</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">reintentar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="m">0</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">InicioTvUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reintentar</span>
+<span class="w">        </span><span class="p">.</span><span class="na">flatMapLatest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">repo</span><span class="p">.</span><span class="na">observarTodas</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">todas</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">InicioTvUiState</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">destacadas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">todas</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="m">4</span><span class="p">),</span>
+<span class="w">                        </span><span class="n">filas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">todas</span><span class="p">.</span><span class="na">groupBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="p">}.</span><span class="na">toList</span><span class="p">(),</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="p">.</span><span class="na">onStart</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="n">InicioTvUiState</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">.</span><span class="na">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="n">InicioTvUiState</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"No se pudo cargar el catálogo"</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">InicioTvUiState</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">reintentar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reintentar</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="3-el-menu-lateral-navigationdrawer">3. El menú lateral: <code>NavigationDrawer</code><a class="anchor" href="#3-el-menu-lateral-navigationdrawer" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="31-como-funciona">3.1 Cómo funciona<a class="anchor" href="#31-como-funciona" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li><strong>Cerrado</strong>: una columna estrecha de iconos a la izquierda.</li>
+<li>Al llevar el foco a la izquierda del todo, <strong>se abre</strong> y muestra los textos.</li>
+<li>Al elegir una opción o volver a la derecha, <strong>se cierra</strong>.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>El contenido…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NavigationDrawer</code></td>
+<td>Se <strong>desplaza</strong> a la derecha al abrirse</td>
+</tr>
+<tr>
+<td><code>ModalNavigationDrawer</code></td>
+<td>Queda <strong>debajo</strong>; el menú se dibuja encima con un velo oscuro</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-codigo">3.2 Código<a class="anchor" href="#32-codigo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">SeccionTv</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">icono</span><span class="p">:</span><span class="w"> </span><span class="n">ImageVector</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">INICIO</span><span class="p">(</span><span class="s">"Inicio"</span><span class="p">,</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Home</span><span class="p">),</span>
+<span class="w">    </span><span class="n">BUSCAR</span><span class="p">(</span><span class="s">"Buscar"</span><span class="p">,</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Search</span><span class="p">),</span>
+<span class="w">    </span><span class="n">FAVORITOS</span><span class="p">(</span><span class="s">"Favoritos"</span><span class="p">,</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Favorite</span><span class="p">),</span>
+<span class="w">    </span><span class="n">AJUSTES</span><span class="p">(</span><span class="s">"Ajustes"</span><span class="p">,</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Settings</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">MenuLateral</span><span class="p">(</span>
+<span class="w">    </span><span class="n">seccion</span><span class="p">:</span><span class="w"> </span><span class="n">SeccionTv</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onSeccion</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">SeccionTv</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">contenido</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estadoMenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberDrawerState</span><span class="p">(</span><span class="n">DrawerValue</span><span class="p">.</span><span class="na">Closed</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">ModalNavigationDrawer</span><span class="p">(</span>
+<span class="w">        </span><span class="n">drawerState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estadoMenu</span><span class="p">,</span>
+<span class="w">        </span><span class="n">drawerContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">valor</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">                </span><span class="n">Modifier</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">fillMaxHeight</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">surface</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">selectableGroup</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">),</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">entries</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">NavigationDrawerItem</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">seccion</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">onSeccion</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="w">                            </span><span class="n">estadoMenu</span><span class="p">.</span><span class="na">setValue</span><span class="p">(</span><span class="n">DrawerValue</span><span class="p">.</span><span class="na">Closed</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">leadingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">icono</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Text</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">titulo</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">contenido</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>El parámetro <code>valor</code> (<code>DrawerValue.Open</code> o <code>Closed</code>) te permite cambiar el contenido del menú según esté abierto, por ejemplo mostrar el logo grande solo al abrirse.</p>
+<p><strong>Al abrir el menú, el foco debe ir a la sección actual</strong>, no a la primera. <code>NavigationDrawerItem</code> con <code>selected = true</code> ya lo hace gracias al <code>selectableGroup</code>. Si no, usa <code>focusProperties { onEnter = { ... } }</code> como en el <a href="50-tv-foco-componentes.html">tema 2</a>.</p>
+</blockquote>
+<hr />
+<h2 id="4-navegacion-con-navigation-3">4. Navegación con Navigation 3<a class="anchor" href="#4-navegacion-con-navigation-3" aria-label="Enlace a esta sección">#</a></h2>
+<p>Las <strong>secciones</strong> del menú son la raíz; desde cualquiera se apilan <strong>detalle</strong> y <strong>reproductor</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Serializable</span><span class="w"> </span><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">RutaTv</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">NavKey</span>
+<span class="nd">@Serializable</span><span class="w"> </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">InicioTv</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RutaTv</span>
+<span class="nd">@Serializable</span><span class="w"> </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">BuscarTv</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RutaTv</span>
+<span class="nd">@Serializable</span><span class="w"> </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">FavoritosTv</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RutaTv</span>
+<span class="nd">@Serializable</span><span class="w"> </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">AjustesTv</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RutaTv</span>
+<span class="nd">@Serializable</span><span class="w"> </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">DetalleTv</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">recetaId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RutaTv</span>
+<span class="nd">@Serializable</span><span class="w"> </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ReproductorTv</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">recetaId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RutaTv</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">TvNavegacion</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">backStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberNavBackStack</span><span class="p">(</span><span class="n">InicioTv</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">raiz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">first</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">seccion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">raiz</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">BuscarTv</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">BUSCAR</span>
+<span class="w">        </span><span class="n">FavoritosTv</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">FAVORITOS</span>
+<span class="w">        </span><span class="n">AjustesTv</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">AJUSTES</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">INICIO</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">enRaiz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">contenido</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NavDisplay</span><span class="p">(</span>
+<span class="w">            </span><span class="n">backStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backStack</span><span class="p">,</span>
+<span class="w">            </span><span class="n">onBack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">removeLastOrNull</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">entryDecorators</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">                </span><span class="n">rememberSaveableStateHolderNavEntryDecorator</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">rememberViewModelStoreNavEntryDecorator</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">),</span>
+<span class="w">            </span><span class="n">entryProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entryProvider</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">InicioTv</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">InicioTvScreen</span><span class="p">(</span><span class="n">onAbrir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">DetalleTv</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="p">))</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">BuscarTv</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">BuscarTvScreen</span><span class="p">(</span><span class="n">onAbrir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">DetalleTv</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="p">))</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">FavoritosTv</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FavoritosTvScreen</span><span class="p">(</span><span class="n">onAbrir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">DetalleTv</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="p">))</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">AjustesTv</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">AjustesTvScreen</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">DetalleTv</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">DetalleTvScreen</span><span class="p">(</span><span class="n">k</span><span class="p">.</span><span class="na">recetaId</span><span class="p">,</span><span class="w"> </span><span class="n">onReproducir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">ReproductorTv</span><span class="p">(</span><span class="n">k</span><span class="p">.</span><span class="na">recetaId</span><span class="p">))</span><span class="w"> </span><span class="p">})</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">ReproductorTv</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ReproductorTvScreen</span><span class="p">(</span><span class="n">k</span><span class="p">.</span><span class="na">recetaId</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// tema 4</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">enRaiz</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">MenuLateral</span><span class="p">(</span><span class="n">seccion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seccion</span><span class="p">,</span><span class="w"> </span><span class="n">onSeccion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">nueva</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">INICIO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">InicioTv</span>
+<span class="w">                </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">BUSCAR</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">BuscarTv</span>
+<span class="w">                </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">FAVORITOS</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">FavoritosTv</span>
+<span class="w">                </span><span class="n">SeccionTv</span><span class="p">.</span><span class="na">AJUSTES</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AjustesTv</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">backStack</span><span class="p">.</span><span class="na">clear</span><span class="p">();</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">nueva</span><span class="p">)</span>
+<span class="w">        </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">contenido</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">contenido</span><span class="p">()</span><span class="w">          </span><span class="c1">// detalle y reproductor, a pantalla completa, sin menú</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>Atrás</strong> en detalle vuelve a la sección. En una sección que no es Inicio, lo esperado en TV es que Atrás <strong>vuelva a Inicio</strong> (y en Inicio, salga). Añádelo con un <code>BackHandler(enabled = raiz != InicioTv &amp;&amp; enRaiz) { backStack.clear(); backStack.add(InicioTv) }</code>.</p>
+</blockquote>
+<hr />
+<h2 id="5-el-inicio-carrusel-y-filas">5. El inicio: carrusel y filas<a class="anchor" href="#5-el-inicio-carrusel-y-filas" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="51-carousel">5.1 <code>Carousel</code><a class="anchor" href="#51-carousel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalTvMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CarruselDestacadas</span><span class="p">(</span>
+<span class="w">    </span><span class="n">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onAbrir</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Receta</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCarouselState</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Carousel</span><span class="p">(</span>
+<span class="w">        </span><span class="n">itemCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">recetas</span><span class="p">.</span><span class="na">size</span><span class="p">,</span>
+<span class="w">        </span><span class="n">carouselState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">,</span>
+<span class="w">        </span><span class="n">autoScrollDurationMillis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6</span><span class="n">_000</span><span class="p">,</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">320.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">horizontal</span><span class="p">),</span>
+<span class="w">        </span><span class="n">contentTransformStartToEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">(</span><span class="n">tween</span><span class="p">(</span><span class="m">800</span><span class="p">))</span><span class="w"> </span><span class="n">togetherWith</span><span class="w"> </span><span class="n">fadeOut</span><span class="p">(</span><span class="n">tween</span><span class="p">(</span><span class="m">800</span><span class="p">)),</span>
+<span class="w">        </span><span class="n">contentTransformEndToStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">(</span><span class="n">tween</span><span class="p">(</span><span class="m">800</span><span class="p">))</span><span class="w"> </span><span class="n">togetherWith</span><span class="w"> </span><span class="n">fadeOut</span><span class="p">(</span><span class="n">tween</span><span class="p">(</span><span class="m">800</span><span class="p">)),</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">recetas</span><span class="o">[</span><span class="n">i</span><span class="o">]</span>
+<span class="w">        </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">clip</span><span class="p">(</span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">AsyncImage</span><span class="p">(</span>
+<span class="w">                </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">fondoUrl</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">                </span><span class="n">contentScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentScale</span><span class="p">.</span><span class="na">Crop</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">background</span><span class="p">(</span>
+<span class="w">                </span><span class="n">Brush</span><span class="p">.</span><span class="na">horizontalGradient</span><span class="p">(</span><span class="m">0f</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Black</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.85f</span><span class="p">),</span><span class="w"> </span><span class="m">0.6f</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Transparent</span><span class="p">)</span>
+<span class="w">            </span><span class="p">))</span>
+<span class="w">            </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">                </span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterStart</span><span class="p">).</span><span class="na">padding</span><span class="p">(</span><span class="m">32.</span><span class="n">dp</span><span class="p">).</span><span class="na">fillMaxWidth</span><span class="p">(</span><span class="m">0.5f</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">titulo</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">displaySmall</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">                </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">descripcion</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodyLarge</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.85f</span><span class="p">),</span><span class="w"> </span><span class="n">maxLines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="w">                </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onAbrir</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Ver receta"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Detalle</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>autoScrollDurationMillis</code></td>
+<td>Pasa solo al siguiente cada 6 s. <strong>Se pausa</strong> cuando el carrusel tiene el foco</td>
+</tr>
+<tr>
+<td>← → con el carrusel enfocado</td>
+<td>Cambian de elemento</td>
+</tr>
+<tr>
+<td>↓</td>
+<td>Baja a las filas</td>
+</tr>
+<tr>
+<td>Indicador de posición</td>
+<td>Puedes añadir <code>CarouselDefaults.IndicatorRow(...)</code> dentro del <code>Box</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>El carrusel está marcado como experimental en algunas versiones (<code>@OptIn(ExperimentalTvMaterial3Api::class)</code>). Si ya no lo está en la tuya, el <code>@OptIn</code> sobra pero no molesta.</p>
+</blockquote>
+<h3 id="52-la-pantalla-con-sus-estados">5.2 La pantalla con sus estados<a class="anchor" href="#52-la-pantalla-con-sus-estados" aria-label="Enlace a esta sección">#</a></h3>
+<p>En la tele, cada estado debe tener <strong>algo enfocable</strong>, o el usuario se queda "sin mando":</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Qué mostrar</th>
+<th>Qué tiene el foco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cargando</td>
+<td>Indicador o filas "esqueleto"</td>
+<td>Nada (no hace falta)</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Mensaje + botón <strong>Reintentar</strong></td>
+<td><strong>El botón</strong></td>
+</tr>
+<tr>
+<td>Vacío</td>
+<td>Mensaje + botón <strong>Buscar</strong></td>
+<td>El botón</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Carrusel + filas</td>
+<td>El carrusel (o la primera tarjeta)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">InicioTvScreen</span><span class="p">(</span>
+<span class="w">    </span><span class="n">onAbrir</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Receta</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">vm</span><span class="p">:</span><span class="w"> </span><span class="n">InicioTvViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">(),</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">estado</span><span class="p">.</span><span class="na">cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">CircularProgressIndicator</span><span class="p">()</span><span class="w">     </span><span class="c1">// de androidx.compose.material3: tv-material no tiene</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">estado</span><span class="p">.</span><span class="na">error</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ErrorTv</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">error</span><span class="o">!!</span><span class="p">,</span><span class="w"> </span><span class="n">onReintentar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="o">::</span><span class="n">reintentar</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FocusRequester</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">inicio</span><span class="p">.</span><span class="na">requestFocus</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">LazyColumn</span><span class="p">(</span>
+<span class="w">                </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">vertical</span><span class="p">),</span>
+<span class="w">                </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">32.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">item</span><span class="p">(</span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"carrusel"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">CarruselDestacadas</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">destacadas</span><span class="p">,</span><span class="w"> </span><span class="n">onAbrir</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">focusRequester</span><span class="p">(</span><span class="n">inicio</span><span class="p">))</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">items</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">filas</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">first</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="n">categoria</span><span class="p">,</span><span class="w"> </span><span class="n">recetas</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">FilaRecetas</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">categoria</span><span class="p">,</span><span class="w"> </span><span class="n">recetas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">recetas</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">onAbrir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onAbrir</span><span class="p">,</span><span class="w"> </span><span class="n">onEnfocada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ErrorTv</span><span class="p">(</span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">onReintentar</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FocusRequester</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">boton</span><span class="p">.</span><span class="na">requestFocus</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">,</span>
+<span class="w">        </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="n">mensaje</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineSmall</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onReintentar</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">focusRequester</span><span class="p">(</span><span class="n">boton</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Reintentar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>FilaRecetas</code> es la del <a href="50-tv-foco-componentes.html">tema 2</a>.</p>
+<hr />
+<h2 id="6-detalle">6. Detalle<a class="anchor" href="#6-detalle" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="61-diseno-tipico">6.1 Diseño típico<a class="anchor" href="#61-diseno-tipico" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>┌─────────────────────────────────────────────────┐
+│ (imagen de fondo a pantalla completa, oscurecida)│
+│                                                 │
+│  Ajiaco santafereño                             │
+│  Sopas · 90 min                                 │
+│  Tres papas, pollo y guascas…                   │
+│                                                 │
+│  [▶ Reproducir]  [♡ Favorito]                   │
+│                                                 │
+│  Más sopas:  [ ] [ ] [ ] [ ]                    │
+└─────────────────────────────────────────────────┘</code></pre></div>
+<h3 id="62-viewmodel-con-argumento">6.2 ViewModel con argumento<a class="anchor" href="#62-viewmodel-con-argumento" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">DetalleTvUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">receta</span><span class="p">:</span><span class="w"> </span><span class="n">Receta?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">favorita</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">relacionadas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">noExiste</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nd">@HiltViewModel</span><span class="p">(</span><span class="n">assistedFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DetalleTvViewModel</span><span class="p">.</span><span class="na">Factory</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DetalleTvViewModel</span><span class="w"> </span><span class="nd">@AssistedInject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">recetaId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">RecetasRepository</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">DetalleTvUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">combine</span><span class="p">(</span>
+<span class="w">        </span><span class="n">repo</span><span class="p">.</span><span class="na">observarTodas</span><span class="p">(),</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">observarFavoritas</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">todas</span><span class="p">,</span><span class="w"> </span><span class="n">favs</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">todas</span><span class="p">.</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">recetaId</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">DetalleTvUiState</span><span class="p">(</span>
+<span class="w">            </span><span class="n">receta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">,</span>
+<span class="w">            </span><span class="n">favorita</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">recetaId</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">favs</span><span class="p">,</span>
+<span class="w">            </span><span class="n">relacionadas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">todas</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">r</span><span class="o">?.</span><span class="na">categoria</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">recetaId</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">noExiste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">DetalleTvUiState</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">alternarFavorita</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">alternarFavorita</span><span class="p">(</span><span class="n">recetaId</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@AssistedFactory</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">Factory</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="n">recetaId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">DetalleTvViewModel</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="63-pantalla">6.3 Pantalla<a class="anchor" href="#63-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DetalleTvScreen</span><span class="p">(</span><span class="n">recetaId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">onReproducir</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">vm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="o">&lt;</span><span class="n">DetalleTvViewModel</span><span class="p">,</span><span class="w"> </span><span class="n">DetalleTvViewModel</span><span class="p">.</span><span class="na">Factory</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">recetaId</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">receta</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">reproducir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FocusRequester</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">reproducir</span><span class="p">.</span><span class="na">requestFocus</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FondoReceta</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w">                                  </span><span class="c1">// del tema 2</span>
+
+<span class="w">        </span><span class="n">LazyColumn</span><span class="p">(</span>
+<span class="w">            </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">96.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">bottom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">48.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">horizontal</span><span class="p">).</span><span class="na">fillMaxWidth</span><span class="p">(</span><span class="m">0.55f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">titulo</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">displayMedium</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">categoria</span><span class="si">}</span><span class="s"> · </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">minutos</span><span class="si">}</span><span class="s"> min"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">descripcion</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodyLarge</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                    </span><span class="n">Row</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">focusGroup</span><span class="p">(),</span><span class="w"> </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onReproducir</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">focusRequester</span><span class="p">(</span><span class="n">reproducir</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">PlayArrow</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span><span class="w"> </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">));</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Reproducir"</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="o">::</span><span class="n">alternarFavorita</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Icon</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">favorita</span><span class="p">)</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Favorite</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">FavoriteBorder</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span>
+<span class="w">                            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                            </span><span class="n">Text</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">favorita</span><span class="p">)</span><span class="w"> </span><span class="s">"En favoritos"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Favorito"</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">relacionadas</span><span class="p">.</span><span class="na">isNotEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">FilaRecetas</span><span class="p">(</span><span class="s">"Más </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">categoria</span><span class="p">.</span><span class="na">lowercase</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">relacionadas</span><span class="p">,</span><span class="w"> </span><span class="n">onAbrir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">onEnfocada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">})</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>El <code>onAbrir</code> de las relacionadas debería apilar otro <code>DetalleTv</code>. Pásalo desde <code>TvNavegacion</code> igual que <code>onReproducir</code>.</p>
+</blockquote>
+<hr />
+<h2 id="7-busqueda-teclado-y-voz">7. Búsqueda: teclado y voz<a class="anchor" href="#7-busqueda-teclado-y-voz" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-el-campo-de-texto">7.1 El campo de texto<a class="anchor" href="#71-el-campo-de-texto" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>tv-material</code> <strong>no</strong> tiene <code>TextField</code>. Usa el de <code>androidx.compose.material3</code> (o <code>BasicTextField</code>). Al enfocarlo y pulsar OK, la tele abre su <strong>teclado en pantalla</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.OutlinedTextField</span><span class="w">   </span><span class="c1">// excepción: este sí del Material normal</span>
+
+<span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onTexto</span><span class="p">,</span>
+<span class="w">    </span><span class="n">placeholder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span><span class="p">.</span><span class="na">Text</span><span class="p">(</span><span class="s">"Buscar recetas"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">singleLine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="n">keyboardOptions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyboardOptions</span><span class="p">(</span><span class="n">imeAction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImeAction</span><span class="p">.</span><span class="na">Search</span><span class="p">),</span>
+<span class="w">    </span><span class="n">keyboardActions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyboardActions</span><span class="p">(</span><span class="n">onSearch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onBuscar</span><span class="p">()</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">480.</span><span class="n">dp</span><span class="p">),</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="72-buscar-por-voz">7.2 Buscar por voz<a class="anchor" href="#72-buscar-por-voz" aria-label="Enlace a esta sección">#</a></h3>
+<p>Muchos mandos tienen <strong>micrófono</strong>. Puedes lanzar el reconocimiento de voz del sistema:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonVoz</span><span class="p">(</span><span class="n">onTexto</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">disponible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SpeechRecognizer</span><span class="p">.</span><span class="na">isRecognitionAvailable</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">disponible</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">launcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">StartActivityForResult</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">data</span><span class="o">?.</span><span class="na">getStringArrayListExtra</span><span class="p">(</span><span class="n">RecognizerIntent</span><span class="p">.</span><span class="na">EXTRA_RESULTS</span><span class="p">)</span><span class="o">?.</span><span class="na">firstOrNull</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">texto</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">onTexto</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">launcher</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Intent</span><span class="p">(</span><span class="n">RecognizerIntent</span><span class="p">.</span><span class="na">ACTION_RECOGNIZE_SPEECH</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">RecognizerIntent</span><span class="p">.</span><span class="na">EXTRA_LANGUAGE_MODEL</span><span class="p">,</span><span class="w"> </span><span class="n">RecognizerIntent</span><span class="p">.</span><span class="na">LANGUAGE_MODEL_FREE_FORM</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">RecognizerIntent</span><span class="p">.</span><span class="na">EXTRA_PROMPT</span><span class="p">,</span><span class="w"> </span><span class="s">"¿Qué receta buscas?"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Mic</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Buscar por voz"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>No hace falta pedir permiso de micrófono: la que escucha es la app del sistema, no la tuya.</p>
+</blockquote>
+<h3 id="73-viewmodel-con-busqueda-mientras-escribe">7.3 ViewModel con búsqueda mientras escribe<a class="anchor" href="#73-viewmodel-con-busqueda-mientras-escribe" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">BuscarTvViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">RecetasRepository</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">resultados</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span>
+<span class="w">        </span><span class="p">.</span><span class="na">debounce</span><span class="p">(</span><span class="m">300</span><span class="p">)</span><span class="w">                 </span><span class="c1">// espera a que deje de escribir</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">distinctUntilChanged</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">mapLatest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">buscar</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onTexto</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">texto</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>debounce</code> y <code>mapLatest</code> los viste en <a href="40-kotlin-flows.html">Flows</a>.</p>
+<h3 id="74-cuadricula-de-resultados">7.4 Cuadrícula de resultados<a class="anchor" href="#74-cuadricula-de-resultados" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CuadriculaRecetas</span><span class="p">(</span><span class="n">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">onAbrir</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Receta</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LazyVerticalGrid</span><span class="p">(</span>
+<span class="w">        </span><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GridCells</span><span class="p">.</span><span class="na">Fixed</span><span class="p">(</span><span class="m">4</span><span class="p">),</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">focusRestorer</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">horizontal</span><span class="p">,</span><span class="w"> </span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">20.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">items</span><span class="p">(</span><span class="n">recetas</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">RecetaCard</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onAbrir</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">onEnfocada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="75-pantalla-de-busqueda">7.5 Pantalla de búsqueda<a class="anchor" href="#75-pantalla-de-busqueda" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BuscarTvScreen</span><span class="p">(</span><span class="n">onAbrir</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Receta</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span><span class="w"> </span><span class="n">vm</span><span class="p">:</span><span class="w"> </span><span class="n">BuscarTvViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">texto</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">resultados</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">resultados</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">vertical</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">horizontal</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">                </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="o">::</span><span class="n">onTexto</span><span class="p">,</span><span class="w"> </span><span class="n">singleLine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                </span><span class="n">placeholder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span><span class="p">.</span><span class="na">Text</span><span class="p">(</span><span class="s">"Buscar recetas"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">480.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">BotonVoz</span><span class="p">(</span><span class="n">onTexto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="o">::</span><span class="n">onTexto</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">texto</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">resultados</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Sin resultados para \"</span><span class="si">$</span><span class="n">texto</span><span class="s">\""</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">horizontal</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">CuadriculaRecetas</span><span class="p">(</span><span class="n">resultados</span><span class="p">,</span><span class="w"> </span><span class="n">onAbrir</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="8-ajustes">8. Ajustes<a class="anchor" href="#8-ajustes" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">AjustesTvScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">subtitulos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">calidad</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="s">"Automática"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">primero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FocusRequester</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">primero</span><span class="p">.</span><span class="na">requestFocus</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LazyColumn</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxHeight</span><span class="p">().</span><span class="na">width</span><span class="p">(</span><span class="m">560.</span><span class="n">dp</span><span class="p">).</span><span class="na">padding</span><span class="p">(</span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">horizontal</span><span class="p">),</span>
+<span class="w">        </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TvMargenes</span><span class="p">.</span><span class="na">vertical</span><span class="p">),</span>
+<span class="w">        </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Ajustes"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineMedium</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">                </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">subtitulos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">subtitulos</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Subtítulos"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mostrar subtítulos en los vídeos"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">trailingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Switch</span><span class="p">(</span><span class="n">checked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subtitulos</span><span class="p">,</span><span class="w"> </span><span class="n">onCheckedChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">focusRequester</span><span class="p">(</span><span class="n">primero</span><span class="p">),</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">                </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">calidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">calidad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Automática"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Alta"</span><span class="p">;</span><span class="w"> </span><span class="s">"Alta"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Ahorro de datos"</span><span class="p">;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Automática"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Calidad de vídeo"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">calidad</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Versión"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">BuildConfig</span><span class="p">.</span><span class="na">VERSION_NAME</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Guarda los ajustes en <a href="06-datastore.html">DataStore</a> con un ViewModel, como en el móvil. Aquí van en <code>rememberSaveable</code> para mantener el ejemplo corto.</p>
+</blockquote>
+<hr />
+<h2 id="9-proyecto-tatisnela-tv-navegable">9. Proyecto: TatisNela TV navegable<a class="anchor" href="#9-proyecto-tatisnela-tv-navegable" aria-label="Enlace a esta sección">#</a></h2>
+<p>Junta todo lo anterior:</p>
+<ol>
+<li><strong><code>TvActivity</code></strong> con <code>TatisNelaTvTheme { TvNavegacion() }</code>.</li>
+<li><strong>Repositorio</strong> <code>RecetasRepositoryDemo</code> con Hilt.</li>
+<li><strong>Inicio</strong>: carrusel con 4 destacadas + filas por categoría; estados de carga y error con foco.</li>
+<li><strong>Detalle</strong>: fondo, botones Reproducir y Favorito, fila de relacionadas que abre otro detalle.</li>
+<li><strong>Buscar</strong>: campo de texto, voz y cuadrícula de 4 columnas.</li>
+<li><strong>Favoritos</strong>: <code>CuadriculaRecetas</code> con las recetas cuyo id está en <code>observarFavoritas()</code>. Si está vacía, mensaje y botón "Ir a Inicio".</li>
+<li><strong>Ajustes</strong>: subtítulos y calidad.</li>
+<li>Menú lateral solo en las secciones raíz.</li>
+</ol>
+<h3 id="comprobaciones-con-el-mando">Comprobaciones con el mando<a class="anchor" href="#comprobaciones-con-el-mando" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir la app</td>
+<td>Foco en el carrusel; pasa solo cada 6 s cuando no tiene foco</td>
+</tr>
+<tr>
+<td>← desde el carrusel</td>
+<td>Se abre el menú con "Inicio" enfocado</td>
+</tr>
+<tr>
+<td>Elegir "Buscar"</td>
+<td>Se cierra el menú y aparece la búsqueda</td>
+</tr>
+<tr>
+<td>Escribir "aj"</td>
+<td>Aparece "Ajiaco" en la cuadrícula</td>
+</tr>
+<tr>
+<td>OK en una receta</td>
+<td>Detalle con el foco en <strong>Reproducir</strong></td>
+</tr>
+<tr>
+<td>Favorito y volver a Favoritos</td>
+<td>La receta aparece en la cuadrícula</td>
+</tr>
+<tr>
+<td>Atrás desde Detalle</td>
+<td>Vuelve a la sección, con el foco en la tarjeta de donde vino</td>
+</tr>
+<tr>
+<td>Atrás desde Buscar</td>
+<td>Vuelve a Inicio</td>
+</tr>
+<tr>
+<td>Atrás desde Inicio</td>
+<td>Sale de la app</td>
+</tr>
+<tr>
+<td>Modo avión con el error forzado</td>
+<td>Mensaje y foco en <strong>Reintentar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menú de secciones</td>
+<td><code>ModalNavigationDrawer</code> / <code>NavigationDrawer</code> + <code>NavigationDrawerItem</code></td>
+</tr>
+<tr>
+<td>Destacados grandes</td>
+<td><code>Carousel</code> + <code>rememberCarouselState</code></td>
+</tr>
+<tr>
+<td>Filas por categoría</td>
+<td><code>LazyColumn</code> de <code>LazyRow</code> con <code>focusRestorer</code></td>
+</tr>
+<tr>
+<td>Cuadrícula</td>
+<td><code>LazyVerticalGrid(GridCells.Fixed(4))</code></td>
+</tr>
+<tr>
+<td>Navegar</td>
+<td>Navigation 3: secciones en la raíz, detalle apilado</td>
+</tr>
+<tr>
+<td>Estados de carga y error</td>
+<td>Siempre algo enfocable (botón Reintentar)</td>
+</tr>
+<tr>
+<td>Texto en TV</td>
+<td><code>OutlinedTextField</code> de Material 3 normal (tv-material no tiene)</td>
+</tr>
+<tr>
+<td>Voz</td>
+<td><code>RecognizerIntent.ACTION_RECOGNIZE_SPEECH</code></td>
+</tr>
+<tr>
+<td>Búsqueda mientras escribe</td>
+<td><code>debounce</code> + <code>mapLatest</code></td>
+</tr>
+<tr>
+<td>Ajustes</td>
+<td><code>ListItem</code> con <code>Switch</code> dentro</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>El menú lateral no se abre</strong>: nada enfocable a la izquierda del contenido lleva el foco al menú; revisa que el contenido no tenga <code>focusProperties { left = Cancel }</code>.</li>
+<li><strong>Al abrir el menú, el foco va a la primera opción</strong>: falta <code>selected</code> correcto o <code>selectableGroup()</code>.</li>
+<li><strong>El carrusel no avanza solo</strong>: tiene el foco (se pausa a propósito) o <code>itemCount</code> es 0.</li>
+<li><strong>La pantalla de error no responde al mando</strong>: no hay nada enfocable. Pide el foco en el botón.</li>
+<li><strong>Al volver del detalle, el foco está en la primera fila</strong>: faltan <code>key</code> en los <code>items</code> del <code>LazyColumn</code> y del <code>LazyRow</code>, o falta <code>focusRestorer</code>.</li>
+<li><strong>El teclado en pantalla no aparece</strong>: estás usando un campo de <code>tv-material</code> inexistente o un <code>Text</code>. Usa <code>OutlinedTextField</code>/<code>BasicTextField</code>.</li>
+<li><strong>La búsqueda lanza una petición por letra</strong>: falta <code>debounce</code>.</li>
+<li><strong><code>ExperimentalTvMaterial3Api</code> en rojo</strong>: añade <code>@OptIn(ExperimentalTvMaterial3Api::class)</code>.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Pestañas.</strong> Haz una versión del inicio con <code>TabRow</code> arriba (Inicio, Sopas, Platos fuertes, Postres) en vez del menú lateral y compara cuál es más cómoda.</li>
+<li><strong>Ver todo.</strong> Al final de cada fila, añade una tarjeta "Ver todo" que abra una cuadrícula con todas las recetas de esa categoría.</li>
+<li><strong>Esqueletos.</strong> Mientras carga, muestra filas de tarjetas grises que "laten" (ver <a href="19-animaciones-compose.html">Animaciones</a>) en vez de un círculo.</li>
+<li><strong>Búsquedas recientes.</strong> Guarda las últimas 5 búsquedas en DataStore y muéstralas como <code>SuggestionChip</code> debajo del campo.</li>
+<li><strong>Ajustes reales.</strong> Pasa los ajustes a un <code>AjustesTvViewModel</code> con DataStore.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/training/tv/playback/compose" target="_blank" rel="noopener">Usar Jetpack Compose en Android TV</a></li>
+<li><a href="https://developer.android.com/design/ui/tv/guides/components/navigation-drawer" target="_blank" rel="noopener">Navegación en TV</a></li>
+<li><a href="https://developer.android.com/design/ui/tv/guides/components/carousel" target="_blank" rel="noopener">Carrusel en TV</a></li>
+<li><a href="https://developer.android.com/reference/kotlin/androidx/tv/material3/package-summary" target="_blank" rel="noopener">Referencia de <code>androidx.tv.material3</code></a></li>
+<li><a href="https://developer.android.com/design/ui/tv/guides/styles/layouts" target="_blank" rel="noopener">Patrones de diseño para TV: catálogo y detalle</a></li>
+<li><a href="https://developer.android.com/training/tv/discovery/in-app-search" target="_blank" rel="noopener">Búsqueda en apps de TV</a></li>
+<li><a href="https://developer.android.com/reference/android/speech/RecognizerIntent" target="_blank" rel="noopener"><code>RecognizerIntent</code></a></li>
+<li><a href="https://github.com/android/tv-samples/tree/main/JetStreamCompose" target="_blank" rel="noopener">Muestra oficial: JetStream (Compose para TV)</a></li>
+</ul><nav class="pager"><a class="prev" href="50-tv-foco-componentes.html"><small>← Anterior</small><span>TV: foco y componentes</span></a><a class="next" href="52-tv-reproduccion.html"><small>Siguiente →</small><span>TV: reproducir vídeo</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-el-mapa-de-la-app">1. El mapa de la app</a><a class="lvl-2" href="#2-datos-repositorio-y-viewmodel">2. Datos: repositorio y ViewModel</a><a class="lvl-3" href="#21-repositorio">2.1 Repositorio</a><a class="lvl-3" href="#22-viewmodel-del-inicio">2.2 ViewModel del inicio</a><a class="lvl-2" href="#3-el-menu-lateral-navigationdrawer">3. El menú lateral: NavigationDrawer</a><a class="lvl-3" href="#31-como-funciona">3.1 Cómo funciona</a><a class="lvl-3" href="#32-codigo">3.2 Código</a><a class="lvl-2" href="#4-navegacion-con-navigation-3">4. Navegación con Navigation 3</a><a class="lvl-2" href="#5-el-inicio-carrusel-y-filas">5. El inicio: carrusel y filas</a><a class="lvl-3" href="#51-carousel">5.1 Carousel</a><a class="lvl-3" href="#52-la-pantalla-con-sus-estados">5.2 La pantalla con sus estados</a><a class="lvl-2" href="#6-detalle">6. Detalle</a><a class="lvl-3" href="#61-diseno-tipico">6.1 Diseño típico</a><a class="lvl-3" href="#62-viewmodel-con-argumento">6.2 ViewModel con argumento</a><a class="lvl-3" href="#63-pantalla">6.3 Pantalla</a><a class="lvl-2" href="#7-busqueda-teclado-y-voz">7. Búsqueda: teclado y voz</a><a class="lvl-3" href="#71-el-campo-de-texto">7.1 El campo de texto</a><a class="lvl-3" href="#72-buscar-por-voz">7.2 Buscar por voz</a><a class="lvl-3" href="#73-viewmodel-con-busqueda-mientras-escribe">7.3 ViewModel con búsqueda mientras escribe</a><a class="lvl-3" href="#74-cuadricula-de-resultados">7.4 Cuadrícula de resultados</a><a class="lvl-3" href="#75-pantalla-de-busqueda">7.5 Pantalla de búsqueda</a><a class="lvl-2" href="#8-ajustes">8. Ajustes</a><a class="lvl-2" href="#9-proyecto-tatisnela-tv-navegable">9. Proyecto: TatisNela TV navegable</a><a class="lvl-3" href="#comprobaciones-con-el-mando">Comprobaciones con el mando</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

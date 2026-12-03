@@ -53,6 +53,9 @@ com.example.tatisnelaexcercise/
 
 ## Cómo fluyen las llamadas
 
+![Las tres capas con el ejemplo de pedidos: presentation usa domain, y data implementa su interface](../assets/img/mvvm-capas.svg)
+
+
 ```
 PokemonScreen → PokemonViewModel → GetPokemonsUseCase → PokemonRepository (interface)
                                                               ↑ implementada por

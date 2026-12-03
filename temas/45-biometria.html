@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biometría: huella, cara y bloqueo de la app · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link active" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 11 · Identidad, seguridad y nube <span>/</span> Biometría</p><h1>Biometría: huella, cara y bloqueo de la app</h1>
+<blockquote>
+<p>Con la <strong>biometría</strong> el usuario confirma que es él con su <strong>huella</strong> o su <strong>cara</strong>, sin escribir nada. Sirve para <strong>bloquear la app</strong>, <strong>confirmar acciones delicadas</strong> (anular un pedido, ver la caja del día) y <strong>proteger datos</strong> cifrándolos con una llave que solo se abre con la huella.
+Vemos qué hay detrás del famoso "Face ID", las <strong>clases</strong> de biometría de Android, cómo saber si el móvil puede usarla, el diálogo <code>BiometricPrompt</code>, cómo convertirlo en una función <code>suspend</code>, la opción de PIN o patrón, y el nivel avanzado: <strong>cifrar con el Android Keystore</strong> usando <code>CryptoObject</code>.
+Al final, <strong>TatisNela con candado</strong>: la app se bloquea al volver tras un rato, pide huella para anular pedidos y guarda el token de sesión cifrado con la huella.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Dependencia</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BiometricPrompt</code>, <code>BiometricManager</code></td>
+<td><code>androidx.biometric:biometric</code></td>
+<td>1.1.0 (estable)</td>
+</tr>
+<tr>
+<td>Android Keystore, <code>Cipher</code>, <code>KeyGenerator</code></td>
+<td>Android y Java (sin dependencias)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Sobre la versión:</strong> la 1.1.0 es la última estable y es la que usamos aquí. Existe la <strong>1.4.0</strong> (en release candidate) que añade <code>biometric-compose</code>, con un lanzador pensado para Compose. Los conceptos son los mismos; cuando sea estable, solo cambia la forma de lanzar el diálogo.</p>
+</blockquote>
+<hr />
+<h2 id="1-face-id-en-android">1. "Face ID" en Android<a class="anchor" href="#1-face-id-en-android" aria-label="Enlace a esta sección">#</a></h2>
+<p><strong>Face ID</strong> es el nombre que Apple le da al reconocimiento facial del iPhone. En Android no existe con ese nombre, pero sí existe <strong>desbloqueo facial</strong>. La diferencia importante:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>iPhone (Face ID)</th>
+<th>Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cámara</td>
+<td>Sensor 3D con infrarrojos en todos los modelos</td>
+<td>Depende del fabricante y del modelo</td>
+</tr>
+<tr>
+<td>¿Es seguro?</td>
+<td>Siempre</td>
+<td><strong>A veces</strong>. Muchos móviles solo usan la cámara normal</td>
+</tr>
+<tr>
+<td>¿Tu app elige huella o cara?</td>
+<td>No</td>
+<td><strong>No</strong>. Tu app pide "biometría" y <strong>el sistema</strong> usa lo que el usuario tenga</td>
+</tr>
+</tbody>
+</table></div>
+<p>Por eso en Android <strong>no se programa "Face ID"</strong>: se programa <strong>biometría</strong>, y Android decide si usa huella, cara o iris. Tu app solo puede decir <strong>cuánta seguridad</strong> exige.</p>
+<h3 id="11-las-clases-de-biometria">1.1 Las clases de biometría<a class="anchor" href="#11-las-clases-de-biometria" aria-label="Enlace a esta sección">#</a></h3>
+<p>Android clasifica cada sensor del móvil:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Constante en tu código</th>
+<th>Ejemplos</th>
+<th>¿Sirve para cifrar?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clase 3 (fuerte)</strong></td>
+<td><code>BIOMETRIC_STRONG</code></td>
+<td>Casi todas las huellas; cara en Pixel 8 y posteriores, algunos Samsung</td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td><strong>Clase 2 (débil)</strong></td>
+<td><code>BIOMETRIC_WEAK</code></td>
+<td>Muchas caras con cámara normal</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Clase 1 (conveniencia)</strong></td>
+<td>—</td>
+<td>Caras muy básicas</td>
+<td>Tu app no puede usarla</td>
+</tr>
+<tr>
+<td><strong>Credencial del dispositivo</strong></td>
+<td><code>DEVICE_CREDENTIAL</code></td>
+<td>PIN, patrón o contraseña del móvil</td>
+<td>Solo con llaves con tiempo de validez</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><code>BIOMETRIC_WEAK</code> incluye también los sensores fuertes. Si pides <code>WEAK</code>, una huella sirve; si pides <code>STRONG</code>, una cara de Clase 2 <strong>no</strong> aparece y el usuario tendrá que usar la huella.</p>
+</blockquote>
+<p><strong>¿Cuál pedir?</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Para…</th>
+<th>Pide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bloquear la app (comodidad)</td>
+<td><code>BIOMETRIC_WEAK or DEVICE_CREDENTIAL</code></td>
+</tr>
+<tr>
+<td>Confirmar un pago o anular un pedido</td>
+<td><code>BIOMETRIC_STRONG or DEVICE_CREDENTIAL</code></td>
+</tr>
+<tr>
+<td>Descifrar un dato con <code>CryptoObject</code></td>
+<td><code>BIOMETRIC_STRONG</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-preparar-la-app">2. Preparar la app<a class="anchor" href="#2-preparar-la-app" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-dependencia">2.1 Dependencia<a class="anchor" href="#21-dependencia" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">biometric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.1.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-biometric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.biometric"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"biometric"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"biometric"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">biometric</span><span class="p">)</span></code></pre></div>
+<p>No hace falta pedir ningún permiso: la librería ya declara <code>USE_BIOMETRIC</code> en su manifest.</p>
+<p>Las constantes <code>BIOMETRIC_STRONG</code>, <code>BIOMETRIC_WEAK</code> y <code>DEVICE_CREDENTIAL</code> se importan de <code>androidx.biometric.BiometricManager.Authenticators</code>.</p>
+<h3 id="22-la-activity-debe-ser-fragmentactivity">2.2 La Activity debe ser <code>FragmentActivity</code><a class="anchor" href="#22-la-activity-debe-ser-fragmentactivity" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>BiometricPrompt</code> (versión 1.1) muestra el diálogo con un Fragment. Tu <code>MainActivity</code> debe heredar de <strong><code>FragmentActivity</code></strong> (o de <code>AppCompatActivity</code>), no de <code>ComponentActivity</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Antes</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MainActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Ahora</span>
+<span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MainActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">FragmentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p><code>FragmentActivity</code> hereda de <code>ComponentActivity</code>, así que <code>setContent { }</code>, <code>enableEdgeToEdge()</code> y todo lo de Compose sigue igual.</p>
+<hr />
+<h2 id="3-puede-este-movil-usar-biometria">3. ¿Puede este móvil usar biometría?<a class="anchor" href="#3-puede-este-movil-usar-biometria" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">EstadoBiometria</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">DISPONIBLE</span><span class="p">,</span><span class="w"> </span><span class="n">SIN_HARDWARE</span><span class="p">,</span><span class="w"> </span><span class="n">NO_DISPONIBLE_AHORA</span><span class="p">,</span><span class="w"> </span><span class="n">SIN_REGISTRAR</span><span class="p">,</span><span class="w"> </span><span class="n">ACTUALIZAR</span><span class="p">,</span><span class="w"> </span><span class="n">DESCONOCIDO</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">estadoBiometria</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">autenticadores</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">EstadoBiometria</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">BiometricManager</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">canAuthenticate</span><span class="p">(</span><span class="n">autenticadores</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">BiometricManager</span><span class="p">.</span><span class="na">BIOMETRIC_SUCCESS</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoBiometria</span><span class="p">.</span><span class="na">DISPONIBLE</span>
+<span class="w">        </span><span class="n">BiometricManager</span><span class="p">.</span><span class="na">BIOMETRIC_ERROR_NO_HARDWARE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoBiometria</span><span class="p">.</span><span class="na">SIN_HARDWARE</span>
+<span class="w">        </span><span class="n">BiometricManager</span><span class="p">.</span><span class="na">BIOMETRIC_ERROR_HW_UNAVAILABLE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoBiometria</span><span class="p">.</span><span class="na">NO_DISPONIBLE_AHORA</span>
+<span class="w">        </span><span class="n">BiometricManager</span><span class="p">.</span><span class="na">BIOMETRIC_ERROR_NONE_ENROLLED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoBiometria</span><span class="p">.</span><span class="na">SIN_REGISTRAR</span>
+<span class="w">        </span><span class="n">BiometricManager</span><span class="p">.</span><span class="na">BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoBiometria</span><span class="p">.</span><span class="na">ACTUALIZAR</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoBiometria</span><span class="p">.</span><span class="na">DESCONOCIDO</span>
+<span class="w">    </span><span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Qué mostrar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DISPONIBLE</code></td>
+<td>El interruptor "Desbloquear con huella" activo</td>
+</tr>
+<tr>
+<td><code>SIN_HARDWARE</code></td>
+<td>Oculta la opción</td>
+</tr>
+<tr>
+<td><code>NO_DISPONIBLE_AHORA</code></td>
+<td>"El sensor no está disponible, inténtalo más tarde"</td>
+</tr>
+<tr>
+<td><code>SIN_REGISTRAR</code></td>
+<td>"No tienes huellas registradas" + botón <strong>Registrar</strong></td>
+</tr>
+<tr>
+<td><code>ACTUALIZAR</code></td>
+<td>"Actualiza el sistema para usar la huella"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="31-mandar-a-registrar-una-huella">3.1 Mandar a registrar una huella<a class="anchor" href="#31-mandar-a-registrar-una-huella" aria-label="Enlace a esta sección">#</a></h3>
+<p>En Android 11+ hay un Intent que abre directamente el registro:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">abrirRegistroBiometria</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">autenticadores</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">R</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_BIOMETRIC_ENROLL</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">EXTRA_BIOMETRIC_AUTHENTICATORS_ALLOWED</span><span class="p">,</span><span class="w"> </span><span class="n">autenticadores</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_SECURITY_SETTINGS</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="4-el-dialogo-biometricprompt">4. El diálogo: <code>BiometricPrompt</code><a class="anchor" href="#4-el-dialogo-biometricprompt" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-las-piezas">4.1 Las piezas<a class="anchor" href="#41-las-piezas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">PromptInfo</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">"Anular pedido #42"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setSubtitle</span><span class="p">(</span><span class="s">"Confirma que eres tú"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setAllowedAuthenticators</span><span class="p">(</span><span class="n">BIOMETRIC_STRONG</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">DEVICE_CREDENTIAL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setConfirmationRequired</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w">     </span><span class="c1">// para caras: no pide pulsar "Confirmar" después</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">getMainExecutor</span><span class="p">(</span><span class="n">activity</span><span class="p">),</span>
+<span class="w">    </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">BiometricPrompt</span><span class="p">.</span><span class="na">AuthenticationCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAuthenticationSucceeded</span><span class="p">(</span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">AuthenticationResult</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ok */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAuthenticationError</span><span class="p">(</span><span class="n">code</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">:</span><span class="w"> </span><span class="n">CharSequence</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* cancelado o bloqueado */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAuthenticationFailed</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* huella no reconocida; el diálogo sigue abierto */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">})</span>
+
+<span class="n">prompt</span><span class="p">.</span><span class="na">authenticate</span><span class="p">(</span><span class="n">info</span><span class="p">)</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Callback</th>
+<th>Cuándo</th>
+<th>¿Termina?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onAuthenticationSucceeded</code></td>
+<td>Huella, cara o PIN correctos</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>onAuthenticationError</code></td>
+<td>Canceló, pulsó el botón negativo, demasiados intentos…</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>onAuthenticationFailed</code></td>
+<td>Un intento fallido (dedo mal puesto)</td>
+<td><strong>No</strong>: el diálogo deja intentarlo otra vez</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-reglas-del-promptinfo">4.2 Reglas del <code>PromptInfo</code><a class="anchor" href="#42-reglas-del-promptinfo" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li>Con <code>DEVICE_CREDENTIAL</code> <strong>no</strong> puedes poner <code>setNegativeButtonText</code> (el sistema pone su botón para usar el PIN).</li>
+<li>Sin <code>DEVICE_CREDENTIAL</code> es <strong>obligatorio</strong> <code>setNegativeButtonText("Cancelar")</code> (o "Usar contraseña", que lleva a tu formulario).</li>
+<li><code>BIOMETRIC_STRONG or DEVICE_CREDENTIAL</code> <strong>no funciona en Android 9 y 10</strong> (API 28-29). Allí usa solo <code>BIOMETRIC_STRONG</code> con botón negativo, o <code>BIOMETRIC_WEAK or DEVICE_CREDENTIAL</code>.</li>
+<li><code>DEVICE_CREDENTIAL</code> <strong>solo</strong> (sin biometría) necesita Android 11+.</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">autenticadoresFuertes</span><span class="p">():</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">R</span><span class="p">)</span><span class="w"> </span><span class="n">BIOMETRIC_STRONG</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">DEVICE_CREDENTIAL</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="n">BIOMETRIC_STRONG</span></code></pre></div>
+<h3 id="43-codigos-de-error-frecuentes">4.3 Códigos de error frecuentes<a class="anchor" href="#43-codigos-de-error-frecuentes" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ERROR_USER_CANCELED</code></td>
+<td>Tocó fuera o atrás</td>
+</tr>
+<tr>
+<td><code>ERROR_NEGATIVE_BUTTON</code></td>
+<td>Pulsó tu botón negativo</td>
+</tr>
+<tr>
+<td><code>ERROR_LOCKOUT</code></td>
+<td>Demasiados intentos, bloqueado unos 30 s</td>
+</tr>
+<tr>
+<td><code>ERROR_LOCKOUT_PERMANENT</code></td>
+<td>Bloqueado hasta que use el PIN del móvil</td>
+</tr>
+<tr>
+<td><code>ERROR_NO_BIOMETRICS</code></td>
+<td>No tiene huellas registradas</td>
+</tr>
+<tr>
+<td><code>ERROR_HW_UNAVAILABLE</code></td>
+<td>Sensor ocupado o no disponible</td>
+</tr>
+<tr>
+<td><code>ERROR_CANCELED</code></td>
+<td>Lo canceló el sistema (por ejemplo, la app pasó a segundo plano)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-hacerlo-suspend">5. Hacerlo <code>suspend</code><a class="anchor" href="#5-hacerlo-suspend" aria-label="Enlace a esta sección">#</a></h2>
+<p>Los callbacks son incómodos. Con <code>suspendCancellableCoroutine</code> (lo vimos en <a href="20-corrutinas.html">Corrutinas</a>) el diálogo se usa como una función normal:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">ResultadoBiometria</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Exito</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">resultado</span><span class="p">:</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">AuthenticationResult</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ResultadoBiometria</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Cancelado</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ResultadoBiometria</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">codigo</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ResultadoBiometria</span>
+<span class="p">}</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">FragmentActivity</span><span class="p">.</span><span class="nf">autenticar</span><span class="p">(</span>
+<span class="w">    </span><span class="n">info</span><span class="p">:</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">PromptInfo</span><span class="p">,</span>
+<span class="w">    </span><span class="n">crypto</span><span class="p">:</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">CryptoObject</span><span class="o">?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="p">):</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">suspendCancellableCoroutine</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cont</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">getMainExecutor</span><span class="p">(</span><span class="k">this</span><span class="p">),</span>
+<span class="w">        </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">BiometricPrompt</span><span class="p">.</span><span class="na">AuthenticationCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAuthenticationSucceeded</span><span class="p">(</span><span class="n">result</span><span class="p">:</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">AuthenticationResult</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cont</span><span class="p">.</span><span class="na">isActive</span><span class="p">)</span><span class="w"> </span><span class="n">cont</span><span class="p">.</span><span class="na">resume</span><span class="p">(</span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Exito</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAuthenticationError</span><span class="p">(</span><span class="n">code</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">:</span><span class="w"> </span><span class="n">CharSequence</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">cont</span><span class="p">.</span><span class="na">isActive</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">cancelado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">ERROR_USER_CANCELED</span><span class="w"> </span><span class="o">||</span>
+<span class="w">                    </span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">ERROR_NEGATIVE_BUTTON</span><span class="w"> </span><span class="o">||</span>
+<span class="w">                    </span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">ERROR_CANCELED</span>
+<span class="w">                </span><span class="n">cont</span><span class="p">.</span><span class="na">resume</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cancelado</span><span class="p">)</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Cancelado</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="na">toString</span><span class="p">()))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="c1">// onAuthenticationFailed: no hacemos nada, el diálogo sigue abierto</span>
+<span class="w">        </span><span class="p">})</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">crypto</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">prompt</span><span class="p">.</span><span class="na">authenticate</span><span class="p">(</span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">prompt</span><span class="p">.</span><span class="na">authenticate</span><span class="p">(</span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">crypto</span><span class="p">)</span>
+<span class="w">    </span><span class="n">cont</span><span class="p">.</span><span class="na">invokeOnCancellation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">prompt</span><span class="p">.</span><span class="na">cancelAuthentication</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Uso desde un composable:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalActivity</span><span class="p">.</span><span class="na">current</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">FragmentActivity</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
+
+<span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">activity</span><span class="p">.</span><span class="na">autenticar</span><span class="p">(</span><span class="n">infoAnular</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Exito</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">anularPedido</span><span class="p">(</span><span class="m">42</span><span class="p">)</span>
+<span class="w">            </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Cancelado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">mostrarError</span><span class="p">(</span><span class="s">"No se pudo verificar"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Anular pedido"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Igual que con <a href="44-inicio-sesion.html">Credential Manager</a>, el diálogo necesita la <strong>Activity</strong>, así que se lanza desde la UI y el <strong>resultado</strong> va al ViewModel.</p>
+</blockquote>
+<hr />
+<h2 id="6-avanzado-cifrar-con-la-huella-cryptoobject">6. Avanzado: cifrar con la huella (<code>CryptoObject</code>)<a class="anchor" href="#6-avanzado-cifrar-con-la-huella-cryptoobject" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="61-por-que-no-basta-con-el-dialogo">6.1 ¿Por qué no basta con el diálogo?<a class="anchor" href="#61-por-que-no-basta-con-el-dialogo" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un <code>if (exito) mostrarToken()</code> se puede saltar en un móvil manipulado (root, herramientas de depuración). Con <strong><code>CryptoObject</code></strong>, el dato está <strong>cifrado</strong> con una llave guardada en el <strong>hardware seguro</strong> del móvil, y esa llave <strong>solo funciona</strong> después de una huella válida. Sin huella no hay forma de descifrarlo, ni siquiera para tu propia app.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Guardar:  token ──[cifrar con llave del Keystore]──► texto cifrado + IV ──► DataStore
+Leer:     DataStore ──► texto cifrado + IV ──[huella]──[descifrar]──► token</code></pre></div>
+<h3 id="62-crear-la-llave-en-el-android-keystore">6.2 Crear la llave en el Android Keystore<a class="anchor" href="#62-crear-la-llave-en-el-android-keystore" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ALIAS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"tatisnela_token"</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">TRANSFORMACION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AES/GCM/NoPadding"</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">obtenerOCrearLlave</span><span class="p">():</span><span class="w"> </span><span class="n">SecretKey</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyStore</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="s">"AndroidKeyStore"</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">load</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">(</span><span class="n">ks</span><span class="p">.</span><span class="na">getKey</span><span class="p">(</span><span class="n">ALIAS</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">as?</span><span class="w"> </span><span class="n">SecretKey</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">spec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyGenParameterSpec</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ALIAS</span><span class="p">,</span><span class="w"> </span><span class="n">KeyProperties</span><span class="p">.</span><span class="na">PURPOSE_ENCRYPT</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">KeyProperties</span><span class="p">.</span><span class="na">PURPOSE_DECRYPT</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setBlockModes</span><span class="p">(</span><span class="n">KeyProperties</span><span class="p">.</span><span class="na">BLOCK_MODE_GCM</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setEncryptionPaddings</span><span class="p">(</span><span class="n">KeyProperties</span><span class="p">.</span><span class="na">ENCRYPTION_PADDING_NONE</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setKeySize</span><span class="p">(</span><span class="m">256</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setUserAuthenticationRequired</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">            </span><span class="c1">// pide huella para usarla</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setInvalidatedByBiometricEnrollment</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">      </span><span class="c1">// si añaden otra huella, la llave muere</span>
+<span class="w">        </span><span class="p">.</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">R</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// 0 = hace falta autenticarse en CADA uso</span>
+<span class="w">                </span><span class="n">setUserAuthenticationParameters</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">KeyProperties</span><span class="p">.</span><span class="na">AUTH_BIOMETRIC_STRONG</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">KeyGenerator</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">KeyProperties</span><span class="p">.</span><span class="na">KEY_ALGORITHM_AES</span><span class="p">,</span><span class="w"> </span><span class="s">"AndroidKeyStore"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">init</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">generateKey</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AndroidKeyStore</code></td>
+<td>La llave vive en hardware seguro y <strong>nunca</strong> sale de ahí</td>
+</tr>
+<tr>
+<td><code>AES/GCM</code></td>
+<td>Cifrado moderno que además detecta si alguien tocó los datos</td>
+</tr>
+<tr>
+<td><code>setUserAuthenticationRequired(true)</code></td>
+<td>Sin huella, la llave no se puede usar</td>
+</tr>
+<tr>
+<td><code>setInvalidatedByBiometricEnrollment(true)</code></td>
+<td>Si alguien añade <strong>su</strong> huella al móvil, no podrá abrir tus datos</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Solo <code>BIOMETRIC_STRONG</code></strong> desbloquea una llave en cada uso. Las caras de Clase 2 no sirven para esto.</p>
+</blockquote>
+<h3 id="63-preparar-el-cipher">6.3 Preparar el <code>Cipher</code><a class="anchor" href="#63-preparar-el-cipher" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">cipherParaCifrar</span><span class="p">():</span><span class="w"> </span><span class="n">Cipher</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">Cipher</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">TRANSFORMACION</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">init</span><span class="p">(</span><span class="n">Cipher</span><span class="p">.</span><span class="na">ENCRYPT_MODE</span><span class="p">,</span><span class="w"> </span><span class="n">obtenerOCrearLlave</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cipherParaDescifrar</span><span class="p">(</span><span class="n">iv</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">):</span><span class="w"> </span><span class="n">Cipher</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">Cipher</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">TRANSFORMACION</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">init</span><span class="p">(</span><span class="n">Cipher</span><span class="p">.</span><span class="na">DECRYPT_MODE</span><span class="p">,</span><span class="w"> </span><span class="n">obtenerOCrearLlave</span><span class="p">(),</span><span class="w"> </span><span class="n">GCMParameterSpec</span><span class="p">(</span><span class="m">128</span><span class="p">,</span><span class="w"> </span><span class="n">iv</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span></code></pre></div>
+<blockquote>
+<p>El <code>init</code> <strong>no</strong> pide huella todavía. Prepara el cifrador; la huella se pide al pasarlo a <code>BiometricPrompt</code>, y después ya puedes usarlo.</p>
+</blockquote>
+<h3 id="64-cifrar-y-descifrar-con-huella">6.4 Cifrar y descifrar con huella<a class="anchor" href="#64-cifrar-y-descifrar-con-huella" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">DatoCifrado</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">cifrado</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iv</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">)</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">FragmentActivity</span><span class="p">.</span><span class="nf">cifrarConHuella</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">DatoCifrado?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cipher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cipherParaCifrar</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">autenticar</span><span class="p">(</span><span class="n">infoGuardar</span><span class="p">,</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">CryptoObject</span><span class="p">(</span><span class="n">cipher</span><span class="p">))</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">listo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="k">as?</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Exito</span><span class="p">)</span><span class="o">?.</span><span class="na">resultado</span><span class="o">?.</span><span class="na">cryptoObject</span><span class="o">?.</span><span class="na">cipher</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">DatoCifrado</span><span class="p">(</span><span class="n">listo</span><span class="p">.</span><span class="na">doFinal</span><span class="p">(</span><span class="n">texto</span><span class="p">.</span><span class="na">toByteArray</span><span class="p">()),</span><span class="w"> </span><span class="n">listo</span><span class="p">.</span><span class="na">iv</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">FragmentActivity</span><span class="p">.</span><span class="nf">descifrarConHuella</span><span class="p">(</span><span class="n">dato</span><span class="p">:</span><span class="w"> </span><span class="n">DatoCifrado</span><span class="p">):</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cipher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cipherParaDescifrar</span><span class="p">(</span><span class="n">dato</span><span class="p">.</span><span class="na">iv</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">autenticar</span><span class="p">(</span><span class="n">infoEntrar</span><span class="p">,</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">CryptoObject</span><span class="p">(</span><span class="n">cipher</span><span class="p">))</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">listo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="k">as?</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Exito</span><span class="p">)</span><span class="o">?.</span><span class="na">resultado</span><span class="o">?.</span><span class="na">cryptoObject</span><span class="o">?.</span><span class="na">cipher</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="n">listo</span><span class="p">.</span><span class="na">doFinal</span><span class="p">(</span><span class="n">dato</span><span class="p">.</span><span class="na">cifrado</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<p><code>infoGuardar</code> e <code>infoEntrar</code> son <code>PromptInfo</code> con <code>BIOMETRIC_STRONG</code> y <code>setNegativeButtonText("Cancelar")</code>.</p>
+<h3 id="65-guardar-el-resultado">6.5 Guardar el resultado<a class="anchor" href="#65-guardar-el-resultado" aria-label="Enlace a esta sección">#</a></h3>
+<p>Los <code>ByteArray</code> se guardan en <a href="06-datastore.html">DataStore</a> como texto Base64:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">encodeToString</span><span class="p">(</span><span class="n">dato</span><span class="p">.</span><span class="na">cifrado</span><span class="p">,</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">NO_WRAP</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">iv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">encodeToString</span><span class="p">(</span><span class="n">dato</span><span class="p">.</span><span class="na">iv</span><span class="p">,</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">NO_WRAP</span><span class="p">)</span></code></pre></div>
+<h3 id="66-cuando-la-llave-muere">6.6 Cuando la llave muere<a class="anchor" href="#66-cuando-la-llave-muere" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si el usuario <strong>añade o borra</strong> una huella, la llave se invalida y <code>cipherParaDescifrar</code> lanza <strong><code>KeyPermanentlyInvalidatedException</code></strong>. No es un fallo: es la protección funcionando.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cipher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cipherParaDescifrar</span><span class="p">(</span><span class="n">iv</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">KeyPermanentlyInvalidatedException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">borrarLlaveYDatos</span><span class="p">()</span><span class="w">        </span><span class="c1">// KeyStore.deleteEntry(ALIAS) + limpiar DataStore</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pedirLoginNormal</span><span class="p">()</span><span class="w">  </span><span class="c1">// "Tus huellas cambiaron. Entra con tu contraseña"</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="7-buenas-practicas">7. Buenas prácticas<a class="anchor" href="#7-buenas-practicas" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li>La biometría <strong>acompaña</strong> al login, no lo sustituye. Siempre debe haber otra forma de entrar (contraseña, Google, passkey).</li>
+<li>Explica <strong>antes</strong> para qué la quieres: "Activa la huella para entrar más rápido".</li>
+<li>Que sea <strong>opcional</strong> y se pueda desactivar en Ajustes.</li>
+<li>No pidas huella en cada pantalla: es molesto. Al volver tras un rato o en acciones delicadas.</li>
+<li>Nunca guardes "la huella": Android <strong>no</strong> te la da. Solo recibes "sí" o "no".</li>
+<li>Para <strong>pagos</strong>, usa <code>BIOMETRIC_STRONG</code> y verifica la operación en el servidor.</li>
+</ul>
+<hr />
+<h2 id="8-proyecto-tatisnela-con-candado">8. Proyecto: TatisNela con candado<a class="anchor" href="#8-proyecto-tatisnela-con-candado" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="81-que-vamos-a-hacer">8.1 Qué vamos a hacer<a class="anchor" href="#81-que-vamos-a-hacer" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li><strong>Ajustes → "Bloquear la app con huella"</strong> (interruptor guardado en DataStore).</li>
+<li><strong>Bloqueo al volver</strong>: si la app estuvo más de 1 minuto en segundo plano, muestra una pantalla de candado hasta que el usuario se autentique.</li>
+<li><strong>Anular pedido</strong> pide huella o PIN.</li>
+<li><strong>"Entrar con huella"</strong>: tras iniciar sesión, se ofrece guardar el token cifrado con huella.</li>
+</ol>
+<h3 id="82-preferencias">8.2 Preferencias<a class="anchor" href="#82-preferencias" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">SeguridadStore</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">dataStore</span><span class="p">:</span><span class="w"> </span><span class="n">DataStore</span><span class="o">&lt;</span><span class="n">Preferences</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">BLOQUEO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">booleanPreferencesKey</span><span class="p">(</span><span class="s">"bloqueo_huella"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">TOKEN_CIFRADO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringPreferencesKey</span><span class="p">(</span><span class="s">"token_cifrado"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">TOKEN_IV</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringPreferencesKey</span><span class="p">(</span><span class="s">"token_iv"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bloqueoActivo</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">Boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">data</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="o">[</span><span class="n">BLOQUEO</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">setBloqueo</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">edit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="o">[</span><span class="n">BLOQUEO</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tokenCifrado</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">DatoCifrado?</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">data</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="n">TOKEN_CIFRADO</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@map</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">iv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="n">TOKEN_IV</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@map</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="n">DatoCifrado</span><span class="p">(</span><span class="n">Base64</span><span class="p">.</span><span class="na">decode</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">NO_WRAP</span><span class="p">),</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">decode</span><span class="p">(</span><span class="n">iv</span><span class="p">,</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">NO_WRAP</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardarToken</span><span class="p">(</span><span class="n">d</span><span class="p">:</span><span class="w"> </span><span class="n">DatoCifrado</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">edit</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">it</span><span class="o">[</span><span class="n">TOKEN_CIFRADO</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">encodeToString</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="na">cifrado</span><span class="p">,</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">NO_WRAP</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">it</span><span class="o">[</span><span class="n">TOKEN_IV</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">encodeToString</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="na">iv</span><span class="p">,</span><span class="w"> </span><span class="n">Base64</span><span class="p">.</span><span class="na">NO_WRAP</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">borrarToken</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">edit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">TOKEN_CIFRADO</span><span class="p">);</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">TOKEN_IV</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="83-esta-bloqueada-el-viewmodel-del-candado">8.3 ¿Está bloqueada? El ViewModel del candado<a class="anchor" href="#83-esta-bloqueada-el-viewmodel-del-candado" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para saber cuándo la app va a segundo plano usamos <code>ProcessLifecycleOwner</code> (de <code>androidx.lifecycle:lifecycle-process</code>): su <code>ON_STOP</code> llega cuando <strong>toda</strong> la app deja de verse.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">CandadoViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">seguridad</span><span class="p">:</span><span class="w"> </span><span class="n">SeguridadStore</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">(),</span><span class="w"> </span><span class="n">DefaultLifecycleObserver</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_bloqueada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">   </span><span class="c1">// al abrir la app, empieza bloqueada</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">salidaEn</span><span class="p">:</span><span class="w"> </span><span class="kt">Long?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bloqueada</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="kt">Boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">combine</span><span class="p">(</span><span class="n">_bloqueada</span><span class="p">,</span><span class="w"> </span><span class="n">seguridad</span><span class="p">.</span><span class="na">bloqueoActivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">activo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">activo</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ProcessLifecycleOwner</span><span class="p">.</span><span class="na">get</span><span class="p">().</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">addObserver</span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onStop</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span><span class="w"> </span><span class="n">LifecycleOwner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">salidaEn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SystemClock</span><span class="p">.</span><span class="na">elapsedRealtime</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onStart</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span><span class="w"> </span><span class="n">LifecycleOwner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">fuera</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">salidaEn</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SystemClock</span><span class="p">.</span><span class="na">elapsedRealtime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fuera</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">60</span><span class="n">_000</span><span class="p">)</span><span class="w"> </span><span class="n">_bloqueada</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">desbloqueada</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_bloqueada</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCleared</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ProcessLifecycleOwner</span><span class="p">.</span><span class="na">get</span><span class="p">().</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">removeObserver</span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>SystemClock.elapsedRealtime()</code> no cambia si el usuario mueve la hora del móvil. <code>System.currentTimeMillis()</code> sí, y alguien podría saltarse el bloqueo atrasando el reloj.</p>
+</blockquote>
+<h3 id="84-la-pantalla-de-candado-encima-de-todo">8.4 La pantalla de candado encima de todo<a class="anchor" href="#84-la-pantalla-de-candado-encima-de-todo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">RaizConCandado</span><span class="p">(</span><span class="n">contenido</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">vm</span><span class="p">:</span><span class="w"> </span><span class="n">CandadoViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bloqueada</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">bloqueada</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalActivity</span><span class="p">.</span><span class="na">current</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">FragmentActivity</span>
+
+<span class="w">    </span><span class="n">Box</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">contenido</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bloqueada</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">PantallaCandado</span><span class="p">(</span><span class="n">onDesbloquear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">PromptInfo</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">"TatisNela está bloqueada"</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">setAllowedAuthenticators</span><span class="p">(</span><span class="n">BIOMETRIC_WEAK</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">DEVICE_CREDENTIAL</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">activity</span><span class="p">.</span><span class="na">autenticar</span><span class="p">(</span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Exito</span><span class="p">)</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">desbloqueada</span><span class="p">()</span>
+<span class="w">            </span><span class="p">})</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">PantallaCandado</span><span class="p">(</span><span class="n">onDesbloquear</span><span class="p">:</span><span class="w"> </span><span class="n">suspend</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onDesbloquear</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// pide la huella nada más aparecer</span>
+
+<span class="w">    </span><span class="n">Surface</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// tapa el contenido de detrás</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">            </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">,</span>
+<span class="w">            </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Lock</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">72.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Desbloquea para continuar"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onDesbloquear</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Desbloquear"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Para que tampoco se vea el contenido en la vista de <strong>apps recientes</strong>, en Android 13+ puedes llamar a <code>activity.setRecentsScreenshotEnabled(false)</code> cuando el bloqueo esté activo. Y <code>window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)</code> impide capturas de pantalla (útil en pantallas con datos de pago).</p>
+</blockquote>
+<h3 id="85-anular-pedido-con-huella">8.5 Anular pedido con huella<a class="anchor" href="#85-anular-pedido-con-huella" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonAnular</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">onAnular</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalActivity</span><span class="p">.</span><span class="na">current</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">FragmentActivity</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
+<span class="w">    </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BiometricPrompt</span><span class="p">.</span><span class="na">PromptInfo</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">"Anular pedido #</span><span class="si">$</span><span class="n">pedidoId</span><span class="s">"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setSubtitle</span><span class="p">(</span><span class="s">"Esta acción no se puede deshacer"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setAllowedAuthenticators</span><span class="p">(</span><span class="n">autenticadoresFuertes</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">R</span><span class="p">)</span><span class="w"> </span><span class="n">setNegativeButtonText</span><span class="p">(</span><span class="s">"Cancelar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">activity</span><span class="p">.</span><span class="na">autenticar</span><span class="p">(</span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">ResultadoBiometria</span><span class="p">.</span><span class="na">Exito</span><span class="p">)</span><span class="w"> </span><span class="n">onAnular</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Anular"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="86-entrar-con-huella-token-cifrado">8.6 Entrar con huella (token cifrado)<a class="anchor" href="#86-entrar-con-huella-token-cifrado" aria-label="Enlace a esta sección">#</a></h3>
+<p>Tras un login correcto (<a href="44-inicio-sesion.html">Inicio de sesión</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En la pantalla, después de entrar</span>
+<span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">tokenActual</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@launch</span>
+<span class="w">    </span><span class="n">activity</span><span class="p">.</span><span class="na">cifrarConHuella</span><span class="p">(</span><span class="n">token</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">guardarTokenCifrado</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>En el login, si hay token cifrado, aparece el botón <strong>Entrar con huella</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">hayTokenCifrado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">dato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">tokenCifrado</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@launch</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">activity</span><span class="p">.</span><span class="na">descifrarConHuella</span><span class="p">(</span><span class="n">dato</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">vm</span><span class="o">::</span><span class="n">entrarConToken</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">KeyPermanentlyInvalidatedException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">vm</span><span class="p">.</span><span class="na">huellasCambiaron</span><span class="p">()</span><span class="w">   </span><span class="c1">// borra llave y datos, muestra el mensaje</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Fingerprint</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Entrar con huella"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>El <code>KeyPermanentlyInvalidatedException</code> lo lanza <code>cipherParaDescifrar</code> (dentro de <code>descifrarConHuella</code>) <strong>antes</strong> de mostrar el diálogo.</p>
+</blockquote>
+<h3 id="87-probarlo-en-el-emulador">8.7 Probarlo en el emulador<a class="anchor" href="#87-probarlo-en-el-emulador" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>En el emulador: <strong>Ajustes → Seguridad → Bloqueo de pantalla</strong>, pon un PIN.</li>
+<li><strong>Ajustes → Seguridad → Huella → Añadir</strong>. Cuando pida tocar el sensor, abre los <strong>controles extendidos</strong> (los tres puntos de la barra del emulador) → <strong>Fingerprint</strong> → <strong>Touch sensor</strong>. Repite hasta terminar.</li>
+<li>En tu app, cuando salga el diálogo, vuelve a pulsar <strong>Touch sensor</strong>. Para simular un dedo incorrecto, elige otro número de dedo.</li>
+</ol>
+<p>También desde la terminal:</p>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>adb<span class="w"> </span>-e<span class="w"> </span>emu<span class="w"> </span>finger<span class="w"> </span>touch<span class="w"> </span><span class="m">1</span><span class="w">     </span><span class="c1"># dedo registrado</span>
+adb<span class="w"> </span>-e<span class="w"> </span>emu<span class="w"> </span>finger<span class="w"> </span>touch<span class="w"> </span><span class="m">2</span><span class="w">     </span><span class="c1"># dedo no registrado → onAuthenticationFailed</span></code></pre></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saber si se puede usar</td>
+<td><code>BiometricManager.from(ctx).canAuthenticate(autenticadores)</code></td>
+</tr>
+<tr>
+<td>Mandar a registrar huella</td>
+<td><code>Settings.ACTION_BIOMETRIC_ENROLL</code> (Android 11+)</td>
+</tr>
+<tr>
+<td>Mostrar el diálogo</td>
+<td><code>BiometricPrompt(activity, executor, callback).authenticate(info)</code></td>
+</tr>
+<tr>
+<td>Permitir PIN o patrón</td>
+<td><code>setAllowedAuthenticators(... or DEVICE_CREDENTIAL)</code></td>
+</tr>
+<tr>
+<td>Usarlo como <code>suspend</code></td>
+<td><code>suspendCancellableCoroutine</code></td>
+</tr>
+<tr>
+<td>Proteger un dato de verdad</td>
+<td>Llave en <code>AndroidKeyStore</code> + <code>CryptoObject</code> + <code>BIOMETRIC_STRONG</code></td>
+</tr>
+<tr>
+<td>Detectar huellas nuevas</td>
+<td><code>KeyPermanentlyInvalidatedException</code></td>
+</tr>
+<tr>
+<td>Bloquear al volver</td>
+<td><code>ProcessLifecycleOwner</code> + <code>SystemClock.elapsedRealtime()</code></td>
+</tr>
+<tr>
+<td>"Face ID"</td>
+<td>En Android es "biometría": el sistema elige huella o cara</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>No compila <code>BiometricPrompt(activity, ...)</code> o salta <code>ClassCastException</code> en <code>as FragmentActivity</code></strong>: tu <code>MainActivity</code> hereda de <code>ComponentActivity</code>. Cámbiala a <code>FragmentActivity</code>.</li>
+<li><strong><code>IllegalArgumentException: Negative text must be set</code></strong>: sin <code>DEVICE_CREDENTIAL</code> necesitas <code>setNegativeButtonText</code>.</li>
+<li><strong><code>IllegalArgumentException</code> con <code>DEVICE_CREDENTIAL</code> y botón negativo</strong>: no puedes poner los dos.</li>
+<li><strong>Funciona en Android 12 y falla en Android 10</strong>: <code>BIOMETRIC_STRONG or DEVICE_CREDENTIAL</code> no está soportado en API 28-29.</li>
+<li><strong>La cara no aparece como opción</strong>: pediste <code>BIOMETRIC_STRONG</code> y la cara de ese móvil es Clase 2.</li>
+<li><strong><code>UserNotAuthenticatedException</code> al cifrar</strong>: usaste el <code>Cipher</code> antes de pasar por <code>BiometricPrompt</code>, o usaste el <code>cipher</code> original en vez de <code>result.cryptoObject.cipher</code>.</li>
+<li><strong><code>KeyPermanentlyInvalidatedException</code></strong>: añadieron o quitaron huellas. Borra la llave y pide login normal.</li>
+<li><strong><code>AEADBadTagException</code> al descifrar</strong>: IV equivocado o datos corruptos. Guarda siempre el IV junto al dato.</li>
+<li><strong>El candado se salta cambiando la hora</strong>: usa <code>elapsedRealtime()</code>.</li>
+<li><strong>Tratar <code>onAuthenticationFailed</code> como fin</strong>: el diálogo sigue abierto; no lo cierres tú.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Interruptor en Ajustes.</strong> Muestra "Bloquear con huella" solo si <code>canAuthenticate</code> es <code>SUCCESS</code>, y si es <code>NONE_ENROLLED</code> un botón "Registrar huella".</li>
+<li><strong>Tiempo configurable.</strong> Deja elegir el tiempo antes de bloquear: inmediato, 1 minuto, 5 minutos.</li>
+<li><strong>Caja del día protegida.</strong> Haz que la pantalla de totales de ventas pida <code>BIOMETRIC_STRONG</code> al entrar y use <code>FLAG_SECURE</code>.</li>
+<li><strong>Notas cifradas.</strong> Guarda una nota secreta de la cocina cifrada con <code>CryptoObject</code> y muéstrala solo tras la huella.</li>
+<li><strong>Probar invalidación.</strong> Guarda un dato cifrado, añade otra huella en el emulador y comprueba que tu app muestra "Tus huellas cambiaron".</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/identity/sign-in/biometric-auth" target="_blank" rel="noopener">Mostrar un diálogo de autenticación biométrica</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/biometric" target="_blank" rel="noopener">Notas de versión de androidx.biometric</a></li>
+<li><a href="https://source.android.com/docs/security/features/biometric/measure" target="_blank" rel="noopener">Clases de biometría (Android Compatibility Definition)</a></li>
+<li><a href="https://developer.android.com/privacy-and-security/keystore" target="_blank" rel="noopener">Sistema Android Keystore</a></li>
+<li><a href="https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder" target="_blank" rel="noopener"><code>KeyGenParameterSpec.Builder</code></a></li>
+<li><a href="https://developer.android.com/reference/androidx/biometric/BiometricManager#canAuthenticate(int)" target="_blank" rel="noopener"><code>BiometricManager.canAuthenticate</code></a></li>
+<li><a href="https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner" target="_blank" rel="noopener"><code>ProcessLifecycleOwner</code></a></li>
+<li><a href="https://developer.android.com/studio/run/emulator-extended-controls" target="_blank" rel="noopener">Simular huellas en el emulador</a></li>
+</ul><nav class="pager"><a class="prev" href="44-inicio-sesion.html"><small>← Anterior</small><span>Inicio de sesión</span></a><a class="next" href="46-firebase.html"><small>Siguiente →</small><span>Firebase</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-face-id-en-android">1. &quot;Face ID&quot; en Android</a><a class="lvl-3" href="#11-las-clases-de-biometria">1.1 Las clases de biometría</a><a class="lvl-2" href="#2-preparar-la-app">2. Preparar la app</a><a class="lvl-3" href="#21-dependencia">2.1 Dependencia</a><a class="lvl-3" href="#22-la-activity-debe-ser-fragmentactivity">2.2 La Activity debe ser FragmentActivity</a><a class="lvl-2" href="#3-puede-este-movil-usar-biometria">3. ¿Puede este móvil usar biometría?</a><a class="lvl-3" href="#31-mandar-a-registrar-una-huella">3.1 Mandar a registrar una huella</a><a class="lvl-2" href="#4-el-dialogo-biometricprompt">4. El diálogo: BiometricPrompt</a><a class="lvl-3" href="#41-las-piezas">4.1 Las piezas</a><a class="lvl-3" href="#42-reglas-del-promptinfo">4.2 Reglas del PromptInfo</a><a class="lvl-3" href="#43-codigos-de-error-frecuentes">4.3 Códigos de error frecuentes</a><a class="lvl-2" href="#5-hacerlo-suspend">5. Hacerlo suspend</a><a class="lvl-2" href="#6-avanzado-cifrar-con-la-huella-cryptoobject">6. Avanzado: cifrar con la huella (CryptoObject)</a><a class="lvl-3" href="#61-por-que-no-basta-con-el-dialogo">6.1 ¿Por qué no basta con el diálogo?</a><a class="lvl-3" href="#62-crear-la-llave-en-el-android-keystore">6.2 Crear la llave en el Android Keystore</a><a class="lvl-3" href="#63-preparar-el-cipher">6.3 Preparar el Cipher</a><a class="lvl-3" href="#64-cifrar-y-descifrar-con-huella">6.4 Cifrar y descifrar con huella</a><a class="lvl-3" href="#65-guardar-el-resultado">6.5 Guardar el resultado</a><a class="lvl-3" href="#66-cuando-la-llave-muere">6.6 Cuando la llave muere</a><a class="lvl-2" href="#7-buenas-practicas">7. Buenas prácticas</a><a class="lvl-2" href="#8-proyecto-tatisnela-con-candado">8. Proyecto: TatisNela con candado</a><a class="lvl-3" href="#81-que-vamos-a-hacer">8.1 Qué vamos a hacer</a><a class="lvl-3" href="#82-preferencias">8.2 Preferencias</a><a class="lvl-3" href="#83-esta-bloqueada-el-viewmodel-del-candado">8.3 ¿Está bloqueada? El ViewModel del candado</a><a class="lvl-3" href="#84-la-pantalla-de-candado-encima-de-todo">8.4 La pantalla de candado encima de todo</a><a class="lvl-3" href="#85-anular-pedido-con-huella">8.5 Anular pedido con huella</a><a class="lvl-3" href="#86-entrar-con-huella-token-cifrado">8.6 Entrar con huella (token cifrado)</a><a class="lvl-3" href="#87-probarlo-en-el-emulador">8.7 Probarlo en el emulador</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

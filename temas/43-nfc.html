@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC: leer y escribir etiquetas · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link active" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 10 · Conectar con otras apps <span>/</span> NFC</p><h1>NFC: leer y escribir etiquetas</h1>
+<blockquote>
+<p><strong>NFC</strong> (Near Field Communication) es una radio de muy corto alcance, unos 4 cm. Es lo que usas al pagar con el móvil o al acercarlo a una tarjeta de transporte. Con NFC tu app puede <strong>leer</strong> y <strong>escribir</strong> pequeñas etiquetas (stickers, llaveros, tarjetas) y reaccionar cuando el usuario acerca el teléfono.
+Vemos cómo saber si hay NFC, el formato <strong>NDEF</strong>, las tres formas de recibir una etiqueta (al abrir la app, en primer plano con <strong>reader mode</strong> y por Intent), cómo <strong>leer</strong> texto y enlaces, cómo <strong>escribir</strong>, los errores típicos y una mención a la emulación de tarjetas (HCE).
+Al final, <strong>mesas con NFC</strong>: un sticker en cada mesa del restaurante. El cliente acerca el móvil y se abre la carta de su mesa; el administrador graba las etiquetas desde la app.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>De dónde viene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NfcAdapter</code>, <code>Tag</code>, <code>Ndef</code>, <code>NdefMessage</code>, <code>NdefRecord</code></td>
+<td>Android (<code>android.nfc</code>, sin dependencias)</td>
+</tr>
+<tr>
+<td><code>LifecycleResumeEffect</code></td>
+<td><code>androidx.lifecycle:lifecycle-runtime-compose</code> (ya la tienes)</td>
+</tr>
+<tr>
+<td><code>LocalActivity</code></td>
+<td><code>androidx.activity:activity-compose</code> (ya la tienes)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Necesitas un móvil real con NFC</strong> y alguna etiqueta. El emulador no lee etiquetas. Las más comunes y baratas son las <strong>NTAG213</strong> (144 bytes), <strong>NTAG215</strong> (504 bytes) y <strong>NTAG216</strong> (888 bytes).</p>
+</blockquote>
+<hr />
+<h2 id="1-conceptos">1. Conceptos<a class="anchor" href="#1-conceptos" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Etiqueta</strong> (tag)</td>
+<td>El chip pasivo: no tiene batería, se alimenta con el campo del móvil</td>
+</tr>
+<tr>
+<td><strong>Tecnología</strong></td>
+<td>Cómo habla el chip: <code>NfcA</code>, <code>NfcB</code>, <code>NfcF</code>, <code>NfcV</code>, <code>IsoDep</code>, <code>MifareUltralight</code>…</td>
+</tr>
+<tr>
+<td><strong>NDEF</strong></td>
+<td>Un <strong>formato estándar</strong> de datos encima de cualquier tecnología. Es el que usarás casi siempre</td>
+</tr>
+<tr>
+<td><strong><code>NdefMessage</code></strong></td>
+<td>Lo que hay guardado en la etiqueta: una lista de registros</td>
+</tr>
+<tr>
+<td><strong><code>NdefRecord</code></strong></td>
+<td>Un registro: un texto, un enlace, un tipo MIME, el paquete de una app…</td>
+</tr>
+<tr>
+<td><strong>UID</strong></td>
+<td>El identificador de fábrica del chip (<code>tag.id</code>). No se puede cambiar, pero <strong>no es secreto</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>NdefMessage
+├── NdefRecord: URI  → https://tatisnela.com/mesa/5
+├── NdefRecord: Text → &quot;Mesa 5 - Terraza&quot;
+└── NdefRecord: AAR  → com.example.tatisnelaexcercise</code></pre></div>
+<h3 id="tipos-de-registro-mas-usados">Tipos de registro más usados<a class="anchor" href="#tipos-de-registro-mas-usados" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Cómo se crea</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>URI</strong></td>
+<td><code>NdefRecord.createUri("https://...")</code></td>
+<td>Abrir una web o un deep link</td>
+</tr>
+<tr>
+<td><strong>Texto</strong></td>
+<td><code>NdefRecord.createTextRecord("es", "Mesa 5")</code></td>
+<td>Guardar un texto con su idioma</td>
+</tr>
+<tr>
+<td><strong>MIME</strong></td>
+<td><code>NdefRecord.createMime("application/vnd.tatisnela.mesa", bytes)</code></td>
+<td>Datos propios de tu app</td>
+</tr>
+<tr>
+<td><strong>AAR</strong> (Android Application Record)</td>
+<td><code>NdefRecord.createApplicationRecord("com.example...")</code></td>
+<td>Obliga a abrir <strong>tu app</strong> (o su ficha en Play si no está)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-preparar-la-app">2. Preparar la app<a class="anchor" href="#2-preparar-la-app" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-manifest">2.1 Manifest<a class="anchor" href="#21-manifest" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.NFC"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="cm">&lt;!-- required="false": la app también se instala en móviles sin NFC --&gt;</span>
+<span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.nfc"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<p>El permiso <code>NFC</code> es <strong>normal</strong>: no hay que pedirlo en tiempo de ejecución (ver <a href="27-permisos.html">Permisos</a>).</p>
+<h3 id="22-hay-nfc-esta-encendido">2.2 ¿Hay NFC? ¿Está encendido?<a class="anchor" href="#22-hay-nfc-esta-encendido" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">EstadoNfc</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">NO_DISPONIBLE</span><span class="p">,</span><span class="w"> </span><span class="n">APAGADO</span><span class="p">,</span><span class="w"> </span><span class="n">LISTO</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">estadoNfc</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="n">EstadoNfc</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">adapter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">getDefaultAdapter</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">EstadoNfc</span><span class="p">.</span><span class="na">NO_DISPONIBLE</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">adapter</span><span class="p">.</span><span class="na">isEnabled</span><span class="p">)</span><span class="w"> </span><span class="n">EstadoNfc</span><span class="p">.</span><span class="na">LISTO</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">EstadoNfc</span><span class="p">.</span><span class="na">APAGADO</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">abrirAjustesNfc</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span><span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_NFC_SETTINGS</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Qué mostrar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO_DISPONIBLE</code></td>
+<td>"Tu móvil no tiene NFC". Oculta la función</td>
+</tr>
+<tr>
+<td><code>APAGADO</code></td>
+<td>Botón "Activar NFC" que abre los ajustes. Tu app <strong>no</strong> puede encenderlo</td>
+</tr>
+<tr>
+<td><code>LISTO</code></td>
+<td>"Acerca el móvil a la etiqueta"</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>El usuario puede apagar el NFC mientras usas la app. Si quieres enterarte al momento, escucha el broadcast <code>NfcAdapter.ACTION_ADAPTER_STATE_CHANGED</code>. Para la mayoría de apps basta con comprobarlo en cada <code>onResume</code>.</p>
+</blockquote>
+<hr />
+<h2 id="3-tres-formas-de-recibir-una-etiqueta">3. Tres formas de recibir una etiqueta<a class="anchor" href="#3-tres-formas-de-recibir-una-etiqueta" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Cuándo</th>
+<th>La app…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intent filter</strong> en el manifest</td>
+<td>El usuario acerca el móvil <strong>con la app cerrada</strong></td>
+<td>Se abre sola</td>
+</tr>
+<tr>
+<td><strong>Reader mode</strong> (<code>enableReaderMode</code>)</td>
+<td>La app está <strong>abierta</strong> en una pantalla que espera etiquetas</td>
+<td>Recibe el <code>Tag</code> directamente, sin Intents ni sonidos raros</td>
+</tr>
+<tr>
+<td><strong>Foreground dispatch</strong> (<code>enableForegroundDispatch</code>)</td>
+<td>Lo mismo, a la antigua</td>
+<td>Recibe un Intent en <code>onNewIntent</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Recomendación:</strong> reader mode para la app abierta e intent filter para abrir la app. El foreground dispatch funciona, pero tiene más piezas y el sistema sigue mostrando su propio comportamiento por encima. Lo verás en tutoriales viejos.</p>
+</blockquote>
+<h3 id="31-como-decide-android-quien-abre-una-etiqueta">3.1 Cómo decide Android quién abre una etiqueta<a class="anchor" href="#31-como-decide-android-quien-abre-una-etiqueta" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cuando acercas una etiqueta y <strong>ninguna app tiene reader mode activo</strong>, Android prueba en este orden:</p>
+<ol>
+<li><strong><code>ACTION_NDEF_DISCOVERED</code></strong>: si la etiqueta tiene NDEF y una app declaró ese tipo (ese esquema, host o MIME).</li>
+<li><strong><code>ACTION_TECH_DISCOVERED</code></strong>: si una app declaró esas tecnologías.</li>
+<li><strong><code>ACTION_TAG_DISCOVERED</code></strong>: el último recurso.</li>
+</ol>
+<p>Si la etiqueta tiene un <strong>AAR</strong>, Android abre esa app sí o sí (o su ficha de Play). Si tiene un registro URI y nadie lo reclama, abre el enlace con <code>ACTION_VIEW</code>, como un <a href="42-deep-links.html">deep link</a>.</p>
+<hr />
+<h2 id="4-abrir-la-app-al-acercar-una-etiqueta">4. Abrir la app al acercar una etiqueta<a class="anchor" href="#4-abrir-la-app-al-acercar-una-etiqueta" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;activity</span><span class="w"> </span><span class="na">android:name=</span><span class="s">".MainActivity"</span><span class="w"> </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="w"> </span><span class="na">android:launchMode=</span><span class="s">"singleTop"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Etiquetas con un enlace https://tatisnela.com/mesa/... --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.nfc.action.NDEF_DISCOVERED"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.DEFAULT"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:scheme=</span><span class="s">"https"</span>
+<span class="w">              </span><span class="na">android:host=</span><span class="s">"tatisnela.com"</span>
+<span class="w">              </span><span class="na">android:pathPrefix=</span><span class="s">"/mesa/"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- O etiquetas con un tipo MIME propio --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.nfc.action.NDEF_DISCOVERED"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.DEFAULT"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:mimeType=</span><span class="s">"application/vnd.tatisnela.mesa"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="nt">&lt;/activity&gt;</span></code></pre></div>
+<p>Al llegar, el Intent trae la etiqueta y sus mensajes como extras:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leerIntentNfc</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="na">action</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">ACTION_NDEF_DISCOVERED</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+
+<span class="w">    </span><span class="c1">// El enlace del primer registro URI ya viene en intent.data</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">data</span>
+
+<span class="w">    </span><span class="c1">// Todos los mensajes, si quieres más</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mensajes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IntentCompat</span><span class="p">.</span><span class="na">getParcelableArrayExtra</span><span class="p">(</span>
+<span class="w">        </span><span class="n">intent</span><span class="p">,</span><span class="w"> </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">EXTRA_NDEF_MESSAGES</span><span class="p">,</span><span class="w"> </span><span class="n">NdefMessage</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// La etiqueta en sí (para leer el UID o escribir)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IntentCompat</span><span class="p">.</span><span class="na">getParcelableExtra</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span><span class="w"> </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">EXTRA_TAG</span><span class="p">,</span><span class="w"> </span><span class="n">Tag</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Llámalo desde <code>onCreate</code> y <code>onNewIntent</code>, igual que con los <a href="42-deep-links.html">deep links</a>.</p>
+<blockquote>
+<p>Si la etiqueta guarda <code>https://tatisnela.com/mesa/5</code>, puedes reutilizar tu traductor <code>DeepLinks.aRutas(intent.data)</code>: el mismo código sirve para un enlace de WhatsApp y para una etiqueta NFC.</p>
+</blockquote>
+<hr />
+<h2 id="5-reader-mode-la-app-abierta-escucha-etiquetas">5. Reader mode: la app abierta escucha etiquetas<a class="anchor" href="#5-reader-mode-la-app-abierta-escucha-etiquetas" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="51-la-idea">5.1 La idea<a class="anchor" href="#51-la-idea" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">adapter</span><span class="p">.</span><span class="na">enableReaderMode</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">callback</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">extras</span><span class="p">)</span>
+<span class="n">adapter</span><span class="p">.</span><span class="na">disableReaderMode</span><span class="p">(</span><span class="n">activity</span><span class="p">)</span></code></pre></div>
+<ul>
+<li>Solo funciona con la Activity <strong>en primer plano</strong> (entre <code>onResume</code> y <code>onPause</code>).</li>
+<li>El <code>callback</code> recibe el <code>Tag</code> en un <strong>hilo secundario</strong> (no el principal).</li>
+<li>Mientras está activo, Android <strong>no</strong> lanza Intents de NFC para otras apps.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FLAG_READER_NFC_A</code>, <code>_B</code>, <code>_F</code>, <code>_V</code></td>
+<td>Qué tecnologías escuchar. Pon las cuatro para leer cualquier etiqueta</td>
+</tr>
+<tr>
+<td><code>FLAG_READER_SKIP_NDEF_CHECK</code></td>
+<td>No comprueba NDEF (más rápido). <strong>No</strong> lo pongas si vas a leer NDEF</td>
+</tr>
+<tr>
+<td><code>FLAG_READER_NO_PLATFORM_SOUNDS</code></td>
+<td>Quita el pitido del sistema (pon tu propio sonido o vibración)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-en-compose">5.2 En Compose<a class="anchor" href="#52-en-compose" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>LifecycleResumeEffect</code> ejecuta un bloque en cada <code>onResume</code> y su limpieza en <code>onPause</code>. Justo lo que pide el reader mode:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">EscucharEtiquetas</span><span class="p">(</span><span class="n">onEtiqueta</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Tag</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalActivity</span><span class="p">.</span><span class="na">current</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">adapter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">getDefaultAdapter</span><span class="p">(</span><span class="n">activity</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">alLeer</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberUpdatedState</span><span class="p">(</span><span class="n">onEtiqueta</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">LifecycleResumeEffect</span><span class="p">(</span><span class="n">adapter</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">FLAG_READER_NFC_A</span><span class="w"> </span><span class="n">or</span>
+<span class="w">            </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">FLAG_READER_NFC_B</span><span class="w"> </span><span class="n">or</span>
+<span class="w">            </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">FLAG_READER_NFC_F</span><span class="w"> </span><span class="n">or</span>
+<span class="w">            </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">FLAG_READER_NFC_V</span>
+
+<span class="w">        </span><span class="n">adapter</span><span class="p">.</span><span class="na">enableReaderMode</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">alLeer</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">onPauseOrDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">adapter</span><span class="p">.</span><span class="na">disableReaderMode</span><span class="p">(</span><span class="n">activity</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Úsalo en la pantalla que espera etiquetas:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">LectorScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">LectorViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">EscucharEtiquetas</span><span class="p">(</span><span class="n">onEtiqueta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">etiquetaDetectada</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">// ... resto de la pantalla</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>El <code>Tag</code> llega en otro hilo. El ViewModel lo recibe y hace la lectura en <code>Dispatchers.IO</code> (ver <a href="20-corrutinas.html">Corrutinas</a>). Nunca toques la UI desde el callback.</p>
+</blockquote>
+<hr />
+<h2 id="6-leer">6. Leer<a class="anchor" href="#6-leer" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="61-el-uid">6.1 El UID<a class="anchor" href="#61-el-uid" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Tag</span><span class="p">.</span><span class="nf">uidHex</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">.</span><span class="na">joinToString</span><span class="p">(</span><span class="s">":"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"%02X"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// "04:A2:3B:..."</span></code></pre></div>
+<blockquote>
+<p>El UID sirve para <strong>identificar</strong> una etiqueta ("esta es la de la mesa 5"), pero <strong>no</strong> para seguridad: se puede copiar. Nunca abras una puerta o confirmes un pago solo por el UID.</p>
+</blockquote>
+<h3 id="62-el-mensaje-ndef">6.2 El mensaje NDEF<a class="anchor" href="#62-el-mensaje-ndef" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leerNdef</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span><span class="w"> </span><span class="n">Tag</span><span class="p">):</span><span class="w"> </span><span class="n">NdefMessage?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ndef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ndef</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@withContext</span><span class="w"> </span><span class="kc">null</span><span class="w">   </span><span class="c1">// no es NDEF</span>
+<span class="w">    </span><span class="n">ndef</span><span class="p">.</span><span class="na">use</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">it</span><span class="p">.</span><span class="na">connect</span><span class="p">()</span>
+<span class="w">        </span><span class="nb">it</span><span class="p">.</span><span class="na">ndefMessage</span><span class="w">           </span><span class="c1">// null si la etiqueta está vacía</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ndef.get(tag)</code></td>
+<td>Devuelve el "enchufe" NDEF, o <code>null</code> si la etiqueta no habla NDEF</td>
+</tr>
+<tr>
+<td><code>connect()</code></td>
+<td>Abre la conexión. <strong>Bloquea</strong>: siempre en <code>Dispatchers.IO</code></td>
+</tr>
+<tr>
+<td><code>ndefMessage</code></td>
+<td>Lee el mensaje actual</td>
+</tr>
+<tr>
+<td><code>cachedNdefMessage</code></td>
+<td>El mensaje que Android leyó al detectar la etiqueta, sin volver a conectar</td>
+</tr>
+<tr>
+<td><code>close()</code> (con <code>use</code>)</td>
+<td>Cierra la conexión. Imprescindible</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-entender-cada-registro">6.3 Entender cada registro<a class="anchor" href="#63-entender-cada-registro" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">ContenidoNfc</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Enlace</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ContenidoNfc</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Texto</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">idioma</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ContenidoNfc</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Mime</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">tipo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">datos</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ContenidoNfc</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">App</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">paquete</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ContenidoNfc</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Desconocido</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ContenidoNfc</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">NdefRecord</span><span class="p">.</span><span class="nf">aContenido</span><span class="p">():</span><span class="w"> </span><span class="n">ContenidoNfc</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 1. Enlaces (sirve para URI "bien conocidas" y absolutas)</span>
+<span class="w">    </span><span class="n">toUri</span><span class="p">()</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">Enlace</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">tnf</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">NdefRecord</span><span class="p">.</span><span class="na">TNF_WELL_KNOWN</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="p">.</span><span class="na">contentEquals</span><span class="p">(</span><span class="n">NdefRecord</span><span class="p">.</span><span class="na">RTD_TEXT</span><span class="p">))</span><span class="w"> </span><span class="n">leerTexto</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">Desconocido</span>
+
+<span class="w">        </span><span class="n">NdefRecord</span><span class="p">.</span><span class="na">TNF_MIME_MEDIA</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">Mime</span><span class="p">(</span><span class="kt">String</span><span class="p">(</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">Charsets</span><span class="p">.</span><span class="na">US_ASCII</span><span class="p">),</span><span class="w"> </span><span class="n">payload</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">NdefRecord</span><span class="p">.</span><span class="na">TNF_EXTERNAL_TYPE</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">(</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">Charsets</span><span class="p">.</span><span class="na">US_ASCII</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"android.com:pkg"</span><span class="p">)</span>
+<span class="w">                </span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">App</span><span class="p">(</span><span class="kt">String</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span><span class="w"> </span><span class="n">Charsets</span><span class="p">.</span><span class="na">US_ASCII</span><span class="p">))</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">Desconocido</span>
+
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">Desconocido</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/** Un registro de texto empieza con: [estado][idioma...][texto...] */</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">NdefRecord</span><span class="p">.</span><span class="nf">leerTexto</span><span class="p">():</span><span class="w"> </span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">Texto</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">payload</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">esUtf16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="m">0</span><span class="n">x80</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">largoIdioma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="m">0</span><span class="n">x3F</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">idioma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">largoIdioma</span><span class="p">,</span><span class="w"> </span><span class="n">Charsets</span><span class="p">.</span><span class="na">US_ASCII</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span>
+<span class="w">        </span><span class="n">payload</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">largoIdioma</span><span class="p">,</span><span class="w"> </span><span class="n">payload</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">largoIdioma</span><span class="p">,</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">esUtf16</span><span class="p">)</span><span class="w"> </span><span class="n">Charsets</span><span class="p">.</span><span class="na">UTF_16</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Charsets</span><span class="p">.</span><span class="na">UTF_8</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">Texto</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">idioma</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>TNF</strong> (Type Name Format) dice <strong>cómo</strong> interpretar el campo <code>type</code>. Es un número del 0 al 7; las constantes <code>TNF_*</code> te ahorran recordarlos.</p>
+</blockquote>
+<hr />
+<h2 id="7-escribir">7. Escribir<a class="anchor" href="#7-escribir" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-crear-el-mensaje">7.1 Crear el mensaje<a class="anchor" href="#71-crear-el-mensaje" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NdefMessage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">NdefRecord</span><span class="p">.</span><span class="na">createUri</span><span class="p">(</span><span class="s">"https://tatisnela.com/mesa/5"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">NdefRecord</span><span class="p">.</span><span class="na">createTextRecord</span><span class="p">(</span><span class="s">"es"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mesa 5 - Terraza"</span><span class="p">),</span>
+<span class="p">)</span></code></pre></div>
+<blockquote>
+<p><strong>¿Pongo AAR?</strong> Con AAR, quien no tenga tu app va a <strong>Play Store</strong>. Sin AAR, el enlace <code>https</code> abre tu <strong>web</strong> (o tu app, si es un <a href="42-deep-links.html">App Link</a> verificado). Para clientes de un restaurante, que quizá no tienen la app, mejor <strong>sin AAR</strong>.</p>
+</blockquote>
+<h3 id="72-grabar">7.2 Grabar<a class="anchor" href="#72-grabar" aria-label="Enlace a esta sección">#</a></h3>
+<p>Una etiqueta nueva puede venir <strong>sin formatear</strong> (no es NDEF todavía). En ese caso se usa <code>NdefFormatable</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">EtiquetaNoCompatible</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">(</span><span class="s">"Esta etiqueta no admite NDEF"</span><span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">EtiquetaSoloLectura</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">(</span><span class="s">"La etiqueta está bloqueada"</span><span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">EtiquetaPequena</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">necesita</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cabe</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span>
+<span class="w">    </span><span class="n">Exception</span><span class="p">(</span><span class="s">"El mensaje ocupa </span><span class="si">$</span><span class="n">necesita</span><span class="s"> bytes y la etiqueta admite </span><span class="si">$</span><span class="n">cabe</span><span class="s">"</span><span class="p">)</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">escribirNdef</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span><span class="w"> </span><span class="n">Tag</span><span class="p">,</span><span class="w"> </span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="n">NdefMessage</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ndef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ndef</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ndef</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ndef</span><span class="p">.</span><span class="na">use</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">it</span><span class="p">.</span><span class="na">connect</span><span class="p">()</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nb">it</span><span class="p">.</span><span class="na">isWritable</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">EtiquetaSoloLectura</span><span class="p">()</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">tamano</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mensaje</span><span class="p">.</span><span class="na">byteArrayLength</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tamano</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">maxSize</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">EtiquetaPequena</span><span class="p">(</span><span class="n">tamano</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">maxSize</span><span class="p">)</span>
+<span class="w">            </span><span class="nb">it</span><span class="p">.</span><span class="na">writeNdefMessage</span><span class="p">(</span><span class="n">mensaje</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">formateable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NdefFormatable</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">EtiquetaNoCompatible</span><span class="p">()</span>
+<span class="w">        </span><span class="n">formateable</span><span class="p">.</span><span class="na">use</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">it</span><span class="p">.</span><span class="na">connect</span><span class="p">()</span>
+<span class="w">            </span><span class="nb">it</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">mensaje</span><span class="p">)</span><span class="w">          </span><span class="c1">// formatea y escribe a la vez</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="73-bloquear-para-siempre">7.3 Bloquear (para siempre)<a class="anchor" href="#73-bloquear-para-siempre" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">ndef</span><span class="p">.</span><span class="na">makeReadOnly</span><span class="p">()</span></code></pre></div>
+<blockquote>
+<p><strong>No se puede deshacer.</strong> Una etiqueta bloqueada ya no se puede volver a grabar nunca. Úsalo solo en etiquetas definitivas (por ejemplo, pegadas en un lugar público, para que nadie las regrabe con otro enlace) y pide confirmación antes.</p>
+</blockquote>
+<h3 id="74-errores-al-leer-o-escribir">7.4 Errores al leer o escribir<a class="anchor" href="#74-errores-al-leer-o-escribir" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Excepción</th>
+<th>Causa típica</th>
+<th>Mensaje al usuario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TagLostException</code></td>
+<td>Se apartó el móvil antes de terminar</td>
+<td>"Mantén el móvil quieto sobre la etiqueta"</td>
+</tr>
+<tr>
+<td><code>IOException</code></td>
+<td>Fallo de comunicación</td>
+<td>"No se pudo leer, inténtalo otra vez"</td>
+</tr>
+<tr>
+<td><code>FormatException</code></td>
+<td>Datos NDEF corruptos</td>
+<td>"La etiqueta tiene datos dañados"</td>
+</tr>
+<tr>
+<td><code>EtiquetaPequena</code> (nuestra)</td>
+<td>El mensaje no cabe</td>
+<td>"Usa una etiqueta más grande (NTAG215)"</td>
+</tr>
+<tr>
+<td><code>EtiquetaSoloLectura</code> (nuestra)</td>
+<td>Está bloqueada</td>
+<td>"Esta etiqueta no se puede regrabar"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Atrápalas en el ViewModel, como vimos en <a href="39-kotlin-excepciones.html">Excepciones</a>.</p>
+<hr />
+<h2 id="8-mas-alla-de-ndef">8. Más allá de NDEF<a class="anchor" href="#8-mas-alla-de-ndef" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="81-hablar-con-la-tecnologia-directamente">8.1 Hablar con la tecnología directamente<a class="anchor" href="#81-hablar-con-la-tecnologia-directamente" aria-label="Enlace a esta sección">#</a></h3>
+<p>Algunas tarjetas (transporte, identificación) no usan NDEF. Se habla con ellas mandando bytes (comandos APDU):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">IsoDep</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="o">?.</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">iso</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">iso</span><span class="p">.</span><span class="na">connect</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="p">:</span><span class="w"> </span><span class="n">ByteArray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iso</span><span class="p">.</span><span class="na">transceive</span><span class="p">(</span><span class="n">comando</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Necesitas la documentación del fabricante. Además, muchas están <strong>cifradas</strong> a propósito.</p>
+<h3 id="82-hce-que-el-movil-sea-la-tarjeta">8.2 HCE: que el móvil <strong>sea</strong> la tarjeta<a class="anchor" href="#82-hce-que-el-movil-sea-la-tarjeta" aria-label="Enlace a esta sección">#</a></h3>
+<p><strong>Host-based Card Emulation</strong> hace que tu app responda como una tarjeta cuando el móvil se acerca a un lector. Es lo que usan las apps de pago, de transporte o de llaves de hotel. Se implementa con un <code>HostApduService</code> y unos identificadores (AID) registrados en el manifest. Es un tema avanzado y, para pagos, requiere certificaciones del banco o de la red de tarjetas.</p>
+<h3 id="83-android-beam-ya-no-existe">8.3 Android Beam ya no existe<a class="anchor" href="#83-android-beam-ya-no-existe" aria-label="Enlace a esta sección">#</a></h3>
+<p>Android Beam (pasar datos entre dos móviles juntándolos) se quitó en <strong>Android 14</strong>. Para compartir entre móviles usa <strong>Quick Share</strong> con un Intent <code>ACTION_SEND</code> (ver <a href="41-intents.html">Intents</a>) o <a href="28-bluetooth.html">Bluetooth</a>.</p>
+<hr />
+<h2 id="9-proyecto-mesas-con-nfc">9. Proyecto: mesas con NFC<a class="anchor" href="#9-proyecto-mesas-con-nfc" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="91-que-vamos-a-hacer">9.1 Qué vamos a hacer<a class="anchor" href="#91-que-vamos-a-hacer" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li>Un sticker NFC en cada mesa con <code>https://tatisnela.com/mesa/5</code>.</li>
+<li><strong>Cliente con la app:</strong> acerca el móvil (con la app cerrada o abierta) y se abre la carta con "Mesa 5" ya elegida.</li>
+<li><strong>Cliente sin la app:</strong> se abre la web de la mesa.</li>
+<li><strong>Administrador:</strong> una pantalla "Grabar mesas" donde elige el número, acerca la etiqueta y la graba.</li>
+</ul>
+<h3 id="92-repositorio-de-nfc">9.2 Repositorio de NFC<a class="anchor" href="#92-repositorio-de-nfc" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">interface</span><span class="w"> </span><span class="nc">NfcRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">estado</span><span class="p">():</span><span class="w"> </span><span class="n">EstadoNfc</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leer</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span><span class="w"> </span><span class="n">Tag</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ContenidoNfc</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">escribirMesa</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span><span class="w"> </span><span class="n">Tag</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">NfcRepositoryImpl</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">NfcRepository</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">estado</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estadoNfc</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leer</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span><span class="w"> </span><span class="n">Tag</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ContenidoNfc</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">leerNdef</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="o">?.</span><span class="na">records</span><span class="o">?.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">aContenido</span><span class="p">()</span><span class="w"> </span><span class="p">}.</span><span class="na">orEmpty</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">escribirMesa</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span><span class="w"> </span><span class="n">Tag</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NdefMessage</span><span class="p">(</span>
+<span class="w">            </span><span class="n">NdefRecord</span><span class="p">.</span><span class="na">createUri</span><span class="p">(</span><span class="s">"https://tatisnela.com/mesa/</span><span class="si">$</span><span class="n">mesa</span><span class="s">"</span><span class="p">),</span>
+<span class="w">            </span><span class="n">NdefRecord</span><span class="p">.</span><span class="na">createTextRecord</span><span class="p">(</span><span class="s">"es"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mesa </span><span class="si">$</span><span class="n">mesa</span><span class="s">"</span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="n">escribirNdef</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">mensaje</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Module</span><span class="w"> </span><span class="nd">@InstallIn</span><span class="p">(</span><span class="n">SingletonComponent</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">NfcModule</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Binds</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">bindNfc</span><span class="p">(</span><span class="n">impl</span><span class="p">:</span><span class="w"> </span><span class="n">NfcRepositoryImpl</span><span class="p">):</span><span class="w"> </span><span class="n">NfcRepository</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Las funciones <code>leerNdef</code>, <code>escribirNdef</code> y <code>aContenido</code> son las de las secciones 6 y 7. Ponlas en <code>data/nfc/</code>.</p>
+</blockquote>
+<h3 id="93-estado-de-la-pantalla">9.3 Estado de la pantalla<a class="anchor" href="#93-estado-de-la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">ModoNfc</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Leer</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ModoNfc</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Grabar</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ModoNfc</span>
+<span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">MesasNfcUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nfc</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoNfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EstadoNfc</span><span class="p">.</span><span class="na">LISTO</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">modo</span><span class="p">:</span><span class="w"> </span><span class="n">ModoNfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Leer</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ocupado</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ultimaMesaLeida</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ultimoUid</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="94-viewmodel">9.4 ViewModel<a class="anchor" href="#94-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MesasNfcViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">NfcRepository</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">MesasNfcUiState</span><span class="p">(</span><span class="n">nfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">estado</span><span class="p">()))</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">MesasNfcUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">revisarNfc</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">nfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">estado</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">modoLeer</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">modo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Leer</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">modoGrabar</span><span class="p">(</span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">modo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Grabar</span><span class="p">(</span><span class="n">mesa</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Llega desde el hilo del lector NFC. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">etiquetaDetectada</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span><span class="w"> </span><span class="n">Tag</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_estado</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">ocupado</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">ocupado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">ultimoUid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tag</span><span class="p">.</span><span class="na">uidHex</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">modo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">modo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Leer</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">leer</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+<span class="w">                            </span><span class="p">.</span><span class="na">filterIsInstance</span><span class="o">&lt;</span><span class="n">ContenidoNfc</span><span class="p">.</span><span class="na">Enlace</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">                            </span><span class="p">.</span><span class="na">firstNotNullOfOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mesaDesde</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">uri</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                        </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">ultimaMesaLeida</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mesa</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mesa</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="s">"Mesa </span><span class="si">$</span><span class="n">mesa</span><span class="s">"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Esta etiqueta no es de una mesa"</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="k">is</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Grabar</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">repo</span><span class="p">.</span><span class="na">escribirMesa</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">modo</span><span class="p">.</span><span class="na">mesa</span><span class="p">)</span>
+<span class="w">                        </span><span class="s">"Etiqueta de la mesa </span><span class="si">${</span><span class="n">modo</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s"> grabada"</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">TagLostException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">"Mantén el móvil quieto sobre la etiqueta"</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">EtiquetaPequena</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">"No cabe: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">necesita</span><span class="si">}</span><span class="s"> de </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">cabe</span><span class="si">}</span><span class="s"> bytes"</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">EtiquetaSoloLectura</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">"Esta etiqueta está bloqueada"</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">EtiquetaNoCompatible</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">"Esta etiqueta no es compatible"</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">"No se pudo leer, inténtalo otra vez"</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">FormatException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">"La etiqueta tiene datos dañados"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">ocupado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">mensaje</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mensaje</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mensajeMostrado</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">mensaje</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mesaDesde</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uri</span><span class="p">.</span><span class="na">host</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"tatisnela.com"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">uri</span><span class="p">.</span><span class="na">pathSegments</span><span class="p">.</span><span class="na">firstOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"mesa"</span><span class="p">)</span>
+<span class="w">            </span><span class="n">uri</span><span class="p">.</span><span class="na">pathSegments</span><span class="p">.</span><span class="na">getOrNull</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="o">?.</span><span class="na">toIntOrNull</span><span class="p">()</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>TagLostException</code> es hija de <code>IOException</code>, por eso va <strong>antes</strong> en los <code>catch</code>.</p>
+</blockquote>
+<h3 id="95-pantalla">9.5 Pantalla<a class="anchor" href="#95-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">MesasNfcScreen</span><span class="p">(</span>
+<span class="w">    </span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">MesasNfcViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">onAbrirMesa</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">snackbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHostState</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Revisa el NFC cada vez que volvemos (por si lo activó en Ajustes)</span>
+<span class="w">    </span><span class="n">LifecycleResumeEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">viewModel</span><span class="p">.</span><span class="na">revisarNfc</span><span class="p">()</span>
+<span class="w">        </span><span class="n">onPauseOrDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">nfc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EstadoNfc</span><span class="p">.</span><span class="na">LISTO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">EscucharEtiquetas</span><span class="p">(</span><span class="n">onEtiqueta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">etiquetaDetectada</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">mensaje</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">estado</span><span class="p">.</span><span class="na">mensaje</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">snackbar</span><span class="p">.</span><span class="na">showSnackbar</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span>
+<span class="w">            </span><span class="n">viewModel</span><span class="p">.</span><span class="na">mensajeMostrado</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span><span class="n">snackbarHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHost</span><span class="p">(</span><span class="n">snackbar</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">).</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">nfc</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">EstadoNfc</span><span class="p">.</span><span class="na">NO_DISPONIBLE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Este móvil no tiene NFC"</span><span class="p">)</span>
+<span class="w">                </span><span class="n">EstadoNfc</span><span class="p">.</span><span class="na">APAGADO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"El NFC está apagado"</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">abrirAjustesNfc</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Activar NFC"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">EstadoNfc</span><span class="p">.</span><span class="na">LISTO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">SelectorModo</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">modo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">modo</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">onLeer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">modoLeer</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">onGrabar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">modoGrabar</span><span class="p">,</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">32.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                    </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Nfc</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">96.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span>
+<span class="w">                        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">modo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Leer</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Acerca el móvil a la etiqueta de la mesa"</span>
+<span class="w">                            </span><span class="k">is</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Grabar</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Acerca una etiqueta para grabar la mesa </span><span class="si">${</span><span class="n">m</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">"</span>
+<span class="w">                        </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">textAlign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextAlign</span><span class="p">.</span><span class="na">Center</span><span class="p">,</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">ocupado</span><span class="p">)</span><span class="w"> </span><span class="n">LinearProgressIndicator</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+
+<span class="w">                    </span><span class="n">estado</span><span class="p">.</span><span class="na">ultimaMesaLeida</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mesa</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onAbrirMesa</span><span class="p">(</span><span class="n">mesa</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Abrir carta de la mesa </span><span class="si">$</span><span class="n">mesa</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="n">estado</span><span class="p">.</span><span class="na">ultimoUid</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"UID: </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodySmall</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">SelectorModo</span><span class="p">(</span><span class="n">modo</span><span class="p">:</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">,</span><span class="w"> </span><span class="n">onLeer</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span><span class="w"> </span><span class="n">onGrabar</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">mesa</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableIntStateOf</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SingleChoiceSegmentedButtonRow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">SegmentedButton</span><span class="p">(</span>
+<span class="w">            </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modo</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Leer</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onLeer</span><span class="p">,</span>
+<span class="w">            </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SegmentedButtonDefaults</span><span class="p">.</span><span class="na">itemShape</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Leer"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">SegmentedButton</span><span class="p">(</span>
+<span class="w">            </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modo</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Grabar</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onGrabar</span><span class="p">(</span><span class="n">mesa</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SegmentedButtonDefaults</span><span class="p">.</span><span class="na">itemShape</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Grabar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">modo</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">ModoNfc</span><span class="p">.</span><span class="na">Grabar</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mesa</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mesa</span><span class="o">--</span><span class="p">;</span><span class="w"> </span><span class="n">onGrabar</span><span class="p">(</span><span class="n">mesa</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Remove</span><span class="p">,</span><span class="w"> </span><span class="s">"Menos"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mesa </span><span class="si">$</span><span class="n">mesa</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleLarge</span><span class="p">)</span>
+<span class="w">            </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mesa</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="n">onGrabar</span><span class="p">(</span><span class="n">mesa</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Add</span><span class="p">,</span><span class="w"> </span><span class="s">"Más"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="96-abrir-la-app-con-la-etiqueta">9.6 Abrir la app con la etiqueta<a class="anchor" href="#96-abrir-la-app-con-la-etiqueta" aria-label="Enlace a esta sección">#</a></h3>
+<p>Añade el intent filter <code>NDEF_DISCOVERED</code> de la sección 4 y, en el traductor de <a href="42-deep-links.html">deep links</a>, una ruta más:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">partes</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"mesa"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">partes</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">partes</span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">Main</span><span class="p">,</span><span class="w"> </span><span class="n">EnlaceInvalido</span><span class="p">)</span>
+<span class="w">    </span><span class="n">listOf</span><span class="p">(</span><span class="n">Main</span><span class="p">,</span><span class="w"> </span><span class="n">Menu</span><span class="p">,</span><span class="w"> </span><span class="n">CartaMesa</span><span class="p">(</span><span class="n">mesa</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<p>Y en <code>MainActivity.leer(intent)</code> acepta las dos acciones:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">intent</span><span class="o">?.</span><span class="na">action</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="w"> </span><span class="o">||</span>
+<span class="w">    </span><span class="n">intent</span><span class="o">?.</span><span class="na">action</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NfcAdapter</span><span class="p">.</span><span class="na">ACTION_NDEF_DISCOVERED</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">enlacePendiente</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DeepLinks</span><span class="p">.</span><span class="na">aRutas</span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="na">data</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="97-probarlo">9.7 Probarlo<a class="anchor" href="#97-probarlo" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>Abre "Grabar mesas", elige la mesa 5, acerca una etiqueta NTAG. Debe decir "Etiqueta de la mesa 5 grabada".</li>
+<li>Cambia a "Leer" y acércala: "Mesa 5".</li>
+<li>Cierra la app y acerca la etiqueta: se abre en la carta de la mesa 5.</li>
+<li>Desinstala la app (o usa otro móvil) y acércala: se abre la web.</li>
+<li>Aparta el móvil a mitad de grabar: debe salir "Mantén el móvil quieto…", no un crash.</li>
+</ol>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saber si hay NFC</td>
+<td><code>NfcAdapter.getDefaultAdapter(context)</code> (<code>null</code> = no hay)</td>
+</tr>
+<tr>
+<td>Saber si está encendido</td>
+<td><code>adapter.isEnabled</code></td>
+</tr>
+<tr>
+<td>Mandar a encenderlo</td>
+<td><code>Settings.ACTION_NFC_SETTINGS</code></td>
+</tr>
+<tr>
+<td>Abrir la app al acercar una etiqueta</td>
+<td><code>&lt;intent-filter&gt;</code> con <code>NDEF_DISCOVERED</code></td>
+</tr>
+<tr>
+<td>Leer con la app abierta</td>
+<td><code>enableReaderMode</code> en <code>LifecycleResumeEffect</code></td>
+</tr>
+<tr>
+<td>Leer el mensaje</td>
+<td><code>Ndef.get(tag)</code> → <code>connect()</code> → <code>ndefMessage</code>, en <code>Dispatchers.IO</code></td>
+</tr>
+<tr>
+<td>Leer un enlace</td>
+<td><code>record.toUri()</code></td>
+</tr>
+<tr>
+<td>Escribir</td>
+<td><code>Ndef.writeNdefMessage(...)</code> o <code>NdefFormatable.format(...)</code></td>
+</tr>
+<tr>
+<td>Identificar la etiqueta</td>
+<td><code>tag.id</code> (UID, no es secreto)</td>
+</tr>
+<tr>
+<td>Que solo abra mi app</td>
+<td>Registro AAR</td>
+</tr>
+<tr>
+<td>Ser una tarjeta</td>
+<td>HCE con <code>HostApduService</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>No pasa nada al acercar la etiqueta</strong>: el NFC está apagado, la antena del móvil está en otro sitio (prueba por toda la parte de atrás) o la funda es metálica.</li>
+<li><strong>La UI se congela o salta un ANR</strong>: hiciste <code>connect()</code> o <code>writeNdefMessage()</code> en el hilo principal. Son llamadas que bloquean: usa <code>Dispatchers.IO</code>.</li>
+<li><strong>El reader mode no recibe nada</strong>: lo activaste antes de <code>onResume</code> o no lo vuelves a activar al regresar a la app. Usa <code>LifecycleResumeEffect</code>. (Con <code>enableForegroundDispatch</code> fuera de <code>onResume</code>, la app se cae con <code>IllegalStateException</code>.)</li>
+<li><strong>Se abre otra app al acercar la etiqueta con tu app abierta</strong>: no activaste el reader mode en esa pantalla.</li>
+<li><strong><code>TagLostException</code></strong> todo el rato: el usuario mueve el móvil. Pide que lo deje quieto y vuelve a intentarlo.</li>
+<li><strong><code>ndefMessage</code> es <code>null</code></strong>: la etiqueta está vacía. No es un error.</li>
+<li><strong><code>Ndef.get(tag)</code> es <code>null</code></strong>: la etiqueta no está formateada (usa <code>NdefFormatable</code>) o no es compatible con NDEF.</li>
+<li><strong>El texto sale con caracteres raros al principio</strong>: leíste <code>payload</code> entero sin saltarte el byte de estado y el idioma.</li>
+<li><strong>Usar el UID como contraseña</strong>: se puede clonar. Nunca.</li>
+<li><strong><code>makeReadOnly()</code> por error</strong>: no tiene vuelta atrás. Pide confirmación.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Lector universal.</strong> Haz una pantalla que muestre <strong>todos</strong> los registros de cualquier etiqueta con su tipo (enlace, texto, MIME, app) y el UID.</li>
+<li><strong>Vibrar al leer.</strong> Activa <code>FLAG_READER_NO_PLATFORM_SOUNDS</code> y haz vibrar el móvil tú mismo (ver <a href="35-sensores.html">Sensores</a> y <code>Vibrator</code>).</li>
+<li><strong>Etiqueta de Wi-Fi.</strong> Escribe un registro MIME <code>application/vnd.wfa.wsc</code> investigando el formato, o más fácil: un registro de texto con la contraseña del Wi-Fi del restaurante que la app copie al portapapeles.</li>
+<li><strong>Inventario.</strong> Pega etiquetas en los botes de la despensa. Al acercar el móvil, guarda en <a href="05-room.html">Room</a> la fecha y el UID para saber cuándo se revisó cada producto.</li>
+<li><strong>Bloquear con confirmación.</strong> Añade "Bloquear etiqueta" con un <code>AlertDialog</code> que explique que no se puede deshacer.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/connectivity/nfc" target="_blank" rel="noopener">Introducción a NFC (Android Developers)</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/nfc/nfc" target="_blank" rel="noopener">NFC básico: NDEF, intents y tag dispatch</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/nfc/advanced-nfc" target="_blank" rel="noopener">NFC avanzado: tecnologías, foreground dispatch</a></li>
+<li><a href="https://developer.android.com/reference/android/nfc/NfcAdapter#enableReaderMode(android.app.Activity,%20android.nfc.NfcAdapter.ReaderCallback,%20int,%20android.os.Bundle)" target="_blank" rel="noopener"><code>NfcAdapter.enableReaderMode</code></a></li>
+<li><a href="https://developer.android.com/reference/android/nfc/NdefRecord" target="_blank" rel="noopener"><code>NdefRecord</code></a></li>
+<li><a href="https://developer.android.com/develop/connectivity/nfc/hce" target="_blank" rel="noopener">Host-based Card Emulation</a></li>
+<li><a href="https://developer.android.com/topic/libraries/architecture/compose#lifecycle-effects" target="_blank" rel="noopener"><code>LifecycleResumeEffect</code></a></li>
+<li><a href="https://developer.android.com/about/versions/14/behavior-changes-all" target="_blank" rel="noopener">Cambios de Android 14 (eliminación de Android Beam)</a></li>
+</ul><nav class="pager"><a class="prev" href="42-deep-links.html"><small>← Anterior</small><span>Deep links y App Links</span></a><a class="next" href="44-inicio-sesion.html"><small>Siguiente →</small><span>Inicio de sesión</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-conceptos">1. Conceptos</a><a class="lvl-3" href="#tipos-de-registro-mas-usados">Tipos de registro más usados</a><a class="lvl-2" href="#2-preparar-la-app">2. Preparar la app</a><a class="lvl-3" href="#21-manifest">2.1 Manifest</a><a class="lvl-3" href="#22-hay-nfc-esta-encendido">2.2 ¿Hay NFC? ¿Está encendido?</a><a class="lvl-2" href="#3-tres-formas-de-recibir-una-etiqueta">3. Tres formas de recibir una etiqueta</a><a class="lvl-3" href="#31-como-decide-android-quien-abre-una-etiqueta">3.1 Cómo decide Android quién abre una etiqueta</a><a class="lvl-2" href="#4-abrir-la-app-al-acercar-una-etiqueta">4. Abrir la app al acercar una etiqueta</a><a class="lvl-2" href="#5-reader-mode-la-app-abierta-escucha-etiquetas">5. Reader mode: la app abierta escucha etiquetas</a><a class="lvl-3" href="#51-la-idea">5.1 La idea</a><a class="lvl-3" href="#52-en-compose">5.2 En Compose</a><a class="lvl-2" href="#6-leer">6. Leer</a><a class="lvl-3" href="#61-el-uid">6.1 El UID</a><a class="lvl-3" href="#62-el-mensaje-ndef">6.2 El mensaje NDEF</a><a class="lvl-3" href="#63-entender-cada-registro">6.3 Entender cada registro</a><a class="lvl-2" href="#7-escribir">7. Escribir</a><a class="lvl-3" href="#71-crear-el-mensaje">7.1 Crear el mensaje</a><a class="lvl-3" href="#72-grabar">7.2 Grabar</a><a class="lvl-3" href="#73-bloquear-para-siempre">7.3 Bloquear (para siempre)</a><a class="lvl-3" href="#74-errores-al-leer-o-escribir">7.4 Errores al leer o escribir</a><a class="lvl-2" href="#8-mas-alla-de-ndef">8. Más allá de NDEF</a><a class="lvl-3" href="#81-hablar-con-la-tecnologia-directamente">8.1 Hablar con la tecnología directamente</a><a class="lvl-3" href="#82-hce-que-el-movil-sea-la-tarjeta">8.2 HCE: que el móvil sea la tarjeta</a><a class="lvl-3" href="#83-android-beam-ya-no-existe">8.3 Android Beam ya no existe</a><a class="lvl-2" href="#9-proyecto-mesas-con-nfc">9. Proyecto: mesas con NFC</a><a class="lvl-3" href="#91-que-vamos-a-hacer">9.1 Qué vamos a hacer</a><a class="lvl-3" href="#92-repositorio-de-nfc">9.2 Repositorio de NFC</a><a class="lvl-3" href="#93-estado-de-la-pantalla">9.3 Estado de la pantalla</a><a class="lvl-3" href="#94-viewmodel">9.4 ViewModel</a><a class="lvl-3" href="#95-pantalla">9.5 Pantalla</a><a class="lvl-3" href="#96-abrir-la-app-con-la-etiqueta">9.6 Abrir la app con la etiqueta</a><a class="lvl-3" href="#97-probarlo">9.7 Probarlo</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

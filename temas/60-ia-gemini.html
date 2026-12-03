@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA en la nube con Gemini (Firebase AI Logic) · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 15 · IA y tiempo real <span>/</span> IA en la nube con Gemini</p><h1>IA en la nube con Gemini (Firebase AI Logic)</h1>
+<blockquote>
+<p>Ponemos <strong>inteligencia artificial generativa</strong> en la app: un asistente que conversa, entiende fotos y responde con datos que tu código puede usar. Usamos <strong>Gemini</strong> a través de <strong>Firebase AI Logic</strong>, el SDK oficial para apps móviles, así <strong>no guardas ninguna API key en la app</strong>.
+Vamos de lo básico a lo avanzado: la primera pregunta, configuración, respuestas en vivo (<em>streaming</em>), chat con memoria, fotos, <strong>salida estructurada</strong> (JSON), <strong>function calling</strong> (que la IA llame a tus funciones), errores y costos.
+Al final, <strong>Chef Tati</strong>: un asistente de cocina que conversa, mira una foto de tu nevera y te devuelve recetas como datos.
+Antes conviene haber visto <a href="46-firebase.html">Firebase</a>, <a href="40-kotlin-flows.html">Flows</a> y <a href="59-kotlin-clases.html">Clases y sealed</a>. Siguiente: <a href="61-ia-en-dispositivo.html">IA en el teléfono</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea">1. La idea<a class="anchor" href="#1-la-idea" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un <strong>modelo de lenguaje</strong> (LLM) es un programa entrenado con muchísimo texto. Le das un <em>prompt</em> (una instrucción) y genera una respuesta. Gemini, además, es <strong>multimodal</strong>: entiende texto, imágenes, audio, video y PDF.</p>
+<figure class="diagrama"><img src="../assets/img/ia-nube-telefono.svg" alt="La app habla con Gemini en la nube a través de Firebase; Gemini Nano vive dentro del teléfono" loading="lazy"><figcaption>La app habla con Gemini en la nube a través de Firebase; Gemini Nano vive dentro del teléfono</figcaption></figure>
+<p>Tienes dos caminos:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Nube: Gemini con Firebase AI Logic</th>
+<th>Teléfono: Gemini Nano y ML Kit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dónde corre</td>
+<td>Servidores de Google</td>
+<td>Dentro del teléfono</td>
+</tr>
+<tr>
+<td>Calidad</td>
+<td>La más alta, modelos grandes</td>
+<td>Buena para tareas cortas</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>Obligatorio</td>
+<td>No hace falta</td>
+</tr>
+<tr>
+<td>Privacidad</td>
+<td>Los datos salen del teléfono</td>
+<td>Los datos <strong>no</strong> salen</td>
+</tr>
+<tr>
+<td>Costo</td>
+<td>Capa gratuita, luego pagas por uso</td>
+<td>Gratis</td>
+</tr>
+<tr>
+<td>Teléfonos</td>
+<td>Todos</td>
+<td>Solo algunos (Pixel 9+, Galaxy S25…) para Nano</td>
+</tr>
+<tr>
+<td>Tema</td>
+<td><strong>Este</strong></td>
+<td><a href="61-ia-en-dispositivo.html">IA en el teléfono</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="11-por-que-firebase-y-no-llamar-a-la-api-directo">1.1 ¿Por qué Firebase y no llamar a la API directo?<a class="anchor" href="#11-por-que-firebase-y-no-llamar-a-la-api-directo" aria-label="Enlace a esta sección">#</a></h3>
+<p>La API de Gemini necesita una <strong>clave</strong>. Si la metes en la app, cualquiera la saca del APK y gasta tu dinero. Firebase AI Logic hace de <strong>puente</strong>: la app habla con Firebase, Firebase guarda la clave y <strong>App Check</strong> comprueba que la petición viene de tu app real.</p>
+<blockquote>
+<p>Regla de oro: <strong>nunca</strong> pongas una API key de Gemini en el código de una app Android.</p>
+</blockquote>
+<hr />
+<h2 id="2-preparar-el-proyecto">2. Preparar el proyecto<a class="anchor" href="#2-preparar-el-proyecto" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-en-la-consola-de-firebase">2.1 En la consola de Firebase<a class="anchor" href="#21-en-la-consola-de-firebase" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>Abre tu proyecto (si no tienes, mira <a href="46-firebase.html">Firebase: configurar el proyecto</a>).</li>
+<li>Ve a <strong>AI Logic</strong> y pulsa <strong>Empezar</strong>.</li>
+<li>Elige el proveedor:
+   - <strong>Gemini Developer API</strong>: tiene <strong>capa gratuita</strong> y no pide tarjeta para los modelos marcados como "billing not required". Ideal para aprender.
+   - <strong>Agent Platform Gemini API</strong> (antes <em>Vertex AI</em>): para empresas, con más control. Pide el plan Blaze.</li>
+<li>El asistente activa <strong>App Check</strong>. Desde julio de 2026 App Check es <strong>obligatorio</strong> para AI Logic.</li>
+</ol>
+<h3 id="22-gradle">2.2 Gradle<a class="anchor" href="#22-gradle" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># gradle/libs.versions.toml</span>
+<span class="k">[versions]</span>
+<span class="n">firebaseBom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"35.2.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">firebase-bom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.firebase"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"firebase-bom"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"firebaseBom"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">firebase-ai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.firebase"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"firebase-ai"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">firebase-appcheck-debug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.firebase"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"firebase-appcheck-debug"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">firebase-appcheck-playintegrity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.firebase"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"firebase-appcheck-playintegrity"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// app/build.gradle.kts</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">platform</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">firebase</span><span class="p">.</span><span class="na">bom</span><span class="p">))</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">firebase</span><span class="p">.</span><span class="na">ai</span><span class="p">)</span>
+<span class="w">    </span><span class="n">debugImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">firebase</span><span class="p">.</span><span class="na">appcheck</span><span class="p">.</span><span class="na">debug</span><span class="p">)</span><span class="w">             </span><span class="c1">// solo en debug</span>
+<span class="w">    </span><span class="n">releaseImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">firebase</span><span class="p">.</span><span class="na">appcheck</span><span class="p">.</span><span class="na">playintegrity</span><span class="p">)</span><span class="w">   </span><span class="c1">// solo en release</span>
+<span class="p">}</span></code></pre></div>
+<p>Con la BoM no pones versión a cada librería. Recuerda el plugin <code>google-services</code> y el <code>google-services.json</code> del tema de <a href="46-firebase.html">Firebase</a>.</p>
+<h3 id="23-app-check-en-debug-y-en-release">2.3 App Check en debug y en release<a class="anchor" href="#23-app-check-en-debug-y-en-release" aria-label="Enlace a esta sección">#</a></h3>
+<p>Como cada tipo de build tiene una librería distinta, crea <strong>el mismo archivo en dos carpetas</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// app/src/debug/java/com/example/tatisnelaexcercise/AppCheckInit.kt</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">instalarAppCheck</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Firebase</span><span class="p">.</span><span class="na">appCheck</span><span class="p">.</span><span class="na">installAppCheckProviderFactory</span><span class="p">(</span><span class="n">DebugAppCheckProviderFactory</span><span class="p">.</span><span class="na">getInstance</span><span class="p">())</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// app/src/release/java/com/example/tatisnelaexcercise/AppCheckInit.kt</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">instalarAppCheck</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Firebase</span><span class="p">.</span><span class="na">appCheck</span><span class="p">.</span><span class="na">installAppCheckProviderFactory</span><span class="p">(</span><span class="n">PlayIntegrityAppCheckProviderFactory</span><span class="p">.</span><span class="na">getInstance</span><span class="p">())</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// TatisNelaApp.kt</span>
+<span class="nd">@HiltAndroidApp</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">TatisNelaApp</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Application</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">()</span>
+<span class="w">        </span><span class="n">instalarAppCheck</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>La primera vez que corras en debug, busca en <strong>Logcat</strong> la línea <code>DebugAppCheckProvider: Enter this debug secret into the allow list…</code>, copia el código y pégalo en la consola en <strong>App Check &gt; Apps &gt; Administrar tokens de depuración</strong>. Ese token es como una contraseña: <strong>no lo subas a Git</strong>.</p>
+<hr />
+<h2 id="3-la-primera-pregunta">3. La primera pregunta<a class="anchor" href="#3-la-primera-pregunta" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Firebase</span><span class="p">.</span><span class="na">ai</span><span class="p">(</span><span class="n">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerativeBackend</span><span class="p">.</span><span class="na">googleAI</span><span class="p">())</span>
+<span class="w">    </span><span class="p">.</span><span class="na">generativeModel</span><span class="p">(</span><span class="s">"gemini-3.8-flash"</span><span class="p">)</span>
+
+<span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span><span class="s">"Dame una receta corta de ajiaco santafereño"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">respuesta</span><span class="p">.</span><span class="na">text</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>GenerativeBackend.googleAI()</code> es la Gemini Developer API. Para Agent Platform usarías <code>GenerativeBackend.vertexAI()</code>.</li>
+<li><code>generateContent</code> es una función <code>suspend</code>: va en una corrutina (<a href="20-corrutinas.html">Corrutinas</a>).</li>
+<li><code>respuesta.text</code> es <code>String?</code>: puede venir <code>null</code> si el modelo no devolvió texto (por ejemplo, si lo bloqueó un filtro de seguridad).</li>
+</ul>
+<h3 id="31-que-modelo-elijo">3.1 ¿Qué modelo elijo?<a class="anchor" href="#31-que-modelo-elijo" aria-label="Enlace a esta sección">#</a></h3>
+<p>Los nombres cambian cada pocos meses y los viejos se <strong>apagan</strong>. A diciembre de 2026, en la <a href="https://firebase.google.com/docs/ai-logic/models" target="_blank" rel="noopener">lista oficial de modelos</a>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Para qué</th>
+<th>¿Pide pago?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gemini-3.8-flash</code></td>
+<td>Uso general: rápido y bueno. <strong>El que usamos</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>gemini-3.5-flash-lite</code></td>
+<td>Muy rápido y barato, tareas simples</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>gemini-4-…</code> (hydrogen, neon, argon, carbon)</td>
+<td>La familia nueva, más potente</td>
+<td>Algunos sí</td>
+</tr>
+<tr>
+<td><code>gemini-3.1-flash-image</code></td>
+<td>Generar y editar imágenes ("Nano Banana")</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Pon el nombre del modelo en <strong>Remote Config</strong> (<a href="46-firebase.html">Firebase</a>) en vez de escribirlo fijo. Cuando Google apague un modelo, lo cambias desde la consola sin publicar otra versión.</p>
+</blockquote>
+<hr />
+<h2 id="4-configurar-al-modelo">4. Configurar al modelo<a class="anchor" href="#4-configurar-al-modelo" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-la-instruccion-de-sistema-la-personalidad">4.1 La instrucción de sistema: la "personalidad"<a class="anchor" href="#41-la-instruccion-de-sistema-la-personalidad" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Firebase</span><span class="p">.</span><span class="na">ai</span><span class="p">(</span><span class="n">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerativeBackend</span><span class="p">.</span><span class="na">googleAI</span><span class="p">()).</span><span class="na">generativeModel</span><span class="p">(</span>
+<span class="w">    </span><span class="n">modelName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gemini-3.8-flash"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">systemInstruction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">text</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"""</span>
+<span class="s">            Eres Chef Tati, la asistente de cocina del restaurante TatisNela en Bogotá.</span>
+<span class="s">            Respondes en español de Colombia, corto y amable.</span>
+<span class="s">            Solo hablas de cocina, recetas y del menú. Si te preguntan otra cosa, lo dices con gracia.</span>
+<span class="s">            """</span><span class="p">.</span><span class="na">trimIndent</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">)</span></code></pre></div>
+<p>La instrucción de sistema se aplica a <strong>todas</strong> las preguntas. Es donde pones el tono, el idioma y los límites.</p>
+<h3 id="42-generationconfig-como-responde">4.2 <code>generationConfig</code>: cómo responde<a class="anchor" href="#42-generationconfig-como-responde" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Firebase</span><span class="p">.</span><span class="na">ai</span><span class="p">(</span><span class="n">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerativeBackend</span><span class="p">.</span><span class="na">googleAI</span><span class="p">()).</span><span class="na">generativeModel</span><span class="p">(</span>
+<span class="w">    </span><span class="n">modelName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gemini-3.8-flash"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">generationConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">generationConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.7f</span><span class="w">        </span><span class="c1">// 0 = siempre igual y preciso, 2 = muy creativo</span>
+<span class="w">        </span><span class="n">maxOutputTokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">800</span><span class="w">     </span><span class="c1">// largo máximo de la respuesta</span>
+<span class="w">        </span><span class="n">topP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.95f</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">)</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Qué hace</th>
+<th>Para TatisNela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temperature</code></td>
+<td>Creatividad</td>
+<td><code>0.2</code> para extraer datos, <code>0.8</code> para inventar recetas</td>
+</tr>
+<tr>
+<td><code>maxOutputTokens</code></td>
+<td>Corta la respuesta (1 token ≈ ¾ de palabra)</td>
+<td>Evita respuestas de 5 páginas</td>
+</tr>
+<tr>
+<td><code>topP</code> / <code>topK</code></td>
+<td>Cuántas palabras candidatas considera</td>
+<td>Normalmente no lo tocas</td>
+</tr>
+<tr>
+<td><code>stopSequences</code></td>
+<td>Para cuando aparece ese texto</td>
+<td>Raro en apps</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-filtros-de-seguridad">4.3 Filtros de seguridad<a class="anchor" href="#43-filtros-de-seguridad" aria-label="Enlace a esta sección">#</a></h3>
+<p>Gemini bloquea contenido peligroso por defecto. Puedes ajustarlo con <code>safetySettings</code>, pero para un restaurante los valores por defecto están bien. Si un prompt se bloquea, recibes una <code>PromptBlockedException</code> (sección 10).</p>
+<hr />
+<h2 id="5-respuestas-en-vivo-streaming">5. Respuestas en vivo: <em>streaming</em><a class="anchor" href="#5-respuestas-en-vivo-streaming" aria-label="Enlace a esta sección">#</a></h2>
+<p>Esperar 6 segundos a que llegue todo se siente lento. Con <strong>streaming</strong>, el texto llega por <strong>pedazos</strong>, como cuando alguien escribe en WhatsApp:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">modelo</span><span class="p">.</span><span class="na">generateContentStream</span><span class="p">(</span><span class="s">"Explica paso a paso cómo hacer arepas de choclo"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pedazo</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">texto</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">pedazo</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">()</span><span class="w">     </span><span class="c1">// vas sumando</span>
+<span class="w">    </span><span class="p">}</span></code></pre></div>
+<p><code>generateContentStream</code> devuelve un <code>Flow&lt;GenerateContentResponse&gt;</code>. Lo usas igual que cualquier <a href="40-kotlin-flows.html">Flow</a>.</p>
+<p>En un repositorio, conviértelo en un <code>Flow&lt;String&gt;</code> de texto acumulado:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">receta</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">modelo</span><span class="p">.</span><span class="na">generateContentStream</span><span class="p">(</span><span class="s">"Receta corta de </span><span class="si">$</span><span class="n">plato</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">runningReduce</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">acumulado</span><span class="p">,</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">acumulado</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// "Ar", "Arepa", "Arepa de…"</span></code></pre></div>
+<hr />
+<h2 id="6-chat-con-memoria">6. Chat con memoria<a class="anchor" href="#6-chat-con-memoria" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un modelo <strong>no recuerda nada</strong> entre llamadas. Para conversar, el SDK guarda el historial por ti con <code>startChat</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">chat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">startChat</span><span class="p">(</span>
+<span class="w">    </span><span class="n">history</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">content</span><span class="p">(</span><span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"user"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="p">(</span><span class="s">"Hola, tengo una mesa de 6 personas"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">content</span><span class="p">(</span><span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"model"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="p">(</span><span class="s">"¡Hola! ¿Qué les provoca hoy?"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">r1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chat</span><span class="p">.</span><span class="na">sendMessage</span><span class="p">(</span><span class="s">"Algo con pollo"</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">r2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chat</span><span class="p">.</span><span class="na">sendMessage</span><span class="p">(</span><span class="s">"¿Y de postre?"</span><span class="p">)</span><span class="w">     </span><span class="c1">// recuerda que son 6 y que pidieron pollo</span></code></pre></div>
+<ul>
+<li><code>role = "user"</code> es la persona; <code>role = "model"</code> es Gemini.</li>
+<li><code>chat.history</code> tiene toda la conversación. Si quieres que sobreviva al cerrar la app, guárdala en <a href="05-room.html">Room</a> y pásala en <code>history</code> la próxima vez.</li>
+<li>Con streaming: <code>chat.sendMessageStream("…")</code>.</li>
+</ul>
+<blockquote>
+<p>Cada mensaje envía <strong>todo el historial</strong> otra vez. Conversaciones larguísimas cuestan más tokens. Resume o recorta el historial si crece mucho.</p>
+</blockquote>
+<hr />
+<h2 id="7-fotos-y-archivos-multimodal">7. Fotos y archivos (multimodal)<a class="anchor" href="#7-fotos-y-archivos-multimodal" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span>
+<span class="w">    </span><span class="n">content</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">image</span><span class="p">(</span><span class="n">bitmap</span><span class="p">)</span><span class="w">                                         </span><span class="c1">// una foto</span>
+<span class="w">        </span><span class="n">text</span><span class="p">(</span><span class="s">"¿Qué ingredientes ves? ¿Qué plato colombiano puedo hacer?"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">)</span></code></pre></div>
+<p>Para otros archivos (PDF, audio, video corto) usa <code>inlineData</code> con su tipo MIME:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">contentResolver</span><span class="p">.</span><span class="na">openInputStream</span><span class="p">(</span><span class="n">uriPdf</span><span class="p">)</span><span class="o">!!</span><span class="p">.</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">readBytes</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span>
+<span class="w">    </span><span class="n">content</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">inlineData</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="s">"application/pdf"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">text</span><span class="p">(</span><span class="s">"Resume esta factura del proveedor: total, fecha y productos"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="71-del-uri-de-la-camara-al-bitmap">7.1 Del <code>Uri</code> de la cámara al <code>Bitmap</code><a class="anchor" href="#71-del-uri-de-la-camara-al-bitmap" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si tomaste la foto con <a href="32-camarax-fotos.html">CameraX</a> o el selector de fotos, conviértela y <strong>redúcela</strong>: una foto de 12 MP es lenta de subir y no mejora la respuesta.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">bitmapReducido</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri</span><span class="p">,</span><span class="w"> </span><span class="n">ladoMax</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1024</span><span class="p">):</span><span class="w"> </span><span class="n">Bitmap</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fuente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageDecoder</span><span class="p">.</span><span class="na">createSource</span><span class="p">(</span><span class="n">contentResolver</span><span class="p">,</span><span class="w"> </span><span class="n">uri</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ImageDecoder</span><span class="p">.</span><span class="na">decodeBitmap</span><span class="p">(</span><span class="n">fuente</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">decoder</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">escala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ladoMax</span><span class="p">.</span><span class="na">toFloat</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">maxOf</span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="na">size</span><span class="p">.</span><span class="na">width</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="na">size</span><span class="p">.</span><span class="na">height</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">escala</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">decoder</span><span class="p">.</span><span class="na">setTargetSize</span><span class="p">((</span><span class="n">info</span><span class="p">.</span><span class="na">size</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">escala</span><span class="p">).</span><span class="na">toInt</span><span class="p">(),</span><span class="w"> </span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="na">size</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">escala</span><span class="p">).</span><span class="na">toInt</span><span class="p">())</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="8-salida-estructurada-que-responda-json">8. Salida estructurada: que responda JSON<a class="anchor" href="#8-salida-estructurada-que-responda-json" aria-label="Enlace a esta sección">#</a></h2>
+<p>El texto libre es para personas. Si tu <strong>código</strong> va a usar la respuesta (pintar una lista, guardar en Room), pide <strong>JSON con un esquema</strong>. Así Gemini <strong>siempre</strong> responde con esa forma.</p>
+<h3 id="81-definir-el-esquema">8.1 Definir el esquema<a class="anchor" href="#81-definir-el-esquema" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">esquemaRecetas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">obj</span><span class="p">(</span>
+<span class="w">    </span><span class="n">mapOf</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"recetas"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">array</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Schema</span><span class="p">.</span><span class="na">obj</span><span class="p">(</span>
+<span class="w">                </span><span class="n">mapOf</span><span class="p">(</span>
+<span class="w">                    </span><span class="s">"nombre"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">string</span><span class="p">(),</span>
+<span class="w">                    </span><span class="s">"minutos"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">integer</span><span class="p">(),</span>
+<span class="w">                    </span><span class="s">"dificultad"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">enumeration</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"facil"</span><span class="p">,</span><span class="w"> </span><span class="s">"media"</span><span class="p">,</span><span class="w"> </span><span class="s">"dificil"</span><span class="p">)),</span>
+<span class="w">                    </span><span class="s">"ingredientes"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">array</span><span class="p">(</span><span class="n">Schema</span><span class="p">.</span><span class="na">string</span><span class="p">()),</span>
+<span class="w">                    </span><span class="s">"pasos"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">array</span><span class="p">(</span><span class="n">Schema</span><span class="p">.</span><span class="na">string</span><span class="p">()),</span>
+<span class="w">                    </span><span class="s">"consejo"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">string</span><span class="p">(),</span>
+<span class="w">                </span><span class="p">),</span>
+<span class="w">                </span><span class="n">optionalProperties</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"consejo"</span><span class="p">),</span><span class="w">   </span><span class="c1">// los demás son obligatorios</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">modeloRecetas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Firebase</span><span class="p">.</span><span class="na">ai</span><span class="p">(</span><span class="n">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerativeBackend</span><span class="p">.</span><span class="na">googleAI</span><span class="p">()).</span><span class="na">generativeModel</span><span class="p">(</span>
+<span class="w">    </span><span class="n">modelName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gemini-3.8-flash"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">generationConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">generationConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.4f</span>
+<span class="w">        </span><span class="n">responseMimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"application/json"</span>
+<span class="w">        </span><span class="n">responseSchema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">esquemaRecetas</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">)</span></code></pre></div>
+<p>En el SDK de Firebase <strong>todos los campos son obligatorios</strong>, salvo los que pongas en <code>optionalProperties</code>.</p>
+<h3 id="82-del-json-a-tus-data-class">8.2 Del JSON a tus <code>data class</code><a class="anchor" href="#82-del-json-a-tus-data-class" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RecetasIA</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">RecetaIA</span><span class="o">&gt;</span><span class="p">)</span>
+
+<span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RecetaIA</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">minutos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">dificultad</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ingredientes</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pasos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">consejo</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">recetasCon</span><span class="p">(</span><span class="n">ingredientes</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">RecetaIA</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modeloRecetas</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span><span class="s">"Tres recetas colombianas con: </span><span class="si">$</span><span class="n">ingredientes</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">respuesta</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">json</span><span class="p">.</span><span class="na">decodeFromString</span><span class="o">&lt;</span><span class="n">RecetasIA</span><span class="o">&gt;</span><span class="p">(</span><span class="n">texto</span><span class="p">).</span><span class="na">recetas</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="83-clasificar-con-un-enum">8.3 Clasificar con un <code>enum</code><a class="anchor" href="#83-clasificar-con-un-enum" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para respuestas de <strong>una sola palabra</strong> de una lista cerrada:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">modeloClasificador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Firebase</span><span class="p">.</span><span class="na">ai</span><span class="p">(</span><span class="n">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerativeBackend</span><span class="p">.</span><span class="na">googleAI</span><span class="p">()).</span><span class="na">generativeModel</span><span class="p">(</span>
+<span class="w">    </span><span class="n">modelName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gemini-3.5-flash-lite"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">generationConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">generationConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">responseMimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"text/x.enum"</span>
+<span class="w">        </span><span class="n">responseSchema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">enumeration</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"felicitacion"</span><span class="p">,</span><span class="w"> </span><span class="s">"queja"</span><span class="p">,</span><span class="w"> </span><span class="s">"pregunta"</span><span class="p">,</span><span class="w"> </span><span class="s">"otro"</span><span class="p">))</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">tipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modeloClasificador</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span><span class="s">"Reseña: 'El ajiaco llegó frío'"</span><span class="p">).</span><span class="na">text</span><span class="w">   </span><span class="c1">// "queja"</span></code></pre></div>
+<hr />
+<h2 id="9-function-calling-que-la-ia-use-tus-funciones">9. Function calling: que la IA use tus funciones<a class="anchor" href="#9-function-calling-que-la-ia-use-tus-funciones" aria-label="Enlace a esta sección">#</a></h2>
+<p>Gemini no sabe qué hay <strong>hoy</strong> en tu menú ni si queda ajiaco. Con <strong>function calling</strong> le describes funciones de tu app, y el modelo te <strong>pide</strong> que las ejecutes cuando las necesita. Tú las ejecutas y le devuelves el resultado.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Usuario: &quot;¿Todavía hay ajiaco?&quot;
+   ↓
+Gemini: &quot;Llama a consultarPlato(nombre = &quot;ajiaco&quot;)&quot;      ← no responde, pide datos
+   ↓
+Tu app: consulta Room → { &quot;disponible&quot;: true, &quot;precio&quot;: 18000, &quot;porciones&quot;: 4 }
+   ↓
+Gemini: &quot;¡Sí! Quedan 4 porciones de ajiaco a $18.000&quot;</code></pre></div>
+<h3 id="91-declarar-la-funcion">9.1 Declarar la función<a class="anchor" href="#91-declarar-la-funcion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">consultarPlato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FunctionDeclaration</span><span class="p">(</span>
+<span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"consultarPlato"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Consulta si un plato del menú de hoy está disponible, su precio y cuántas porciones quedan."</span><span class="p">,</span>
+<span class="w">    </span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"nombre"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">Schema</span><span class="p">.</span><span class="na">string</span><span class="p">(</span><span class="s">"Nombre del plato, por ejemplo 'ajiaco'"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">modeloMesero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Firebase</span><span class="p">.</span><span class="na">ai</span><span class="p">(</span><span class="n">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerativeBackend</span><span class="p">.</span><span class="na">googleAI</span><span class="p">()).</span><span class="na">generativeModel</span><span class="p">(</span>
+<span class="w">    </span><span class="n">modelName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gemini-3.8-flash"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">systemInstruction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="p">(</span><span class="s">"Eres el mesero virtual de TatisNela. Usa las funciones para datos reales."</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">tools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">Tool</span><span class="p">.</span><span class="na">functionDeclarations</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">consultarPlato</span><span class="p">))),</span>
+<span class="p">)</span></code></pre></div>
+<p>La <code>description</code> es <strong>lo más importante</strong>: es lo que el modelo lee para decidir cuándo llamarla.</p>
+<h3 id="92-el-ciclo-pregunta-funcion-respuesta">9.2 El ciclo pregunta, función, respuesta<a class="anchor" href="#92-el-ciclo-pregunta-funcion-respuesta" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">preguntarAlMesero</span><span class="p">(</span><span class="n">chat</span><span class="p">:</span><span class="w"> </span><span class="n">Chat</span><span class="p">,</span><span class="w"> </span><span class="n">pregunta</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chat</span><span class="p">.</span><span class="na">sendMessage</span><span class="p">(</span><span class="n">pregunta</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// Mientras el modelo pida funciones, las ejecutamos y le devolvemos el resultado</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">respuesta</span><span class="p">.</span><span class="na">functionCalls</span><span class="p">.</span><span class="na">isNotEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">partes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">respuesta</span><span class="p">.</span><span class="na">functionCalls</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">llamada</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">resultado</span><span class="p">:</span><span class="w"> </span><span class="n">JsonObject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">llamada</span><span class="p">.</span><span class="na">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">"consultarPlato"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">llamada</span><span class="p">.</span><span class="na">args</span><span class="o">[</span><span class="s">"nombre"</span><span class="o">]?.</span><span class="na">jsonPrimitive</span><span class="o">?.</span><span class="na">content</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">()</span>
+<span class="w">                    </span><span class="n">menuRepository</span><span class="p">.</span><span class="na">consultar</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span><span class="w">          </span><span class="c1">// tu código: Room, API, lo que sea</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">buildJsonObject</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">put</span><span class="p">(</span><span class="s">"error"</span><span class="p">,</span><span class="w"> </span><span class="s">"Función desconocida"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">FunctionResponsePart</span><span class="p">(</span><span class="n">llamada</span><span class="p">.</span><span class="na">name</span><span class="p">,</span><span class="w"> </span><span class="n">resultado</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chat</span><span class="p">.</span><span class="na">sendMessage</span><span class="p">(</span><span class="n">content</span><span class="p">(</span><span class="s">"user"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">partes</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">part</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">respuesta</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// MenuRepository</span>
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">consultar</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">JsonObject</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dao</span><span class="p">.</span><span class="na">buscarPorNombre</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">buildJsonObject</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="s">"disponible"</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">porciones</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">plato</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="s">"precio"</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">precio</span><span class="p">)</span>
+<span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="s">"porciones"</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">porciones</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>llamada.args</code> es un <code>Map&lt;String, JsonElement&gt;</code> y la respuesta es un <code>JsonObject</code> de <code>kotlinx.serialization.json</code>.</p>
+<blockquote>
+<p><strong>Seguridad:</strong> el modelo <strong>pide</strong>, tu código <strong>decide</strong>. Para funciones que cambian cosas (cancelar un pedido, cobrar), pide confirmación a la persona antes de ejecutarlas.</p>
+</blockquote>
+<hr />
+<h2 id="10-errores-tokens-y-costos">10. Errores, tokens y costos<a class="anchor" href="#10-errores-tokens-y-costos" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="101-atrapar-los-errores">10.1 Atrapar los errores<a class="anchor" href="#101-atrapar-los-errores" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+<span class="w">    </span><span class="n">r</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"No pude responder eso 🤔"</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">PromptBlockedException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">"Esa pregunta no la puedo responder."</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">QuotaExceededException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">"Mucha gente preguntando. Intenta en un minuto."</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">FirebaseAIException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">"Error con la IA: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">"Sin internet."</span>
+<span class="p">}</span></code></pre></div>
+<p>Todas las excepciones del SDK heredan de <code>FirebaseAIException</code> (herencia, como en <a href="59-kotlin-clases.html">Clases</a>): atrapa primero las concretas y luego la general.</p>
+<h3 id="102-tokens">10.2 Tokens<a class="anchor" href="#102-tokens" aria-label="Enlace a esta sección">#</a></h3>
+<p>Se paga y se limita por <strong>tokens</strong> (pedazos de palabra), de <strong>entrada</strong> (tu prompt, el historial y las imágenes) y de <strong>salida</strong> (la respuesta).</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cuenta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">countTokens</span><span class="p">(</span><span class="s">"Mi prompt largo…"</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">cuenta</span><span class="p">.</span><span class="na">totalTokens</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">usageMetadata</span><span class="o">?.</span><span class="na">totalTokenCount</span><span class="p">)</span><span class="w">      </span><span class="c1">// lo que gastó esta llamada</span></code></pre></div>
+<h3 id="103-consejos-para-no-gastar-de-mas">10.3 Consejos para no gastar de más<a class="anchor" href="#103-consejos-para-no-gastar-de-mas" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li>Usa el modelo <strong>más pequeño</strong> que haga bien la tarea (<code>flash-lite</code> para clasificar).</li>
+<li>Limita <code>maxOutputTokens</code>.</li>
+<li><strong>Reduce</strong> las imágenes (sección 7.1).</li>
+<li><strong>No</strong> llames a la IA en cada letra que escribe la persona: usa un botón o <code>debounce</code>.</li>
+<li>Activa los <strong>límites por usuario</strong> en la consola de AI Logic, para que una sola persona no se gaste todo.</li>
+</ul>
+<hr />
+<h2 id="11-mas-alla-del-texto-vistazo">11. Más allá del texto (vistazo)<a class="anchor" href="#11-mas-alla-del-texto-vistazo" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Modelo / API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crear o editar imágenes</td>
+<td><code>gemini-3.1-flash-image</code> con <code>responseModalities = listOf(ResponseModality.TEXT, ResponseModality.IMAGE)</code></td>
+</tr>
+<tr>
+<td>Que la app <strong>hable</strong> (texto a voz)</td>
+<td><code>gemini-3.8-flash-tts</code></td>
+</tr>
+<tr>
+<td>Conversar <strong>por voz</strong> en tiempo real</td>
+<td><strong>Live API</strong> (<code>gemini-3.1-flash-live-preview</code>)</td>
+</tr>
+<tr>
+<td>Usar Nano si existe y la nube si no</td>
+<td>AI Logic <strong>híbrido</strong> (ver <a href="61-ia-en-dispositivo.html">IA en el teléfono</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-proyecto-chef-tati">12. Proyecto: Chef Tati<a class="anchor" href="#12-proyecto-chef-tati" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una pantalla con dos funciones:
+1. <strong>Chat</strong> con Chef Tati, con la respuesta escribiéndose en vivo.
+2. <strong>"¿Qué cocino?"</strong>: tomas una foto de la nevera y recibes 3 recetas como tarjetas.</p>
+<h3 id="121-los-modelos-en-hilt">12.1 Los modelos en Hilt<a class="anchor" href="#121-los-modelos-en-hilt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// di/IAModule.kt</span>
+<span class="nd">@Module</span>
+<span class="nd">@InstallIn</span><span class="p">(</span><span class="n">SingletonComponent</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="kd">object</span><span class="w"> </span><span class="nc">IAModule</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ai</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Firebase</span><span class="p">.</span><span class="na">ai</span><span class="p">(</span><span class="n">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerativeBackend</span><span class="p">.</span><span class="na">googleAI</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">MODELO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gemini-3.8-flash"</span>
+
+<span class="w">    </span><span class="nd">@Provides</span><span class="w"> </span><span class="nd">@Singleton</span><span class="w"> </span><span class="nd">@Named</span><span class="p">(</span><span class="s">"chef"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">modeloChef</span><span class="p">():</span><span class="w"> </span><span class="n">GenerativeModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">.</span><span class="na">generativeModel</span><span class="p">(</span>
+<span class="w">        </span><span class="n">modelName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MODELO</span><span class="p">,</span>
+<span class="w">        </span><span class="n">generationConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">generationConfig</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.8f</span><span class="p">;</span><span class="w"> </span><span class="n">maxOutputTokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">systemInstruction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">text</span><span class="p">(</span><span class="s">"Eres Chef Tati, asistente de cocina de TatisNela (Bogotá). Español de Colombia, corto y amable. Solo cocina."</span><span class="p">)</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="nd">@Provides</span><span class="w"> </span><span class="nd">@Singleton</span><span class="w"> </span><span class="nd">@Named</span><span class="p">(</span><span class="s">"recetas"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">modeloRecetas</span><span class="p">():</span><span class="w"> </span><span class="n">GenerativeModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ai</span><span class="p">.</span><span class="na">generativeModel</span><span class="p">(</span>
+<span class="w">        </span><span class="n">modelName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MODELO</span><span class="p">,</span>
+<span class="w">        </span><span class="n">generationConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">generationConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5f</span>
+<span class="w">            </span><span class="n">responseMimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"application/json"</span>
+<span class="w">            </span><span class="n">responseSchema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EsquemasIA</span><span class="p">.</span><span class="na">recetas</span><span class="w">            </span><span class="c1">// el de la sección 8.1</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="122-el-repositorio">12.2 El repositorio<a class="anchor" href="#122-el-repositorio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// domain/repository/ChefRepository.kt</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nc">ChefRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">conversar</span><span class="p">(</span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w">          </span><span class="c1">// texto acumulado</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">recetasDeFoto</span><span class="p">(</span><span class="n">foto</span><span class="p">:</span><span class="w"> </span><span class="n">Bitmap</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">RecetaIA</span><span class="o">&gt;</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// data/repository/ChefRepositoryGemini.kt</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ChefRepositoryGemini</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@Named</span><span class="p">(</span><span class="s">"chef"</span><span class="p">)</span><span class="w"> </span><span class="n">modeloChef</span><span class="p">:</span><span class="w"> </span><span class="n">GenerativeModel</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@Named</span><span class="p">(</span><span class="s">"recetas"</span><span class="p">)</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">modeloRecetas</span><span class="p">:</span><span class="w"> </span><span class="n">GenerativeModel</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ChefRepository</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">chat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modeloChef</span><span class="p">.</span><span class="na">startChat</span><span class="p">()</span><span class="w">             </span><span class="c1">// una conversación por sesión</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">conversar</span><span class="p">(</span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">chat</span><span class="p">.</span><span class="na">sendMessageStream</span><span class="p">(</span><span class="n">mensaje</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">runningReduce</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">acumulado</span><span class="p">,</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">acumulado</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">recetasDeFoto</span><span class="p">(</span><span class="n">foto</span><span class="p">:</span><span class="w"> </span><span class="n">Bitmap</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">RecetaIA</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modeloRecetas</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span>
+<span class="w">            </span><span class="n">content</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">image</span><span class="p">(</span><span class="n">foto</span><span class="p">)</span>
+<span class="w">                </span><span class="n">text</span><span class="p">(</span><span class="s">"Mira estos ingredientes y propón 3 recetas colombianas posibles. Si falta algo básico (sal, aceite), asúmelo."</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">respuesta</span><span class="p">.</span><span class="na">text</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">json</span><span class="p">.</span><span class="na">decodeFromString</span><span class="o">&lt;</span><span class="n">RecetasIA</span><span class="o">&gt;</span><span class="p">(</span><span class="n">texto</span><span class="p">).</span><span class="na">recetas</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// di/RepositorioModule.kt (añade el bind)</span>
+<span class="nd">@Binds</span><span class="w"> </span><span class="nd">@Singleton</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">bindChef</span><span class="p">(</span><span class="n">impl</span><span class="p">:</span><span class="w"> </span><span class="n">ChefRepositoryGemini</span><span class="p">):</span><span class="w"> </span><span class="n">ChefRepository</span></code></pre></div>
+<h3 id="123-el-estado-y-el-viewmodel">12.3 El estado y el ViewModel<a class="anchor" href="#123-el-estado-y-el-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">MensajeChat</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">deChef</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">RecetasUi</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Nada</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RecetasUi</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Pensando</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RecetasUi</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Listas</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">RecetaIA</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RecetasUi</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RecetasUi</span>
+<span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ChefUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mensajes</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">MensajeChat</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">escribiendo</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">RecetasUi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RecetasUi</span><span class="p">.</span><span class="na">Nada</span><span class="p">,</span>
+<span class="p">)</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ChefViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">ChefRepository</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">ChefUiState</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">ChefUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">enviar</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">texto</span><span class="p">.</span><span class="na">isBlank</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">escribiendo</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">idChef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">()</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span>
+<span class="w">                </span><span class="n">mensajes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">mensajes</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">MensajeChat</span><span class="p">(</span><span class="n">idChef</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">deChef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                    </span><span class="n">MensajeChat</span><span class="p">(</span><span class="n">idChef</span><span class="p">,</span><span class="w"> </span><span class="n">deChef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">),</span>
+<span class="w">                </span><span class="n">escribiendo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">repo</span><span class="p">.</span><span class="na">conversar</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="s">"😕 </span><span class="si">${</span><span class="n">mensajeAmable</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">parcial</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">actualizarMensaje</span><span class="p">(</span><span class="n">idChef</span><span class="p">,</span><span class="w"> </span><span class="n">parcial</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">escribiendo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">recetasDeFoto</span><span class="p">(</span><span class="n">foto</span><span class="p">:</span><span class="w"> </span><span class="n">Bitmap</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">recetas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RecetasUi</span><span class="p">.</span><span class="na">Pensando</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">RecetasUi</span><span class="p">.</span><span class="na">Listas</span><span class="p">(</span><span class="n">repo</span><span class="p">.</span><span class="na">recetasDeFoto</span><span class="p">(</span><span class="n">foto</span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span>
+<span class="w">                </span><span class="n">RecetasUi</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="n">mensajeAmable</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">recetas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevo</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">actualizarMensaje</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">mensajes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">mensajes</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mensajeAmable</span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Throwable</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">QuotaExceededException</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Estoy atendiendo a mucha gente, intenta en un minuto."</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">PromptBlockedException</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"De eso no puedo hablar."</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Parece que no hay internet."</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Algo salió mal."</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Fíjate en el <code>if (e is CancellationException) throw e</code>: así no "tragamos" la cancelación de la corrutina (<a href="39-kotlin-excepciones.html">Excepciones</a>).</p>
+<h3 id="124-la-pantalla">12.4 La pantalla<a class="anchor" href="#124-la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ChefScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">ChefViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="s">""</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">elegirFoto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">PickVisualMedia</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">uri</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">uri</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">recetasDeFoto</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">bitmapReducido</span><span class="p">(</span><span class="nb">it</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">bottomBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Row</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">).</span><span class="na">imePadding</span><span class="p">(),</span><span class="w"> </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">elegirFoto</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">PickVisualMediaRequest</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">PickVisualMedia</span><span class="p">.</span><span class="na">ImageOnly</span><span class="p">))</span>
+<span class="w">                </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">PhotoCamera</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Foto de la nevera"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">placeholder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Pregúntale a Chef Tati…"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">                </span><span class="n">IconButton</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">enviar</span><span class="p">(</span><span class="n">texto</span><span class="p">);</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">estado</span><span class="p">.</span><span class="na">escribiendo</span><span class="p">,</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">AutoMirrored</span><span class="p">.</span><span class="na">Filled</span><span class="p">.</span><span class="na">Send</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Enviar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">LazyColumn</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">),</span><span class="w"> </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">RecetasSeccion</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">recetas</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">items</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">mensajes</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">BurbujaChat</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">RecetasSeccion</span><span class="p">(</span><span class="n">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">RecetasUi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">recetas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">RecetasUi</span><span class="p">.</span><span class="na">Nada</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+<span class="w">        </span><span class="n">RecetasUi</span><span class="p">.</span><span class="na">Pensando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">LinearProgressIndicator</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">RecetasUi</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">recetas</span><span class="p">.</span><span class="na">mensaje</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span><span class="p">)</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">RecetasUi</span><span class="p">.</span><span class="na">Listas</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">recetas</span><span class="p">.</span><span class="na">recetas</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">ElevatedCard</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">minutos</span><span class="si">}</span><span class="s"> min · </span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">dificultad</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">ingredientes</span><span class="p">.</span><span class="na">joinToString</span><span class="p">(),</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodySmall</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">BurbujaChat</span><span class="p">(</span><span class="n">m</span><span class="p">:</span><span class="w"> </span><span class="n">MensajeChat</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">alineacion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">deChef</span><span class="p">)</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterStart</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterEnd</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">deChef</span><span class="p">)</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">secondaryContainer</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primaryContainer</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">alineacion</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Surface</span><span class="p">(</span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">texto</span><span class="p">.</span><span class="na">ifEmpty</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"…"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="125-probarlo-sin-gastar">12.5 Probarlo sin gastar<a class="anchor" href="#125-probarlo-sin-gastar" aria-label="Enlace a esta sección">#</a></h3>
+<p>En las <a href="47-pruebas.html">pruebas</a> del ViewModel <strong>no</strong> llames a Gemini: usa un <code>ChefRepository</code> falso.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">ChefRepositoryFalso</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ChefRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">conversar</span><span class="p">(</span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flowOf</span><span class="p">(</span><span class="s">"Hola"</span><span class="p">,</span><span class="w"> </span><span class="s">"Hola, ¿qué"</span><span class="p">,</span><span class="w"> </span><span class="s">"Hola, ¿qué cocinamos?"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">recetasDeFoto</span><span class="p">(</span><span class="n">foto</span><span class="p">:</span><span class="w"> </span><span class="n">Bitmap</span><span class="p">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">listOf</span><span class="p">(</span><span class="n">RecetaIA</span><span class="p">(</span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="s">"facil"</span><span class="p">,</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"masa"</span><span class="p">),</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Amasar"</span><span class="p">,</span><span class="w"> </span><span class="s">"Asar"</span><span class="p">)))</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crear el modelo</td>
+<td><code>Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel("gemini-3.8-flash")</code></td>
+</tr>
+<tr>
+<td>Darle personalidad</td>
+<td><code>systemInstruction = content { text("…") }</code></td>
+</tr>
+<tr>
+<td>Controlar creatividad y largo</td>
+<td><code>generationConfig { temperature; maxOutputTokens }</code></td>
+</tr>
+<tr>
+<td>Una respuesta</td>
+<td><code>generateContent(prompt).text</code></td>
+</tr>
+<tr>
+<td>Respuesta en vivo</td>
+<td><code>generateContentStream(prompt)</code> (un <code>Flow</code>)</td>
+</tr>
+<tr>
+<td>Conversación</td>
+<td><code>startChat(history)</code> + <code>sendMessage</code> / <code>sendMessageStream</code></td>
+</tr>
+<tr>
+<td>Enviar una foto</td>
+<td><code>content { image(bitmap); text("…") }</code></td>
+</tr>
+<tr>
+<td>Enviar un PDF o audio</td>
+<td><code>inlineData(bytes, "application/pdf")</code></td>
+</tr>
+<tr>
+<td>Respuesta como JSON</td>
+<td><code>responseMimeType = "application/json"</code> + <code>responseSchema = Schema.obj(…)</code></td>
+</tr>
+<tr>
+<td>Elegir de una lista</td>
+<td><code>responseMimeType = "text/x.enum"</code> + <code>Schema.enumeration(…)</code></td>
+</tr>
+<tr>
+<td>Que use mis funciones</td>
+<td><code>tools = listOf(Tool.functionDeclarations(…))</code> + <code>functionCalls</code> + <code>FunctionResponsePart</code></td>
+</tr>
+<tr>
+<td>Proteger el backend</td>
+<td>App Check (debug token / Play Integrity)</td>
+</tr>
+<tr>
+<td>Contar tokens</td>
+<td><code>countTokens(…)</code> y <code>usageMetadata</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Poner la API key de Gemini en la app</strong> (en <code>strings.xml</code> o <code>BuildConfig</code>): la sacan en minutos. Usa Firebase AI Logic.</li>
+<li><strong>Olvidar App Check</strong>: desde julio de 2026 las peticiones sin App Check válido fallan. En debug, registra el token de Logcat en la consola.</li>
+<li><strong>Usar un modelo apagado</strong> (por ejemplo <code>gemini-2.5-flash</code> en Agent Platform): da error de modelo no encontrado. Revisa la <a href="https://firebase.google.com/docs/ai-logic/models" target="_blank" rel="noopener">lista de modelos</a> y usa Remote Config.</li>
+<li><strong>Llamar a <code>generateContent</code> en el hilo principal sin corrutina</strong>: no compila (es <code>suspend</code>). Usa <code>viewModelScope.launch</code>.</li>
+<li><strong>Suponer que <code>text</code> nunca es <code>null</code></strong>: si se bloquea, es <code>null</code>. Usa <code>?:</code>.</li>
+<li><strong>Pedir JSON solo con palabras</strong> ("responde en JSON"): a veces devuelve texto o JSON con otra forma. Usa <code>responseSchema</code>.</li>
+<li><strong>Olvidar <code>optionalProperties</code></strong> y que el modelo invente un campo que no aplica. Marca como opcional lo que puede faltar.</li>
+<li><strong>Subir fotos enormes</strong>: lento y caro. Redúcelas a ~1024 px.</li>
+<li><strong>Tragar la <code>CancellationException</code></strong> con un <code>catch (e: Exception)</code>: la corrutina no se cancela bien. Vuelve a lanzarla.</li>
+<li><strong>Confiar ciegamente en la IA</strong>: puede inventar (<em>alucinar</em>). Para datos reales (precios, disponibilidad), usa function calling contra tu base de datos.</li>
+<li><strong>Ejecutar funciones peligrosas sin confirmar</strong>: el modelo puede pedir <code>cancelarPedido</code> por un malentendido.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Primera respuesta.</strong> Haz un botón "Dato curioso" que pida a Gemini un dato curioso de la cocina colombiana y lo muestre en un <code>Text</code>.</li>
+<li><strong>Streaming.</strong> Cambia el ejercicio 1 para que el texto aparezca en vivo con <code>generateContentStream</code>.</li>
+<li><strong>Clasificador.</strong> Crea un modelo con <code>text/x.enum</code> que clasifique reseñas en <code>felicitacion</code>, <code>queja</code>, <code>pregunta</code> u <code>otro</code>, y pinta un icono distinto para cada una.</li>
+<li><strong>JSON.</strong> Pide a Gemini un menú del día con 3 platos (<code>nombre</code>, <code>precio</code>, <code>categoria</code> como enum de <code>SOPA</code>, <code>FUERTE</code>, <code>POSTRE</code>) y muéstralo en una <code>LazyColumn</code>.</li>
+<li><strong>Function calling.</strong> Añade al mesero virtual una función <code>platosPorCategoria(categoria)</code> y prueba con "¿Qué postres tienen?".</li>
+<li><strong>Proyecto.</strong> Guarda el historial del chat de Chef Tati en Room y recupéralo al abrir la app pasándolo en <code>startChat(history = …)</code>.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/ai/gemini" target="_blank" rel="noopener">Gemini en Android: visión general (Android Developers)</a></li>
+<li><a href="https://developer.android.com/ai/gemini/developer-api" target="_blank" rel="noopener">Gemini Developer API en Android</a></li>
+<li><a href="https://developer.android.com/ai/gemini/agent-platform-api" target="_blank" rel="noopener">Agent Platform Gemini API en Android</a></li>
+<li><a href="https://firebase.google.com/docs/ai-logic/models" target="_blank" rel="noopener">Modelos disponibles en Firebase AI Logic</a></li>
+<li><a href="https://firebase.google.com/docs/ai-logic/generate-structured-output" target="_blank" rel="noopener">Salida estructurada (JSON y enums)</a></li>
+<li><a href="https://firebase.google.com/docs/ai-logic/function-calling?platform=android" target="_blank" rel="noopener">Function calling</a></li>
+<li><a href="https://firebase.google.com/docs/reference/kotlin/com/google/firebase/ai/type/FunctionDeclaration" target="_blank" rel="noopener">Referencia: FunctionDeclaration</a></li>
+<li><a href="https://developer.android.com/ai/gemini/live" target="_blank" rel="noopener">Gemini Live API en Android</a></li>
+<li><a href="https://firebase.google.com/docs/app-check/android/play-integrity-provider" target="_blank" rel="noopener">App Check con Play Integrity</a></li>
+</ul><nav class="pager"><a class="prev" href="58-wear-esferas-publicar.html"><small>← Anterior</small><span>Wear OS: esferas y publicación</span></a><a class="next" href="61-ia-en-dispositivo.html"><small>Siguiente →</small><span>IA en el teléfono: ML Kit y Gemini Nano</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea">1. La idea</a><a class="lvl-3" href="#11-por-que-firebase-y-no-llamar-a-la-api-directo">1.1 ¿Por qué Firebase y no llamar a la API directo?</a><a class="lvl-2" href="#2-preparar-el-proyecto">2. Preparar el proyecto</a><a class="lvl-3" href="#21-en-la-consola-de-firebase">2.1 En la consola de Firebase</a><a class="lvl-3" href="#22-gradle">2.2 Gradle</a><a class="lvl-3" href="#23-app-check-en-debug-y-en-release">2.3 App Check en debug y en release</a><a class="lvl-2" href="#3-la-primera-pregunta">3. La primera pregunta</a><a class="lvl-3" href="#31-que-modelo-elijo">3.1 ¿Qué modelo elijo?</a><a class="lvl-2" href="#4-configurar-al-modelo">4. Configurar al modelo</a><a class="lvl-3" href="#41-la-instruccion-de-sistema-la-personalidad">4.1 La instrucción de sistema: la &quot;personalidad&quot;</a><a class="lvl-3" href="#42-generationconfig-como-responde">4.2 generationConfig: cómo responde</a><a class="lvl-3" href="#43-filtros-de-seguridad">4.3 Filtros de seguridad</a><a class="lvl-2" href="#5-respuestas-en-vivo-streaming">5. Respuestas en vivo: streaming</a><a class="lvl-2" href="#6-chat-con-memoria">6. Chat con memoria</a><a class="lvl-2" href="#7-fotos-y-archivos-multimodal">7. Fotos y archivos (multimodal)</a><a class="lvl-3" href="#71-del-uri-de-la-camara-al-bitmap">7.1 Del Uri de la cámara al Bitmap</a><a class="lvl-2" href="#8-salida-estructurada-que-responda-json">8. Salida estructurada: que responda JSON</a><a class="lvl-3" href="#81-definir-el-esquema">8.1 Definir el esquema</a><a class="lvl-3" href="#82-del-json-a-tus-data-class">8.2 Del JSON a tus data class</a><a class="lvl-3" href="#83-clasificar-con-un-enum">8.3 Clasificar con un enum</a><a class="lvl-2" href="#9-function-calling-que-la-ia-use-tus-funciones">9. Function calling: que la IA use tus funciones</a><a class="lvl-3" href="#91-declarar-la-funcion">9.1 Declarar la función</a><a class="lvl-3" href="#92-el-ciclo-pregunta-funcion-respuesta">9.2 El ciclo pregunta, función, respuesta</a><a class="lvl-2" href="#10-errores-tokens-y-costos">10. Errores, tokens y costos</a><a class="lvl-3" href="#101-atrapar-los-errores">10.1 Atrapar los errores</a><a class="lvl-3" href="#102-tokens">10.2 Tokens</a><a class="lvl-3" href="#103-consejos-para-no-gastar-de-mas">10.3 Consejos para no gastar de más</a><a class="lvl-2" href="#11-mas-alla-del-texto-vistazo">11. Más allá del texto (vistazo)</a><a class="lvl-2" href="#12-proyecto-chef-tati">12. Proyecto: Chef Tati</a><a class="lvl-3" href="#121-los-modelos-en-hilt">12.1 Los modelos en Hilt</a><a class="lvl-3" href="#122-el-repositorio">12.2 El repositorio</a><a class="lvl-3" href="#123-el-estado-y-el-viewmodel">12.3 El estado y el ViewModel</a><a class="lvl-3" href="#124-la-pantalla">12.4 La pantalla</a><a class="lvl-3" href="#125-probarlo-sin-gastar">12.5 Probarlo sin gastar</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

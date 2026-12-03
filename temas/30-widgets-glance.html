@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widgets con Jetpack Glance · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link active" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 9 · Fuera de la app <span>/</span> Widgets con Glance</p><h1>Widgets con Jetpack Glance</h1>
+<blockquote>
+<p>Un <strong>widget</strong> es un trozo de tu app que vive en la <strong>pantalla de inicio</strong> del teléfono: el tiempo, un contador, la lista de la compra, un botón para empezar algo.
+<strong>Jetpack Glance</strong> permite hacerlos con un código muy parecido a Compose (<code>Column</code>, <code>Row</code>, <code>Text</code>...), aunque por dentro funciona distinto.
+Empezamos con un widget de "Hola", seguimos con botones, estado, tamaños y tema, y terminamos con un widget de <strong>"Pedidos en cocina"</strong> que lee de Room con Hilt y se actualiza solo.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>De dónde viene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlanceAppWidget</code>, <code>GlanceAppWidgetReceiver</code></td>
+<td><code>androidx.glance:glance-appwidget</code> 1.2.0</td>
+</tr>
+<tr>
+<td><code>GlanceTheme</code>, colores de Material 3</td>
+<td><code>androidx.glance:glance-material3</code> 1.2.0</td>
+</tr>
+<tr>
+<td>Actualizar cada X tiempo</td>
+<td>WorkManager (ver <a href="29-alarmas-segundo-plano.html">Alarmas y segundo plano</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-la-idea-no-es-compose-aunque-lo-parezca">1. La idea: no es Compose, aunque lo parezca<a class="anchor" href="#1-la-idea-no-es-compose-aunque-lo-parezca" aria-label="Enlace a esta sección">#</a></h2>
+<p>Tu app <strong>no dibuja</strong> el widget. Lo dibuja el <em>launcher</em> (la app de la pantalla de inicio), que es otro proceso. Tu app le manda una <strong>descripción</strong> de lo que hay que mostrar (<code>RemoteViews</code>) y el launcher la pinta.</p>
+<p>Glance hace esa traducción por ti: escribes funciones <code>@Composable</code> y Glance las convierte en <code>RemoteViews</code>.</p>
+<p>Consecuencias importantes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>En Compose normal</th>
+<th>En Glance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>androidx.compose.foundation.layout.Column</code></td>
+<td><code>androidx.glance.layout.Column</code> (<strong>otro import</strong>)</td>
+</tr>
+<tr>
+<td><code>Modifier</code></td>
+<td><code>GlanceModifier</code></td>
+</tr>
+<tr>
+<td><code>Text</code>, <code>Image</code>, <code>Button</code> de Material 3</td>
+<td>Los de <code>androidx.glance</code></td>
+</tr>
+<tr>
+<td>Animaciones, <code>Canvas</code>, gestos, <code>TextField</code></td>
+<td><strong>No existen</strong></td>
+</tr>
+<tr>
+<td><code>onClick = { ... }</code> con cualquier código</td>
+<td><code>onClick = action...</code> (acciones especiales)</td>
+</tr>
+<tr>
+<td>Se redibuja solo cuando cambia el estado</td>
+<td>Tú le dices <strong>cuándo</strong> actualizarse (<code>update</code>)</td>
+</tr>
+<tr>
+<td>Vive mientras la app está abierta</td>
+<td>La app puede estar <strong>cerrada</strong>; Glance la despierta un momento</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>El error número uno:</strong> importar <code>androidx.compose.foundation.layout.Column</code> en vez de <code>androidx.glance.layout.Column</code>. Compila, pero el widget sale con "No se puede cargar el widget". Revisa siempre los imports.</p>
+</blockquote>
+<hr />
+<h2 id="2-anadir-glance">2. Añadir Glance<a class="anchor" href="#2-anadir-glance" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">glance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.2.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-glance-appwidget</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.glance"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"glance-appwidget"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"glance"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-glance-material3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.glance"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"glance-material3"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"glance"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">glance</span><span class="p">.</span><span class="na">appwidget</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">glance</span><span class="p">.</span><span class="na">material3</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="3-tu-primer-widget-en-4-pasos">3. Tu primer widget en 4 pasos<a class="anchor" href="#3-tu-primer-widget-en-4-pasos" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="paso-1-el-widget">Paso 1: el widget<a class="anchor" href="#paso-1-el-widget" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">package</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.widget</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">android.content.Context</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.GlanceId</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.GlanceModifier</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.appwidget.GlanceAppWidget</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.appwidget.provideContent</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.background</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.layout.Alignment</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.layout.Column</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.layout.fillMaxSize</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.layout.padding</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.text.Text</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.text.TextStyle</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.text.FontWeight</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.unit.dp</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.unit.sp</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.GlanceTheme</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">HolaWidget</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidget</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">provideGlance</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Aquí puedes cargar datos (es suspend): Room, DataStore...</span>
+<span class="w">        </span><span class="n">provideContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">GlanceTheme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceModifier</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">background</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span>
+<span class="w">                        </span><span class="s">"¡Hola desde la cocina!"</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="n">fontWeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FontWeight</span><span class="p">.</span><span class="na">Bold</span><span class="p">,</span><span class="w"> </span><span class="n">fontSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">18.</span><span class="n">sp</span><span class="p">,</span>
+<span class="w">                            </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">onBackground</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>provideGlance</code> es <code>suspend</code>: primero cargas lo que necesites, luego llamas a <code>provideContent</code> con la interfaz.</p>
+<h3 id="paso-2-el-receptor">Paso 2: el receptor<a class="anchor" href="#paso-2-el-receptor" aria-label="Enlace a esta sección">#</a></h3>
+<p>Android habla con los widgets mediante un <code>BroadcastReceiver</code>. Glance ya lo tiene hecho; solo dices qué widget usa:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">HolaWidgetReceiver</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidgetReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">glanceAppWidget</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidget</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HolaWidget</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="paso-3-la-ficha-del-widget-xml">Paso 3: la ficha del widget (XML)<a class="anchor" href="#paso-3-la-ficha-del-widget-xml" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>res/xml/hola_widget_info.xml</code> describe el tamaño, la vista previa y la descripción que ve el usuario al elegirlo:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="nt">&lt;appwidget-provider</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span>
+<span class="w">    </span><span class="na">android:description=</span><span class="s">"@string/widget_hola_desc"</span>
+<span class="w">    </span><span class="na">android:initialLayout=</span><span class="s">"@layout/glance_default_loading_layout"</span>
+<span class="w">    </span><span class="na">android:minWidth=</span><span class="s">"110dp"</span>
+<span class="w">    </span><span class="na">android:minHeight=</span><span class="s">"40dp"</span>
+<span class="w">    </span><span class="na">android:targetCellWidth=</span><span class="s">"2"</span>
+<span class="w">    </span><span class="na">android:targetCellHeight=</span><span class="s">"1"</span>
+<span class="w">    </span><span class="na">android:minResizeWidth=</span><span class="s">"110dp"</span>
+<span class="w">    </span><span class="na">android:minResizeHeight=</span><span class="s">"40dp"</span>
+<span class="w">    </span><span class="na">android:resizeMode=</span><span class="s">"horizontal|vertical"</span>
+<span class="w">    </span><span class="na">android:widgetCategory=</span><span class="s">"home_screen"</span>
+<span class="w">    </span><span class="na">android:previewImage=</span><span class="s">"@drawable/preview_hola"</span>
+<span class="w">    </span><span class="na">android:updatePeriodMillis=</span><span class="s">"0"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>targetCellWidth/Height</code></td>
+<td>Cuántas celdas ocupa al ponerlo (Android 12+)</td>
+</tr>
+<tr>
+<td><code>minWidth/minHeight</code></td>
+<td>Tamaño mínimo en dp (para Android 11 o menos)</td>
+</tr>
+<tr>
+<td><code>resizeMode</code></td>
+<td>Si el usuario lo puede estirar</td>
+</tr>
+<tr>
+<td><code>initialLayout</code></td>
+<td>Lo que se ve mientras carga (Glance trae uno)</td>
+</tr>
+<tr>
+<td><code>previewImage</code></td>
+<td>Imagen en el selector de widgets</td>
+</tr>
+<tr>
+<td><code>updatePeriodMillis</code></td>
+<td>Cada cuánto lo actualiza Android solo. Mínimo 30 min; <code>0</code> = nunca (mejor usa WorkManager)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tamaño aproximado por celdas: <strong>n celdas ≈ 73·n − 16 dp</strong> (1 celda ≈ 57 dp, 2 ≈ 130 dp, 3 ≈ 203 dp, 4 ≈ 276 dp).</p>
+<h3 id="paso-4-el-manifest">Paso 4: el manifest<a class="anchor" href="#paso-4-el-manifest" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;receiver</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">".widget.HolaWidgetReceiver"</span>
+<span class="w">        </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">            </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.appwidget.action.APPWIDGET_UPDATE"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;meta-data</span>
+<span class="w">            </span><span class="na">android:name=</span><span class="s">"android.appwidget.provider"</span>
+<span class="w">            </span><span class="na">android:resource=</span><span class="s">"@xml/hola_widget_info"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/receiver&gt;</span>
+<span class="nt">&lt;/application&gt;</span></code></pre></div>
+<p>Ejecuta la app, mantén pulsada la pantalla de inicio → <strong>Widgets</strong> → busca tu app → arrastra el widget.</p>
+<blockquote>
+<p><strong>Para depurar:</strong> en Android Studio puedes ejecutar directamente el receptor (<em>Run → Edit Configurations → Launch: Nothing</em> y luego poner el widget a mano). Cada vez que cambias código, quita y vuelve a poner el widget, o llama a <code>updateAll</code>.</p>
+</blockquote>
+<hr />
+<h2 id="4-los-componentes-de-glance">4. Los componentes de Glance<a class="anchor" href="#4-los-componentes-de-glance" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Column</span><span class="p">(</span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Título"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="n">fontSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16.</span><span class="n">sp</span><span class="p">,</span><span class="w"> </span><span class="n">fontWeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FontWeight</span><span class="p">.</span><span class="na">Medium</span><span class="p">))</span>
+<span class="w">    </span><span class="n">Spacer</span><span class="p">(</span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+
+<span class="w">    </span><span class="n">Row</span><span class="p">(</span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Image</span><span class="p">(</span>
+<span class="w">            </span><span class="n">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageProvider</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_cocina</span><span class="p">),</span>
+<span class="w">            </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Cocina"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">colorFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ColorFilter</span><span class="p">.</span><span class="na">tint</span><span class="p">(</span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">primary</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"3 platos en cocina"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Abrir"</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionStartActivity</span><span class="o">&lt;</span><span class="n">MainActivity</span><span class="o">&gt;</span><span class="p">())</span>
+
+<span class="w">    </span><span class="n">LazyColumn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">items</span><span class="p">(</span><span class="n">platos</span><span class="p">,</span><span class="w"> </span><span class="n">itemId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="p">.</span><span class="na">toLong</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">name</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Glance</th>
+<th>Para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Column</code>, <code>Row</code>, <code>Box</code>, <code>Spacer</code></td>
+<td>Organizar</td>
+</tr>
+<tr>
+<td><code>Text</code></td>
+<td>Texto (sin <code>buildAnnotatedString</code> complicado)</td>
+</tr>
+<tr>
+<td><code>Image(ImageProvider(...))</code></td>
+<td>Imágenes de recursos o <code>Bitmap</code></td>
+</tr>
+<tr>
+<td><code>Button</code>, <code>CircleIconButton</code>, <code>SquareIconButton</code></td>
+<td>Botones</td>
+</tr>
+<tr>
+<td><code>CheckBox</code>, <code>Switch</code>, <code>RadioButton</code></td>
+<td>Controles con estado</td>
+</tr>
+<tr>
+<td><code>LazyColumn</code>, <code>LazyVerticalGrid</code></td>
+<td>Listas con scroll</td>
+</tr>
+<tr>
+<td><code>CircularProgressIndicator</code>, <code>LinearProgressIndicator</code></td>
+<td>Progreso</td>
+</tr>
+<tr>
+<td><code>Scaffold</code>, <code>TitleBar</code></td>
+<td>Esqueleto con título (estilo Material 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GlanceModifier</code> tiene <code>padding</code>, <code>size</code>, <code>fillMaxWidth</code>, <code>background</code>, <code>cornerRadius</code> (Android 12+), <code>clickable</code>, <code>defaultWeight()</code> (como <code>weight(1f)</code>).</p>
+<blockquote>
+<p><strong>Imágenes de internet:</strong> no hay <code>AsyncImage</code>. Descarga el <code>Bitmap</code> en <code>provideGlance</code> (con Coil: <code>context.imageLoader.execute(request)</code>) y pásalo con <code>ImageProvider(bitmap)</code>. Hazlas pequeñas: un widget tiene un límite de memoria.</p>
+</blockquote>
+<hr />
+<h2 id="5-tocar-el-widget-acciones">5. Tocar el widget: acciones<a class="anchor" href="#5-tocar-el-widget-acciones" aria-label="Enlace a esta sección">#</a></h2>
+<p>En Glance no puedes poner cualquier lambda en <code>onClick</code>, porque cuando el usuario toca, <strong>tu app puede no estar corriendo</strong>. Se usan <strong>acciones</strong> que Android sabe ejecutar:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>actionStartActivity&lt;MainActivity&gt;()</code></td>
+<td>Abre una pantalla de tu app</td>
+</tr>
+<tr>
+<td><code>actionStartActivity&lt;MainActivity&gt;(actionParametersOf(clave to valor))</code></td>
+<td>Abre con datos</td>
+</tr>
+<tr>
+<td><code>actionRunCallback&lt;MiAccion&gt;()</code></td>
+<td>Ejecuta un código tuyo en segundo plano</td>
+</tr>
+<tr>
+<td><code>actionStartService(...)</code></td>
+<td>Inicia un servicio</td>
+</tr>
+<tr>
+<td><code>actionSendBroadcast(...)</code></td>
+<td>Envía un broadcast</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ejecutar-codigo-actioncallback">Ejecutar código: <code>ActionCallback</code><a class="anchor" href="#ejecutar-codigo-actioncallback" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">SumarAccion</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ActionCallback</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAction</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">glanceId</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">,</span><span class="w"> </span><span class="n">parameters</span><span class="p">:</span><span class="w"> </span><span class="n">ActionParameters</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Aquí puedes usar Room, DataStore, red... (es suspend)</span>
+<span class="w">        </span><span class="n">updateAppWidgetState</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">glanceId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">prefs</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">prefs</span><span class="o">[</span><span class="n">CLAVE_CONTADOR</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">prefs</span><span class="o">[</span><span class="n">CLAVE_CONTADOR</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ContadorWidget</span><span class="p">().</span><span class="na">update</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">glanceId</span><span class="p">)</span><span class="w">       </span><span class="c1">// ¡redibujar!</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">CLAVE_CONTADOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intPreferencesKey</span><span class="p">(</span><span class="s">"contador"</span><span class="p">)</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Button</span><span class="p">(</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"+1"</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRunCallback</span><span class="o">&lt;</span><span class="n">SumarAccion</span><span class="o">&gt;</span><span class="p">())</span></code></pre></div>
+<h3 id="pasar-parametros">Pasar parámetros<a class="anchor" href="#pasar-parametros" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">CLAVE_PLATO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ActionParameters</span><span class="p">.</span><span class="na">Key</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"plato"</span><span class="p">)</span>
+
+<span class="n">Button</span><span class="p">(</span>
+<span class="w">    </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Listo"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRunCallback</span><span class="o">&lt;</span><span class="n">MarcarListoAccion</span><span class="o">&gt;</span><span class="p">(</span><span class="n">actionParametersOf</span><span class="p">(</span><span class="n">CLAVE_PLATO</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">id</span><span class="p">))</span>
+<span class="p">)</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">MarcarListoAccion</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ActionCallback</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAction</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">glanceId</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">,</span><span class="w"> </span><span class="n">parameters</span><span class="p">:</span><span class="w"> </span><span class="n">ActionParameters</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parameters</span><span class="o">[</span><span class="n">CLAVE_PLATO</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="abrir-una-pantalla-concreta">Abrir una pantalla concreta<a class="anchor" href="#abrir-una-pantalla-concreta" aria-label="Enlace a esta sección">#</a></h3>
+<p>Pasa un extra y léelo en la <code>MainActivity</code> para navegar (ver <a href="07-navegacion.html">Navegación</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">CLAVE_DESTINO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ActionParameters</span><span class="p">.</span><span class="na">Key</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"destino"</span><span class="p">)</span>
+
+<span class="n">Button</span><span class="p">(</span><span class="s">"Ver pedidos"</span><span class="p">,</span><span class="w"> </span><span class="n">actionStartActivity</span><span class="o">&lt;</span><span class="n">MainActivity</span><span class="o">&gt;</span><span class="p">(</span><span class="n">actionParametersOf</span><span class="p">(</span><span class="n">CLAVE_DESTINO</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">"pedidos"</span><span class="p">)))</span>
+
+<span class="c1">// En MainActivity.onCreate</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">destino</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getStringExtra</span><span class="p">(</span><span class="s">"destino"</span><span class="p">)</span><span class="w">     </span><span class="c1">// "pedidos"</span></code></pre></div>
+<hr />
+<h2 id="6-el-estado-del-widget">6. El estado del widget<a class="anchor" href="#6-el-estado-del-widget" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="61-estado-propio-con-currentstate">6.1 Estado propio con <code>currentState</code><a class="anchor" href="#61-estado-propio-con-currentstate" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cada widget puesto en pantalla tiene su <code>GlanceId</code> y puede guardar su propio estado (por defecto, en unas <code>Preferences</code> como las de <a href="06-datastore.html">DataStore</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">ContadorWidget</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidget</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">stateDefinition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PreferencesGlanceStateDefinition</span><span class="w">    </span><span class="c1">// es el de por defecto</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">provideGlance</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">provideContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">contador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">currentState</span><span class="p">(</span><span class="n">CLAVE_CONTADOR</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
+<span class="w">            </span><span class="n">GlanceTheme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">background</span><span class="p">(</span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">widgetBackground</span><span class="p">).</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">$</span><span class="n">contador</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="n">fontSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40.</span><span class="n">sp</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">primary</span><span class="p">))</span>
+<span class="w">                    </span><span class="n">Button</span><span class="p">(</span><span class="s">"+1"</span><span class="p">,</span><span class="w"> </span><span class="n">actionRunCallback</span><span class="o">&lt;</span><span class="n">SumarAccion</span><span class="o">&gt;</span><span class="p">())</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Si pones dos contadores en la pantalla, cada uno lleva su cuenta.</p>
+<h3 id="62-datos-de-la-app-lo-mas-habitual">6.2 Datos de la app (lo más habitual)<a class="anchor" href="#62-datos-de-la-app-lo-mas-habitual" aria-label="Enlace a esta sección">#</a></h3>
+<p>Casi siempre el widget muestra <strong>datos de tu app</strong> (Room, DataStore), no su propio estado. Dentro de <code>provideContent</code> puedes <strong>recoger un <code>Flow</code></strong>: mientras el widget esté "despierto", se redibuja cuando cambian los datos.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">provideGlance</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cm">/* obtener el repositorio, ver sección 9 */</span>
+<span class="w">    </span><span class="n">provideContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">platosEnCocina</span><span class="p">.</span><span class="na">collectAsState</span><span class="p">(</span><span class="n">initial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())</span>
+<span class="w">        </span><span class="n">ListaPlatos</span><span class="p">(</span><span class="n">platos</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Glance mantiene viva la sesión unos <strong>45 segundos</strong> después del último cambio. Pasado ese tiempo la cierra para ahorrar batería. Cuando cambien los datos con el widget dormido, avísale con <code>update</code>/<code>updateAll</code> (siguiente punto).</p>
+</blockquote>
+<h3 id="63-pedir-que-se-actualice">6.3 Pedir que se actualice<a class="anchor" href="#63-pedir-que-se-actualice" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Todos los widgets de este tipo</span>
+<span class="n">HolaWidget</span><span class="p">().</span><span class="na">updateAll</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+<span class="c1">// Solo los que cumplan algo</span>
+<span class="n">HolaWidget</span><span class="p">().</span><span class="na">updateIf</span><span class="o">&lt;</span><span class="n">Preferences</span><span class="o">&gt;</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">prefs</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">prefs</span><span class="o">[</span><span class="n">CLAVE_CONTADOR</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Uno concreto</span>
+<span class="n">HolaWidget</span><span class="p">().</span><span class="na">update</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">glanceId</span><span class="p">)</span></code></pre></div>
+<p>El sitio natural para llamarlo es <strong>el repositorio</strong>, justo después de cambiar los datos.</p>
+<hr />
+<h2 id="7-tamanos-que-se-vea-bien-pequeno-y-grande">7. Tamaños: que se vea bien pequeño y grande<a class="anchor" href="#7-tamanos-que-se-vea-bien-pequeno-y-grande" aria-label="Enlace a esta sección">#</a></h2>
+<p>El usuario puede estirar el widget. Con <code>sizeMode</code> decides cómo reaccionar:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>sizeMode</code></th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SizeMode.Single</code> (por defecto)</td>
+<td>Un solo diseño, del tamaño mínimo</td>
+</tr>
+<tr>
+<td><code>SizeMode.Exact</code></td>
+<td>Se redibuja con el tamaño exacto cada vez que cambia (más coste)</td>
+</tr>
+<tr>
+<td><code>SizeMode.Responsive(setOf(...))</code></td>
+<td>Le das unos tamaños; Glance elige el que mejor encaja</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">PedidosWidget</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidget</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PEQUENO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpSize</span><span class="p">(</span><span class="m">110.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">50.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">MEDIANO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpSize</span><span class="p">(</span><span class="m">200.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">110.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">GRANDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpSize</span><span class="p">(</span><span class="m">250.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">250.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">sizeMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SizeMode</span><span class="p">.</span><span class="na">Responsive</span><span class="p">(</span><span class="n">setOf</span><span class="p">(</span><span class="n">PEQUENO</span><span class="p">,</span><span class="w"> </span><span class="n">MEDIANO</span><span class="p">,</span><span class="w"> </span><span class="n">GRANDE</span><span class="p">))</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">provideGlance</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">provideContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">tam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalSize</span><span class="p">.</span><span class="na">current</span>
+<span class="w">            </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">tam</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">GRANDE</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">VistaGrande</span><span class="p">()</span>
+<span class="w">                </span><span class="n">tam</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">MEDIANO</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">VistaMediana</span><span class="p">()</span>
+<span class="w">                </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">VistaPequena</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Es la misma idea que las <a href="14-clases-tamano-ventana.html">clases de tamaño de ventana</a>, en pequeño.</p>
+<hr />
+<h2 id="8-tema-y-colores">8. Tema y colores<a class="anchor" href="#8-tema-y-colores" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>GlanceTheme</code> usa los <strong>colores dinámicos</strong> del fondo de pantalla del usuario (Android 12+). Para usar <strong>tus</strong> colores de Material 3:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">androidx.glance.material3.ColorProviders</span>
+
+<span class="kd">object</span><span class="w"> </span><span class="nc">TemaWidget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">colores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ColorProviders</span><span class="p">(</span>
+<span class="w">        </span><span class="n">light</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LightColorScheme</span><span class="p">,</span><span class="w">     </span><span class="c1">// los de tu ui/theme/Color.kt</span>
+<span class="w">        </span><span class="n">dark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DarkColorScheme</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="n">provideContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">GlanceTheme</span><span class="p">(</span><span class="n">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TemaWidget</span><span class="p">.</span><span class="na">colores</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Colores útiles: <code>GlanceTheme.colors.widgetBackground</code>, <code>primary</code>, <code>onPrimary</code>, <code>primaryContainer</code>, <code>surface</code>, <code>onSurface</code>, <code>secondaryContainer</code>.</p>
+<blockquote>
+<p>Si quieres que siga el fondo de pantalla en Android 12+ y use tus colores en versiones anteriores: <code>GlanceTheme(colors = if (Build.VERSION.SDK_INT &gt;= 31) GlanceTheme.colors else TemaWidget.colores)</code>.</p>
+</blockquote>
+<p>Esquinas redondeadas como el resto de widgets del sistema:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">GlanceModifier</span>
+<span class="w">    </span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">widgetBackground</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">appWidgetBackground</span><span class="p">()</span><span class="w">          </span><span class="c1">// marca este como el fondo del widget</span>
+<span class="w">    </span><span class="p">.</span><span class="na">cornerRadius</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span><span class="w">            </span><span class="c1">// en Android 12+ se usa el radio del sistema</span></code></pre></div>
+<hr />
+<h2 id="9-widgets-con-hilt">9. Widgets con Hilt<a class="anchor" href="#9-widgets-con-hilt" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>GlanceAppWidget</code> <strong>no admite</strong> <code>@AndroidEntryPoint</code> (no es una Activity, ni un Fragment, ni un Service). La forma de pedir cosas a Hilt es un <strong><code>@EntryPoint</code></strong>: una puerta para sacar dependencias del grafo de Hilt a mano.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@EntryPoint</span>
+<span class="nd">@InstallIn</span><span class="p">(</span><span class="n">SingletonComponent</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nc">WidgetEntryPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pedidosRepository</span><span class="p">():</span><span class="w"> </span><span class="n">PedidosRepository</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">widgetEntryPoint</span><span class="p">():</span><span class="w"> </span><span class="n">WidgetEntryPoint</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">EntryPointAccessors</span><span class="p">.</span><span class="na">fromApplication</span><span class="p">(</span><span class="n">applicationContext</span><span class="p">,</span><span class="w"> </span><span class="n">WidgetEntryPoint</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">provideGlance</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">widgetEntryPoint</span><span class="p">().</span><span class="na">pedidosRepository</span><span class="p">()</span>
+<span class="w">    </span><span class="n">provideContent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Lo mismo en un <code>ActionCallback</code>. El <strong>receptor</strong> sí acepta <code>@AndroidEntryPoint</code>, pero casi nunca lo necesitas.</p>
+<hr />
+<h2 id="10-actualizar-cada-cierto-tiempo">10. Actualizar cada cierto tiempo<a class="anchor" href="#10-actualizar-cada-cierto-tiempo" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>updatePeriodMillis</code> despierta tu app como mínimo cada 30 minutos aunque no haya nada nuevo. Es mejor un worker periódico que solo actualice si hace falta:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltWorker</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ActualizarWidgetWorker</span><span class="w"> </span><span class="nd">@AssistedInject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">WorkerParameters</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRepository</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineWorker</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">doWork</span><span class="p">():</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">repo</span><span class="p">.</span><span class="na">sincronizar</span><span class="p">()</span><span class="w">                         </span><span class="c1">// por ejemplo, traer pedidos del servidor</span>
+<span class="w">        </span><span class="n">PedidosWidget</span><span class="p">().</span><span class="na">updateAll</span><span class="p">(</span><span class="n">applicationContext</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">success</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Prográmalo cuando se pone el primer widget y cancélalo cuando se quita el último:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">PedidosWidgetReceiver</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidgetReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">glanceAppWidget</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PedidosWidget</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onEnabled</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// primer widget en pantalla</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onEnabled</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">        </span><span class="n">WorkManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">enqueueUniquePeriodicWork</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"widget_pedidos"</span><span class="p">,</span><span class="w"> </span><span class="n">ExistingPeriodicWorkPolicy</span><span class="p">.</span><span class="na">KEEP</span><span class="p">,</span>
+<span class="w">            </span><span class="n">PeriodicWorkRequestBuilder</span><span class="o">&lt;</span><span class="n">ActualizarWidgetWorker</span><span class="o">&gt;</span><span class="p">(</span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">MINUTES</span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDisabled</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">           </span><span class="c1">// se quitó el último</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onDisabled</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">        </span><span class="n">WorkManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">cancelUniqueWork</span><span class="p">(</span><span class="s">"widget_pedidos"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="11-ofrecer-el-widget-desde-la-app">11. Ofrecer el widget desde la app<a class="anchor" href="#11-ofrecer-el-widget-desde-la-app" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un botón "Añadir a la pantalla de inicio" (Android 8+, si el launcher lo permite):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+
+<span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">GlanceAppWidgetManager</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">requestPinGlanceAppWidget</span><span class="p">(</span><span class="n">PedidosWidgetReceiver</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Añadir widget"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Y para saber cuántos hay puestos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceAppWidgetManager</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">getGlanceIds</span><span class="p">(</span><span class="n">PedidosWidget</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p><strong>Vistas previas generadas (Android 15+):</strong> en vez de una imagen fija en <code>previewImage</code>, Glance 1.2 permite dibujar la vista previa con tu propio código (<code>providePreview</code>) y publicarla con <code>GlanceAppWidgetManager.setWidgetPreviews</code>. Así el selector muestra el widget de verdad. Mira la guía oficial de <em>Generated previews</em> si quieres usarlo.</p>
+</blockquote>
+<hr />
+<h2 id="12-proyecto-widget-pedidos-en-cocina-room-hilt">12. Proyecto: widget "Pedidos en cocina" (Room + Hilt)<a class="anchor" href="#12-proyecto-widget-pedidos-en-cocina-room-hilt" aria-label="Enlace a esta sección">#</a></h2>
+<p>El widget muestra los platos que se están cocinando en TatisNelaExcercise con su progreso, y un botón <strong>"Siguiente"</strong> que avanza el primero sin abrir la app. Tamaño pequeño: solo el número. Mediano/grande: la lista.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>widget/
+├── WidgetEntryPoint.kt
+├── PedidosWidget.kt
+├── PedidosWidgetReceiver.kt
+└── AvanzarPlatoAccion.kt
+res/xml/pedidos_widget_info.xml</code></pre></div>
+<h3 id="el-repositorio-lo-que-ya-tienes-mas-updateall">El repositorio (lo que ya tienes, más <code>updateAll</code>)<a class="anchor" href="#el-repositorio-lo-que-ya-tienes-mas-updateall" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PedidosRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">dao</span><span class="p">:</span><span class="w"> </span><span class="n">PlatoDao</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">platosEnCocina</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dao</span><span class="p">.</span><span class="na">enCocina</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">avanzar</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dao</span><span class="p">.</span><span class="na">avanzar</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w">                                  </span><span class="c1">// tu UPDATE de progreso</span>
+<span class="w">        </span><span class="n">PedidosWidget</span><span class="p">().</span><span class="na">updateAll</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w">               </span><span class="c1">// el widget se entera</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Así la app y el widget comparten <strong>una sola fuente de verdad</strong> (Room). Cambies el plato desde la app o desde el widget, los dos se actualizan.</p>
+</blockquote>
+<h3 id="widgetpedidoswidgetkt"><code>widget/PedidosWidget.kt</code><a class="anchor" href="#widgetpedidoswidgetkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">PedidosWidget</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidget</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">PEQUENO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpSize</span><span class="p">(</span><span class="m">110.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">50.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">MEDIANO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpSize</span><span class="p">(</span><span class="m">200.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">150.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">sizeMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SizeMode</span><span class="p">.</span><span class="na">Responsive</span><span class="p">(</span><span class="n">setOf</span><span class="p">(</span><span class="n">PEQUENO</span><span class="p">,</span><span class="w"> </span><span class="n">MEDIANO</span><span class="p">))</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">provideGlance</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">widgetEntryPoint</span><span class="p">().</span><span class="na">pedidosRepository</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">provideContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">platosEnCocina</span><span class="p">.</span><span class="na">collectAsState</span><span class="p">(</span><span class="n">initial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())</span>
+<span class="w">            </span><span class="n">GlanceTheme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">LocalSize</span><span class="p">.</span><span class="na">current</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MEDIANO</span><span class="p">.</span><span class="na">height</span><span class="p">)</span><span class="w"> </span><span class="n">Resumen</span><span class="p">(</span><span class="n">platos</span><span class="p">.</span><span class="na">size</span><span class="p">)</span>
+<span class="w">                </span><span class="k">else</span><span class="w"> </span><span class="n">Lista</span><span class="p">(</span><span class="n">platos</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Resumen</span><span class="p">(</span><span class="n">cuantos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span>
+<span class="w">            </span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">appWidgetBackground</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">primaryContainer</span><span class="p">).</span><span class="na">cornerRadius</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">clickable</span><span class="p">(</span><span class="n">actionStartActivity</span><span class="o">&lt;</span><span class="n">MainActivity</span><span class="o">&gt;</span><span class="p">()).</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Image</span><span class="p">(</span><span class="n">ImageProvider</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_cocina</span><span class="p">),</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">                </span><span class="n">colorFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ColorFilter</span><span class="p">.</span><span class="na">tint</span><span class="p">(</span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">onPrimaryContainer</span><span class="p">),</span>
+<span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">28.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">$</span><span class="n">cuantos</span><span class="s"> en cocina"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="n">fontSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16.</span><span class="n">sp</span><span class="p">,</span><span class="w"> </span><span class="n">fontWeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FontWeight</span><span class="p">.</span><span class="na">Bold</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">onPrimaryContainer</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Lista</span><span class="p">(</span><span class="n">platos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">            </span><span class="n">titleBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">TitleBar</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">startIcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageProvider</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_cocina</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"En cocina (</span><span class="si">${</span><span class="n">platos</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">)"</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">actions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">CircleIconButton</span><span class="p">(</span>
+<span class="w">                            </span><span class="n">imageProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageProvider</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_abrir</span><span class="p">),</span>
+<span class="w">                            </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Abrir app"</span><span class="p">,</span>
+<span class="w">                            </span><span class="n">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">                            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionStartActivity</span><span class="o">&lt;</span><span class="n">MainActivity</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">                        </span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="n">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">widgetBackground</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">platos</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Box</span><span class="p">(</span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Nada cocinándose 🍳"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">onSurface</span><span class="p">))</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">LazyColumn</span><span class="p">(</span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">items</span><span class="p">(</span><span class="n">platos</span><span class="p">,</span><span class="w"> </span><span class="n">itemId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="p">.</span><span class="na">toLong</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                        </span><span class="n">FilaPlato</span><span class="p">(</span><span class="n">plato</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">FilaPlato</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span>
+<span class="w">            </span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Column</span><span class="p">(</span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">defaultWeight</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">name</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextStyle</span><span class="p">(</span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">onSurface</span><span class="p">,</span><span class="w"> </span><span class="n">fontWeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FontWeight</span><span class="p">.</span><span class="na">Medium</span><span class="p">))</span>
+<span class="w">                </span><span class="n">LinearProgressIndicator</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">progreso</span><span class="p">,</span><span class="w">                       </span><span class="c1">// 0f..1f</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">height</span><span class="p">(</span><span class="m">6.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">primary</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GlanceTheme</span><span class="p">.</span><span class="na">colors</span><span class="p">.</span><span class="na">secondaryContainer</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">GlanceModifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">SquareIconButton</span><span class="p">(</span>
+<span class="w">                </span><span class="n">imageProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageProvider</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_siguiente</span><span class="p">),</span>
+<span class="w">                </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Avanzar </span><span class="si">${</span><span class="n">plato</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRunCallback</span><span class="o">&lt;</span><span class="n">AvanzarPlatoAccion</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">actionParametersOf</span><span class="p">(</span><span class="n">AvanzarPlatoAccion</span><span class="p">.</span><span class="na">ID</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">id</span><span class="p">)</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="widgetavanzarplatoaccionkt"><code>widget/AvanzarPlatoAccion.kt</code><a class="anchor" href="#widgetavanzarplatoaccionkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">AvanzarPlatoAccion</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ActionCallback</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ActionParameters</span><span class="p">.</span><span class="na">Key</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"plato_id"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAction</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">glanceId</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceId</span><span class="p">,</span><span class="w"> </span><span class="n">parameters</span><span class="p">:</span><span class="w"> </span><span class="n">ActionParameters</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parameters</span><span class="o">[</span><span class="n">ID</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">widgetEntryPoint</span><span class="p">().</span><span class="na">pedidosRepository</span><span class="p">().</span><span class="na">avanzar</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w">   </span><span class="c1">// ya llama a updateAll</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="widgetpedidoswidgetreceiverkt-y-xml"><code>widget/PedidosWidgetReceiver.kt</code> y XML<a class="anchor" href="#widgetpedidoswidgetreceiverkt-y-xml" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">PedidosWidgetReceiver</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidgetReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">glanceAppWidget</span><span class="p">:</span><span class="w"> </span><span class="n">GlanceAppWidget</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PedidosWidget</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- res/xml/pedidos_widget_info.xml --&gt;</span>
+<span class="nt">&lt;appwidget-provider</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span>
+<span class="w">    </span><span class="na">android:description=</span><span class="s">"@string/widget_pedidos_desc"</span>
+<span class="w">    </span><span class="na">android:initialLayout=</span><span class="s">"@layout/glance_default_loading_layout"</span>
+<span class="w">    </span><span class="na">android:minWidth=</span><span class="s">"110dp"</span>
+<span class="w">    </span><span class="na">android:minHeight=</span><span class="s">"50dp"</span>
+<span class="w">    </span><span class="na">android:targetCellWidth=</span><span class="s">"3"</span>
+<span class="w">    </span><span class="na">android:targetCellHeight=</span><span class="s">"2"</span>
+<span class="w">    </span><span class="na">android:resizeMode=</span><span class="s">"horizontal|vertical"</span>
+<span class="w">    </span><span class="na">android:widgetCategory=</span><span class="s">"home_screen"</span>
+<span class="w">    </span><span class="na">android:previewImage=</span><span class="s">"@drawable/preview_pedidos"</span>
+<span class="w">    </span><span class="na">android:updatePeriodMillis=</span><span class="s">"0"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<p>Y el <code>&lt;receiver&gt;</code> en el manifest como en el paso 4.</p>
+<h3 id="que-pasa-cuando-pulsas-siguiente">Qué pasa cuando pulsas "Siguiente"<a class="anchor" href="#que-pasa-cuando-pulsas-siguiente" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>El launcher envía la acción a tu app (aunque esté cerrada).</li>
+<li>Glance ejecuta <code>AvanzarPlatoAccion.onAction</code>.</li>
+<li>El repositorio actualiza Room y llama a <code>updateAll</code>.</li>
+<li><code>provideGlance</code> vuelve a correr, lee el <code>Flow</code> con el progreso nuevo y manda la nueva vista al launcher.</li>
+<li>Si la app estaba abierta, su pantalla también cambia, porque lee el mismo <code>Flow</code>.</li>
+</ol>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crear el widget</td>
+<td><code>class X : GlanceAppWidget()</code> + <code>provideGlance { provideContent { } }</code></td>
+</tr>
+<tr>
+<td>Registrarlo</td>
+<td><code>GlanceAppWidgetReceiver</code> + <code>&lt;receiver&gt;</code> + <code>res/xml/..._info.xml</code></td>
+</tr>
+<tr>
+<td>Organizar</td>
+<td><code>Column</code>, <code>Row</code>, <code>Box</code> <strong>de <code>androidx.glance.layout</code></strong></td>
+</tr>
+<tr>
+<td>Abrir la app</td>
+<td><code>actionStartActivity&lt;MainActivity&gt;()</code></td>
+</tr>
+<tr>
+<td>Ejecutar código al tocar</td>
+<td><code>actionRunCallback&lt;MiAccion&gt;()</code> + <code>ActionCallback</code></td>
+</tr>
+<tr>
+<td>Estado propio de cada widget</td>
+<td><code>currentState(clave)</code> + <code>updateAppWidgetState</code></td>
+</tr>
+<tr>
+<td>Mostrar datos de Room/DataStore</td>
+<td><code>flow.collectAsState()</code> dentro de <code>provideContent</code></td>
+</tr>
+<tr>
+<td>Redibujar</td>
+<td><code>MiWidget().updateAll(context)</code></td>
+</tr>
+<tr>
+<td>Distintos tamaños</td>
+<td><code>SizeMode.Responsive</code> + <code>LocalSize.current</code></td>
+</tr>
+<tr>
+<td>Colores</td>
+<td><code>GlanceTheme</code> + <code>ColorProviders(light, dark)</code></td>
+</tr>
+<tr>
+<td>Hilt</td>
+<td><code>@EntryPoint</code> + <code>EntryPointAccessors.fromApplication</code></td>
+</tr>
+<tr>
+<td>Actualizar cada X</td>
+<td>WorkManager en <code>onEnabled</code>, cancelar en <code>onDisabled</code></td>
+</tr>
+<tr>
+<td>Ponerlo desde la app</td>
+<td><code>GlanceAppWidgetManager.requestPinGlanceAppWidget</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Imports de Compose en vez de Glance</strong> (<code>androidx.compose.foundation.layout.Column</code>): "No se puede cargar el widget". Usa <code>androidx.glance.*</code>.</li>
+<li><strong>Poner una lambda normal en <code>onClick</code></strong>: no compila o no hace nada. Usa acciones.</li>
+<li><strong>Cambiar datos y no llamar a <code>update</code>/<code>updateAll</code></strong>: el widget se queda con lo viejo.</li>
+<li><strong>Olvidar el <code>&lt;meta-data android.appwidget.provider&gt;</code></strong>: el widget no aparece en la lista.</li>
+<li><strong><code>updatePeriodMillis</code> pequeño</strong>: Android lo sube a 30 minutos. Para menos, no se puede (los widgets no son tiempo real).</li>
+<li><strong>Bitmaps grandes</strong>: el widget falla en silencio por límite de memoria. Redúcelos.</li>
+<li><strong><code>@AndroidEntryPoint</code> en el <code>GlanceAppWidget</code></strong>: no se puede. Usa <code>@EntryPoint</code>.</li>
+<li><strong>Demasiadas filas en <code>LazyColumn</code></strong>: los widgets tienen un límite de elementos. Muestra los 10-20 primeros.</li>
+<li><strong>Probar sin quitar el widget viejo</strong>: a veces el launcher guarda la versión anterior. Quítalo y vuelve a ponerlo.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Frase del día.</strong> Un widget 2×1 que muestre una frase de cocina distinta cada vez que lo tocas (guárdala con <code>currentState</code>).</li>
+<li><strong>Tema oscuro.</strong> Usa tus colores de <a href="11-tema-y-colores.html">Tema y colores</a> con <code>ColorProviders</code> y comprueba el widget en modo claro y oscuro.</li>
+<li><strong>Tres tamaños.</strong> Añade al widget de pedidos un tamaño grande que muestre también el precio total.</li>
+<li><strong>Abrir el plato.</strong> Al tocar una fila, abre la app directamente en el detalle de ese plato (pasa el id con <code>actionParametersOf</code>).</li>
+<li><strong>Configurar.</strong> Investiga <code>android:configure</code> en el XML para que, al poner el widget, se abra una pantalla donde el usuario elija qué estado de pedido quiere ver.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/create-app-widget" target="_blank" rel="noopener">Crear una app widget con Glance</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/glance" target="_blank" rel="noopener">Glance: visión general</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/build-ui" target="_blank" rel="noopener">Componentes de Glance</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/user-interaction" target="_blank" rel="noopener">Interacción del usuario (acciones)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/glance-app-widget" target="_blank" rel="noopener">Gestionar y actualizar el estado</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/theme" target="_blank" rel="noopener">Tema en Glance</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/build-ui#sizemode" target="_blank" rel="noopener">Diseños responsivos en widgets</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/glance/generated-previews" target="_blank" rel="noopener">Vistas previas generadas</a></li>
+<li><a href="https://developer.android.com/docs/quality-guidelines/widget-quality" target="_blank" rel="noopener">Calidad de los widgets</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/glance" target="_blank" rel="noopener">Notas de versión de Glance</a></li>
+</ul><nav class="pager"><a class="prev" href="29-alarmas-segundo-plano.html"><small>← Anterior</small><span>Alarmas y segundo plano</span></a><a class="next" href="41-intents.html"><small>Siguiente →</small><span>Intents</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-no-es-compose-aunque-lo-parezca">1. La idea: no es Compose, aunque lo parezca</a><a class="lvl-2" href="#2-anadir-glance">2. Añadir Glance</a><a class="lvl-2" href="#3-tu-primer-widget-en-4-pasos">3. Tu primer widget en 4 pasos</a><a class="lvl-3" href="#paso-1-el-widget">Paso 1: el widget</a><a class="lvl-3" href="#paso-2-el-receptor">Paso 2: el receptor</a><a class="lvl-3" href="#paso-3-la-ficha-del-widget-xml">Paso 3: la ficha del widget (XML)</a><a class="lvl-3" href="#paso-4-el-manifest">Paso 4: el manifest</a><a class="lvl-2" href="#4-los-componentes-de-glance">4. Los componentes de Glance</a><a class="lvl-2" href="#5-tocar-el-widget-acciones">5. Tocar el widget: acciones</a><a class="lvl-3" href="#ejecutar-codigo-actioncallback">Ejecutar código: ActionCallback</a><a class="lvl-3" href="#pasar-parametros">Pasar parámetros</a><a class="lvl-3" href="#abrir-una-pantalla-concreta">Abrir una pantalla concreta</a><a class="lvl-2" href="#6-el-estado-del-widget">6. El estado del widget</a><a class="lvl-3" href="#61-estado-propio-con-currentstate">6.1 Estado propio con currentState</a><a class="lvl-3" href="#62-datos-de-la-app-lo-mas-habitual">6.2 Datos de la app (lo más habitual)</a><a class="lvl-3" href="#63-pedir-que-se-actualice">6.3 Pedir que se actualice</a><a class="lvl-2" href="#7-tamanos-que-se-vea-bien-pequeno-y-grande">7. Tamaños: que se vea bien pequeño y grande</a><a class="lvl-2" href="#8-tema-y-colores">8. Tema y colores</a><a class="lvl-2" href="#9-widgets-con-hilt">9. Widgets con Hilt</a><a class="lvl-2" href="#10-actualizar-cada-cierto-tiempo">10. Actualizar cada cierto tiempo</a><a class="lvl-2" href="#11-ofrecer-el-widget-desde-la-app">11. Ofrecer el widget desde la app</a><a class="lvl-2" href="#12-proyecto-widget-pedidos-en-cocina-room-hilt">12. Proyecto: widget &quot;Pedidos en cocina&quot; (Room + Hilt)</a><a class="lvl-3" href="#el-repositorio-lo-que-ya-tienes-mas-updateall">El repositorio (lo que ya tienes, más updateAll)</a><a class="lvl-3" href="#widgetpedidoswidgetkt">widget/PedidosWidget.kt</a><a class="lvl-3" href="#widgetavanzarplatoaccionkt">widget/AvanzarPlatoAccion.kt</a><a class="lvl-3" href="#widgetpedidoswidgetreceiverkt-y-xml">widget/PedidosWidgetReceiver.kt y XML</a><a class="lvl-3" href="#que-pasa-cuando-pulsas-siguiente">Qué pasa cuando pulsas &quot;Siguiente&quot;</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notificaciones y push con Firebase Cloud Messaging · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 9 · Fuera de la app <span>/</span> Notificaciones y push (FCM)</p><h1>Notificaciones y push con Firebase Cloud Messaging</h1>
+<blockquote>
+<p>Primero aprendemos a mostrar <strong>notificaciones locales</strong> (las que crea tu propia app): canales, permiso, estilos, botones, abrir una pantalla al tocarlas y <strong>sonidos y vibración personalizados</strong>.
+Después pasamos a las <strong>notificaciones push</strong>: mensajes que envía un <strong>servidor</strong> y llegan al teléfono aunque la app esté cerrada, con <strong>Firebase Cloud Messaging (FCM)</strong>.
+Al final montamos los avisos de <strong>"Tu pedido está listo"</strong> de TatisNelaExcercise: la app guarda su token, un pequeño script hace de servidor y, al tocar la notificación, se abre el detalle del pedido.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>De dónde viene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NotificationCompat</code>, <code>NotificationManagerCompat</code></td>
+<td><code>androidx.core</code> (ya la tienes)</td>
+</tr>
+<tr>
+<td>Firebase BoM</td>
+<td><code>com.google.firebase:firebase-bom</code> 35.2.0</td>
+</tr>
+<tr>
+<td><code>FirebaseMessaging</code>, <code>FirebaseMessagingService</code></td>
+<td><code>com.google.firebase:firebase-messaging</code> (versión del BoM)</td>
+</tr>
+<tr>
+<td>Plugin de Google Services</td>
+<td><code>com.google.gms.google-services</code> 4.6.0</td>
+</tr>
+<tr>
+<td><code>.await()</code> para tareas de Firebase</td>
+<td><code>org.jetbrains.kotlinx:kotlinx-coroutines-play-services</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-la-idea-local-o-push">1. La idea: local o push<a class="anchor" href="#1-la-idea-local-o-push" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Notificación local</th>
+<th>Notificación push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién la decide</td>
+<td>Tu app, en el teléfono</td>
+<td>Un servidor, en internet</td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td>"Tu ajiaco está listo" (temporizador)</td>
+<td>"El repartidor salió con tu pedido"</td>
+</tr>
+<tr>
+<td>Necesita internet</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Llega con la app cerrada</td>
+<td>Si la programaste (alarma, WorkManager)</td>
+<td>Sí, Google Play Services la entrega</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una push siempre <strong>termina</strong> siendo una notificación local: llega el mensaje y se muestra con las mismas herramientas. Por eso empezamos por lo local.</p>
+<hr />
+<h2 id="2-notificaciones-locales">2. Notificaciones locales<a class="anchor" href="#2-notificaciones-locales" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-el-permiso-android-13">2.1 El permiso (Android 13+)<a class="anchor" href="#21-el-permiso-android-13" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.POST_NOTIFICATIONS"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<p>En Android 13 o más hay que pedirlo (ver <a href="27-permisos.html">Permisos</a>). En versiones anteriores las notificaciones están activadas por defecto. Para saber si puedes mostrar:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">puedo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">areNotificationsEnabled</span><span class="p">()</span></code></pre></div>
+<blockquote>
+<p>Desde Android 13, si tu app <strong>apunta</strong> a API 33+, el diálogo <strong>solo aparece cuando tú lo pides</strong>. Pídelo en un momento con sentido: después del primer pedido, por ejemplo, no al abrir la app.</p>
+</blockquote>
+<h3 id="22-canales">2.2 Canales<a class="anchor" href="#22-canales" aria-label="Enlace a esta sección">#</a></h3>
+<p>Desde Android 8 cada notificación pertenece a un <strong>canal</strong>. El usuario puede silenciar un canal sin silenciar los demás (en <em>Ajustes → Apps → tu app → Notificaciones</em>).</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">Canales</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PEDIDOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pedidos"</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PROMOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"promociones"</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationChannel</span><span class="p">(</span><span class="n">PEDIDOS</span><span class="p">,</span><span class="w"> </span><span class="s">"Estado de pedidos"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_HIGH</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Cuando tu pedido cambia de estado"</span>
+<span class="w">            </span><span class="n">enableVibration</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">promos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationChannel</span><span class="p">(</span><span class="n">PROMOS</span><span class="p">,</span><span class="w"> </span><span class="s">"Promociones"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_DEFAULT</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ofertas y platos nuevos"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">NotificationManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">createNotificationChannels</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">pedidos</span><span class="p">,</span><span class="w"> </span><span class="n">promos</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Llama a <code>Canales.crear(this)</code> en <code>Application.onCreate</code>. Crear un canal que ya existe no hace nada.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Importancia</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IMPORTANCE_HIGH</code></td>
+<td>Suena y aparece arriba como <em>heads-up</em></td>
+</tr>
+<tr>
+<td><code>IMPORTANCE_DEFAULT</code></td>
+<td>Suena, no aparece arriba</td>
+</tr>
+<tr>
+<td><code>IMPORTANCE_LOW</code></td>
+<td>Sin sonido</td>
+</tr>
+<tr>
+<td><code>IMPORTANCE_MIN</code></td>
+<td>Sin sonido y solo en la parte de abajo del panel</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Después de crear un canal, no puedes cambiar su importancia ni su sonido</strong> desde el código: manda el usuario. Si te equivocaste, borra el canal (<code>deleteNotificationChannel</code>) y crea uno con <strong>otro id</strong>.</p>
+</blockquote>
+<h3 id="23-mostrar-una-notificacion">2.3 Mostrar una notificación<a class="anchor" href="#23-mostrar-una-notificacion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span><span class="w">   </span><span class="c1">// comprobado con areNotificationsEnabled</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">mostrarPedidoListo</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">PEDIDOS</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_notificacion</span><span class="p">)</span><span class="w">       </span><span class="c1">// icono blanco con fondo transparente</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="s">"¡Pedido listo!"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="s">"Tu </span><span class="si">$</span><span class="n">plato</span><span class="s"> ya está listo para recoger"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setPriority</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">PRIORITY_HIGH</span><span class="p">)</span><span class="w">  </span><span class="c1">// para Android 7 o menos</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">                            </span><span class="c1">// se quita al tocarla</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nm</span><span class="p">.</span><span class="na">areNotificationsEnabled</span><span class="p">())</span><span class="w"> </span><span class="n">nm</span><span class="p">.</span><span class="na">notify</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>El <strong>id</strong> (<code>pedidoId</code>) identifica la notificación. Si llamas a <code>notify</code> con el mismo id, <strong>se reemplaza</strong> (útil para actualizar el estado del mismo pedido).</li>
+<li><code>setSmallIcon</code> es <strong>obligatorio</strong>. Debe ser un icono de una sola tinta (blanco sobre transparente). Créalo con <em>New → Vector Asset</em>.</li>
+</ul>
+<h3 id="24-abrir-una-pantalla-al-tocarla">2.4 Abrir una pantalla al tocarla<a class="anchor" href="#24-abrir-una-pantalla-al-tocarla" aria-label="Enlace a esta sección">#</a></h3>
+<p>Al tocar, Android abre un <code>PendingIntent</code>. Le pasamos el id del pedido como extra:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">abrir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">MainActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_ACTIVITY_NEW_TASK</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_ACTIVITY_CLEAR_TOP</span>
+<span class="w">    </span><span class="n">putExtra</span><span class="p">(</span><span class="s">"pedidoId"</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span>
+<span class="w">    </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">,</span><span class="w"> </span><span class="n">abrir</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="p">)</span>
+
+<span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">PEDIDOS</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setContentIntent</span><span class="p">(</span><span class="n">pi</span><span class="p">)</span></code></pre></div>
+<p>En la <code>MainActivity</code> lees el extra y navegas. Con <a href="07-navegacion.html">Navigation 3</a>, el back stack es una lista, así que basta con añadir la ruta:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">MainActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidoAbierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="kt">Int?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+<span class="w">        </span><span class="n">leerIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span>
+<span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedido</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">pedidoAbierto</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">            </span><span class="n">AppNavigation</span><span class="p">(</span><span class="n">pedidoInicial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">onPedidoAbierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pedidoAbierto</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Si la app ya estaba abierta, el Intent nuevo llega aquí</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onNewIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onNewIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span>
+<span class="w">        </span><span class="n">leerIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leerIntent</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="o">?.</span><span class="na">getIntExtra</span><span class="p">(</span><span class="s">"pedidoId"</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="o">-</span><span class="m">1</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="n">pedidoAbierto</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Dentro de AppNavigation</span>
+<span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">pedidoInicial</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pedidoInicial</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">backStack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">DetallePedido</span><span class="p">(</span><span class="nb">it</span><span class="p">))</span>
+<span class="w">        </span><span class="n">onPedidoAbierto</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Con <code>android:launchMode="singleTop"</code> en la <code>MainActivity</code> del manifest, tocar la notificación con la app abierta llama a <code>onNewIntent</code> en vez de crear otra pantalla encima.</p>
+</blockquote>
+<h3 id="25-estilos">2.5 Estilos<a class="anchor" href="#25-estilos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Texto largo</span>
+<span class="p">.</span><span class="na">setStyle</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">BigTextStyle</span><span class="p">().</span><span class="na">bigText</span><span class="p">(</span><span class="s">"Tu pedido de ajiaco con arroz, aguacate y alcaparras..."</span><span class="p">))</span>
+
+<span class="c1">// Imagen grande (por ejemplo, la foto del plato)</span>
+<span class="p">.</span><span class="na">setLargeIcon</span><span class="p">(</span><span class="n">bitmapPlato</span><span class="p">)</span>
+<span class="p">.</span><span class="na">setStyle</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">BigPictureStyle</span><span class="p">().</span><span class="na">bigPicture</span><span class="p">(</span><span class="n">bitmapPlato</span><span class="p">).</span><span class="na">bigLargeIcon</span><span class="p">(</span><span class="kc">null</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Bitmap?</span><span class="p">))</span>
+
+<span class="c1">// Varias líneas</span>
+<span class="p">.</span><span class="na">setStyle</span><span class="p">(</span>
+<span class="w">    </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">InboxStyle</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addLine</span><span class="p">(</span><span class="s">"Ajiaco: listo"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addLine</span><span class="p">(</span><span class="s">"Arepa: en el horno"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setSummaryText</span><span class="p">(</span><span class="s">"2 pedidos"</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="c1">// Barra de progreso</span>
+<span class="p">.</span><span class="na">setProgress</span><span class="p">(</span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">45</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w">      </span><span class="c1">// máximo, actual, indeterminada</span>
+<span class="p">.</span><span class="na">setOnlyAlertOnce</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">           </span><span class="c1">// que no suene en cada actualización</span></code></pre></div>
+<h3 id="26-botones">2.6 Botones<a class="anchor" href="#26-botones" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">llamarRepartidor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span>
+<span class="w">    </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_DIAL</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"tel:3001234567"</span><span class="p">)),</span>
+<span class="w">    </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="p">)</span>
+
+<span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">PEDIDOS</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_telefono</span><span class="p">,</span><span class="w"> </span><span class="s">"Llamar"</span><span class="p">,</span><span class="w"> </span><span class="n">llamarRepartidor</span><span class="p">)</span></code></pre></div>
+<p>Hasta <strong>3 botones</strong>. Para que un botón haga algo <strong>sin abrir la app</strong> (marcar como recibido), apunta a un <code>BroadcastReceiver</code> con <code>PendingIntent.getBroadcast</code>, como en <a href="29-alarmas-segundo-plano.html">Alarmas y segundo plano</a>.</p>
+<h3 id="27-agrupar">2.7 Agrupar<a class="anchor" href="#27-agrupar" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si llegan muchas, agrúpalas para que no llenen el panel:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">GRUPO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"com.example.tatisnelaexcercise.PEDIDOS"</span>
+
+<span class="c1">// Cada notificación</span>
+<span class="p">.</span><span class="na">setGroup</span><span class="p">(</span><span class="n">GRUPO</span><span class="p">)</span>
+
+<span class="c1">// Y una de resumen</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">resumen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">PEDIDOS</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_notificacion</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setStyle</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">InboxStyle</span><span class="p">().</span><span class="na">setSummaryText</span><span class="p">(</span><span class="s">"Pedidos"</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setGroup</span><span class="p">(</span><span class="n">GRUPO</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setGroupSummary</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="n">nm</span><span class="p">.</span><span class="na">notify</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">resumen</span><span class="p">)</span></code></pre></div>
+<h3 id="28-sonidos-personalizados">2.8 Sonidos personalizados<a class="anchor" href="#28-sonidos-personalizados" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un sonido propio hace que reconozcas la app <strong>sin mirar el teléfono</strong>: en la cocina, una campanita es "pedido listo" y no un mensaje de WhatsApp.</p>
+<p><strong>Paso 1: el archivo.</strong> Ponlo en <code>app/src/main/res/raw/</code>. Debe cumplir:</p>
+<ul>
+<li>Nombre en <strong>minúsculas</strong>, sin espacios ni tildes: <code>campana_listo.ogg</code>.</li>
+<li>Formato <strong><code>.ogg</code></strong> (recomendado), <code>.mp3</code> o <code>.wav</code>.</li>
+<li><strong>Corto</strong>: de 1 a 3 segundos. Un sonido largo se corta o molesta.</li>
+<li>Volumen normalizado: ni muy bajo ni distorsionado.</li>
+</ul>
+<p><strong>Paso 2: su <code>Uri</code>.</strong></p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">sonidoRaw</span><span class="p">(</span><span class="nd">@RawRes</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">Uri</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">Uri</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">scheme</span><span class="p">(</span><span class="n">ContentResolver</span><span class="p">.</span><span class="na">SCHEME_ANDROID_RESOURCE</span><span class="p">)</span><span class="w">    </span><span class="c1">// "android.resource"</span>
+<span class="w">        </span><span class="p">.</span><span class="na">authority</span><span class="p">(</span><span class="n">packageName</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">appendPath</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="na">toString</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="c1">// android.resource://com.example.tatisnelaexcercise/2131820544</span></code></pre></div>
+<p><strong>Paso 3: el canal con ese sonido</strong> (Android 8+). En Android 8 y superiores <strong>el sonido es del canal</strong>, no de cada notificación. Esta versión de <code>Canales</code> <strong>reemplaza</strong> la de la sección 2.2:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">Canales</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PEDIDOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pedidos_campana_v1"</span><span class="w">      </span><span class="c1">// la versión en el id: ver 2.10</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PROMOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"promociones"</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ALERTAS_COCINA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"alertas_cocina_v1"</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">atributos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setUsage</span><span class="p">(</span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">USAGE_NOTIFICATION</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentType</span><span class="p">(</span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">CONTENT_TYPE_SONIFICATION</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationChannel</span><span class="p">(</span><span class="n">PEDIDOS</span><span class="p">,</span><span class="w"> </span><span class="s">"Estado de pedidos"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_HIGH</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Cuando tu pedido cambia de estado"</span>
+<span class="w">            </span><span class="n">setSound</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">sonidoRaw</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">raw</span><span class="p">.</span><span class="na">campana_listo</span><span class="p">),</span><span class="w"> </span><span class="n">atributos</span><span class="p">)</span>
+<span class="w">            </span><span class="n">enableVibration</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="n">vibrationPattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">250</span><span class="p">,</span><span class="w"> </span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="m">250</span><span class="p">)</span><span class="w">       </span><span class="c1">// dos toques</span>
+<span class="w">            </span><span class="n">enableLights</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="n">lightColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">GREEN</span><span class="w">                               </span><span class="c1">// en teléfonos con LED</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">promos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationChannel</span><span class="p">(</span><span class="n">PROMOS</span><span class="p">,</span><span class="w"> </span><span class="s">"Promociones"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_DEFAULT</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ofertas y platos nuevos"</span>
+<span class="w">            </span><span class="c1">// sin setSound: usa el sonido de notificación del teléfono</span>
+<span class="w">            </span><span class="n">enableVibration</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w">                                 </span><span class="c1">// las promos no vibran</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">alertas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationChannel</span><span class="p">(</span><span class="n">ALERTAS_COCINA</span><span class="p">,</span><span class="w"> </span><span class="s">"Alertas de cocina"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_HIGH</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Temporizadores y pedidos atrasados"</span>
+<span class="w">            </span><span class="n">setSound</span><span class="p">(</span>
+<span class="w">                </span><span class="n">context</span><span class="p">.</span><span class="na">sonidoRaw</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">raw</span><span class="p">.</span><span class="na">alarma_cocina</span><span class="p">),</span>
+<span class="w">                </span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">setUsage</span><span class="p">(</span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">USAGE_ALARM</span><span class="p">)</span><span class="w">          </span><span class="c1">// suena con el volumen de alarma</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">setContentType</span><span class="p">(</span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">CONTENT_TYPE_SONIFICATION</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">build</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">vibrationPattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">600</span><span class="p">,</span><span class="w"> </span><span class="m">300</span><span class="p">,</span><span class="w"> </span><span class="m">600</span><span class="p">,</span><span class="w"> </span><span class="m">300</span><span class="p">,</span><span class="w"> </span><span class="m">600</span><span class="p">)</span>
+<span class="w">            </span><span class="n">enableVibration</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">NotificationManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">createNotificationChannels</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">pedidos</span><span class="p">,</span><span class="w"> </span><span class="n">promos</span><span class="p">,</span><span class="w"> </span><span class="n">alertas</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>En el canal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonido propio</td>
+<td><code>setSound(uri, audioAttributes)</code></td>
+</tr>
+<tr>
+<td>Sonido del sistema (el que eligió la persona)</td>
+<td>No llames a <code>setSound</code></td>
+</tr>
+<tr>
+<td>Sin sonido</td>
+<td><code>setSound(null, null)</code> o importancia <code>LOW</code></td>
+</tr>
+<tr>
+<td>Que suene con el volumen de <strong>alarma</strong></td>
+<td><code>AudioAttributes.USAGE_ALARM</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="29-vibracion-de-la-notificacion">2.9 Vibración de la notificación<a class="anchor" href="#29-vibracion-de-la-notificacion" aria-label="Enlace a esta sección">#</a></h3>
+<p>También es del <strong>canal</strong> en Android 8+:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">enableVibration</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="n">vibrationPattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">250</span><span class="p">,</span><span class="w"> </span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="m">250</span><span class="p">)</span><span class="w">   </span><span class="c1">// espera, vibra, espera, vibra (en ms)</span></code></pre></div>
+<ul>
+<li>El patrón funciona igual que <code>createWaveform</code> (ver <a href="65-vibracion.html">Vibración</a>): la primera posición es una <strong>espera</strong>.</li>
+<li>Si pones un <code>vibrationPattern</code>, no hace falta <code>enableVibration(true)</code>, pero ponerlo deja claro qué quieres.</li>
+<li>Para <strong>no</strong> vibrar: <code>enableVibration(false)</code>.</li>
+</ul>
+<blockquote>
+<p>No necesitas el permiso <code>VIBRATE</code> para que una notificación vibre: lo hace el sistema.</p>
+</blockquote>
+<h3 id="210-la-regla-de-oro-el-canal-no-se-puede-cambiar">2.10 La regla de oro: el canal no se puede cambiar<a class="anchor" href="#210-la-regla-de-oro-el-canal-no-se-puede-cambiar" aria-label="Enlace a esta sección">#</a></h3>
+<p>Una vez creado el canal, <strong>la persona manda</strong>. Si cambias <code>setSound</code> o <code>vibrationPattern</code> en el código y vuelves a llamar a <code>createNotificationChannel</code>, <strong>no pasa nada</strong>: Android ignora el cambio.</p>
+<p>Para cambiar el sonido en una nueva versión de la app:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">NotificationManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">    </span><span class="n">nm</span><span class="p">.</span><span class="na">deleteNotificationChannel</span><span class="p">(</span><span class="s">"pedidos"</span><span class="p">)</span><span class="w">               </span><span class="c1">// el viejo (sin campana)</span>
+<span class="w">    </span><span class="n">nm</span><span class="p">.</span><span class="na">deleteNotificationChannel</span><span class="p">(</span><span class="s">"pedidos_campana_v1"</span><span class="p">)</span><span class="w">    </span><span class="c1">// si cambias a v2</span>
+<span class="w">    </span><span class="c1">// …crear "pedidos_campana_v2" con el sonido nuevo</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>Borrar un canal es visible: en los ajustes del teléfono aparece "X categorías eliminadas". No lo hagas en cada versión.</li>
+<li>Por eso ponemos la <strong>versión en el id</strong> (<code>_v1</code>): cuando cambies el sonido, pasas a <code>_v2</code> y borras la <code>_v1</code>.</li>
+</ul>
+<h3 id="211-que-la-persona-elija-el-sonido">2.11 Que la persona elija el sonido<a class="anchor" href="#211-que-la-persona-elija-el-sonido" aria-label="Enlace a esta sección">#</a></h3>
+<p><strong>Opción A: mandarla a los ajustes del canal.</strong> Es lo más simple y lo que Google recomienda:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">abrirAjustesCanal</span><span class="p">(</span><span class="n">canalId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">startActivity</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_CHANNEL_NOTIFICATION_SETTINGS</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">EXTRA_APP_PACKAGE</span><span class="p">,</span><span class="w"> </span><span class="n">packageName</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">EXTRA_CHANNEL_ID</span><span class="p">,</span><span class="w"> </span><span class="n">canalId</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Ahí puede cambiar el sonido, la vibración y la importancia.</p>
+<p><strong>Opción B: un selector dentro de la app</strong>, con el selector de tonos del sistema:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ElegirSonidoPedidos</span><span class="p">(</span><span class="n">onElegido</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Uri?</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lanzador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">StartActivityForResult</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">resultCode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Activity</span><span class="p">.</span><span class="na">RESULT_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IntentCompat</span><span class="p">.</span><span class="na">getParcelableExtra</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">data</span><span class="o">!!</span><span class="p">,</span><span class="w"> </span><span class="n">RingtoneManager</span><span class="p">.</span><span class="na">EXTRA_RINGTONE_PICKED_URI</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">            </span><span class="n">onElegido</span><span class="p">(</span><span class="n">uri</span><span class="p">)</span><span class="w">          </span><span class="c1">// null = "Silencio"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">lanzador</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Intent</span><span class="p">(</span><span class="n">RingtoneManager</span><span class="p">.</span><span class="na">ACTION_RINGTONE_PICKER</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">RingtoneManager</span><span class="p">.</span><span class="na">EXTRA_RINGTONE_TYPE</span><span class="p">,</span><span class="w"> </span><span class="n">RingtoneManager</span><span class="p">.</span><span class="na">TYPE_NOTIFICATION</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">RingtoneManager</span><span class="p">.</span><span class="na">EXTRA_RINGTONE_TITLE</span><span class="p">,</span><span class="w"> </span><span class="s">"Sonido de pedidos"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">RingtoneManager</span><span class="p">.</span><span class="na">EXTRA_RINGTONE_SHOW_SILENT</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">RingtoneManager</span><span class="p">.</span><span class="na">EXTRA_RINGTONE_SHOW_DEFAULT</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Cambiar sonido"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Como el canal no se puede cambiar, al elegir un sonido creas <strong>un canal nuevo</strong> con ese sonido y borras el anterior. Guarda el id del canal actual en <a href="06-datastore.html">DataStore</a>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CanalPedidos</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ajustes</span><span class="p">:</span><span class="w"> </span><span class="n">AjustesRepository</span><span class="p">,</span><span class="w">     </span><span class="c1">// DataStore: "canalPedidosId"</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">NotificationManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">idActual</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ajustes</span><span class="p">.</span><span class="na">canalPedidosId</span><span class="p">.</span><span class="na">first</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">PEDIDOS</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cambiarSonido</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">viejo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idActual</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pedidos_</span><span class="si">${</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="si">}</span><span class="s">"</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">canal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationChannel</span><span class="p">(</span><span class="n">nuevo</span><span class="p">,</span><span class="w"> </span><span class="s">"Estado de pedidos"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_HIGH</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">setSound</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setUsage</span><span class="p">(</span><span class="n">AudioAttributes</span><span class="p">.</span><span class="na">USAGE_NOTIFICATION</span><span class="p">).</span><span class="na">build</span><span class="p">())</span>
+<span class="w">            </span><span class="n">vibrationPattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">250</span><span class="p">,</span><span class="w"> </span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="m">250</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">nm</span><span class="p">.</span><span class="na">createNotificationChannel</span><span class="p">(</span><span class="n">canal</span><span class="p">)</span>
+<span class="w">        </span><span class="n">nm</span><span class="p">.</span><span class="na">deleteNotificationChannel</span><span class="p">(</span><span class="n">viejo</span><span class="p">)</span>
+<span class="w">        </span><span class="n">ajustes</span><span class="p">.</span><span class="na">guardarCanalPedidos</span><span class="p">(</span><span class="n">nuevo</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Y el <code>Notificador</code> usa <code>canalPedidos.idActual()</code> en vez de la constante.</p>
+<h3 id="212-comportamiento-de-cada-notificacion">2.12 Comportamiento de cada notificación<a class="anchor" href="#212-comportamiento-de-cada-notificacion" aria-label="Enlace a esta sección">#</a></h3>
+<p>Algunas cosas sí se deciden por notificación:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>En el <code>NotificationCompat.Builder</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que al <strong>actualizar</strong> la misma notificación no vuelva a sonar ni vibrar</td>
+<td><code>.setOnlyAlertOnce(true)</code></td>
+</tr>
+<tr>
+<td>Una notificación <strong>silenciosa</strong> aunque el canal suene</td>
+<td><code>.setSilent(true)</code></td>
+</tr>
+<tr>
+<td>Sonido y vibración en <strong>Android 7 o menos</strong></td>
+<td><code>.setSound(uri)</code> y <code>.setVibrate(longArrayOf(…))</code></td>
+</tr>
+<tr>
+<td>Usar sonido, vibración y luz por defecto (Android 7 o menos)</td>
+<td><code>.setDefaults(NotificationCompat.DEFAULT_ALL)</code></td>
+</tr>
+<tr>
+<td>Que el sonido se repita hasta que la toquen</td>
+<td><code>.build().apply { flags = flags or Notification.FLAG_INSISTENT }</code> (con moderación)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>setOnlyAlertOnce(true)</code> es clave para el estado de un pedido: Pendiente → En cocina → Listo actualiza <strong>la misma</strong> notificación, y solo debería sonar la primera vez (o solo en "Listo", si cambias de canal).</p>
+<blockquote>
+<p>En Android 8+ los <code>setSound</code>, <code>setVibrate</code> y <code>setDefaults</code> del builder <strong>se ignoran</strong>: manda el canal. Ponlos solo si tu <code>minSdk</code> es menor que 26.</p>
+</blockquote>
+<h3 id="213-saber-como-dejo-la-persona-el-canal">2.13 Saber cómo dejó la persona el canal<a class="anchor" href="#213-saber-como-dejo-la-persona-el-canal" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">canal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nm</span><span class="p">.</span><span class="na">getNotificationChannel</span><span class="p">(</span><span class="n">Canales</span><span class="p">.</span><span class="na">PEDIDOS</span><span class="p">)</span>
+<span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">canal</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* aún no se creó */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">canal</span><span class="p">.</span><span class="na">importance</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_NONE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* lo bloqueó: muestra un aviso con abrirAjustesCanal */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">canal</span><span class="p">.</span><span class="na">sound</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* lo dejó en silencio */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* suena con canal.sound */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Úsalo en tu pantalla de ajustes para mostrar "Pedidos: campanita 🔔" o "Pedidos: silenciado".</p>
+<hr />
+<h2 id="3-como-funciona-una-push">3. Cómo funciona una push<a class="anchor" href="#3-como-funciona-una-push" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code> Tu servidor ──(1) &quot;envía esto al token X&quot;──▶ Firebase (FCM)
+                                                │
+                                   (2) por la conexión de Google Play Services
+                                                ▼
+                                        Teléfono del usuario
+                                                │
+                                   (3) tu FirebaseMessagingService
+                                                ▼
+                                     Notificación en pantalla</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Token</strong></td>
+<td>Un texto largo que identifica <strong>esta instalación</strong> de tu app en <strong>este</strong> teléfono. El servidor lo usa como "dirección". Cambia a veces.</td>
+</tr>
+<tr>
+<td><strong>Topic (tema)</strong></td>
+<td>Un canal al que se suscriben muchos teléfonos ("promos"). Envías una vez y llega a todos.</td>
+</tr>
+<tr>
+<td><strong>Mensaje de notificación</strong></td>
+<td>Lleva <code>title</code> y <code>body</code>. Si la app está en segundo plano, <strong>Android lo muestra solo</strong>.</td>
+</tr>
+<tr>
+<td><strong>Mensaje de datos</strong></td>
+<td>Solo lleva <code>data</code> (clave-valor). <strong>Siempre</strong> llega a tu código y tú decides qué mostrar.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Los teléfonos <strong>sin Google Play Services</strong> (por ejemplo, Huawei recientes) no reciben FCM.</p>
+</blockquote>
+<hr />
+<h2 id="4-configurar-firebase-en-el-proyecto">4. Configurar Firebase en el proyecto<a class="anchor" href="#4-configurar-firebase-en-el-proyecto" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="paso-1-crear-el-proyecto-en-firebase">Paso 1: crear el proyecto en Firebase<a class="anchor" href="#paso-1-crear-el-proyecto-en-firebase" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>Entra en <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> → <strong>Crear proyecto</strong>.</li>
+<li><strong>Añadir app → Android</strong>. Escribe el <strong>nombre del paquete</strong> exacto (<code>com.example.tatisnelaexcercise</code>, el <code>applicationId</code> de tu <code>build.gradle.kts</code>).</li>
+<li>Descarga <strong><code>google-services.json</code></strong> y ponlo en la carpeta <strong><code>app/</code></strong> (al lado de <code>build.gradle.kts</code> del módulo, no en la raíz).</li>
+</ol>
+<blockquote>
+<p>Android Studio también tiene un asistente: <em>Tools → Firebase → Cloud Messaging</em>. Hace estos pasos por ti.</p>
+</blockquote>
+<h3 id="paso-2-gradle">Paso 2: Gradle<a class="anchor" href="#paso-2-gradle" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">firebaseBom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"35.2.0"</span>
+<span class="n">googleServices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"4.6.0"</span>
+<span class="n">coroutinesPlayServices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.10.2"</span><span class="w">   </span><span class="c1"># la misma versión que tus corrutinas</span>
+
+<span class="k">[libraries]</span>
+<span class="n">firebase-bom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.firebase"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"firebase-bom"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"firebaseBom"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">firebase-messaging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.firebase"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"firebase-messaging"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">kotlinx-coroutines-play-services</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"org.jetbrains.kotlinx"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"kotlinx-coroutines-play-services"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"coroutinesPlayServices"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[plugins]</span>
+<span class="n">google-services</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.gms.google-services"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"googleServices"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>En el <code>build.gradle.kts</code> <strong>de la raíz</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ... los que ya tienes</span>
+<span class="w">    </span><span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">google</span><span class="p">.</span><span class="na">services</span><span class="p">)</span><span class="w"> </span><span class="n">apply</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}</span></code></pre></div>
+<p>En <code>app/build.gradle.kts</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">google</span><span class="p">.</span><span class="na">services</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">platform</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">firebase</span><span class="p">.</span><span class="na">bom</span><span class="p">))</span><span class="w">      </span><span class="c1">// el BoM fija las versiones</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">firebase</span><span class="p">.</span><span class="na">messaging</span><span class="p">)</span><span class="w">          </span><span class="c1">// sin versión</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">kotlinx</span><span class="p">.</span><span class="na">coroutines</span><span class="p">.</span><span class="na">play</span><span class="p">.</span><span class="na">services</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>El <strong>BoM</strong> (<em>Bill of Materials</em>) es una lista de versiones que funcionan juntas. Con él no pones versión a cada librería de Firebase.</p>
+</blockquote>
+<h3 id="paso-3-el-servicio">Paso 3: el servicio<a class="anchor" href="#paso-3-el-servicio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">MensajesService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">FirebaseMessagingService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onNewToken</span><span class="p">(</span><span class="n">token</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Se llama al instalar la app y cada vez que el token cambia.</span>
+<span class="w">        </span><span class="c1">// Aquí se envía el token a tu servidor.</span>
+<span class="w">        </span><span class="n">Log</span><span class="p">.</span><span class="na">d</span><span class="p">(</span><span class="s">"FCM"</span><span class="p">,</span><span class="w"> </span><span class="s">"Token nuevo: </span><span class="si">$</span><span class="n">token</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onMessageReceived</span><span class="p">(</span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="n">RemoteMessage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Llega un mensaje (ver la tabla de la sección 5)</span>
+<span class="w">        </span><span class="n">Log</span><span class="p">.</span><span class="na">d</span><span class="p">(</span><span class="s">"FCM"</span><span class="p">,</span><span class="w"> </span><span class="s">"De: </span><span class="si">${</span><span class="n">mensaje</span><span class="p">.</span><span class="na">from</span><span class="si">}</span><span class="s"> datos: </span><span class="si">${</span><span class="n">mensaje</span><span class="p">.</span><span class="na">data</span><span class="si">}</span><span class="s"> notif: </span><span class="si">${</span><span class="n">mensaje</span><span class="p">.</span><span class="na">notification</span><span class="o">?.</span><span class="na">title</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;service</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">".push.MensajesService"</span>
+<span class="w">        </span><span class="na">android:exported=</span><span class="s">"false"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">            </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"com.google.firebase.MESSAGING_EVENT"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/service&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Icono, color y canal para las notificaciones que Android muestra solo --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;meta-data</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">"com.google.firebase.messaging.default_notification_icon"</span>
+<span class="w">        </span><span class="na">android:resource=</span><span class="s">"@drawable/ic_notificacion"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;meta-data</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">"com.google.firebase.messaging.default_notification_color"</span>
+<span class="w">        </span><span class="na">android:resource=</span><span class="s">"@color/verde"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;meta-data</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">"com.google.firebase.messaging.default_notification_channel_id"</span>
+<span class="w">        </span><span class="na">android:value=</span><span class="s">"pedidos"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/application&gt;</span></code></pre></div>
+<h3 id="paso-4-ver-el-token-y-enviar-una-prueba">Paso 4: ver el token y enviar una prueba<a class="anchor" href="#paso-4-ver-el-token-y-enviar-una-prueba" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En un ViewModel o un LaunchedEffect</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FirebaseMessaging</span><span class="p">.</span><span class="na">getInstance</span><span class="p">().</span><span class="na">token</span><span class="p">.</span><span class="na">await</span><span class="p">()</span>
+<span class="n">Log</span><span class="p">.</span><span class="na">d</span><span class="p">(</span><span class="s">"FCM"</span><span class="p">,</span><span class="w"> </span><span class="n">token</span><span class="p">)</span></code></pre></div>
+<ol>
+<li>Ejecuta la app, pide el permiso de notificaciones y copia el token del Logcat.</li>
+<li><strong>Pon la app en segundo plano</strong> (botón de inicio).</li>
+<li>En la consola de Firebase: <strong>Messaging → Nueva campaña → Notificaciones</strong>. Escribe título y texto → <strong>Enviar mensaje de prueba</strong> → pega el token.</li>
+<li>Llega la notificación. 🎉</li>
+</ol>
+<hr />
+<h2 id="5-notificacion-o-datos-que-pasa-en-cada-caso">5. Notificación o datos: qué pasa en cada caso<a class="anchor" href="#5-notificacion-o-datos-que-pasa-en-cada-caso" aria-label="Enlace a esta sección">#</a></h2>
+<p>Este es el punto que más confunde:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo de mensaje</th>
+<th>App en primer plano</th>
+<th>App en segundo plano o cerrada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Notificación</strong> (<code>notification</code>)</td>
+<td>Llega a <code>onMessageReceived</code>. <strong>No se muestra sola</strong>: la muestras tú.</td>
+<td><strong>Android la muestra solo</strong>. <code>onMessageReceived</code> <strong>no</strong> se llama. Al tocar, se abre la Activity principal con los <code>data</code> como extras.</td>
+</tr>
+<tr>
+<td><strong>Datos</strong> (<code>data</code>)</td>
+<td>Llega a <code>onMessageReceived</code></td>
+<td>Llega a <code>onMessageReceived</code> (tienes ~20 s)</td>
+</tr>
+<tr>
+<td><strong>Notificación + datos</strong></td>
+<td><code>onMessageReceived</code> con las dos cosas</td>
+<td>Android muestra la notificación; los <code>data</code> van en los extras del Intent al tocarla</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recomendación:</strong> para notificaciones importantes de tu app usa <strong>solo datos</strong>. Así siempre pasan por tu código y siempre las muestras igual (con tu canal, tu estilo, tu <code>PendingIntent</code>). Usa mensajes de <strong>notificación</strong> para campañas de marketing desde la consola.</p>
+<blockquote>
+<p>Los mensajes de datos con prioridad <strong>alta</strong> despiertan al teléfono en reposo. Si los usas para cosas que no muestran nada al usuario, Android te baja la prioridad. Cada mensaje de alta prioridad debería terminar en una notificación.</p>
+</blockquote>
+<hr />
+<h2 id="6-recibir-mensajes-de-datos-y-mostrarlos">6. Recibir mensajes de datos y mostrarlos<a class="anchor" href="#6-recibir-mensajes-de-datos-y-mostrarlos" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span><span class="w">                          </span><span class="c1">// los Service sí aceptan Hilt</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MensajesService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">FirebaseMessagingService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">tokens</span><span class="p">:</span><span class="w"> </span><span class="n">TokenRepository</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onNewToken</span><span class="p">(</span><span class="n">token</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">tokens</span><span class="p">.</span><span class="na">guardarYEnviar</span><span class="p">(</span><span class="n">token</span><span class="p">)</span><span class="w">        </span><span class="c1">// ver el proyecto</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onMessageReceived</span><span class="p">(</span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="n">RemoteMessage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mensaje</span><span class="p">.</span><span class="na">data</span>
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">datos</span><span class="o">[</span><span class="s">"tipo"</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"estado_pedido"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="s">"pedidoId"</span><span class="o">]?.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="s">"estado"</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">                </span><span class="n">Notificador</span><span class="p">.</span><span class="na">estadoPedido</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="s">"plato"</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Tu pedido"</span><span class="p">,</span><span class="w"> </span><span class="n">estado</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="s">"promo"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Notificador</span><span class="p">.</span><span class="na">promo</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="s">"titulo"</span><span class="o">]</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">(),</span><span class="w"> </span><span class="n">datos</span><span class="o">[</span><span class="s">"texto"</span><span class="o">]</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">())</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>onMessageReceived</code> corre en un hilo de fondo y tiene poco tiempo. Si necesitas trabajo largo (descargar una imagen grande, sincronizar), lanza un worker de <a href="29-alarmas-segundo-plano.html">WorkManager</a> desde aquí.</p>
+</blockquote>
+<hr />
+<h2 id="7-temas-topics">7. Temas (topics)<a class="anchor" href="#7-temas-topics" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para enviar a muchos teléfonos a la vez sin guardar sus tokens:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En la app: suscribirse</span>
+<span class="n">FirebaseMessaging</span><span class="p">.</span><span class="na">getInstance</span><span class="p">().</span><span class="na">subscribeToTopic</span><span class="p">(</span><span class="s">"promos"</span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+
+<span class="c1">// Cancelar</span>
+<span class="n">FirebaseMessaging</span><span class="p">.</span><span class="na">getInstance</span><span class="p">().</span><span class="na">unsubscribeFromTopic</span><span class="p">(</span><span class="s">"promos"</span><span class="p">).</span><span class="na">await</span><span class="p">()</span></code></pre></div>
+<p>Un <code>Switch</code> en ajustes "Recibir promociones" que llame a una u otra es perfecto, guardando la elección en <a href="06-datastore.html">DataStore</a>.</p>
+<p>En la consola de Firebase, al crear la campaña eliges <strong>Tema → promos</strong>.</p>
+<hr />
+<h2 id="8-enviar-desde-tu-servidor-api-http-v1">8. Enviar desde tu servidor (API HTTP v1)<a class="anchor" href="#8-enviar-desde-tu-servidor-api-http-v1" aria-label="Enlace a esta sección">#</a></h2>
+<p>La consola sirve para probar. En una app real, <strong>tu servidor</strong> envía cuando pasa algo (el cocinero marca el pedido como listo).</p>
+<blockquote>
+<p>La <strong>API antigua</strong> (<code>fcm.googleapis.com/fcm/send</code> con "clave del servidor") <strong>se apagó en 2024</strong>. Ahora solo existe la <strong>API HTTP v1</strong>, que se autentica con una <strong>cuenta de servicio</strong>.</p>
+</blockquote>
+<ol>
+<li>Consola de Firebase → ⚙️ <strong>Configuración del proyecto → Cuentas de servicio → Generar nueva clave privada</strong>. Se descarga un <code>.json</code>.</li>
+<li><strong>Ese archivo es una contraseña.</strong> Nunca lo pongas dentro de la app ni lo subas a GitHub. Vive solo en el servidor.</li>
+</ol>
+<h3 id="un-servidor-minimo-en-python">Un servidor mínimo en Python<a class="anchor" href="#un-servidor-minimo-en-python" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>pip<span class="w"> </span>install<span class="w"> </span>firebase-admin</code></pre></div>
+<div class="code"><div class="code-head"><span>python</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># enviar.py  (en tu ordenador o servidor, NO en la app)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">firebase_admin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">firebase_admin</span><span class="w"> </span><span class="kn">import</span> <span class="n">credentials</span><span class="p">,</span> <span class="n">messaging</span>
+
+<span class="n">firebase_admin</span><span class="o">.</span><span class="n">initialize_app</span><span class="p">(</span><span class="n">credentials</span><span class="o">.</span><span class="n">Certificate</span><span class="p">(</span><span class="s2">"clave-servicio.json"</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">estado_pedido</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">pedido_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">plato</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">estado</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">mensaje</span> <span class="o">=</span> <span class="n">messaging</span><span class="o">.</span><span class="n">Message</span><span class="p">(</span>
+        <span class="n">token</span><span class="o">=</span><span class="n">token</span><span class="p">,</span>
+        <span class="n">data</span><span class="o">=</span><span class="p">{</span>                      <span class="c1"># solo datos: siempre pasa por onMessageReceived</span>
+            <span class="s2">"tipo"</span><span class="p">:</span> <span class="s2">"estado_pedido"</span><span class="p">,</span>
+            <span class="s2">"pedidoId"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">pedido_id</span><span class="p">),</span>   <span class="c1"># los valores de data son SIEMPRE texto</span>
+            <span class="s2">"plato"</span><span class="p">:</span> <span class="n">plato</span><span class="p">,</span>
+            <span class="s2">"estado"</span><span class="p">:</span> <span class="n">estado</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">android</span><span class="o">=</span><span class="n">messaging</span><span class="o">.</span><span class="n">AndroidConfig</span><span class="p">(</span><span class="n">priority</span><span class="o">=</span><span class="s2">"high"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Enviado:"</span><span class="p">,</span> <span class="n">messaging</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">mensaje</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">promo_a_todos</span><span class="p">(</span><span class="n">titulo</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">texto</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">messaging</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">messaging</span><span class="o">.</span><span class="n">Message</span><span class="p">(</span>
+        <span class="n">topic</span><span class="o">=</span><span class="s2">"promos"</span><span class="p">,</span>
+        <span class="n">notification</span><span class="o">=</span><span class="n">messaging</span><span class="o">.</span><span class="n">Notification</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">titulo</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">texto</span><span class="p">),</span>
+    <span class="p">))</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="c1"># python enviar.py &lt;token&gt; 42 Ajiaco LISTO</span>
+    <span class="n">estado_pedido</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span></code></pre></div>
+<h3 id="lo-mismo-con-curl-para-ver-que-viaja">Lo mismo con <code>curl</code> (para ver qué viaja)<a class="anchor" href="#lo-mismo-con-curl-para-ver-que-viaja" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># Un token de acceso de corta duración (requiere gcloud con la cuenta de servicio)</span>
+<span class="nv">ACCESS_TOKEN</span><span class="o">=</span><span class="k">$(</span>gcloud<span class="w"> </span>auth<span class="w"> </span>print-access-token<span class="k">)</span>
+
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$ACCESS_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://fcm.googleapis.com/v1/projects/TU-PROYECTO/messages:send<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "message": {</span>
+<span class="s1">      "token": "TOKEN_DEL_TELEFONO",</span>
+<span class="s1">      "data": { "tipo": "estado_pedido", "pedidoId": "42", "plato": "Ajiaco", "estado": "LISTO" },</span>
+<span class="s1">      "android": { "priority": "high" }</span>
+<span class="s1">    }</span>
+<span class="s1">  }'</span></code></pre></div>
+<h3 id="sonido-y-canal-en-mensajes-de-notificacion">Sonido y canal en mensajes de <strong>notificación</strong><a class="anchor" href="#sonido-y-canal-en-mensajes-de-notificacion" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si envías mensajes de tipo <code>notification</code> (los que Android muestra solo con la app cerrada), indica <strong>qué canal</strong> usar. En Android 8+ el sonido y la vibración salen de ese canal:</p>
+<div class="code"><div class="code-head"><span>python</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">messaging</span><span class="o">.</span><span class="n">Message</span><span class="p">(</span>
+    <span class="n">token</span><span class="o">=</span><span class="n">token</span><span class="p">,</span>
+    <span class="n">notification</span><span class="o">=</span><span class="n">messaging</span><span class="o">.</span><span class="n">Notification</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"¡Pedido listo! ✅"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s2">"Tu ajiaco ya está listo"</span><span class="p">),</span>
+    <span class="n">android</span><span class="o">=</span><span class="n">messaging</span><span class="o">.</span><span class="n">AndroidConfig</span><span class="p">(</span>
+        <span class="n">priority</span><span class="o">=</span><span class="s2">"high"</span><span class="p">,</span>
+        <span class="n">notification</span><span class="o">=</span><span class="n">messaging</span><span class="o">.</span><span class="n">AndroidNotification</span><span class="p">(</span>
+            <span class="n">channel_id</span><span class="o">=</span><span class="s2">"pedidos_campana_v1"</span><span class="p">,</span>   <span class="c1"># el canal con la campanita</span>
+            <span class="n">sound</span><span class="o">=</span><span class="s2">"campana_listo"</span><span class="p">,</span>             <span class="c1"># nombre en res/raw SIN extensión (solo Android 7 o menos)</span>
+        <span class="p">),</span>
+    <span class="p">),</span>
+<span class="p">)</span></code></pre></div>
+<p>Si no mandas <code>channel_id</code>, Android usa el canal por defecto del <code>meta-data</code> <code>default_notification_channel_id</code> del manifiesto (o uno genérico de Firebase). Con mensajes <strong>solo de datos</strong> no hace falta: tu <code>Notificador</code> elige el canal.</p>
+<blockquote>
+<p><strong>Sin servidor propio:</strong> con <strong>Cloud Functions for Firebase</strong> puedes escribir una función que se dispare cuando cambia un documento de <strong>Firestore</strong> (el pedido pasa a "LISTO") y envíe el mensaje. Es la forma más común cuando ya usas Firebase.</p>
+</blockquote>
+<hr />
+<h2 id="9-proyecto-tu-pedido-esta-listo-mvvm-hilt">9. Proyecto: "Tu pedido está listo" (MVVM + Hilt)<a class="anchor" href="#9-proyecto-tu-pedido-esta-listo-mvvm-hilt" aria-label="Enlace a esta sección">#</a></h2>
+<p>Objetivo:</p>
+<ol>
+<li>Al abrir la app se pide el permiso (Android 13+) y se obtiene el token.</li>
+<li>El token se guarda en DataStore y se muestra en ajustes con un botón <strong>Copiar</strong> (en una app real, se enviaría a tu servidor con <a href="03-retrofit.html">Retrofit</a>).</li>
+<li>El script <code>enviar.py</code> manda el estado de un pedido.</li>
+<li>Llega la notificación con el canal <strong>Estado de pedidos</strong>, la foto del plato y un botón <strong>Llamar</strong>.</li>
+<li>Al tocarla, se abre el <strong>detalle de ese pedido</strong>.</li>
+<li>En ajustes, un <code>Switch</code> para suscribirse a <strong>promociones</strong>.</li>
+</ol>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>push/
+├── Canales.kt
+├── Notificador.kt
+└── MensajesService.kt
+data/push/
+└── TokenRepository.kt
+presentation/ajustes/
+├── NotificacionesViewModel.kt
+└── NotificacionesScreen.kt</code></pre></div>
+<h3 id="datapushtokenrepositorykt"><code>data/push/TokenRepository.kt</code><a class="anchor" href="#datapushtokenrepositorykt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">TokenRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">dataStore</span><span class="p">:</span><span class="w"> </span><span class="n">DataStore</span><span class="o">&lt;</span><span class="n">Preferences</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// private val api: PedidosApi,   // en una app real</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">SupervisorJob</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Claves</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">TOKEN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringPreferencesKey</span><span class="p">(</span><span class="s">"fcm_token"</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">PROMOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">booleanPreferencesKey</span><span class="p">(</span><span class="s">"promos"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">String?</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">data</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">TOKEN</span><span class="o">]</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">promos</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">Boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">data</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">PROMOS</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Pide el token actual a Firebase (por si onNewToken nunca se llamó con la app abierta). */</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">refrescar</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FirebaseMessaging</span><span class="p">.</span><span class="na">getInstance</span><span class="p">().</span><span class="na">token</span><span class="p">.</span><span class="na">await</span><span class="p">()</span>
+<span class="w">        </span><span class="n">guardar</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">t</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Desde el servicio (no es suspend): lanza en su propio scope. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardarYEnviar</span><span class="p">(</span><span class="n">token</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">guardar</span><span class="p">(</span><span class="n">token</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardar</span><span class="p">(</span><span class="n">token</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dataStore</span><span class="p">.</span><span class="na">edit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">TOKEN</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">token</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">// api.registrarToken(token)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cambiarPromos</span><span class="p">(</span><span class="n">activar</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">fm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FirebaseMessaging</span><span class="p">.</span><span class="na">getInstance</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">activar</span><span class="p">)</span><span class="w"> </span><span class="n">fm</span><span class="p">.</span><span class="na">subscribeToTopic</span><span class="p">(</span><span class="s">"promos"</span><span class="p">).</span><span class="na">await</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">fm</span><span class="p">.</span><span class="na">unsubscribeFromTopic</span><span class="p">(</span><span class="s">"promos"</span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+<span class="w">        </span><span class="n">dataStore</span><span class="p">.</span><span class="na">edit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">PROMOS</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activar</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Necesitas un <code>DataStore&lt;Preferences&gt;</code> en Hilt. Si no lo tienes, añade un <code>@Provides</code> en tu módulo como en <a href="06-datastore.html">DataStore</a>.</p>
+</blockquote>
+<h3 id="pushnotificadorkt"><code>push/Notificador.kt</code><a class="anchor" href="#pushnotificadorkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">Notificador</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">estadoPedido</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">estado</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">nm</span><span class="p">.</span><span class="na">areNotificationsEnabled</span><span class="p">())</span><span class="w"> </span><span class="k">return</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="p">(</span><span class="nv">titulo</span><span class="p">,</span><span class="w"> </span><span class="nv">texto</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"EN_COCINA"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Cocinando 🍳"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">"Estamos preparando tu </span><span class="si">$</span><span class="n">plato</span><span class="s">"</span>
+<span class="w">            </span><span class="s">"LISTO"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"¡Pedido listo! ✅"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">"Tu </span><span class="si">$</span><span class="n">plato</span><span class="s"> ya está listo"</span>
+<span class="w">            </span><span class="s">"EN_CAMINO"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"En camino 🛵"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">"El repartidor salió con tu </span><span class="si">$</span><span class="n">plato</span><span class="s">"</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Pedido actualizado"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">plato</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">abrir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span>
+<span class="w">            </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">MainActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="s">"pedidoId"</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">addFlags</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_ACTIVITY_NEW_TASK</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_ACTIVITY_CLEAR_TOP</span><span class="p">),</span>
+<span class="w">            </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="w">        </span><span class="p">)</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">PEDIDOS</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_notificacion</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setCategory</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">CATEGORY_STATUS</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setPriority</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">PRIORITY_HIGH</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentIntent</span><span class="p">(</span><span class="n">abrir</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setGroup</span><span class="p">(</span><span class="s">"pedidos"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"EN_CAMINO"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">llamar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span>
+<span class="w">                </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">100</span><span class="n">_000</span><span class="p">,</span>
+<span class="w">                </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_DIAL</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"tel:3001234567"</span><span class="p">)),</span>
+<span class="w">                </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">builder</span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_telefono</span><span class="p">,</span><span class="w"> </span><span class="s">"Llamar"</span><span class="p">,</span><span class="w"> </span><span class="n">llamar</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">nm</span><span class="p">.</span><span class="na">notify</span><span class="p">(</span><span class="n">pedidoId</span><span class="p">,</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">build</span><span class="p">())</span><span class="w">       </span><span class="c1">// mismo id = se actualiza la del mismo pedido</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">promo</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">nm</span><span class="p">.</span><span class="na">areNotificationsEnabled</span><span class="p">())</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="n">nm</span><span class="p">.</span><span class="na">notify</span><span class="p">(</span>
+<span class="w">            </span><span class="n">titulo</span><span class="p">.</span><span class="na">hashCode</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">PROMOS</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_notificacion</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setStyle</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">BigTextStyle</span><span class="p">().</span><span class="na">bigText</span><span class="p">(</span><span class="n">texto</span><span class="p">))</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="pushmensajesservicekt"><code>push/MensajesService.kt</code><a class="anchor" href="#pushmensajesservicekt" aria-label="Enlace a esta sección">#</a></h3>
+<p>El de la sección 6.</p>
+<h3 id="presentationajustesnotificacionesviewmodelkt"><code>presentation/ajustes/NotificacionesViewModel.kt</code><a class="anchor" href="#presentationajustesnotificacionesviewmodelkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">NotificacionesUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">promos</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cargando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">error</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">NotificacionesViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">TokenRepository</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">extra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">NotificacionesUiState</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">NotificacionesUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">combine</span><span class="p">(</span><span class="n">repo</span><span class="p">.</span><span class="na">token</span><span class="p">,</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">promos</span><span class="p">,</span><span class="w"> </span><span class="n">extra</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">token</span><span class="p">,</span><span class="w"> </span><span class="n">promos</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">token</span><span class="p">,</span><span class="w"> </span><span class="n">promos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">promos</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">NotificacionesUiState</span><span class="p">())</span>
+
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">refrescarToken</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">refrescarToken</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">extra</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">repo</span><span class="p">.</span><span class="na">refrescar</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">extra</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sin conexión con Firebase: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">extra</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cambiarPromos</span><span class="p">(</span><span class="n">activar</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">cambiarPromos</span><span class="p">(</span><span class="n">activar</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">onFailure</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">extra</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="presentationajustesnotificacionesscreenkt"><code>presentation/ajustes/NotificacionesScreen.kt</code><a class="anchor" href="#presentationajustesnotificacionesscreenkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">NotificacionesScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">NotificacionesViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">portapapeles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalClipboardManager</span><span class="p">.</span><span class="na">current</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">permitido</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">areNotificationsEnabled</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">RequestPermission</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">permitido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LifecycleResumeEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">permitido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">areNotificationsEnabled</span><span class="p">()</span>
+<span class="w">        </span><span class="n">onPauseOrDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Notificaciones"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineSmall</span><span class="p">)</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">permitido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Card</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Activa las notificaciones para saber cuándo está listo tu pedido."</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">33</span><span class="p">)</span><span class="w"> </span><span class="n">pedir</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">POST_NOTIFICATIONS</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">else</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">abrirAjustesDeLaApp</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Activar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">            </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Promociones"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Ofertas y platos nuevos"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">trailingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Switch</span><span class="p">(</span><span class="n">checked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">.</span><span class="na">promos</span><span class="p">,</span><span class="w"> </span><span class="n">onCheckedChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">cambiarPromos</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">HorizontalDivider</span><span class="p">()</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Token de este teléfono (para pruebas)"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleSmall</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">cargando</span><span class="p">)</span><span class="w"> </span><span class="n">LinearProgressIndicator</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span>
+<span class="w">        </span><span class="n">SelectionContainer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">token</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"—"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodySmall</span><span class="p">,</span><span class="w"> </span><span class="n">maxLines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">.</span><span class="na">token</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">portapapeles</span><span class="p">.</span><span class="na">setText</span><span class="p">(</span><span class="n">AnnotatedString</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">token</span><span class="o">!!</span><span class="p">))</span>
+<span class="w">            </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Copiar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">refrescarToken</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Refrescar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ui</span><span class="p">.</span><span class="na">error</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="probarlo-de-punta-a-punta">Probarlo de punta a punta<a class="anchor" href="#probarlo-de-punta-a-punta" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>python<span class="w"> </span>enviar.py<span class="w"> </span><span class="s2">"&lt;token copiado&gt;"</span><span class="w"> </span><span class="m">42</span><span class="w"> </span>Ajiaco<span class="w"> </span>EN_COCINA
+python<span class="w"> </span>enviar.py<span class="w"> </span><span class="s2">"&lt;token copiado&gt;"</span><span class="w"> </span><span class="m">42</span><span class="w"> </span>Ajiaco<span class="w"> </span>LISTO<span class="w">        </span><span class="c1"># reemplaza la anterior (mismo id 42)</span>
+python<span class="w"> </span>enviar.py<span class="w"> </span><span class="s2">"&lt;token copiado&gt;"</span><span class="w"> </span><span class="m">42</span><span class="w"> </span>Ajiaco<span class="w"> </span>EN_CAMINO<span class="w">    </span><span class="c1"># con botón Llamar</span></code></pre></div>
+<p>Prueba con la app <strong>abierta</strong>, <strong>en segundo plano</strong> y <strong>cerrada</strong> (deslizándola de recientes). Con mensajes de datos, las tres se ven igual. Al tocar, se abre el detalle del pedido 42.</p>
+<blockquote>
+<p>Si cierras la app con <strong>"Forzar detención"</strong> desde Ajustes, Android <strong>no entrega</strong> mensajes hasta que el usuario vuelva a abrirla. Es a propósito.</p>
+</blockquote>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permiso (Android 13+)</td>
+<td><code>POST_NOTIFICATIONS</code> + <code>RequestPermission()</code></td>
+</tr>
+<tr>
+<td>Crear un canal</td>
+<td><code>NotificationChannel(id, nombre, importancia)</code> en <code>Application.onCreate</code></td>
+</tr>
+<tr>
+<td>Mostrar</td>
+<td><code>NotificationCompat.Builder(context, canal)</code> + <code>NotificationManagerCompat.notify(id, n)</code></td>
+</tr>
+<tr>
+<td>Actualizar la misma</td>
+<td><code>notify</code> con el <strong>mismo id</strong></td>
+</tr>
+<tr>
+<td>Abrir una pantalla</td>
+<td><code>setContentIntent(PendingIntent.getActivity(...))</code> + leer el extra en <code>onCreate</code>/<code>onNewIntent</code></td>
+</tr>
+<tr>
+<td>Botones</td>
+<td><code>addAction(icono, texto, pendingIntent)</code></td>
+</tr>
+<tr>
+<td>Sonido propio</td>
+<td>Archivo en <code>res/raw</code> + <code>channel.setSound(uri, audioAttributes)</code></td>
+</tr>
+<tr>
+<td>Vibración propia</td>
+<td><code>channel.vibrationPattern = longArrayOf(…)</code></td>
+</tr>
+<tr>
+<td>Cambiar el sonido de un canal</td>
+<td>Crear un canal con <strong>otro id</strong> y borrar el viejo</td>
+</tr>
+<tr>
+<td>Que la persona elija</td>
+<td><code>Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS</code> o <code>RingtoneManager.ACTION_RINGTONE_PICKER</code></td>
+</tr>
+<tr>
+<td>No volver a sonar al actualizar</td>
+<td><code>setOnlyAlertOnce(true)</code></td>
+</tr>
+<tr>
+<td>Configurar Firebase</td>
+<td><code>google-services.json</code> en <code>app/</code> + plugin + BoM + <code>firebase-messaging</code></td>
+</tr>
+<tr>
+<td>Recibir push</td>
+<td><code>FirebaseMessagingService.onMessageReceived</code> + <code>&lt;service&gt;</code> con <code>MESSAGING_EVENT</code></td>
+</tr>
+<tr>
+<td>El token</td>
+<td><code>FirebaseMessaging.getInstance().token.await()</code> y <code>onNewToken</code></td>
+</tr>
+<tr>
+<td>Enviar a muchos</td>
+<td><code>subscribeToTopic("promos")</code></td>
+</tr>
+<tr>
+<td>Enviar desde servidor</td>
+<td>API HTTP v1 con cuenta de servicio (<code>firebase-admin</code>)</td>
+</tr>
+<tr>
+<td>Que siempre pase por mi código</td>
+<td>Mensajes <strong>solo de datos</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong><code>google-services.json</code> en la carpeta equivocada</strong>: error <em>"File google-services.json is missing"</em>. Va en <code>app/</code>.</li>
+<li><strong>El nombre de paquete no coincide</strong> con el registrado en Firebase: el plugin falla al compilar.</li>
+<li><strong>"No me llega la notificación con la app abierta"</strong>: los mensajes de <strong>notificación</strong> no se muestran solos en primer plano. Muéstralos tú en <code>onMessageReceived</code> o usa mensajes de datos.</li>
+<li><strong>"<code>onMessageReceived</code> no se llama con la app cerrada"</strong>: era un mensaje de <strong>notificación</strong>; Android lo mostró sin pasar por tu código. Usa datos.</li>
+<li><strong>Icono gris o cuadrado blanco</strong>: <code>setSmallIcon</code> necesita un icono de una sola tinta con transparencia.</li>
+<li><strong>No crear el canal</strong>: en Android 8+ la notificación no aparece (y en el Logcat sale <em>"No Channel found"</em>).</li>
+<li><strong>Intentar cambiar la importancia de un canal existente</strong>: no se puede. Crea uno con otro id.</li>
+<li><strong>Cambiar <code>setSound</code> del canal y no oír el sonido nuevo</strong>: el canal ya existía con el sonido viejo. Desinstala la app para probar, o crea el canal con otro id (<code>_v2</code>).</li>
+<li><strong>Sonido en <code>res/raw</code> con mayúsculas, espacios o tildes</strong>: no compila (<em>"invalid resource name"</em>). Usa <code>campana_listo.ogg</code>.</li>
+<li><strong>Usar <code>setSound</code> del builder en Android 8+</strong>: se ignora; el sonido es del canal.</li>
+<li><strong>Que una notificación que se actualiza suene en cada cambio</strong>: añade <code>setOnlyAlertOnce(true)</code>.</li>
+<li><strong><code>USAGE_ALARM</code> para todo</strong>: suena aunque el teléfono esté en silencio de notificaciones y molesta. Úsalo solo para alertas de verdad.</li>
+<li><strong>Poner la clave de la cuenta de servicio en la app</strong>: cualquiera podría enviar notificaciones a todos tus usuarios. Solo en el servidor.</li>
+<li><strong>Usar la API antigua</strong> con "Server key": ya no funciona. Usa HTTP v1.</li>
+<li><strong>Guardar el token una vez para siempre</strong>: cambia al reinstalar, al borrar datos o cuando Firebase lo renueva. Envíalo en cada <code>onNewToken</code>.</li>
+<li><strong>Valores no texto en <code>data</code></strong>: todo lo de <code>data</code> es <code>String</code>. Convierte con <code>toIntOrNull()</code>.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Progreso.</strong> Muestra una notificación local con barra de progreso que avance mientras se cocina un plato en <code>CocinaViewModel</code> (actualiza con el mismo id).</li>
+<li><strong>Foto del plato.</strong> En <code>Notificador.estadoPedido</code>, descarga la foto del plato con Coil y muéstrala con <code>BigPictureStyle</code>.</li>
+<li><strong>Respuesta rápida.</strong> Investiga <code>RemoteInput</code> y añade un botón "Responder" que permita escribir un mensaje al restaurante desde la propia notificación.</li>
+<li><strong>Silenciar promos.</strong> Cuando el usuario apaga el <code>Switch</code>, además de cancelar el tema, borra las notificaciones de promos visibles (<code>nm.cancel(id)</code>).</li>
+<li><strong>Campanita.</strong> Añade <code>campana_listo.ogg</code> en <code>res/raw</code>, crea el canal <code>pedidos_campana_v1</code> con ese sonido y un patrón de dos toques, y comprueba que el pedido "Listo" suena distinto a las promos.</li>
+<li><strong>Elegir sonido.</strong> En la pantalla de ajustes, añade "Sonido de pedidos" con el selector de tonos (sección 2.11) y muestra el nombre del tono elegido con <code>RingtoneManager.getRingtone(context, uri).getTitle(context)</code>.</li>
+<li><strong>Firestore + Functions.</strong> Si ya usas Firebase, crea una Cloud Function que envíe el mensaje cuando un documento <code>pedidos/{id}</code> cambie su campo <code>estado</code>.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/views/notifications" target="_blank" rel="noopener">Notificaciones en Android: visión general</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/notifications/build-notification" target="_blank" rel="noopener">Crear una notificación</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/notifications/channels" target="_blank" rel="noopener">Canales de notificación</a></li>
+<li><a href="https://developer.android.com/reference/android/app/NotificationChannel" target="_blank" rel="noopener">NotificationChannel: setSound y vibrationPattern</a></li>
+<li><a href="https://developer.android.com/reference/android/media/RingtoneManager" target="_blank" rel="noopener">RingtoneManager</a></li>
+<li><a href="https://firebase.google.com/docs/reference/admin/python/firebase_admin.messaging#androidnotification" target="_blank" rel="noopener">AndroidNotification en el SDK de Admin de Firebase</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/notifications/notification-permission" target="_blank" rel="noopener">Permiso de notificaciones (Android 13)</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/notifications/navigation" target="_blank" rel="noopener">Abrir una Activity desde una notificación</a></li>
+<li><a href="https://firebase.google.com/docs/cloud-messaging/android/client" target="_blank" rel="noopener">Firebase Cloud Messaging en Android</a></li>
+<li><a href="https://firebase.google.com/docs/cloud-messaging/android/receive" target="_blank" rel="noopener">Recibir mensajes en Android</a></li>
+<li><a href="https://firebase.google.com/docs/cloud-messaging/concept-options" target="_blank" rel="noopener">Tipos de mensajes FCM</a></li>
+<li><a href="https://firebase.google.com/docs/cloud-messaging/send-message" target="_blank" rel="noopener">Enviar mensajes con la API HTTP v1</a></li>
+<li><a href="https://firebase.google.com/docs/cloud-messaging/migrate-v1" target="_blank" rel="noopener">Migrar de la API antigua a HTTP v1</a></li>
+<li><a href="https://firebase.google.com/support/release-notes/android" target="_blank" rel="noopener">Notas de versión de Firebase para Android</a></li>
+</ul><nav class="pager"><a class="prev" href="28-bluetooth.html"><small>← Anterior</small><span>Bluetooth clásico y BLE</span></a><a class="next" href="29-alarmas-segundo-plano.html"><small>Siguiente →</small><span>Alarmas y segundo plano</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-local-o-push">1. La idea: local o push</a><a class="lvl-2" href="#2-notificaciones-locales">2. Notificaciones locales</a><a class="lvl-3" href="#21-el-permiso-android-13">2.1 El permiso (Android 13+)</a><a class="lvl-3" href="#22-canales">2.2 Canales</a><a class="lvl-3" href="#23-mostrar-una-notificacion">2.3 Mostrar una notificación</a><a class="lvl-3" href="#24-abrir-una-pantalla-al-tocarla">2.4 Abrir una pantalla al tocarla</a><a class="lvl-3" href="#25-estilos">2.5 Estilos</a><a class="lvl-3" href="#26-botones">2.6 Botones</a><a class="lvl-3" href="#27-agrupar">2.7 Agrupar</a><a class="lvl-3" href="#28-sonidos-personalizados">2.8 Sonidos personalizados</a><a class="lvl-3" href="#29-vibracion-de-la-notificacion">2.9 Vibración de la notificación</a><a class="lvl-3" href="#210-la-regla-de-oro-el-canal-no-se-puede-cambiar">2.10 La regla de oro: el canal no se puede cambiar</a><a class="lvl-3" href="#211-que-la-persona-elija-el-sonido">2.11 Que la persona elija el sonido</a><a class="lvl-3" href="#212-comportamiento-de-cada-notificacion">2.12 Comportamiento de cada notificación</a><a class="lvl-3" href="#213-saber-como-dejo-la-persona-el-canal">2.13 Saber cómo dejó la persona el canal</a><a class="lvl-2" href="#3-como-funciona-una-push">3. Cómo funciona una push</a><a class="lvl-2" href="#4-configurar-firebase-en-el-proyecto">4. Configurar Firebase en el proyecto</a><a class="lvl-3" href="#paso-1-crear-el-proyecto-en-firebase">Paso 1: crear el proyecto en Firebase</a><a class="lvl-3" href="#paso-2-gradle">Paso 2: Gradle</a><a class="lvl-3" href="#paso-3-el-servicio">Paso 3: el servicio</a><a class="lvl-3" href="#paso-4-ver-el-token-y-enviar-una-prueba">Paso 4: ver el token y enviar una prueba</a><a class="lvl-2" href="#5-notificacion-o-datos-que-pasa-en-cada-caso">5. Notificación o datos: qué pasa en cada caso</a><a class="lvl-2" href="#6-recibir-mensajes-de-datos-y-mostrarlos">6. Recibir mensajes de datos y mostrarlos</a><a class="lvl-2" href="#7-temas-topics">7. Temas (topics)</a><a class="lvl-2" href="#8-enviar-desde-tu-servidor-api-http-v1">8. Enviar desde tu servidor (API HTTP v1)</a><a class="lvl-3" href="#un-servidor-minimo-en-python">Un servidor mínimo en Python</a><a class="lvl-3" href="#lo-mismo-con-curl-para-ver-que-viaja">Lo mismo con curl (para ver qué viaja)</a><a class="lvl-3" href="#sonido-y-canal-en-mensajes-de-notificacion">Sonido y canal en mensajes de notificación</a><a class="lvl-2" href="#9-proyecto-tu-pedido-esta-listo-mvvm-hilt">9. Proyecto: &quot;Tu pedido está listo&quot; (MVVM + Hilt)</a><a class="lvl-3" href="#datapushtokenrepositorykt">data/push/TokenRepository.kt</a><a class="lvl-3" href="#pushnotificadorkt">push/Notificador.kt</a><a class="lvl-3" href="#pushmensajesservicekt">push/MensajesService.kt</a><a class="lvl-3" href="#presentationajustesnotificacionesviewmodelkt">presentation/ajustes/NotificacionesViewModel.kt</a><a class="lvl-3" href="#presentationajustesnotificacionesscreenkt">presentation/ajustes/NotificacionesScreen.kt</a><a class="lvl-3" href="#probarlo-de-punta-a-punta">Probarlo de punta a punta</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

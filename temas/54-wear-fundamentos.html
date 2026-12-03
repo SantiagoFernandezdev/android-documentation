@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wear OS 1: fundamentos y primera app de reloj · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 14 · Wear OS <span>/</span> Wear OS: fundamentos</p><h1>Wear OS 1: fundamentos y primera app de reloj</h1>
+<blockquote>
+<p><strong>Wear OS</strong> es Android en el <strong>reloj</strong>: Pixel Watch, Galaxy Watch, relojes de Mobvoi, OnePlus, Fossil… La pantalla mide unos 4 cm, casi siempre es <strong>redonda</strong>, se usa con <strong>un dedo</strong>, con la <strong>corona giratoria</strong> y en sesiones de <strong>pocos segundos</strong>. La batería es lo más valioso.
+En este primer tema vemos qué cambia respecto al móvil, las versiones de Wear OS, app <strong>independiente</strong> o <strong>acompañante</strong>, el módulo <code>wear</code> y su manifest, <strong>Compose para Wear OS</strong> con Material 3 (<code>AppScaffold</code>, <code>ScreenScaffold</code>, <code>TimeText</code>, <code>TransformingLazyColumn</code>, <code>EdgeButton</code>), la <strong>corona</strong> (rotary), las previews de pantallas redondas y el <strong>emulador</strong> emparejado con un móvil.
+Al final, el <strong>esqueleto de "TatisNela Reloj"</strong>: una app para el personal de cocina que muestra la lista de pedidos activos en el reloj y se desplaza con la corona. La iremos completando en los siguientes temas de Wear OS.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Dependencia</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material 3 para Wear</td>
+<td><code>androidx.wear.compose:compose-material3</code></td>
+<td>1.7.2</td>
+</tr>
+<tr>
+<td>Base de Compose para Wear</td>
+<td><code>androidx.wear.compose:compose-foundation</code></td>
+<td>1.7.2</td>
+</tr>
+<tr>
+<td>Previews de reloj</td>
+<td><code>androidx.wear.compose:compose-ui-tooling</code></td>
+<td>1.7.2</td>
+</tr>
+<tr>
+<td>Utilidades del reloj</td>
+<td><code>androidx.wear:wear</code></td>
+<td>1.3.0</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Todas las librerías <code>androidx.wear.compose:*</code> salen juntas con <strong>la misma versión</strong>. Si actualizas una, actualiza todas.</p>
+</blockquote>
+<p><strong>La ruta de Wear OS</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué aprendes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Fundamentos</strong> (este)</td>
+<td>Manifest, Compose para Wear, listas, corona, emulador</td>
+</tr>
+<tr>
+<td><a href="55-wear-interfaz-navegacion.html">2. Interfaz y navegación</a></td>
+<td>Componentes de Material 3, diálogos, selectores, Navigation 3, modo ambiente</td>
+</tr>
+<tr>
+<td><a href="56-wear-widgets-tiles-complicaciones.html">3. Widgets, tiles y complicaciones</a></td>
+<td>Lo que se ve <strong>fuera</strong> de tu app: carrusel del reloj y esfera</td>
+</tr>
+<tr>
+<td><a href="57-wear-datos-salud.html">4. Datos, teléfono y salud</a></td>
+<td>Hablar con el móvil, red, notificaciones, Live Updates y sensores de salud</td>
+</tr>
+<tr>
+<td><a href="58-wear-esferas-publicar.html">5. Esferas, calidad y publicación</a></td>
+<td>Watch Face Format, batería, pruebas y publicar en Play</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-que-cambia-en-el-reloj">1. Qué cambia en el reloj<a class="anchor" href="#1-que-cambia-en-el-reloj" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Móvil</th>
+<th>Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pantalla</td>
+<td>6-7 pulgadas, rectangular</td>
+<td>~1,2-1,5 pulgadas, <strong>redonda</strong> (casi siempre)</td>
+</tr>
+<tr>
+<td>Tamaño en dp</td>
+<td>360 × 800 aprox.</td>
+<td><strong>192 × 192</strong> a 240 × 240 dp aprox.</td>
+</tr>
+<tr>
+<td>Sesión típica</td>
+<td>Minutos</td>
+<td><strong>2 a 5 segundos</strong> ("de un vistazo")</td>
+</tr>
+<tr>
+<td>Entrada</td>
+<td>Táctil y teclado</td>
+<td>Táctil con <strong>un dedo</strong>, <strong>corona giratoria</strong>, botones físicos, voz</td>
+</tr>
+<tr>
+<td>Texto</td>
+<td>Párrafos</td>
+<td><strong>Pocas palabras</strong></td>
+</tr>
+<tr>
+<td>Batería</td>
+<td>Un día</td>
+<td>Un día con suerte: cada animación cuenta</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>Siempre</td>
+<td>A veces solo a través del móvil por Bluetooth</td>
+</tr>
+<tr>
+<td>Siempre encendido</td>
+<td>No</td>
+<td>Sí: <strong>modo ambiente</strong> (pantalla atenuada)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regla de diseño:</strong> si algo tarda más de 5 segundos en el reloj, hazlo en el móvil. El reloj sirve para <strong>ver</strong> un dato, <strong>responder</strong> con un toque y <strong>avisar</strong>.</p>
+<h3 id="11-superficies-del-reloj">1.1 Superficies del reloj<a class="anchor" href="#11-superficies-del-reloj" aria-label="Enlace a esta sección">#</a></h3>
+<p>Tu app no es lo único que el usuario ve. Wear OS tiene varias "puertas":</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Superficie</th>
+<th>Qué es</th>
+<th>Tema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>App</strong></td>
+<td>Lo que se abre desde la lista de apps</td>
+<td>1 y 2</td>
+</tr>
+<tr>
+<td><strong>Widgets</strong> (Wear OS 7) y <strong>tiles</strong></td>
+<td>Tarjetas en el carrusel al deslizar desde la esfera</td>
+<td><a href="56-wear-widgets-tiles-complicaciones.html">3</a></td>
+</tr>
+<tr>
+<td><strong>Complicaciones</strong></td>
+<td>Datos pequeños <strong>dentro</strong> de la esfera (pasos, siguiente pedido)</td>
+<td><a href="56-wear-widgets-tiles-complicaciones.html">3</a></td>
+</tr>
+<tr>
+<td><strong>Notificaciones</strong></td>
+<td>Las del móvil se pasan solas al reloj</td>
+<td><a href="57-wear-datos-salud.html">4</a></td>
+</tr>
+<tr>
+<td><strong>Live Updates / actividades en curso</strong></td>
+<td>Un icono en la esfera mientras algo está en marcha (un temporizador, un entrenamiento)</td>
+<td><a href="57-wear-datos-salud.html">4</a></td>
+</tr>
+<tr>
+<td><strong>Esfera</strong> (watch face)</td>
+<td>La pantalla principal con la hora</td>
+<td><a href="58-wear-esferas-publicar.html">5</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-versiones-de-wear-os">2. Versiones de Wear OS<a class="anchor" href="#2-versiones-de-wear-os" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Wear OS</th>
+<th>Basado en Android</th>
+<th>API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wear OS 3</td>
+<td>11</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Wear OS 4</td>
+<td>13</td>
+<td>33</td>
+</tr>
+<tr>
+<td>Wear OS 5</td>
+<td>14</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Wear OS 6</td>
+<td>16</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Wear OS 7</td>
+<td>17</td>
+<td>37</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Un <code>minSdk = 30</code> (Wear OS 3) cubre prácticamente todos los relojes activos. Algunas funciones nuevas (widgets, Live Updates) solo existen en Wear OS 7: compruébalas con <code>Build.VERSION.SDK_INT</code>.</p>
+</blockquote>
+<hr />
+<h2 id="3-independiente-o-acompanante">3. Independiente o acompañante<a class="anchor" href="#3-independiente-o-acompanante" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Funciona sin el móvil</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Independiente</strong> (standalone)</td>
+<td><strong>Sí</strong>: tiene su propia red (Wi-Fi o LTE del reloj) y su login</td>
+<td>Spotify, Strava</td>
+</tr>
+<tr>
+<td><strong>No independiente</strong></td>
+<td>Necesita la app del móvil para funcionar</td>
+<td>Apps de control de cámara, mandos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Google recomienda <strong>independiente</strong> siempre que sea posible: muchos usuarios tienen el reloj emparejado con un iPhone (Wear OS lo permite en algunos modelos) o lo usan sin el móvil cerca.</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;meta-data</span>
+<span class="w">    </span><span class="na">android:name=</span><span class="s">"com.google.android.wearable.standalone"</span>
+<span class="w">    </span><span class="na">android:value=</span><span class="s">"true"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<hr />
+<h2 id="4-el-modulo-wear">4. El módulo <code>wear</code><a class="anchor" href="#4-el-modulo-wear" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-crear-el-modulo">4.1 Crear el módulo<a class="anchor" href="#41-crear-el-modulo" aria-label="Enlace a esta sección">#</a></h3>
+<p><strong>File → New → New Module → Wear OS → Empty Wear App</strong> (la plantilla usa Compose para Wear). Nombre <code>wear</code>.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>TatisNelaExcercise/
+├── app/        ← móvil
+├── tv/         ← tele
+├── wear/       ← reloj (nuevo)
+└── core/       ← datos y modelos compartidos</code></pre></div>
+<blockquote>
+<p><strong>Mismo <code>applicationId</code> que el móvil</strong> si quieres que hablen entre ellos con la Data Layer API (<a href="57-wear-datos-salud.html">tema 4</a>): el móvil y el reloj solo se "ven" si tienen el <strong>mismo paquete</strong> y la <strong>misma firma</strong>.</p>
+</blockquote>
+<h3 id="42-manifest">4.2 Manifest<a class="anchor" href="#42-manifest" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Es una app de reloj --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.type.watch"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.INTERNET"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;application</span>
+<span class="w">        </span><span class="na">android:icon=</span><span class="s">"@mipmap/ic_launcher"</span>
+<span class="w">        </span><span class="na">android:label=</span><span class="s">"@string/app_name"</span>
+<span class="w">        </span><span class="na">android:theme=</span><span class="s">"@android:style/Theme.DeviceDefault"</span><span class="nt">&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;uses-library</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"com.google.android.wearable"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;meta-data</span>
+<span class="w">            </span><span class="na">android:name=</span><span class="s">"com.google.android.wearable.standalone"</span>
+<span class="w">            </span><span class="na">android:value=</span><span class="s">"true"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;activity</span>
+<span class="w">            </span><span class="na">android:name=</span><span class="s">".WearActivity"</span>
+<span class="w">            </span><span class="na">android:exported=</span><span class="s">"true"</span>
+<span class="w">            </span><span class="na">android:taskAffinity=</span><span class="s">""</span>
+<span class="w">            </span><span class="na">android:theme=</span><span class="s">"@style/Theme.TatisNelaWear.Splash"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">                </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.MAIN"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.LAUNCHER"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/activity&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/application&gt;</span>
+<span class="nt">&lt;/manifest&gt;</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Línea</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>android.hardware.type.watch</code></td>
+<td>Play solo la ofrece a relojes</td>
+</tr>
+<tr>
+<td><code>standalone = true</code></td>
+<td>Se puede instalar y usar sin la app del móvil</td>
+</tr>
+<tr>
+<td><code>taskAffinity=""</code></td>
+<td>Evita que la app se mezcle con otras tareas al volver desde notificaciones</td>
+</tr>
+<tr>
+<td>Icono <strong>redondo</strong></td>
+<td>En el reloj los iconos se recortan en círculo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-gradle">4.3 Gradle<a class="anchor" href="#43-gradle" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">wearCompose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.7.2"</span>
+<span class="n">wear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.3.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">wear-compose-material3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.wear.compose"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"compose-material3"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"wearCompose"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">wear-compose-foundation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.wear.compose"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"compose-foundation"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"wearCompose"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">wear-compose-ui-tooling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.wear.compose"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"compose-ui-tooling"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"wearCompose"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-wear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.wear"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"wear"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"wear"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// wear/build.gradle.kts</span>
+<span class="n">android</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">namespace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"com.example.tatisnelaexcercise.wear"</span>
+<span class="w">    </span><span class="n">compileSdk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">36</span>
+<span class="w">    </span><span class="n">defaultConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">applicationId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"com.example.tatisnelaexcercise"</span><span class="w">   </span><span class="c1">// el mismo que el móvil</span>
+<span class="w">        </span><span class="n">minSdk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span>
+<span class="w">        </span><span class="n">targetSdk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">36</span>
+<span class="w">        </span><span class="n">versionCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="n">_000_001</span><span class="w">                             </span><span class="c1">// rango propio (ver tema 5)</span>
+<span class="w">        </span><span class="n">versionName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1.0.0"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">buildFeatures</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">compose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">platform</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">bom</span><span class="p">))</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">activity</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">wear</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">wear</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">foundation</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">wear</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">tooling</span><span class="p">.</span><span class="na">preview</span><span class="p">)</span>
+<span class="w">    </span><span class="n">debugImplementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">wear</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">tooling</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">hilt</span><span class="p">.</span><span class="na">android</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ksp</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">hilt</span><span class="p">.</span><span class="na">compiler</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">runtime</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>No uses</strong> <code>androidx.compose.material3</code> (el del móvil) ni <code>androidx.wear.compose:compose-material</code> (el Material 2 de Wear) en el reloj. Solo <code>androidx.wear.compose:compose-material3</code>. Sus <code>Button</code>, <code>Text</code>, <code>Card</code> y <code>MaterialTheme</code> tienen los mismos nombres: <strong>revisa los imports</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="5-compose-para-wear-os-la-estructura">5. Compose para Wear OS: la estructura<a class="anchor" href="#5-compose-para-wear-os-la-estructura" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una app de reloj se construye en tres capas:</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>AppScaffold                       ← una vez, en la raíz: TimeText (la hora arriba), transiciones
+└── ScreenScaffold                ← una por pantalla: indicador de scroll, EdgeButton, márgenes
+    └── TransformingLazyColumn    ← la lista que se curva y escala con la pantalla redonda
+        ├── ListHeader
+        ├── Button / Card ...
+        └── ...</code></pre></div>
+<h3 id="51-la-activity-y-el-tema">5.1 La Activity y el tema<a class="anchor" href="#51-la-activity-y-el-tema" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">WearActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">installSplashScreen</span><span class="p">()</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+<span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TatisNelaWearTheme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">AppScaffold</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">PedidosWearScreen</span><span class="p">()</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">TatisNelaWearTheme</span><span class="p">(</span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="n">MaterialTheme</span><span class="p">(</span>
+<span class="w">        </span><span class="c1">// En Wear OS 6+ usa los colores dinámicos del reloj del usuario si existen</span>
+<span class="w">        </span><span class="n">colorScheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dynamicColorScheme</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">ColorScheme</span><span class="p">(</span>
+<span class="w">            </span><span class="n">primary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF3DDC84</span><span class="p">),</span>
+<span class="w">            </span><span class="n">onPrimary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF00390F</span><span class="p">),</span>
+<span class="w">        </span><span class="p">),</span>
+<span class="w">        </span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">content</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Los relojes usan <strong>fondo negro</strong> siempre: ahorra batería en pantallas OLED (un píxel negro está apagado). No pongas fondos de color en las pantallas.</p>
+</blockquote>
+<h3 id="52-appscaffold-y-timetext">5.2 <code>AppScaffold</code> y <code>TimeText</code><a class="anchor" href="#52-appscaffold-y-timetext" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>AppScaffold</code> muestra por defecto un <strong><code>TimeText</code></strong>: la hora curvada en la parte de arriba. En el reloj el usuario <strong>siempre</strong> debe ver la hora. Si quieres añadir algo junto a la hora:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">AppScaffold</span><span class="p">(</span>
+<span class="w">    </span><span class="n">timeText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">TimeText</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// por defecto ya es esto</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* pantallas */</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="53-screenscaffold-y-transforminglazycolumn">5.3 <code>ScreenScaffold</code> y <code>TransformingLazyColumn</code><a class="anchor" href="#53-screenscaffold-y-transforminglazycolumn" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PedidosWearScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estadoLista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberTransformingLazyColumnState</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">transformacion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberTransformationSpec</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">ScreenScaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">scrollState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estadoLista</span><span class="p">,</span>
+<span class="w">        </span><span class="n">edgeButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">EdgeButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* recargar */</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Actualizar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">TransformingLazyColumn</span><span class="p">(</span>
+<span class="w">            </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estadoLista</span><span class="p">,</span>
+<span class="w">            </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">padding</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ListHeader</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Pedidos"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">items</span><span class="p">(</span><span class="n">pedidos</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">TitleCard</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mesa </span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">hace</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">()</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">transformedHeight</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">transformacion</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">transformation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceTransformation</span><span class="p">(</span><span class="n">transformacion</span><span class="p">),</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">resumen</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rememberTransformingLazyColumnState()</code></td>
+<td>El estado de la lista (posición del scroll)</td>
+</tr>
+<tr>
+<td><code>ScreenScaffold(scrollState = …)</code></td>
+<td>Muestra el <strong>indicador de scroll</strong> curvo en el borde y oculta el <code>TimeText</code> al bajar</td>
+</tr>
+<tr>
+<td><code>contentPadding = padding</code></td>
+<td>Márgenes correctos para la pantalla redonda (arriba, abajo y para el <code>EdgeButton</code>)</td>
+</tr>
+<tr>
+<td><code>TransformingLazyColumn</code></td>
+<td>Los elementos se <strong>encogen y se difuminan</strong> al acercarse a los bordes, como en un globo</td>
+</tr>
+<tr>
+<td><code>transformedHeight(this, spec)</code> + <code>SurfaceTransformation(spec)</code></td>
+<td>Aplican esa transformación a cada elemento</td>
+</tr>
+<tr>
+<td><code>EdgeButton</code></td>
+<td>Botón principal que <strong>abraza el borde inferior</strong> de la pantalla redonda</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>En tutoriales anteriores verás <strong><code>ScalingLazyColumn</code></strong>. Sigue existiendo, pero en Material 3 la recomendada es <code>TransformingLazyColumn</code>.</p>
+</blockquote>
+<h3 id="54-pantallas-que-no-son-listas">5.4 Pantallas que no son listas<a class="anchor" href="#54-pantallas-que-no-son-listas" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para una pantalla de un solo dato (un número grande, un botón), usa <code>ScreenScaffold</code> sin <code>scrollState</code> y un <code>Box</code> centrado:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">ScreenScaffold</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">),</span><span class="w"> </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"3 pedidos"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">displayMedium</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="6-la-corona-rotary">6. La corona (rotary)<a class="anchor" href="#6-la-corona-rotary" aria-label="Enlace a esta sección">#</a></h2>
+<p>Muchos relojes tienen una <strong>corona</strong> o un <strong>bisel</strong> giratorio. Girarlo debe <strong>desplazar</strong> la lista que estás viendo.</p>
+<ul>
+<li><code>TransformingLazyColumn</code> y <code>ScalingLazyColumn</code> <strong>ya lo hacen</strong> (con un pequeño "tacto" de vibración en relojes compatibles).</li>
+<li>Para un <code>Column</code> con scroll propio:</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">scroll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberScrollState</span><span class="p">()</span>
+<span class="n">Column</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Modifier</span>
+<span class="w">        </span><span class="p">.</span><span class="na">verticalScroll</span><span class="p">(</span><span class="n">scroll</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">rotaryScrollable</span><span class="p">(</span><span class="n">RotaryScrollableDefaults</span><span class="p">.</span><span class="na">behavior</span><span class="p">(</span><span class="n">scroll</span><span class="p">),</span><span class="w"> </span><span class="n">focusRequester</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberActiveFocusRequester</span><span class="p">())</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<blockquote>
+<p>La corona envía eventos al elemento con <strong>foco</strong>. <code>rememberActiveFocusRequester()</code> hace que la pantalla visible lo tenga.</p>
+</blockquote>
+<p>Para leer la corona tú mismo (por ejemplo, para cambiar un número):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Modifier</span><span class="p">.</span><span class="na">onRotaryScrollEvent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">evento</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">valor</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">evento</span><span class="p">.</span><span class="na">verticalScrollPixels</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">50f</span>
+<span class="w">    </span><span class="kc">true</span>
+<span class="p">}.</span><span class="na">focusable</span><span class="p">()</span></code></pre></div>
+<hr />
+<h2 id="7-formas-y-tamanos">7. Formas y tamaños<a class="anchor" href="#7-formas-y-tamanos" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-redondo-o-cuadrado">7.1 Redondo o cuadrado<a class="anchor" href="#71-redondo-o-cuadrado" aria-label="Enlace a esta sección">#</a></h3>
+<p>Casi todos los relojes actuales son redondos, pero existen cuadrados. Los componentes de Material 3 para Wear ya se adaptan. Si necesitas saberlo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">redondo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalConfiguration</span><span class="p">.</span><span class="na">current</span><span class="p">.</span><span class="na">isScreenRound</span></code></pre></div>
+<h3 id="72-tamanos-de-pantalla">7.2 Tamaños de pantalla<a class="anchor" href="#72-tamanos-de-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tamaño</th>
+<th>Ancho aprox.</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pequeño</td>
+<td>192 dp</td>
+<td>Relojes de 40 mm</td>
+</tr>
+<tr>
+<td>Grande</td>
+<td>225 dp o más</td>
+<td>Relojes de 45 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para adaptar algo según el tamaño:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">ancho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalConfiguration</span><span class="p">.</span><span class="na">current</span><span class="p">.</span><span class="na">screenWidthDp</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">grande</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ancho</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">225</span></code></pre></div>
+<h3 id="73-previews">7.3 Previews<a class="anchor" href="#73-previews" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@WearPreviewDevices</span><span class="w">          </span><span class="c1">// pequeño redondo, grande redondo, cuadrado</span>
+<span class="nd">@WearPreviewFontScales</span><span class="w">       </span><span class="c1">// varios tamaños de letra</span>
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">PedidosPreview</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TatisNelaWearTheme</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">AppScaffold</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PedidosWearScreen</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Están en <code>compose-ui-tooling</code> de Wear. Revisa <strong>siempre</strong> el tamaño pequeño y la letra grande: es donde se cortan los textos.</p>
+<hr />
+<h2 id="8-emulador-y-reloj-real">8. Emulador y reloj real<a class="anchor" href="#8-emulador-y-reloj-real" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="81-emulador">8.1 Emulador<a class="anchor" href="#81-emulador" aria-label="Enlace a esta sección">#</a></h3>
+<p><strong>Device Manager → Create Virtual Device → Wear OS → "Wear OS Large Round"</strong> (o Small Round) y una imagen de Wear OS 6 o 7.</p>
+<ul>
+<li>Arrastra con el ratón para deslizar.</li>
+<li>La <strong>rueda del ratón</strong> sobre el emulador simula la <strong>corona</strong>.</li>
+<li>Los botones laterales están en la barra del emulador.</li>
+</ul>
+<h3 id="82-emparejar-con-un-movil-emulado-o-real">8.2 Emparejar con un móvil (emulado o real)<a class="anchor" href="#82-emparejar-con-un-movil-emulado-o-real" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para probar notificaciones y la comunicación con el móvil:</p>
+<ol>
+<li>Inicia un emulador de <strong>móvil</strong> con Google Play.</li>
+<li><strong>Device Manager →</strong> menú del reloj → <strong>Pair Wearable</strong> y elige el móvil.</li>
+<li>Android Studio instala la app compañera de <strong>Wear OS</strong> en el móvil y los empareja.</li>
+</ol>
+<h3 id="83-un-reloj-real">8.3 Un reloj real<a class="anchor" href="#83-un-reloj-real" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>En el reloj: <strong>Ajustes → Sistema → Información → Número de compilación</strong>, pulsa 7 veces.</li>
+<li><strong>Ajustes → Opciones de desarrollador → Depuración ADB</strong> y <strong>Depurar por Wi-Fi</strong>.</li>
+<li>En <strong>Depurar por Wi-Fi</strong> aparece la IP y un botón <strong>Emparejar nuevo dispositivo</strong> con código:</li>
+</ol>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>adb<span class="w"> </span>pair<span class="w"> </span><span class="m">192</span>.168.1.60:37000<span class="w">     </span><span class="c1"># el puerto de emparejamiento, con el código</span>
+adb<span class="w"> </span>connect<span class="w"> </span><span class="m">192</span>.168.1.60:5555<span class="w">   </span><span class="c1"># el puerto de conexión</span>
+./gradlew<span class="w"> </span>:wear:installDebug</code></pre></div>
+<blockquote>
+<p>La depuración por Wi-Fi gasta mucha batería del reloj. Desactívala al terminar.</p>
+</blockquote>
+<hr />
+<h2 id="9-proyecto-esqueleto-de-tatisnela-reloj">9. Proyecto: esqueleto de TatisNela Reloj<a class="anchor" href="#9-proyecto-esqueleto-de-tatisnela-reloj" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="91-que-vamos-a-hacer">9.1 Qué vamos a hacer<a class="anchor" href="#91-que-vamos-a-hacer" aria-label="Enlace a esta sección">#</a></h3>
+<p>Una app para <strong>cocineros y meseros</strong>: en el reloj ven los <strong>pedidos activos</strong> y su estado. En este tema:</p>
+<ul>
+<li>Módulo <code>wear</code> con manifest independiente.</li>
+<li>Tema con color dinámico.</li>
+<li>Lista de pedidos con <code>TransformingLazyColumn</code>, cada uno en una <code>TitleCard</code>.</li>
+<li>Un <code>EdgeButton</code> "Actualizar".</li>
+<li>Datos de prueba desde un ViewModel.</li>
+</ul>
+<h3 id="92-modelo-y-viewmodel">9.2 Modelo y ViewModel<a class="anchor" href="#92-modelo-y-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoReloj</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">resumen</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w">       </span><span class="c1">// "2 Ajiaco, 1 Limonada"</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">creadoEn</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidosRelojUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cargando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoReloj</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="p">)</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PedidosRelojViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">PedidosRelojUiState</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">recargar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">recargar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">500</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">ahora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PedidosRelojUiState</span><span class="p">(</span>
+<span class="w">            </span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">            </span><span class="n">pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">                </span><span class="n">PedidoReloj</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="s">"2 Ajiaco, 1 Limonada"</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">EN_COCINA</span><span class="p">,</span><span class="w"> </span><span class="n">ahora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="n">_000</span><span class="p">),</span>
+<span class="w">                </span><span class="n">PedidoReloj</span><span class="p">(</span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"1 Bandeja paisa"</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">NUEVO</span><span class="p">,</span><span class="w"> </span><span class="n">ahora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="n">_000</span><span class="p">),</span>
+<span class="w">                </span><span class="n">PedidoReloj</span><span class="p">(</span><span class="s">"c"</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">,</span><span class="w"> </span><span class="s">"3 Arroz con leche"</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">LISTO</span><span class="p">,</span><span class="w"> </span><span class="n">ahora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="n">_000</span><span class="p">),</span>
+<span class="w">            </span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>En el <a href="57-wear-datos-salud.html">tema 4</a> estos datos llegarán de <a href="46-firebase.html">Firestore</a> o del móvil.</p>
+</blockquote>
+<h3 id="93-pantalla">9.3 Pantalla<a class="anchor" href="#93-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PedidosWearScreen</span><span class="p">(</span><span class="n">vm</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRelojViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberTransformingLazyColumnState</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">spec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberTransformationSpec</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">ScreenScaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">scrollState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lista</span><span class="p">,</span>
+<span class="w">        </span><span class="n">edgeButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">EdgeButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="o">::</span><span class="n">recargar</span><span class="p">,</span><span class="w"> </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">estado</span><span class="p">.</span><span class="na">cargando</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Refresh</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Actualizar"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">TransformingLazyColumn</span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">padding</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ListHeader</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Pedidos activos"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">cargando</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">pedidos</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">CircularProgressIndicator</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">items</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">pedidos</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">TitleCard</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* detalle en el tema 2 */</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mesa </span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">haceMinutos</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">creadoEn</span><span class="p">))</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">subtitle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">texto</span><span class="p">(),</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">color</span><span class="p">())</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">transformedHeight</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">spec</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">transformation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceTransformation</span><span class="p">(</span><span class="n">spec</span><span class="p">),</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">resumen</span><span class="p">,</span><span class="w"> </span><span class="n">maxLines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">overflow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextOverflow</span><span class="p">.</span><span class="na">Ellipsis</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">haceMinutos</span><span class="p">(</span><span class="n">t</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">60</span><span class="n">_000</span><span class="p">).</span><span class="na">toInt</span><span class="p">()</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">min</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="s">"ahora"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">min</span><span class="s"> min"</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="nf">color</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">NUEVO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">tertiary</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">EN_COCINA</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">secondary</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">LISTO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primary</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">ENTREGADO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">onSurfaceVariant</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="nf">texto</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">NUEVO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Nuevo"</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">EN_COCINA</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"En cocina"</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">LISTO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Listo"</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">ENTREGADO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Entregado"</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="94-probarlo">9.4 Probarlo<a class="anchor" href="#94-probarlo" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li><code>./gradlew :wear:installDebug</code> con el emulador de reloj abierto.</li>
+<li>La hora aparece arriba, curvada.</li>
+<li>Gira la rueda del ratón: la lista se desplaza y las tarjetas se encogen al llegar a los bordes.</li>
+<li>Al bajar, la hora se oculta y aparece el indicador de scroll en el borde derecho.</li>
+<li>Prueba las previews en tamaño pequeño y con letra grande.</li>
+</ol>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que Play la ofrezca a relojes</td>
+<td><code>&lt;uses-feature android:name="android.hardware.type.watch" /&gt;</code></td>
+</tr>
+<tr>
+<td>Que funcione sin el móvil</td>
+<td><code>meta-data</code> <code>com.google.android.wearable.standalone = true</code></td>
+</tr>
+<tr>
+<td>Hablar con la app del móvil</td>
+<td>Mismo <code>applicationId</code> y misma firma</td>
+</tr>
+<tr>
+<td>Estructura de la app</td>
+<td><code>AppScaffold</code> → <code>ScreenScaffold</code> → contenido</td>
+</tr>
+<tr>
+<td>La hora arriba</td>
+<td><code>TimeText</code> (ya viene en <code>AppScaffold</code>)</td>
+</tr>
+<tr>
+<td>Lista para pantalla redonda</td>
+<td><code>TransformingLazyColumn</code> + <code>transformedHeight</code> + <code>SurfaceTransformation</code></td>
+</tr>
+<tr>
+<td>Botón principal abajo</td>
+<td><code>EdgeButton</code> en <code>ScreenScaffold(edgeButton = …)</code></td>
+</tr>
+<tr>
+<td>Corona</td>
+<td>Ya funciona en las listas; <code>rotaryScrollable</code> u <code>onRotaryScrollEvent</code> para lo demás</td>
+</tr>
+<tr>
+<td>Colores del usuario</td>
+<td><code>dynamicColorScheme(context)</code></td>
+</tr>
+<tr>
+<td>Previews</td>
+<td><code>@WearPreviewDevices</code>, <code>@WearPreviewFontScales</code></td>
+</tr>
+<tr>
+<td>Probar con el móvil</td>
+<td>Device Manager → <strong>Pair Wearable</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Play no muestra la app en relojes</strong>: falta <code>android.hardware.type.watch</code>.</li>
+<li><strong>Los textos se cortan en las esquinas</strong>: no usaste el <code>contentPadding</code> del <code>ScreenScaffold</code>, o usaste un <code>LazyColumn</code> normal en vez de <code>TransformingLazyColumn</code>.</li>
+<li><strong>No se ve la hora</strong>: falta <code>AppScaffold</code>, o tapaste el <code>TimeText</code> con un fondo.</li>
+<li><strong>La corona no hace nada</strong>: tu contenedor no tiene foco o no es una lista de Wear. Usa <code>rotaryScrollable</code> con <code>rememberActiveFocusRequester()</code>.</li>
+<li><strong>Componentes con aspecto de móvil</strong>: importaste <code>androidx.compose.material3</code> en vez de <code>androidx.wear.compose.material3</code>.</li>
+<li><strong>El móvil y el reloj no se comunican</strong>: <code>applicationId</code> o firma distintos.</li>
+<li><strong>Batería agotada en pruebas</strong>: dejaste la depuración por Wi-Fi activada.</li>
+<li><strong>Un fondo de color en toda la pantalla</strong>: gasta batería en OLED. Fondo negro.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Previews.</strong> Añade <code>@WearPreviewDevices</code> y <code>@WearPreviewFontScales</code> a la pantalla de pedidos y arregla lo que se corte.</li>
+<li><strong>Contador grande.</strong> Crea una pantalla sin lista que muestre el número de pedidos "En cocina" en grande, centrado.</li>
+<li><strong>Corona para cambiar un número.</strong> Una pantalla "Mesa" donde la corona sube o baja el número de mesa (1-30) con <code>onRotaryScrollEvent</code>.</li>
+<li><strong>Color por estado.</strong> Haz que la tarjeta de un pedido <strong>listo</strong> tenga un borde verde.</li>
+<li><strong>Reloj real.</strong> Instala la app en un reloj real con <code>adb pair</code> y <code>adb connect</code>.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/training/wearables" target="_blank" rel="noopener">Empezar con Wear OS</a></li>
+<li><a href="https://developer.android.com/training/wearables/get-started/creating" target="_blank" rel="noopener">Crear y ejecutar una app para Wear OS</a></li>
+<li><a href="https://developer.android.com/training/wearables/apps/standalone-apps" target="_blank" rel="noopener">Apps independientes y no independientes</a></li>
+<li><a href="https://developer.android.com/training/wearables/compose" target="_blank" rel="noopener">Compose para Wear OS</a></li>
+<li><a href="https://developer.android.com/training/wearables/compose/lists" target="_blank" rel="noopener">Listas en Wear OS (TransformingLazyColumn)</a></li>
+<li><a href="https://developer.android.com/training/wearables/compose/rotary-input" target="_blank" rel="noopener">Entrada giratoria (corona)</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/wear-compose" target="_blank" rel="noopener">Notas de versión de Wear Compose</a></li>
+<li><a href="https://developer.android.com/training/wearables/compose/previews" target="_blank" rel="noopener">Previews de Wear OS</a></li>
+<li><a href="https://developer.android.com/training/wearables/get-started/debugging" target="_blank" rel="noopener">Depurar una app de Wear OS</a></li>
+<li><a href="https://developer.android.com/design/ui/wear" target="_blank" rel="noopener">Diseño para Wear OS (Material 3 Expressive)</a></li>
+</ul><nav class="pager"><a class="prev" href="53-tv-integracion-publicar.html"><small>← Anterior</small><span>TV: integración y publicación</span></a><a class="next" href="55-wear-interfaz-navegacion.html"><small>Siguiente →</small><span>Wear OS: interfaz y navegación</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-que-cambia-en-el-reloj">1. Qué cambia en el reloj</a><a class="lvl-3" href="#11-superficies-del-reloj">1.1 Superficies del reloj</a><a class="lvl-2" href="#2-versiones-de-wear-os">2. Versiones de Wear OS</a><a class="lvl-2" href="#3-independiente-o-acompanante">3. Independiente o acompañante</a><a class="lvl-2" href="#4-el-modulo-wear">4. El módulo wear</a><a class="lvl-3" href="#41-crear-el-modulo">4.1 Crear el módulo</a><a class="lvl-3" href="#42-manifest">4.2 Manifest</a><a class="lvl-3" href="#43-gradle">4.3 Gradle</a><a class="lvl-2" href="#5-compose-para-wear-os-la-estructura">5. Compose para Wear OS: la estructura</a><a class="lvl-3" href="#51-la-activity-y-el-tema">5.1 La Activity y el tema</a><a class="lvl-3" href="#52-appscaffold-y-timetext">5.2 AppScaffold y TimeText</a><a class="lvl-3" href="#53-screenscaffold-y-transforminglazycolumn">5.3 ScreenScaffold y TransformingLazyColumn</a><a class="lvl-3" href="#54-pantallas-que-no-son-listas">5.4 Pantallas que no son listas</a><a class="lvl-2" href="#6-la-corona-rotary">6. La corona (rotary)</a><a class="lvl-2" href="#7-formas-y-tamanos">7. Formas y tamaños</a><a class="lvl-3" href="#71-redondo-o-cuadrado">7.1 Redondo o cuadrado</a><a class="lvl-3" href="#72-tamanos-de-pantalla">7.2 Tamaños de pantalla</a><a class="lvl-3" href="#73-previews">7.3 Previews</a><a class="lvl-2" href="#8-emulador-y-reloj-real">8. Emulador y reloj real</a><a class="lvl-3" href="#81-emulador">8.1 Emulador</a><a class="lvl-3" href="#82-emparejar-con-un-movil-emulado-o-real">8.2 Emparejar con un móvil (emulado o real)</a><a class="lvl-3" href="#83-un-reloj-real">8.3 Un reloj real</a><a class="lvl-2" href="#9-proyecto-esqueleto-de-tatisnela-reloj">9. Proyecto: esqueleto de TatisNela Reloj</a><a class="lvl-3" href="#91-que-vamos-a-hacer">9.1 Qué vamos a hacer</a><a class="lvl-3" href="#92-modelo-y-viewmodel">9.2 Modelo y ViewModel</a><a class="lvl-3" href="#93-pantalla">9.3 Pantalla</a><a class="lvl-3" href="#94-probarlo">9.4 Probarlo</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

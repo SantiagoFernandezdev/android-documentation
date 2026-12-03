@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flows: de cero a avanzado · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link active" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 1 · Fundamentos de Kotlin <span>/</span> Flows</p><h1>Flows: de cero a avanzado</h1>
+<blockquote>
+<p>Un <code>Flow</code> es una corriente de valores que llegan <strong>con el tiempo</strong>: la cuenta atrás de un plato, los pedidos de Room, la ubicación, lo que escribe el usuario en un buscador.
+El tema va por <strong>módulos</strong>, igual que lo vienes aprendiendo: qué es un Flow → operadores → errores y contexto → <code>StateFlow</code> y <code>SharedFlow</code> → combinar → Flow en Android → avanzado (<code>callbackFlow</code>, <code>buffer</code>, <code>shareIn</code>) → probar con Turbine.
+Al final, un <strong>buscador en vivo del menú</strong> con filtros, <code>debounce</code>, <code>combine</code>, <code>flatMapLatest</code> y <code>stateIn</code>.
+Antes conviene haber visto <a href="20-corrutinas.html">Corrutinas</a>. Los ejemplos de los módulos 1 a 5 se pueden ejecutar en <a href="https://play.kotlinlang.org" target="_blank" rel="noopener">play.kotlinlang.org</a> con <code>suspend fun main()</code> o <code>runBlocking</code>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-una-funcion-suspend-que-devuelve-varios-valores">1. La idea: una función <code>suspend</code> que devuelve varios valores<a class="anchor" href="#1-la-idea-una-funcion-suspend-que-devuelve-varios-valores" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Devuelve</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Función normal</td>
+<td><strong>Un</strong> valor, ya</td>
+<td><code>fun precio(): Int</code></td>
+</tr>
+<tr>
+<td>Función <code>suspend</code></td>
+<td><strong>Un</strong> valor, después</td>
+<td><code>suspend fun cargarMenu(): List&lt;Plato&gt;</code></td>
+</tr>
+<tr>
+<td><code>Flow</code></td>
+<td><strong>Muchos</strong> valores, a lo largo del tiempo</td>
+<td><code>fun pedidos(): Flow&lt;List&lt;Pedido&gt;&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagrama"><img src="../assets/img/flow-tuberia.svg" alt="Un Flow de platos pasa por filter y map antes de llegar a collect" loading="lazy"><figcaption>Un Flow de platos pasa por filter y map antes de llegar a collect</figcaption></figure>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.coroutines.delay</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.coroutines.flow.*</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cuentaAtras</span><span class="p">(</span><span class="n">desde</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">desde</span><span class="w"> </span><span class="n">downTo</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">emit</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w">            </span><span class="c1">// "envía" un valor</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">1000</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cuentaAtras</span><span class="p">(</span><span class="m">3</span><span class="p">).</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Quedan </span><span class="si">$</span><span class="n">s</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// "recibe" cada valor</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"¡Listo!"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Quedan 3
+Quedan 2
+Quedan 1
+Quedan 0
+¡Listo!</code></pre></div>
+<p>Dos palabras clave:</p>
+<ul>
+<li><strong><code>emit(valor)</code></strong>: el productor envía un valor.</li>
+<li><strong><code>collect { }</code></strong>: el consumidor recibe cada valor. Es <code>suspend</code>: se queda esperando hasta que el Flow termina.</li>
+</ul>
+<hr />
+<h2 id="2-modulo-1-los-flows-son-frios">2. Módulo 1: los Flows son fríos<a class="anchor" href="#2-modulo-1-los-flows-son-frios" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un <code>flow { }</code> <strong>no hace nada</strong> hasta que alguien llama a <code>collect</code>. Y <strong>cada</strong> <code>collect</code> lo ejecuta <strong>desde el principio</strong>, por separado:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">receta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"  (empiezo a cocinar)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">emit</span><span class="p">(</span><span class="s">"picar"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">emit</span><span class="p">(</span><span class="s">"hervir"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Creado, pero nada ha pasado"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">receta</span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Cocinero 1: </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">receta</span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Cocinero 2: </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Creado, pero nada ha pasado
+  (empiezo a cocinar)
+Cocinero 1: picar
+Cocinero 1: hervir
+  (empiezo a cocinar)
+Cocinero 2: picar
+Cocinero 2: hervir</code></pre></div>
+<p>Además, <code>emit</code> <strong>espera</strong> a que el <code>collect</code> termine de procesar el valor antes de seguir (es un "ping-pong"): productor y consumidor van al mismo ritmo, en la misma corrutina.</p>
+<h3 id="otras-formas-de-crear-un-flow">Otras formas de crear un Flow<a class="anchor" href="#otras-formas-de-crear-un-flow" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">flowOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja"</span><span class="p">)</span><span class="w">          </span><span class="c1">// valores fijos</span>
+<span class="n">listOf</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">).</span><span class="na">asFlow</span><span class="p">()</span><span class="w">                       </span><span class="c1">// desde una colección</span>
+<span class="p">(</span><span class="m">1.</span><span class="p">.</span><span class="m">5</span><span class="p">).</span><span class="na">asFlow</span><span class="p">()</span>
+<span class="n">emptyFlow</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">()</span></code></pre></div>
+<hr />
+<h2 id="3-modulo-2-operadores">3. Módulo 2: operadores<a class="anchor" href="#3-modulo-2-operadores" aria-label="Enlace a esta sección">#</a></h2>
+<p>Los operadores <strong>intermedios</strong> devuelven otro Flow (no ejecutan nada). Los <strong>terminales</strong> lo ponen en marcha.</p>
+<h3 id="31-intermedios">3.1 Intermedios<a class="anchor" href="#31-intermedios" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="p">(</span><span class="m">1.</span><span class="p">.</span><span class="m">10</span><span class="p">).</span><span class="na">asFlow</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c1">// 2, 4, 6, 8, 10</span>
+<span class="w">    </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1000</span><span class="w"> </span><span class="p">}</span><span class="w">             </span><span class="c1">// 2000, 4000...</span>
+<span class="w">    </span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w">                       </span><span class="c1">// solo los 3 primeros, y CANCELA el resto</span>
+<span class="w">    </span><span class="p">.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Pasa </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">collect</span><span class="p">()</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map { }</code></td>
+<td>Transforma cada valor</td>
+</tr>
+<tr>
+<td><code>filter { }</code> / <code>filterNot { }</code></td>
+<td>Deja pasar solo algunos</td>
+</tr>
+<tr>
+<td><code>filterIsInstance&lt;T&gt;()</code></td>
+<td>Solo los de un tipo</td>
+</tr>
+<tr>
+<td><code>take(n)</code> / <code>takeWhile { }</code></td>
+<td>Los primeros, y luego cancela el Flow de arriba</td>
+</tr>
+<tr>
+<td><code>drop(n)</code> / <code>dropWhile { }</code></td>
+<td>Se salta los primeros</td>
+</tr>
+<tr>
+<td><code>onEach { }</code></td>
+<td>Hace algo con cada valor sin cambiarlo (logs)</td>
+</tr>
+<tr>
+<td><code>transform { }</code></td>
+<td>Lo más general: por cada valor, emite 0, 1 o varios</td>
+</tr>
+<tr>
+<td><code>distinctUntilChanged()</code></td>
+<td>Ignora un valor si es igual al anterior</td>
+</tr>
+<tr>
+<td><code>scan(inicial) { acc, v -&gt; }</code></td>
+<td>Va emitiendo el acumulado (como <code>fold</code>, pero paso a paso)</td>
+</tr>
+<tr>
+<td><code>withIndex()</code></td>
+<td>Empareja cada valor con su posición</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// transform: emitir varios por cada uno</span>
+<span class="n">flowOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="p">).</span><span class="na">transform</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">emit</span><span class="p">(</span><span class="s">"Preparando </span><span class="si">$</span><span class="n">plato</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="m">500</span><span class="p">)</span>
+<span class="w">    </span><span class="n">emit</span><span class="p">(</span><span class="s">"</span><span class="si">$</span><span class="n">plato</span><span class="s"> listo"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// scan: total acumulado del día</span>
+<span class="n">flowOf</span><span class="p">(</span><span class="m">18000</span><span class="p">,</span><span class="w"> </span><span class="m">6000</span><span class="p">,</span><span class="w"> </span><span class="m">25000</span><span class="p">).</span><span class="na">scan</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="n">venta</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">venta</span><span class="w"> </span><span class="p">}</span>
+<span class="c1">// 0, 18000, 24000, 49000</span></code></pre></div>
+<h3 id="32-terminales">3.2 Terminales<a class="anchor" href="#32-terminales" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>collect { }</code></td>
+<td>Nada; procesa cada valor</td>
+</tr>
+<tr>
+<td><code>first()</code> / <code>firstOrNull()</code></td>
+<td>El primero (y cancela)</td>
+</tr>
+<tr>
+<td><code>single()</code></td>
+<td>El único (falla si hay 0 o más de 1)</td>
+</tr>
+<tr>
+<td><code>toList()</code> / <code>toSet()</code></td>
+<td>Todos juntos</td>
+</tr>
+<tr>
+<td><code>reduce { }</code> / <code>fold(i) { }</code></td>
+<td>Un valor combinado</td>
+</tr>
+<tr>
+<td><code>count()</code></td>
+<td>Cuántos hay</td>
+</tr>
+<tr>
+<td><code>launchIn(scope)</code></td>
+<td>Lo recoge en otra corrutina (ver módulo 6)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flowOf</span><span class="p">(</span><span class="m">18000</span><span class="p">,</span><span class="w"> </span><span class="m">6000</span><span class="p">,</span><span class="w"> </span><span class="m">25000</span><span class="p">).</span><span class="na">fold</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// 49000</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">primero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedidosFlow</span><span class="p">.</span><span class="na">first</span><span class="p">()</span><span class="w">                                    </span><span class="c1">// muy usado con DataStore</span></code></pre></div>
+<blockquote>
+<p>Cada valor recorre <strong>toda</strong> la cadena (filter → map → collect) <strong>antes</strong> de que salga el siguiente. No es como las listas, que hacen todo el <code>filter</code> y luego todo el <code>map</code>.</p>
+</blockquote>
+<hr />
+<h2 id="4-modulo-3-errores-y-contexto">4. Módulo 3: errores y contexto<a class="anchor" href="#4-modulo-3-errores-y-contexto" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-catch">4.1 <code>catch</code><a class="anchor" href="#41-catch" aria-label="Enlace a esta sección">#</a></h3>
+<p>El operador <code>catch</code> atrapa los errores de <strong>lo que está arriba</strong> de él (no de lo que está abajo) y puede emitir un valor de respaldo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">menuRemoto</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">emit</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">))</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">IOException</span><span class="p">(</span><span class="s">"Sin internet"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="n">menuRemoto</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"Error: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">emit</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"Menú guardado"</span><span class="p">))</span><span class="w">      </span><span class="c1">// respaldo</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>[Ajiaco]
+Error: Sin internet
+[Menú guardado]</code></pre></div>
+<blockquote>
+<p>Un <code>catch</code> <strong>no</strong> atrapa errores del <code>collect { }</code> de abajo. Si quieres atraparlos, mueve el código a un <code>onEach { }</code> <strong>antes</strong> del <code>catch</code> y termina con <code>.collect()</code>.</p>
+</blockquote>
+<h3 id="42-onstart-oncompletion-onempty">4.2 <code>onStart</code>, <code>onCompletion</code>, <code>onEmpty</code><a class="anchor" href="#42-onstart-oncompletion-onempty" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">cargarPedidos</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">onStart</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="n">emptyList</span><span class="p">());</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Empezando…"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// antes del primer valor</span>
+<span class="w">    </span><span class="p">.</span><span class="na">onEmpty</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"Sin pedidos"</span><span class="p">))</span><span class="w"> </span><span class="p">}</span><span class="w">                  </span><span class="c1">// si terminó sin emitir nada</span>
+<span class="w">    </span><span class="p">.</span><span class="na">onCompletion</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">causa</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Fin. ¿Error? </span><span class="si">${</span><span class="n">causa</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// como un finally</span>
+<span class="w">    </span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="43-retry-y-retrywhen">4.3 <code>retry</code> y <code>retryWhen</code><a class="anchor" href="#43-retry-y-retrywhen" aria-label="Enlace a esta sección">#</a></h3>
+<p>Vuelven a ejecutar el Flow <strong>desde el principio</strong> si falla:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">api</span><span class="p">.</span><span class="na">menuFlow</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">retry</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// hasta 3 veces, solo si es error de red</span>
+
+<span class="n">api</span><span class="p">.</span><span class="na">menuFlow</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">retryWhen</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">intento</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">intento</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="m">1000L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">intento</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">))</span><span class="w">          </span><span class="c1">// espera 1 s, 2 s, 3 s</span>
+<span class="w">            </span><span class="kc">true</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">}</span></code></pre></div>
+<h3 id="44-flowon-en-que-hilo-trabaja-el-productor">4.4 <code>flowOn</code>: en qué hilo trabaja el productor<a class="anchor" href="#44-flowon-en-que-hilo-trabaja-el-productor" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>flowOn(Dispatchers.IO)</code> hace que <strong>lo de arriba</strong> se ejecute en ese dispatcher; lo de abajo (el <code>collect</code>) sigue en el suyo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">leerArchivoGrande</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">File</span><span class="p">(</span><span class="s">"pedidos.csv"</span><span class="p">).</span><span class="na">useLines</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lineas</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lineas</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// lectura de disco</span>
+<span class="p">}.</span><span class="na">flowOn</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w">                    </span><span class="c1">// ← la lectura en IO</span>
+
+<span class="c1">// en el ViewModel (Main)</span>
+<span class="n">leerArchivoGrande</span><span class="p">().</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">parsear</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// esto en Main</span></code></pre></div>
+<p><code>flowOn</code> parte el Flow en dos corrutinas unidas por un canal: el productor puede <strong>adelantarse</strong> al consumidor.</p>
+<blockquote>
+<p><strong>Nunca</strong> cambies de hilo con <code>withContext</code> alrededor de un <code>emit</code>: da <code>IllegalStateException: Flow invariant is violated</code>. Para eso está <code>flowOn</code>.</p>
+</blockquote>
+<hr />
+<h2 id="5-modulo-4-stateflow-y-sharedflow-flows-calientes">5. Módulo 4: <code>StateFlow</code> y <code>SharedFlow</code> (flows calientes)<a class="anchor" href="#5-modulo-4-stateflow-y-sharedflow-flows-calientes" aria-label="Enlace a esta sección">#</a></h2>
+<p>Los <code>flow { }</code> son <strong>fríos</strong>: nada pasa sin <code>collect</code> y cada uno empieza de cero. Los <strong>calientes</strong> existen y emiten <strong>aunque nadie escuche</strong>, y todos los que escuchan comparten los mismos valores.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>StateFlow</code></th>
+<th><code>SharedFlow</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para</td>
+<td><strong>Estado</strong>: lo que se ve en la pantalla</td>
+<td><strong>Eventos</strong>: "mostrar snackbar", "navegar"</td>
+</tr>
+<tr>
+<td>Valor inicial</td>
+<td><strong>Obligatorio</strong></td>
+<td>No tiene</td>
+</tr>
+<tr>
+<td>Leer el actual</td>
+<td><code>.value</code></td>
+<td>No (solo <code>replayCache</code>)</td>
+</tr>
+<tr>
+<td>Valores repetidos</td>
+<td>Los <strong>ignora</strong> (<code>a == b</code> → no emite)</td>
+<td>Los emite todos</td>
+</tr>
+<tr>
+<td>Si llegas tarde</td>
+<td>Recibes el <strong>último</strong> valor</td>
+<td>Recibes los últimos <code>replay</code> (por defecto <strong>0</strong>: te los pierdes)</td>
+</tr>
+<tr>
+<td>Termina</td>
+<td>Nunca</td>
+<td>Nunca</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="51-stateflow">5.1 <code>StateFlow</code><a class="anchor" href="#51-stateflow" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">contador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w">       </span><span class="c1">// mutable: se puede cambiar</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">soloLectura</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">contador</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="n">contador</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w">                      </span><span class="c1">// asignar</span>
+<span class="n">contador</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">}</span><span class="w">              </span><span class="c1">// cambiar a partir del anterior (seguro con varios hilos)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">contador</span><span class="p">.</span><span class="na">value</span><span class="p">)</span><span class="w">                 </span><span class="c1">// 2</span></code></pre></div>
+<p>Dos comportamientos importantes:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="m">0</span><span class="p">)</span>
+
+<span class="c1">// 1. Ignora valores iguales</span>
+<span class="n">estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>
+<span class="n">estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="w">          </span><span class="c1">// no emite: es igual</span>
+
+<span class="c1">// 2. Conflación: si cambias muy rápido, quien escucha puede ver solo el último</span>
+<span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Veo </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="n">estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="w">    </span><span class="c1">// puede imprimir solo "Veo 3"</span></code></pre></div>
+<blockquote>
+<p>Por eso el estado debe ser <strong>inmutable</strong> (<code>data class</code> + <code>copy</code>). Si cambias una propiedad <strong>dentro</strong> del objeto, <code>StateFlow</code> compara el objeto consigo mismo, ve que es "igual" y no emite. La pantalla no se entera.</p>
+</blockquote>
+<h3 id="52-sharedflow">5.2 <code>SharedFlow</code><a class="anchor" href="#52-sharedflow" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">eventos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableSharedFlow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">()</span><span class="w">          </span><span class="c1">// replay = 0</span>
+
+<span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">eventos</span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Evento: </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="n">eventos</span><span class="p">.</span><span class="na">emit</span><span class="p">(</span><span class="s">"Pedido listo"</span><span class="p">)</span><span class="w">                        </span><span class="c1">// suspend: espera a los que escuchan</span>
+<span class="n">eventos</span><span class="p">.</span><span class="na">tryEmit</span><span class="p">(</span><span class="s">"Otro"</span><span class="p">)</span><span class="w">                             </span><span class="c1">// no suspende; puede fallar si no hay buffer</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">MutableSharedFlow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">    </span><span class="n">replay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w">                            </span><span class="c1">// los nuevos reciben el último</span>
+<span class="w">    </span><span class="n">extraBufferCapacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w">              </span><span class="c1">// espacio para no suspender al emitir</span>
+<span class="w">    </span><span class="n">onBufferOverflow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BufferOverflow</span><span class="p">.</span><span class="na">DROP_OLDEST</span>
+<span class="p">)</span></code></pre></div>
+<blockquote>
+<p><strong>Eventos de una sola vez en Android:</strong> un <code>SharedFlow</code> sin <code>replay</code> pierde el evento si la pantalla no está escuchando en ese momento (por ejemplo, durante una rotación). Por eso en tus pantallas el mensaje del snackbar vive <strong>en el estado</strong> y el ViewModel tiene un <code>mensajeMostrado()</code>. Es lo que recomienda Google.</p>
+</blockquote>
+<hr />
+<h2 id="6-modulo-5-combinar-flows">6. Módulo 5: combinar flows<a class="anchor" href="#6-modulo-5-combinar-flows" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="61-combine-el-ultimo-de-cada-uno">6.1 <code>combine</code>: el último de cada uno<a class="anchor" href="#61-combine-el-ultimo-de-cada-uno" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cada vez que <strong>cualquiera</strong> emite, combina los <strong>últimos</strong> valores de todos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">busqueda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="s">"Todas"</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">menu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flowOf</span><span class="p">(</span><span class="n">listaDePlatos</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">visibles</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">combine</span><span class="p">(</span><span class="n">menu</span><span class="p">,</span><span class="w"> </span><span class="n">busqueda</span><span class="p">,</span><span class="w"> </span><span class="n">categoria</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">platos</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">platos</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="na">nombre</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">cat</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Todas"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">cat</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>combine</code> <strong>no emite nada</strong> hasta que <strong>todos</strong> sus flows han emitido al menos una vez. Si uno tarda, dale un valor inicial con <code>onStart { emit(...) }</code>.</p>
+</blockquote>
+<h3 id="62-zip-por-parejas">6.2 <code>zip</code>: por parejas<a class="anchor" href="#62-zip-por-parejas" aria-label="Enlace a esta sección">#</a></h3>
+<p>Empareja el 1.º con el 1.º, el 2.º con el 2.º... y termina cuando se acaba el más corto:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flowOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja"</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">mesas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flowOf</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="n">platos</span><span class="p">.</span><span class="na">zip</span><span class="p">(</span><span class="n">mesas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">p</span><span class="s"> → mesa </span><span class="si">$</span><span class="n">m</span><span class="s">"</span><span class="w"> </span><span class="p">}.</span><span class="na">collect</span><span class="p">(</span><span class="o">::</span><span class="n">println</span><span class="p">)</span>
+<span class="c1">// Ajiaco → mesa 3</span>
+<span class="c1">// Arepa → mesa 5</span></code></pre></div>
+<h3 id="63-merge-todos-en-uno">6.3 <code>merge</code>: todos en uno<a class="anchor" href="#63-merge-todos-en-uno" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">merge</span><span class="p">(</span><span class="n">pedidosLocal</span><span class="p">,</span><span class="w"> </span><span class="n">pedidosWeb</span><span class="p">,</span><span class="w"> </span><span class="n">pedidosApp</span><span class="p">).</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">nuevoPedido</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="64-flatmaplatest-cambiar-de-flow">6.4 <code>flatMapLatest</code>: cambiar de Flow<a class="anchor" href="#64-flatmaplatest-cambiar-de-flow" aria-label="Enlace a esta sección">#</a></h3>
+<p>Por cada valor de arriba, crea un <strong>Flow nuevo</strong> y <strong>cancela el anterior</strong>. Perfecto cuando un valor decide <strong>qué</strong> escuchar:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">mesaElegida</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">pedidosDeLaMesa</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pedido</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mesaElegida</span><span class="p">.</span><span class="na">flatMapLatest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mesa</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">dao</span><span class="p">.</span><span class="na">pedidosDeMesa</span><span class="p">(</span><span class="n">mesa</span><span class="p">)</span><span class="w">          </span><span class="c1">// un Flow de Room distinto por cada mesa</span>
+<span class="p">}</span></code></pre></div>
+<p>Si el usuario cambia de la mesa 1 a la 2, deja de escuchar la 1 y empieza con la 2.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Si llega otro valor mientras el Flow interior sigue vivo…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flatMapLatest</code></td>
+<td>Cancela el anterior (lo normal en pantallas)</td>
+</tr>
+<tr>
+<td><code>flatMapConcat</code></td>
+<td>Espera a que termine el anterior</td>
+</tr>
+<tr>
+<td><code>flatMapMerge</code></td>
+<td>Los deja correr a la vez</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-modulo-6-flow-en-android">7. Módulo 6: Flow en Android<a class="anchor" href="#7-modulo-6-flow-en-android" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-de-donde-vienen-los-flows-en-una-app">7.1 De dónde vienen los Flows en una app<a class="anchor" href="#71-de-donde-vienen-los-flows-en-una-app" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room</td>
+<td><code>@Query("SELECT ...") fun pedidos(): Flow&lt;List&lt;Pedido&gt;&gt;</code> (emite cada vez que cambia la tabla)</td>
+</tr>
+<tr>
+<td>DataStore</td>
+<td><code>dataStore.data.map { it[CLAVE] }</code></td>
+</tr>
+<tr>
+<td>Tu ViewModel</td>
+<td><code>MutableStateFlow(UiState())</code></td>
+</tr>
+<tr>
+<td>Callbacks del sistema</td>
+<td>Ubicación, sensores, Bluetooth con <code>callbackFlow</code></td>
+</tr>
+<tr>
+<td>WorkManager</td>
+<td><code>getWorkInfosForUniqueWorkFlow(...)</code></td>
+</tr>
+<tr>
+<td>Compose</td>
+<td><code>snapshotFlow { listState.firstVisibleItemIndex }</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-del-repositorio-a-la-pantalla-statein">7.2 Del repositorio a la pantalla: <code>stateIn</code><a class="anchor" href="#72-del-repositorio-a-la-pantalla-statein" aria-label="Enlace a esta sección">#</a></h3>
+<p>La pantalla necesita un <code>StateFlow</code> (tiene valor siempre). Un Flow frío de Room se convierte con <code>stateIn</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PedidosViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="n">repo</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRepository</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pedido</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">pedidos</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span>
+<span class="w">            </span><span class="n">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">,</span>
+<span class="w">            </span><span class="n">started</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span>
+<span class="w">            </span><span class="n">initialValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>started</code></th>
+<th>Empieza a recoger…</th>
+<th>Para…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WhileSubscribed(5_000)</code></td>
+<td>Cuando la pantalla escucha</td>
+<td>5 s después de que deja de escuchar (sobrevive a una rotación). <strong>El recomendado</strong></td>
+</tr>
+<tr>
+<td><code>Eagerly</code></td>
+<td>Ya, al crear el ViewModel</td>
+<td>Nunca</td>
+</tr>
+<tr>
+<td><code>Lazily</code></td>
+<td>Con el primer suscriptor</td>
+<td>Nunca</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="73-recoger-en-compose">7.3 Recoger en Compose<a class="anchor" href="#73-recoger-en-compose" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PedidosScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedidos</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="n">LazyColumn</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">items</span><span class="p">(</span><span class="n">pedidos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">plato</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>collectAsStateWithLifecycle()</code> (de <code>lifecycle-runtime-compose</code>) deja de recoger cuando la app pasa a segundo plano. Junto con <code>WhileSubscribed(5_000)</code>, la consulta de Room se para sola cuando no hace falta.</p>
+<h3 id="74-recoger-dentro-del-viewmodel">7.4 Recoger dentro del ViewModel<a class="anchor" href="#74-recoger-dentro-del-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">init</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">repo</span><span class="p">.</span><span class="na">pedidosNuevos</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">ultimo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">launchIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">)</span><span class="w">           </span><span class="c1">// = viewModelScope.launch { ...collect() }</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="75-un-buscador-debounce">7.5 Un buscador: <code>debounce</code><a class="anchor" href="#75-un-buscador-debounce" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>debounce(300)</code> espera a que el usuario <strong>deje de escribir</strong> 300 ms antes de dejar pasar el texto. Así no buscas en cada letra:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">resultados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span>
+<span class="w">    </span><span class="p">.</span><span class="na">debounce</span><span class="p">(</span><span class="m">300</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">distinctUntilChanged</span><span class="p">()</span><span class="w">                   </span><span class="c1">// "aji" y "aji " son lo mismo</span>
+<span class="w">    </span><span class="p">.</span><span class="na">flatMapLatest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="n">flowOf</span><span class="p">(</span><span class="n">emptyList</span><span class="p">())</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">buscar</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())</span></code></pre></div>
+<h3 id="76-compose-flow-snapshotflow">7.6 Compose → Flow: <code>snapshotFlow</code><a class="anchor" href="#76-compose-flow-snapshotflow" aria-label="Enlace a esta sección">#</a></h3>
+<p>Convierte un estado de Compose en un Flow. Útil para reaccionar al scroll:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">listState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">snapshotFlow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">listState</span><span class="p">.</span><span class="na">firstVisibleItemIndex</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">distinctUntilChanged</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mostrarBotonSubir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="8-modulo-7-avanzado">8. Módulo 7: avanzado<a class="anchor" href="#8-modulo-7-avanzado" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="81-callbackflow-de-callbacks-a-flow">8.1 <code>callbackFlow</code>: de callbacks a Flow<a class="anchor" href="#81-callbackflow-de-callbacks-a-flow" aria-label="Enlace a esta sección">#</a></h3>
+<p>Muchas APIs de Android avisan con <em>callbacks</em> (ubicación, sensores, Bluetooth, Firebase). <code>callbackFlow</code> las convierte en un Flow:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">SensorManager</span><span class="p">.</span><span class="nf">lecturas</span><span class="p">(</span><span class="n">tipo</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">FloatArray</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">callbackFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">escucha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">SensorEventListener</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onSensorChanged</span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">SensorEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">trySend</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">values</span><span class="p">.</span><span class="na">clone</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAccuracyChanged</span><span class="p">(</span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="n">Sensor</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">registerListener</span><span class="p">(</span><span class="n">escucha</span><span class="p">,</span><span class="w"> </span><span class="n">getDefaultSensor</span><span class="p">(</span><span class="n">tipo</span><span class="p">),</span><span class="w"> </span><span class="n">SensorManager</span><span class="p">.</span><span class="na">SENSOR_DELAY_UI</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">awaitClose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">unregisterListener</span><span class="p">(</span><span class="n">escucha</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// OBLIGATORIO: al cancelar, limpiar</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trySend(x)</code></td>
+<td>Enviar desde el callback (no es <code>suspend</code>)</td>
+</tr>
+<tr>
+<td><code>close()</code> / <code>close(error)</code></td>
+<td>Terminar el Flow (normal o con error)</td>
+</tr>
+<tr>
+<td><code>awaitClose { }</code></td>
+<td>Mantener vivo el Flow hasta que lo cancelen, y limpiar al final</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lo usas en <a href="35-sensores.html">Sensores</a>, <a href="34-mapas-ubicacion.html">Mapas</a> y <a href="28-bluetooth.html">Bluetooth</a>.</p>
+<h3 id="82-cuando-el-productor-es-mas-rapido-buffer-conflate-collectlatest">8.2 Cuando el productor es más rápido: <code>buffer</code>, <code>conflate</code>, <code>collectLatest</code><a class="anchor" href="#82-cuando-el-productor-es-mas-rapido-buffer-conflate-collectlatest" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">rapido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repeat</span><span class="p">(</span><span class="m">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="nb">it</span><span class="p">);</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Normal: cada valor espera a que el anterior se procese (5 × (100 + 300) ms)</span>
+<span class="n">rapido</span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="m">300</span><span class="p">);</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// buffer: el productor no espera; los valores hacen cola</span>
+<span class="n">rapido</span><span class="p">.</span><span class="na">buffer</span><span class="p">().</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="m">300</span><span class="p">);</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// 0 1 2 3 4, más rápido</span>
+
+<span class="c1">// conflate: si el consumidor va lento, se salta los intermedios y procesa el último</span>
+<span class="n">rapido</span><span class="p">.</span><span class="na">conflate</span><span class="p">().</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="m">300</span><span class="p">);</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c1">// 0 2 4 (por ejemplo)</span>
+
+<span class="c1">// collectLatest: si llega uno nuevo, CANCELA el procesamiento del anterior</span>
+<span class="n">rapido</span><span class="p">.</span><span class="na">collectLatest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="m">300</span><span class="p">);</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">             </span><span class="c1">// solo 4</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Si llega un valor nuevo mientras procesas otro…</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(nada)</td>
+<td>El productor espera</td>
+<td>Lo normal</td>
+</tr>
+<tr>
+<td><code>buffer()</code></td>
+<td>Se guarda en cola</td>
+<td>Descargas que no se pueden perder</td>
+</tr>
+<tr>
+<td><code>conflate()</code></td>
+<td>Se queda solo el más reciente</td>
+<td>Sensores, ubicación, progreso</td>
+</tr>
+<tr>
+<td><code>collectLatest { }</code></td>
+<td>Cancela lo que estabas haciendo y empieza con el nuevo</td>
+<td>Buscador, cambiar de cámara</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-compartir-un-flow-frio-sharein">8.3 Compartir un Flow frío: <code>shareIn</code><a class="anchor" href="#83-compartir-un-flow-frio-sharein" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si dos pantallas recogen el mismo <code>callbackFlow</code> de ubicación, se registran <strong>dos</strong> escuchas en el GPS. Con <code>shareIn</code> se comparte uno solo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">UbicacionRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(...,</span><span class="w"> </span><span class="nd">@ApplicationScope</span><span class="w"> </span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ubicacion</span><span class="p">:</span><span class="w"> </span><span class="n">SharedFlow</span><span class="o">&lt;</span><span class="n">Location</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cliente</span><span class="p">.</span><span class="na">ubicaciones</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">shareIn</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">replay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p><code>stateIn</code> es lo mismo pero devuelve un <code>StateFlow</code> (necesita valor inicial).</p>
+<h3 id="84-channelflow-emitir-desde-varias-corrutinas">8.4 <code>channelFlow</code>: emitir desde varias corrutinas<a class="anchor" href="#84-channelflow-emitir-desde-varias-corrutinas" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>flow { }</code> no permite <code>emit</code> desde otra corrutina. <code>channelFlow</code> sí:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">cargarTodo</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">channelFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">send</span><span class="p">(</span><span class="s">"Menú: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">menu</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">send</span><span class="p">(</span><span class="s">"Promos: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">promos</span><span class="p">())</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// llegan en el orden en que terminen</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="85-tiempo-timeout-sample-throttle">8.5 Tiempo: <code>timeout</code>, <code>sample</code>, <code>throttle</code><a class="anchor" href="#85-tiempo-timeout-sample-throttle" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">flujo</span><span class="p">.</span><span class="na">timeout</span><span class="p">(</span><span class="m">5.</span><span class="n">seconds</span><span class="p">)</span><span class="w">                    </span><span class="c1">// error si pasan 5 s sin valores</span>
+<span class="n">ubicaciones</span><span class="p">.</span><span class="na">sample</span><span class="p">(</span><span class="m">2</span><span class="n">_000</span><span class="p">)</span><span class="w">                   </span><span class="c1">// un valor cada 2 s como máximo (el último del periodo)</span></code></pre></div>
+<hr />
+<h2 id="9-modulo-8-probar-flows-con-turbine">9. Módulo 8: probar Flows con Turbine<a class="anchor" href="#9-modulo-8-probar-flows-con-turbine" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// build.gradle.kts</span>
+<span class="n">testImplementation</span><span class="p">(</span><span class="s">"app.cash.turbine:turbine:1.2.1"</span><span class="p">)</span>
+<span class="n">testImplementation</span><span class="p">(</span><span class="s">"org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2"</span><span class="p">)</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Test</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cuentaAtras_emite_de_3_a_0</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cuentaAtras</span><span class="p">(</span><span class="m">3</span><span class="p">).</span><span class="na">test</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">awaitItem</span><span class="p">())</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">awaitItem</span><span class="p">())</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">awaitItem</span><span class="p">())</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">awaitItem</span><span class="p">())</span>
+<span class="w">        </span><span class="n">awaitComplete</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Test</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">buscador_filtra</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">vm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MenuViewModel</span><span class="p">(</span><span class="n">RepoFalso</span><span class="p">())</span>
+<span class="w">    </span><span class="n">vm</span><span class="p">.</span><span class="na">resultados</span><span class="p">.</span><span class="na">test</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">emptyList</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="p">(),</span><span class="w"> </span><span class="n">awaitItem</span><span class="p">())</span><span class="w">   </span><span class="c1">// valor inicial</span>
+<span class="w">        </span><span class="n">vm</span><span class="p">.</span><span class="na">buscar</span><span class="p">(</span><span class="s">"aji"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">advanceTimeBy</span><span class="p">(</span><span class="m">301</span><span class="p">)</span><span class="w">                               </span><span class="c1">// pasa el debounce (tiempo virtual)</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">),</span><span class="w"> </span><span class="n">awaitItem</span><span class="p">().</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="n">cancelAndIgnoreRemainingEvents</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>runTest</code> usa <strong>tiempo virtual</strong>: los <code>delay</code> y <code>debounce</code> no esperan de verdad.</p>
+<hr />
+<h2 id="10-proyecto-buscador-en-vivo-del-menu-mvvm-hilt">10. Proyecto: buscador en vivo del menú (MVVM + Hilt)<a class="anchor" href="#10-proyecto-buscador-en-vivo-del-menu-mvvm-hilt" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una pantalla con:</p>
+<ul>
+<li>Un campo de búsqueda con <code>debounce</code>.</li>
+<li>Chips de categoría y un switch "Solo disponibles".</li>
+<li>Orden por nombre o precio.</li>
+<li>Contador de resultados y "cargando" mientras busca.</li>
+<li>Un mensaje de una sola vez al añadir al pedido.</li>
+</ul>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>data/menu/
+├── Plato.kt
+└── MenuRepository.kt
+presentation/menu/
+├── MenuUiState.kt
+├── MenuViewModel.kt
+└── MenuScreen.kt</code></pre></div>
+<h3 id="datamenumenurepositorykt"><code>data/menu/MenuRepository.kt</code><a class="anchor" href="#datamenumenurepositorykt" aria-label="Enlace a esta sección">#</a></h3>
+<p>En la app real, <code>platos()</code> vendría de Room (<code>Flow&lt;List&lt;Plato&gt;&gt;</code>). Aquí simulamos una base de datos que tarda y que cambia la disponibilidad con el tiempo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">categoria</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">disponible</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span>
+
+<span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MenuRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span>
+<span class="w">        </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Plato</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Sopas"</span><span class="p">,</span><span class="w"> </span><span class="m">18000</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Plato</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"Sancocho"</span><span class="p">,</span><span class="w"> </span><span class="s">"Sopas"</span><span class="p">,</span><span class="w"> </span><span class="m">16000</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Plato</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja paisa"</span><span class="p">,</span><span class="w"> </span><span class="s">"Fuertes"</span><span class="p">,</span><span class="w"> </span><span class="m">25000</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Plato</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa de huevo"</span><span class="p">,</span><span class="w"> </span><span class="s">"Entradas"</span><span class="p">,</span><span class="w"> </span><span class="m">6000</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Plato</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="s">"Empanadas"</span><span class="p">,</span><span class="w"> </span><span class="s">"Entradas"</span><span class="p">,</span><span class="w"> </span><span class="m">5000</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Plato</span><span class="p">(</span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="s">"Limonada de coco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bebidas"</span><span class="p">,</span><span class="w"> </span><span class="m">7000</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Plato</span><span class="p">(</span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="s">"Lulada"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bebidas"</span><span class="p">,</span><span class="w"> </span><span class="m">6500</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="cm">/** Como un @Query de Room: emite cada vez que cambia la tabla. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">platos</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base</span><span class="p">.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="m">200</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// simula la lectura</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">categorias</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Todas"</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="p">}.</span><span class="na">distinct</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cambiarDisponible</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">base</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">disponible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="nb">it</span><span class="p">.</span><span class="na">disponible</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="presentationmenumenuuistatekt"><code>presentation/menu/MenuUiState.kt</code><a class="anchor" href="#presentationmenumenuuistatekt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Orden</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">NOMBRE</span><span class="p">(</span><span class="s">"Nombre"</span><span class="p">),</span><span class="w"> </span><span class="n">PRECIO_ASC</span><span class="p">(</span><span class="s">"Más baratos"</span><span class="p">),</span><span class="w"> </span><span class="n">PRECIO_DESC</span><span class="p">(</span><span class="s">"Más caros"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Filtros</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">categoria</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Todas"</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">soloDisponibles</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">orden</span><span class="p">:</span><span class="w"> </span><span class="n">Orden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Orden</span><span class="p">.</span><span class="na">NOMBRE</span>
+<span class="p">)</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">MenuUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">filtros</span><span class="p">:</span><span class="w"> </span><span class="n">Filtros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Filtros</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">categorias</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Todas"</span><span class="p">),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">buscando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">totalPedido</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">sumOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">precio</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="presentationmenumenuviewmodelkt"><code>presentation/menu/MenuViewModel.kt</code><a class="anchor" href="#presentationmenumenuviewmodelkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">FlowPreview</span><span class="o">::</span><span class="n">class</span><span class="p">,</span><span class="w"> </span><span class="n">ExperimentalCoroutinesApi</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MenuViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">MenuRepository</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// 1. Lo que cambia el usuario</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">filtros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">Filtros</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">emptyList</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="kt">String?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">buscando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// 2. El texto con debounce; el resto de filtros, al instante</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">filtrosEfectivos</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">Filtros</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filtros</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">                          </span><span class="c1">// filtros sin el texto</span>
+<span class="w">        </span><span class="p">.</span><span class="na">distinctUntilChanged</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">combine</span><span class="p">(</span>
+<span class="w">            </span><span class="n">filtros</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">texto</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span><span class="w"> </span><span class="p">}.</span><span class="na">debounce</span><span class="p">(</span><span class="m">300</span><span class="p">).</span><span class="na">distinctUntilChanged</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 3. Resultados: cada cambio de filtros vuelve a "consultar"</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">resultados</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filtrosEfectivos</span>
+<span class="w">        </span><span class="p">.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">buscando</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">flatMapLatest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">repo</span><span class="p">.</span><span class="na">platos</span><span class="p">().</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">aplicar</span><span class="p">(</span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">buscando</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">mensaje</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Error: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="n">emptyList</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 4. Todo junto en un único estado para la pantalla</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">MenuUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">combine</span><span class="p">(</span>
+<span class="w">        </span><span class="n">filtros</span><span class="p">,</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">categorias</span><span class="p">(),</span><span class="w"> </span><span class="n">resultados</span><span class="p">,</span><span class="w"> </span><span class="n">buscando</span><span class="p">,</span><span class="w"> </span><span class="n">combine</span><span class="p">(</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">mensaje</span><span class="p">,</span><span class="w"> </span><span class="o">::</span><span class="n">Pair</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">cats</span><span class="p">,</span><span class="w"> </span><span class="n">platos</span><span class="p">,</span><span class="w"> </span><span class="n">cargando</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">ped</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">MenuUiState</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">cats</span><span class="p">,</span><span class="w"> </span><span class="n">platos</span><span class="p">,</span><span class="w"> </span><span class="n">cargando</span><span class="p">,</span><span class="w"> </span><span class="n">ped</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">MenuUiState</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">aplicar</span><span class="p">(</span><span class="n">lista</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="n">Filtros</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lista</span>
+<span class="w">        </span><span class="p">.</span><span class="na">asSequence</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="na">texto</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">nombre</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="na">texto</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Todas"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">!</span><span class="n">f</span><span class="p">.</span><span class="na">soloDisponibles</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">disponible</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="na">orden</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Orden</span><span class="p">.</span><span class="na">NOMBRE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">sortedBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">Orden</span><span class="p">.</span><span class="na">PRECIO_ASC</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">sortedBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">precio</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">Orden</span><span class="p">.</span><span class="na">PRECIO_DESC</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">sortedByDescending</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">precio</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">toList</span><span class="p">()</span>
+
+<span class="w">    </span><span class="c1">// 5. Acciones</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filtros</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">categoria</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filtros</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">soloDisponibles</span><span class="p">(</span><span class="n">si</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filtros</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">soloDisponibles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">si</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">ordenar</span><span class="p">(</span><span class="n">o</span><span class="p">:</span><span class="w"> </span><span class="n">Orden</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filtros</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">orden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">agregar</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">p</span><span class="p">.</span><span class="na">disponible</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mensaje</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="na">nombre</span><span class="si">}</span><span class="s"> está agotado"</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">pedido</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">mensaje</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="na">nombre</span><span class="si">}</span><span class="s"> añadido"</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cambiarDisponible</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">cambiarDisponible</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mensajeMostrado</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mensaje</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Lo que hace cada pieza:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>debounce(300)</code> solo en el texto</td>
+<td>Los chips y el switch responden al instante; el texto espera a que dejes de escribir</td>
+</tr>
+<tr>
+<td><code>distinctUntilChanged</code></td>
+<td>No repetir la búsqueda si nada cambió</td>
+</tr>
+<tr>
+<td><code>flatMapLatest</code></td>
+<td>Si cambias el filtro mientras "consulta", cancela la consulta vieja</td>
+</tr>
+<tr>
+<td><code>repo.platos()</code> dentro</td>
+<td>Si cambia la disponibilidad en la "base de datos", la lista se actualiza sola</td>
+</tr>
+<tr>
+<td><code>combine</code> de todo + <code>stateIn</code></td>
+<td>Un único <code>StateFlow&lt;MenuUiState&gt;</code> para la pantalla</td>
+</tr>
+<tr>
+<td><code>WhileSubscribed(5_000)</code></td>
+<td>Al salir de la pantalla, todo se para a los 5 s</td>
+</tr>
+<tr>
+<td><code>mensaje</code> en el estado</td>
+<td>El evento no se pierde en una rotación</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><code>combine</code> acepta hasta 5 flows con lambda tipada. Para más, agrúpalos (como <code>pedido</code> y <code>mensaje</code> en un <code>Pair</code>) o usa la versión que recibe una lista.</p>
+</blockquote>
+<h3 id="presentationmenumenuscreenkt"><code>presentation/menu/MenuScreen.kt</code><a class="anchor" href="#presentationmenumenuscreenkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">MenuScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">MenuViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">snackbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHostState</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">mensaje</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ui</span><span class="p">.</span><span class="na">mensaje</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">snackbar</span><span class="p">.</span><span class="na">showSnackbar</span><span class="p">(</span><span class="nb">it</span><span class="p">);</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">mensajeMostrado</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">snackbarHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHost</span><span class="p">(</span><span class="n">snackbar</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">bottomBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">pedido</span><span class="p">.</span><span class="na">isNotEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">BottomAppBar</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">ui</span><span class="p">.</span><span class="na">pedido</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s"> platos · </span><span class="err">$</span><span class="s"> %,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">totalPedido</span><span class="p">),</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">).</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">            </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">                </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">.</span><span class="na">filtros</span><span class="p">.</span><span class="na">texto</span><span class="p">,</span>
+<span class="w">                </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">buscar</span><span class="p">,</span>
+<span class="w">                </span><span class="n">leadingIcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Search</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">trailingIcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">buscando</span><span class="p">)</span><span class="w"> </span><span class="n">CircularProgressIndicator</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">20.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">strokeWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="n">placeholder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Buscar plato…"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">singleLine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">LazyRow</span><span class="p">(</span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">items</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">categorias</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">FilterChip</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">.</span><span class="na">filtros</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">c</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">categoria</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">Row</span><span class="p">(</span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Switch</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">filtros</span><span class="p">.</span><span class="na">soloDisponibles</span><span class="p">,</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">soloDisponibles</span><span class="p">)</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">"Solo disponibles"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">).</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span>
+<span class="w">                </span><span class="kd">var</span><span class="w"> </span><span class="nv">abierto</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">Box</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">abierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">filtros</span><span class="p">.</span><span class="na">orden</span><span class="p">.</span><span class="na">texto</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                    </span><span class="n">DropdownMenu</span><span class="p">(</span><span class="n">abierto</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">abierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Orden</span><span class="p">.</span><span class="na">entries</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                            </span><span class="n">DropdownMenuItem</span><span class="p">(</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="na">texto</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">ordenar</span><span class="p">(</span><span class="n">o</span><span class="p">);</span><span class="w"> </span><span class="n">abierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">})</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">ui</span><span class="p">.</span><span class="na">platos</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s"> resultados"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">labelMedium</span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">LazyColumn</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">items</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">platos</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="na">categoria</span><span class="si">}</span><span class="s"> · </span><span class="err">$</span><span class="s"> %,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">precio</span><span class="p">))</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">trailingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Row</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">cambiarDisponible</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                    </span><span class="n">Icon</span><span class="p">(</span>
+<span class="w">                                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">disponible</span><span class="p">)</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">CheckCircle</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Block</span><span class="p">,</span>
+<span class="w">                                        </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">disponible</span><span class="p">)</span><span class="w"> </span><span class="s">"Disponible"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Agotado"</span><span class="p">,</span>
+<span class="w">                                        </span><span class="n">tint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">disponible</span><span class="p">)</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF188038</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span>
+<span class="w">                                    </span><span class="p">)</span>
+<span class="w">                                </span><span class="p">}</span>
+<span class="w">                                </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">agregar</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">AddShoppingCart</span><span class="p">,</span><span class="w"> </span><span class="s">"Añadir"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">animateItem</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Prueba esto en la app y observa el Flow en acción:</p>
+<ol>
+<li>Escribe "a" rápido y luego "aji": solo se busca una vez, cuando paras.</li>
+<li>Toca un chip: el cambio es inmediato (sin <code>debounce</code>).</li>
+<li>Marca "Solo disponibles" y toca el icono de un plato para agotarlo: desaparece de la lista sola, porque <code>repo.platos()</code> emitió de nuevo.</li>
+<li>Gira el teléfono: el texto, los filtros y el pedido siguen ahí; el snackbar no se repite.</li>
+</ol>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crear un Flow</td>
+<td><code>flow { emit(x) }</code>, <code>flowOf(...)</code>, <code>lista.asFlow()</code></td>
+</tr>
+<tr>
+<td>Recibir valores</td>
+<td><code>collect { }</code>, <code>first()</code>, <code>toList()</code></td>
+</tr>
+<tr>
+<td>Transformar / filtrar</td>
+<td><code>map</code>, <code>filter</code>, <code>transform</code>, <code>scan</code>, <code>distinctUntilChanged</code></td>
+</tr>
+<tr>
+<td>Errores</td>
+<td><code>catch { emit(respaldo) }</code>, <code>retry</code>, <code>onCompletion</code></td>
+</tr>
+<tr>
+<td>Producir en otro hilo</td>
+<td><code>flowOn(Dispatchers.IO)</code></td>
+</tr>
+<tr>
+<td>Estado observable</td>
+<td><code>MutableStateFlow(inicial)</code> + <code>update { }</code></td>
+</tr>
+<tr>
+<td>Eventos</td>
+<td><code>MutableSharedFlow</code> (o, mejor en Android, un campo en el estado)</td>
+</tr>
+<tr>
+<td>Juntar los últimos valores</td>
+<td><code>combine(a, b) { x, y -&gt; }</code></td>
+</tr>
+<tr>
+<td>Cambiar de Flow según un valor</td>
+<td><code>flatMapLatest { }</code></td>
+</tr>
+<tr>
+<td>Fusionar</td>
+<td><code>merge(a, b)</code></td>
+</tr>
+<tr>
+<td>Flow frío → StateFlow</td>
+<td><code>stateIn(viewModelScope, WhileSubscribed(5_000), inicial)</code></td>
+</tr>
+<tr>
+<td>Recoger en Compose</td>
+<td><code>collectAsStateWithLifecycle()</code></td>
+</tr>
+<tr>
+<td>Esperar a que deje de escribir</td>
+<td><code>debounce(300)</code></td>
+</tr>
+<tr>
+<td>Callback → Flow</td>
+<td><code>callbackFlow { trySend(); awaitClose { } }</code></td>
+</tr>
+<tr>
+<td>Productor rápido</td>
+<td><code>buffer</code>, <code>conflate</code>, <code>collectLatest</code></td>
+</tr>
+<tr>
+<td>Compartir un Flow frío</td>
+<td><code>shareIn</code> / <code>stateIn</code></td>
+</tr>
+<tr>
+<td>Probar</td>
+<td>Turbine: <code>flow.test { awaitItem() }</code> + <code>runTest</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Crear el Flow y nunca hacer <code>collect</code></strong>: no pasa nada, porque son fríos.</li>
+<li><strong>Mutar el objeto dentro de un <code>StateFlow</code></strong>: no emite. Usa <code>copy</code> y listas nuevas.</li>
+<li><strong><code>withContext</code> alrededor de <code>emit</code></strong>: <code>Flow invariant is violated</code>. Usa <code>flowOn</code>.</li>
+<li><strong><code>catch</code> después del <code>collect</code></strong> (o esperar que atrape errores del <code>collect</code>): solo atrapa lo de arriba.</li>
+<li><strong><code>combine</code> que no emite nunca</strong>: uno de los flows no ha emitido. Dale un valor con <code>onStart</code>.</li>
+<li><strong>Recoger con <code>collect</code> en un composable</strong> sin efecto: usa <code>collectAsStateWithLifecycle()</code>.</li>
+<li><strong><code>SharingStarted.Eagerly</code></strong> en el ViewModel: la consulta sigue viva aunque la pantalla no se vea. Usa <code>WhileSubscribed(5_000)</code>.</li>
+<li><strong>Olvidar <code>awaitClose</code></strong> en <code>callbackFlow</code>: error <code>IllegalStateException: awaitClose should be used</code>, y nunca se limpia el callback.</li>
+<li><strong><code>SharedFlow</code> para mensajes de la UI</strong>: se pierden en rotaciones. Ponlos en el estado.</li>
+<li><strong>Atrapar <code>CancellationException</code></strong> en un <code>catch</code> genérico de un Flow: rompe la cancelación (ver <a href="39-kotlin-excepciones.html">Excepciones</a>).</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Ping-pong.</strong> Haz un Flow que emita 1, 2, 3 con un <code>println("emito $it")</code> antes de cada <code>emit</code>, y un <code>collect</code> con <code>delay(500)</code>. Predice el orden de los mensajes y compruébalo. Luego añade <code>.buffer()</code> y compara.</li>
+<li><strong>Operadores.</strong> Con <code>(1..20).asFlow()</code>, obtén los múltiplos de 3, multiplícalos por 1000, quédate con los 4 primeros y súmalos con <code>fold</code>.</li>
+<li><strong>StateFlow.</strong> Predice qué imprime: un <code>MutableStateFlow(0)</code> con un <code>collect</code> y luego <code>value = 1; value = 2; value = 2; value = 3</code> sin pausas. ¿Y si pones <code>delay(10)</code> entre cada uno?</li>
+<li><strong>Combinar.</strong> Haz dos flows: <code>velocidadCocina</code> (1, 2, 3 cada segundo) y <code>platosEnCola</code> (5, 4, 3, 2, 1 cada 700 ms). Con <code>combine</code>, imprime "Terminamos en X s" (<code>platos / velocidad</code>).</li>
+<li><strong>Proyecto.</strong> Añade al buscador un <code>StateFlow&lt;Int&gt;</code> con el número de búsquedas hechas (cuenta cada vez que <code>filtrosEfectivos</code> emite) y muéstralo en la pantalla.</li>
+<li><strong>Turbine.</strong> Escribe un test para <code>MenuViewModel</code> que compruebe que al elegir la categoría "Bebidas" solo quedan 2 platos.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://kotlinlang.org/docs/flow.html" target="_blank" rel="noopener">Flows de Kotlin (kotlinlang.org)</a></li>
+<li><a href="https://developer.android.com/kotlin/flow" target="_blank" rel="noopener">Flows de Kotlin en Android</a></li>
+<li><a href="https://developer.android.com/kotlin/flow/stateflow-and-sharedflow" target="_blank" rel="noopener">StateFlow y SharedFlow</a></li>
+<li><a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/" target="_blank" rel="noopener">Referencia de operadores de <code>kotlinx.coroutines.flow</code></a></li>
+<li><a href="https://developer.android.com/topic/libraries/architecture/coroutines#lifecycle-aware" target="_blank" rel="noopener">Recoger flows de forma segura en la UI</a></li>
+<li><a href="https://developer.android.com/topic/architecture/ui-layer/events" target="_blank" rel="noopener">Eventos de UI (recomendaciones de arquitectura)</a></li>
+<li><a href="https://developer.android.com/kotlin/flow/test" target="_blank" rel="noopener">Probar flows</a></li>
+<li><a href="https://github.com/cashapp/turbine" target="_blank" rel="noopener">Turbine</a></li>
+</ul><nav class="pager"><a class="prev" href="20-corrutinas.html"><small>← Anterior</small><span>Corrutinas</span></a><a class="next" href="11-tema-y-colores.html"><small>Siguiente →</small><span>Tema y colores</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-una-funcion-suspend-que-devuelve-varios-valores">1. La idea: una función suspend que devuelve varios valores</a><a class="lvl-2" href="#2-modulo-1-los-flows-son-frios">2. Módulo 1: los Flows son fríos</a><a class="lvl-3" href="#otras-formas-de-crear-un-flow">Otras formas de crear un Flow</a><a class="lvl-2" href="#3-modulo-2-operadores">3. Módulo 2: operadores</a><a class="lvl-3" href="#31-intermedios">3.1 Intermedios</a><a class="lvl-3" href="#32-terminales">3.2 Terminales</a><a class="lvl-2" href="#4-modulo-3-errores-y-contexto">4. Módulo 3: errores y contexto</a><a class="lvl-3" href="#41-catch">4.1 catch</a><a class="lvl-3" href="#42-onstart-oncompletion-onempty">4.2 onStart, onCompletion, onEmpty</a><a class="lvl-3" href="#43-retry-y-retrywhen">4.3 retry y retryWhen</a><a class="lvl-3" href="#44-flowon-en-que-hilo-trabaja-el-productor">4.4 flowOn: en qué hilo trabaja el productor</a><a class="lvl-2" href="#5-modulo-4-stateflow-y-sharedflow-flows-calientes">5. Módulo 4: StateFlow y SharedFlow (flows calientes)</a><a class="lvl-3" href="#51-stateflow">5.1 StateFlow</a><a class="lvl-3" href="#52-sharedflow">5.2 SharedFlow</a><a class="lvl-2" href="#6-modulo-5-combinar-flows">6. Módulo 5: combinar flows</a><a class="lvl-3" href="#61-combine-el-ultimo-de-cada-uno">6.1 combine: el último de cada uno</a><a class="lvl-3" href="#62-zip-por-parejas">6.2 zip: por parejas</a><a class="lvl-3" href="#63-merge-todos-en-uno">6.3 merge: todos en uno</a><a class="lvl-3" href="#64-flatmaplatest-cambiar-de-flow">6.4 flatMapLatest: cambiar de Flow</a><a class="lvl-2" href="#7-modulo-6-flow-en-android">7. Módulo 6: Flow en Android</a><a class="lvl-3" href="#71-de-donde-vienen-los-flows-en-una-app">7.1 De dónde vienen los Flows en una app</a><a class="lvl-3" href="#72-del-repositorio-a-la-pantalla-statein">7.2 Del repositorio a la pantalla: stateIn</a><a class="lvl-3" href="#73-recoger-en-compose">7.3 Recoger en Compose</a><a class="lvl-3" href="#74-recoger-dentro-del-viewmodel">7.4 Recoger dentro del ViewModel</a><a class="lvl-3" href="#75-un-buscador-debounce">7.5 Un buscador: debounce</a><a class="lvl-3" href="#76-compose-flow-snapshotflow">7.6 Compose → Flow: snapshotFlow</a><a class="lvl-2" href="#8-modulo-7-avanzado">8. Módulo 7: avanzado</a><a class="lvl-3" href="#81-callbackflow-de-callbacks-a-flow">8.1 callbackFlow: de callbacks a Flow</a><a class="lvl-3" href="#82-cuando-el-productor-es-mas-rapido-buffer-conflate-collectlatest">8.2 Cuando el productor es más rápido: buffer, conflate, collectLatest</a><a class="lvl-3" href="#83-compartir-un-flow-frio-sharein">8.3 Compartir un Flow frío: shareIn</a><a class="lvl-3" href="#84-channelflow-emitir-desde-varias-corrutinas">8.4 channelFlow: emitir desde varias corrutinas</a><a class="lvl-3" href="#85-tiempo-timeout-sample-throttle">8.5 Tiempo: timeout, sample, throttle</a><a class="lvl-2" href="#9-modulo-8-probar-flows-con-turbine">9. Módulo 8: probar Flows con Turbine</a><a class="lvl-2" href="#10-proyecto-buscador-en-vivo-del-menu-mvvm-hilt">10. Proyecto: buscador en vivo del menú (MVVM + Hilt)</a><a class="lvl-3" href="#datamenumenurepositorykt">data/menu/MenuRepository.kt</a><a class="lvl-3" href="#presentationmenumenuuistatekt">presentation/menu/MenuUiState.kt</a><a class="lvl-3" href="#presentationmenumenuviewmodelkt">presentation/menu/MenuViewModel.kt</a><a class="lvl-3" href="#presentationmenumenuscreenkt">presentation/menu/MenuScreen.kt</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

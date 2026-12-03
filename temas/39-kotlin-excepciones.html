@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin: excepciones y manejo de errores · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link active" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 1 · Fundamentos de Kotlin <span>/</span> Excepciones</p><h1>Kotlin: excepciones y manejo de errores</h1>
+<blockquote>
+<p>Qué pasa cuando algo sale mal: un número mal escrito, un archivo que no existe, internet que se cae. Vemos qué es una <strong>excepción</strong>, cómo <strong>atraparla</strong> (<code>try</code>/<code>catch</code>/<code>finally</code>), cómo <strong>lanzarla</strong> (<code>throw</code>), cómo validar con <code>require</code>, <code>check</code> y <code>error</code>, cómo crear tus <strong>propias excepciones</strong>, la alternativa sin excepciones (<code>runCatching</code>, <code>Result</code>, <code>sealed</code>) y las reglas especiales dentro de <strong>corrutinas</strong>.
+Al final, un <strong>validador de pedidos</strong> que nunca se cae y siempre dice qué estuvo mal.
+Tema anterior: <a href="38-kotlin-funciones.html">Funciones y lambdas</a>. Siguiente: <a href="59-kotlin-clases.html">Clases: herencia, data class, object y sealed</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-un-error-que-sube">1. La idea: un error que "sube"<a class="anchor" href="#1-la-idea-un-error-que-sube" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una <strong>excepción</strong> es un objeto que representa un error. Cuando ocurre, Kotlin <strong>deja de ejecutar</strong> la función actual y la excepción <strong>sube</strong> a la función que la llamó, y luego a la que llamó a esa... Si nadie la atrapa, <strong>la app se cierra</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Antes"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"doce"</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w">        </span><span class="c1">// 💥 NumberFormatException</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Después"</span><span class="p">)</span><span class="w">            </span><span class="c1">// nunca se ejecuta</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Antes
+Exception in thread "main" java.lang.NumberFormatException: For input string: "doce"
+    at ...toInt(...)
+    at MainKt.main(Main.kt:3)</code></pre></div>
+<p>Esa lista de líneas <code>at ...</code> es el <strong>stack trace</strong>: el camino que recorrió la excepción. <strong>Léelo de arriba abajo</strong> buscando la primera línea de <strong>tu</strong> código: ahí está el problema. En Android lo verás en el Logcat en rojo, con <code>FATAL EXCEPTION</code>.</p>
+<hr />
+<h2 id="2-las-excepciones-mas-comunes">2. Las excepciones más comunes<a class="anchor" href="#2-las-excepciones-mas-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Excepción</th>
+<th>Cuándo pasa</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NullPointerException</code></td>
+<td>Usar algo <code>null</code> (casi siempre por un <code>!!</code>)</td>
+<td><code>nota!!.length</code></td>
+</tr>
+<tr>
+<td><code>NumberFormatException</code></td>
+<td>Convertir texto que no es número</td>
+<td><code>"abc".toInt()</code></td>
+</tr>
+<tr>
+<td><code>IndexOutOfBoundsException</code></td>
+<td>Pedir una posición que no existe</td>
+<td><code>lista[10]</code> con 3 elementos</td>
+</tr>
+<tr>
+<td><code>NoSuchElementException</code></td>
+<td>Pedir el primero de una lista vacía</td>
+<td><code>emptyList&lt;Int&gt;().first()</code></td>
+</tr>
+<tr>
+<td><code>IllegalArgumentException</code></td>
+<td>Un parámetro no válido</td>
+<td><code>require(precio &gt; 0)</code></td>
+</tr>
+<tr>
+<td><code>IllegalStateException</code></td>
+<td>El objeto no está listo para eso</td>
+<td><code>check(conectado)</code></td>
+</tr>
+<tr>
+<td><code>ArithmeticException</code></td>
+<td>Dividir un entero entre 0</td>
+<td><code>10 / 0</code></td>
+</tr>
+<tr>
+<td><code>ClassCastException</code></td>
+<td>Convertir a un tipo que no es</td>
+<td><code>"hola" as Int</code></td>
+</tr>
+<tr>
+<td><code>IOException</code></td>
+<td>Archivos, red, Bluetooth</td>
+<td>Leer un archivo que no existe</td>
+</tr>
+<tr>
+<td><code>UninitializedPropertyAccessException</code></td>
+<td>Usar un <code>lateinit</code> antes de asignarlo</td>
+<td><code>@Inject lateinit var</code> sin Hilt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Todas son "hijas" de <code>Exception</code>, que a su vez es hija de <code>Throwable</code>:</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Throwable
+├── Error                       (fallos graves de la máquina: OutOfMemoryError) → no los atrapes
+└── Exception
+    ├── RuntimeException
+    │   ├── IllegalArgumentException
+    │   │   └── NumberFormatException
+    │   ├── IllegalStateException
+    │   ├── IndexOutOfBoundsException
+    │   ├── NullPointerException
+    │   └── ...
+    ├── IOException
+    └── ... (tus propias excepciones)</code></pre></div>
+<blockquote>
+<p>En Kotlin <strong>no hay excepciones comprobadas</strong>: el compilador no te obliga a atrapar nada (Java sí obliga con <code>IOException</code>). La responsabilidad es tuya.</p>
+</blockquote>
+<hr />
+<h2 id="3-atrapar-try-catch-finally">3. Atrapar: <code>try</code> / <code>catch</code> / <code>finally</code><a class="anchor" href="#3-atrapar-try-catch-finally" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Cantidad: </span><span class="si">$</span><span class="n">cantidad</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">NumberFormatException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Eso no es un número: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Esto se ejecuta SIEMPRE, haya error o no"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Se ejecuta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>try</code></td>
+<td>Siempre, hasta que ocurre un error</td>
+</tr>
+<tr>
+<td><code>catch (e: Tipo)</code></td>
+<td>Solo si ocurre un error <strong>de ese tipo</strong> (o hijo)</td>
+</tr>
+<tr>
+<td><code>finally</code></td>
+<td><strong>Siempre</strong>: con error, sin error, y hasta si hay un <code>return</code> dentro del <code>try</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="31-varios-catch">3.1 Varios <code>catch</code><a class="anchor" href="#31-varios-catch" aria-label="Enlace a esta sección">#</a></h3>
+<p>Se prueba de arriba abajo y entra en el <strong>primero</strong> que coincide. Pon los <strong>más específicos primero</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">leerArchivoDePedidos</span><span class="p">()</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">FileNotFoundException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"No hay archivo de pedidos todavía"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Error leyendo el disco"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Error inesperado: </span><span class="si">$</span><span class="n">e</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="32-try-es-una-expresion">3.2 <code>try</code> es una expresión<a class="anchor" href="#32-try-es-una-expresion" aria-label="Enlace a esta sección">#</a></h3>
+<p>Como <code>if</code> y <code>when</code>, <code>try</code> devuelve un valor: el de la última línea del <code>try</code> o del <code>catch</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">texto</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">NumberFormatException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="m">1</span><span class="w">                               </span><span class="c1">// valor por defecto</span>
+<span class="p">}</span></code></pre></div>
+<p>(Para este caso concreto, <code>texto.toIntOrNull() ?: 1</code> es más corto. Las funciones <code>...OrNull</code> evitan muchos <code>try</code>).</p>
+<h3 id="33-finally-para-limpiar">3.3 <code>finally</code> para limpiar<a class="anchor" href="#33-finally-para-limpiar" aria-label="Enlace a esta sección">#</a></h3>
+<p>Lo usarás para cerrar cosas: archivos, conexiones, la cámara, el micrófono.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">"pedidos.txt"</span><span class="p">).</span><span class="na">bufferedReader</span><span class="p">()</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">lector</span><span class="p">.</span><span class="na">readLine</span><span class="p">())</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">lector</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w">           </span><span class="c1">// se cierra aunque readLine falle</span>
+<span class="p">}</span>
+
+<span class="c1">// Más corto con use { }: cierra solo al terminar, con o sin error</span>
+<span class="n">File</span><span class="p">(</span><span class="s">"pedidos.txt"</span><span class="p">).</span><span class="na">bufferedReader</span><span class="p">().</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lector</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">lector</span><span class="p">.</span><span class="na">readLine</span><span class="p">())</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="4-lanzar-throw">4. Lanzar: <code>throw</code><a class="anchor" href="#4-lanzar-throw" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">cobrar</span><span class="p">(</span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">pagado</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pagado</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"Faltan </span><span class="si">${</span><span class="n">total</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pagado</span><span class="si">}</span><span class="s"> pesos"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pagado</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">total</span><span class="w">      </span><span class="c1">// el cambio</span>
+<span class="p">}</span></code></pre></div>
+<p><code>throw</code> también es una <strong>expresión</strong> (de tipo <code>Nothing</code>), así que cabe en un Elvis:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"Precio no válido: </span><span class="si">$</span><span class="n">texto</span><span class="s">"</span><span class="p">)</span></code></pre></div>
+<h3 id="41-require-check-y-error-los-atajos">4.1 <code>require</code>, <code>check</code> y <code>error</code>: los atajos<a class="anchor" href="#41-require-check-y-error-los-atajos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Lanza</th>
+<th>Úsala para comprobar…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>require(cond) { "msg" }</code></td>
+<td><code>IllegalArgumentException</code></td>
+<td>Que los <strong>parámetros</strong> que te pasaron son válidos</td>
+</tr>
+<tr>
+<td><code>requireNotNull(x) { "msg" }</code></td>
+<td><code>IllegalArgumentException</code></td>
+<td>Que un parámetro no es <code>null</code> (y lo devuelve sin <code>?</code>)</td>
+</tr>
+<tr>
+<td><code>check(cond) { "msg" }</code></td>
+<td><code>IllegalStateException</code></td>
+<td>Que <strong>el estado</strong> del objeto permite hacer eso</td>
+</tr>
+<tr>
+<td><code>checkNotNull(x) { "msg" }</code></td>
+<td><code>IllegalStateException</code></td>
+<td>Que algo interno no es <code>null</code></td>
+</tr>
+<tr>
+<td><code>error("msg")</code></td>
+<td><code>IllegalStateException</code></td>
+<td>Un caso que "no debería pasar nunca"</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Mesa</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">numero</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">sillas</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">ocupadas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">require</span><span class="p">(</span><span class="n">numero</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"El número de mesa debe ser positivo"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">require</span><span class="p">(</span><span class="n">sillas</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">12</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Una mesa tiene entre 1 y 12 sillas, no </span><span class="si">$</span><span class="n">sillas</span><span class="s">"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">sentar</span><span class="p">(</span><span class="n">personas</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">require</span><span class="p">(</span><span class="n">personas</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"¿Sentar </span><span class="si">$</span><span class="n">personas</span><span class="s"> personas?"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">check</span><span class="p">(</span><span class="n">ocupadas</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personas</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">sillas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"No caben: quedan </span><span class="si">${</span><span class="n">sillas</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ocupadas</span><span class="si">}</span><span class="s"> sillas"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ocupadas</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">personas</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">estadoDesdeTexto</span><span class="p">(</span><span class="n">t</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s">"P"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Pendiente"</span>
+<span class="w">    </span><span class="s">"L"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Listo"</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="s">"Estado desconocido: </span><span class="si">$</span><span class="n">t</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Estas funciones documentan tus reglas en el propio código. Cuando algo falla, el mensaje dice exactamente qué regla se rompió.</p>
+</blockquote>
+<hr />
+<h2 id="5-tus-propias-excepciones">5. Tus propias excepciones<a class="anchor" href="#5-tus-propias-excepciones" aria-label="Enlace a esta sección">#</a></h2>
+<p>Cuando quieres que quien llama pueda distinguir <strong>tu</strong> error de los demás:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">StockInsuficienteException</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">quedan</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span>
+<span class="w">    </span><span class="n">Exception</span><span class="p">(</span><span class="s">"No hay suficiente </span><span class="si">$</span><span class="n">plato</span><span class="s">: quedan </span><span class="si">$</span><span class="n">quedan</span><span class="s">"</span><span class="p">)</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">PlatoNoExisteException</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">(</span><span class="s">"El plato '</span><span class="si">$</span><span class="n">nombre</span><span class="s">' no está en el menú"</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">reservar</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">quedan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stock</span><span class="o">[</span><span class="n">plato</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">PlatoNoExisteException</span><span class="p">(</span><span class="n">plato</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cantidad</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">quedan</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">StockInsuficienteException</span><span class="p">(</span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">quedan</span><span class="p">)</span>
+<span class="w">    </span><span class="n">stock</span><span class="o">[</span><span class="n">plato</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">quedan</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cantidad</span>
+<span class="p">}</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">reservar</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="m">50</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">StockInsuficienteException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Solo podemos servir </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">quedan</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w">       </span><span class="c1">// tienes sus datos</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="una-familia-con-sealed">Una familia con <code>sealed</code><a class="anchor" href="#una-familia-con-sealed" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ErrorPedido</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">class</span><span class="w"> </span><span class="nc">SinStock</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ErrorPedido</span><span class="p">(</span><span class="s">"Sin stock de </span><span class="si">$</span><span class="n">plato</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">class</span><span class="w"> </span><span class="nc">MesaOcupada</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ErrorPedido</span><span class="p">(</span><span class="s">"La mesa </span><span class="si">$</span><span class="n">mesa</span><span class="s"> está ocupada"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaCerrada</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ErrorPedido</span><span class="p">(</span><span class="s">"La cocina está cerrada"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="6-sin-excepciones-runcatching-result-y-estados">6. Sin excepciones: <code>runCatching</code>, <code>Result</code> y estados<a class="anchor" href="#6-sin-excepciones-runcatching-result-y-estados" aria-label="Enlace a esta sección">#</a></h2>
+<p>Las excepciones son buenas para errores <strong>inesperados</strong>. Para errores <strong>esperados</strong> (el usuario escribe mal, no hay internet), muchas veces es más claro <strong>devolver</strong> el error como un valor.</p>
+<h3 id="61-runcatching-y-result">6.1 <code>runCatching</code> y <code>Result</code><a class="anchor" href="#61-runcatching-y-result" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>runCatching { }</code> ejecuta un bloque y devuelve un <code>Result</code>: o un <strong>éxito</strong> con el valor, o un <strong>fallo</strong> con la excepción. Nunca lanza.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="p">:</span><span class="w"> </span><span class="n">Result</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"42"</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">r</span><span class="p">.</span><span class="na">isSuccess</span><span class="w">                     </span><span class="c1">// true</span>
+<span class="n">r</span><span class="p">.</span><span class="na">getOrNull</span><span class="p">()</span><span class="w">                   </span><span class="c1">// 42</span>
+<span class="n">r</span><span class="p">.</span><span class="na">getOrDefault</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w">               </span><span class="c1">// 42</span>
+<span class="n">r</span><span class="p">.</span><span class="na">exceptionOrNull</span><span class="p">()</span><span class="w">             </span><span class="c1">// null</span>
+
+<span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"x"</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">}</span><span class="w">                             </span><span class="c1">// solo si salió bien</span>
+<span class="w">    </span><span class="p">.</span><span class="na">onSuccess</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Doble: </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">onFailure</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Falló: </span><span class="si">${</span><span class="nb">it</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">getOrElse</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="w"> </span><span class="p">}</span><span class="w">                           </span><span class="c1">// -1</span></code></pre></div>
+<h3 id="62-tu-propio-resultado-con-sealed">6.2 Tu propio "resultado" con <code>sealed</code><a class="anchor" href="#62-tu-propio-resultado-con-sealed" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para la interfaz, un <code>sealed interface</code> con mensajes en español es aún más claro:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">Validacion</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Ok</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Validacion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">motivos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Validacion</span>
+<span class="p">}</span></code></pre></div>
+<p>Es la misma idea del <code>UiState</code> con <code>Cargando</code>/<code>Exito</code>/<code>Error</code> que usas en tus pantallas.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Usa…</th>
+<th>Cuando…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>throw</code></td>
+<td>Es un <strong>error del programador</strong> o algo que no debería pasar (<code>require</code>, <code>check</code>)</td>
+</tr>
+<tr>
+<td><code>?.</code>, <code>?:</code>, <code>...OrNull()</code></td>
+<td>Falta un valor y hay un "por defecto" razonable</td>
+</tr>
+<tr>
+<td><code>runCatching</code> / <code>Result</code></td>
+<td>Llamas a algo que <strong>puede</strong> fallar (red, disco) y quieres decidir después</td>
+</tr>
+<tr>
+<td><code>sealed</code> propio</td>
+<td>Quieres mostrar al usuario <strong>qué</strong> falló con tus palabras</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-excepciones-en-corrutinas">7. Excepciones en corrutinas<a class="anchor" href="#7-excepciones-en-corrutinas" aria-label="Enlace a esta sección">#</a></h2>
+<p>Las corrutinas tienen dos reglas especiales. Las viste en <a href="20-corrutinas.html">Corrutinas</a>; aquí van juntas.</p>
+<h3 id="71-cancellationexception-no-se-traga">7.1 <code>CancellationException</code> no se traga<a class="anchor" href="#71-cancellationexception-no-se-traga" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cancelar una corrutina se hace <strong>lanzando</strong> <code>CancellationException</code>. Si la atrapas con un <code>catch (e: Exception)</code> y no la vuelves a lanzar, la corrutina <strong>no se cancela</strong> y sigue trabajando.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// ❌ Mal: atrapa también la cancelación</span>
+<span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">cargar</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// al salir de la pantalla, ¡muestra "error"!</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ✅ Bien: deja pasar la cancelación</span>
+<span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">cargar</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ✅ O atrapa solo lo que esperas</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">HttpException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>runCatching</code> también atrapa <code>CancellationException</code>. Dentro de corrutinas, ten cuidado con él o vuelve a lanzar la cancelación.</p>
+</blockquote>
+<h3 id="72-un-error-en-un-hijo-cancela-al-padre">7.2 Un error en un hijo cancela al padre<a class="anchor" href="#72-un-error-en-un-hijo-cancela-al-padre" aria-label="Enlace a esta sección">#</a></h3>
+<p>Con <code>launch</code>, si una corrutina hija falla, <strong>cancela a sus hermanas y al padre</strong>. Para que los hijos sean independientes, usa <code>supervisorScope</code> (o <code>SupervisorJob</code>, que ya trae <code>viewModelScope</code>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">supervisorScope</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cargarMenu</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// si falla, no afecta a la otra</span>
+<span class="w">    </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cargarPromos</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="73-coroutineexceptionhandler-la-red-de-seguridad">7.3 <code>CoroutineExceptionHandler</code>: la red de seguridad<a class="anchor" href="#73-coroutineexceptionhandler-la-red-de-seguridad" aria-label="Enlace a esta sección">#</a></h3>
+<p>Atrapa lo que se escapó de un <code>launch</code> (no de un <code>async</code>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">manejador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineExceptionHandler</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Algo salió mal: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cargar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">manejador</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">repo</span><span class="p">.</span><span class="na">cargar</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<p>Úsalo como último recurso. Lo normal es atrapar con <code>try</code> en el sitio donde sabes qué hacer.</p>
+<h3 id="74-en-flow">7.4 En <code>Flow</code><a class="anchor" href="#74-en-flow" aria-label="Enlace a esta sección">#</a></h3>
+<p>En un <code>Flow</code>, los errores se atrapan con el operador <code>catch</code> (lo ves en <a href="40-kotlin-flows.html">Flows</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">repo</span><span class="p">.</span><span class="na">pedidos</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="n">emptyList</span><span class="p">());</span><span class="w"> </span><span class="n">_error</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="8-donde-atrapar-en-una-app-android">8. Dónde atrapar en una app Android<a class="anchor" href="#8-donde-atrapar-en-una-app-android" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una regla sencilla para MVVM:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Qué hace con los errores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data</strong> (repositorio, API, DAO)</td>
+<td>Deja subir las excepciones o las traduce a las tuyas (<code>ErrorPedido</code>)</td>
+</tr>
+<tr>
+<td><strong>ViewModel</strong></td>
+<td><strong>Atrapa</strong> y convierte el error en <strong>estado</strong>: <code>UiState.Error("Sin conexión")</code></td>
+</tr>
+<tr>
+<td><strong>UI</strong> (Compose)</td>
+<td>Solo <strong>muestra</strong> el estado. Nunca un <code>try</code> en un composable</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">cargar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">_ui</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UiState</span><span class="p">.</span><span class="na">Cargando</span>
+<span class="w">    </span><span class="n">_ui</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">UiState</span><span class="p">.</span><span class="na">Exito</span><span class="p">(</span><span class="n">repo</span><span class="p">.</span><span class="na">platos</span><span class="p">())</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">UiState</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"Sin conexión. Revisa tu internet."</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">HttpException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">UiState</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"El servidor respondió </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">code</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>Nunca hagas <code>catch (e: Exception) { }</code> vacío.</strong> El error desaparece y no sabrás por qué algo no funciona. Como mínimo, <code>Log.e("Pedidos", "Error al cargar", e)</code>.</p>
+</blockquote>
+<hr />
+<h2 id="9-proyecto-validador-de-pedidos-que-nunca-se-cae">9. Proyecto: validador de pedidos que nunca se cae<a class="anchor" href="#9-proyecto-validador-de-pedidos-que-nunca-se-cae" aria-label="Enlace a esta sección">#</a></h2>
+<p>Recibe pedidos "escritos por el usuario" (con errores a propósito), los valida, junta <strong>todos</strong> los problemas de cada uno y procesa los válidos. Pégalo en <a href="https://play.kotlinlang.org" target="_blank" rel="noopener">play.kotlinlang.org</a>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// ---------- Modelo ----------</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pedido</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">Validacion</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Ok</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Validacion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">linea</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">motivos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Validacion</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">StockInsuficienteException</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">quedan</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span>
+<span class="w">    </span><span class="n">Exception</span><span class="p">(</span><span class="s">"Solo quedan </span><span class="si">$</span><span class="n">quedan</span><span class="s"> de </span><span class="si">$</span><span class="n">plato</span><span class="s">"</span><span class="p">)</span>
+
+<span class="c1">// ---------- Cocina ----------</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">Cocina</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">stock</span><span class="p">:</span><span class="w"> </span><span class="n">MutableMap</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">abierta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">preparar</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">check</span><span class="p">(</span><span class="n">abierta</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"La cocina está cerrada"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">quedan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stock</span><span class="o">[</span><span class="n">p</span><span class="p">.</span><span class="na">plato</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="s">"Plato desconocido: </span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="na">plato</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">cantidad</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">quedan</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">StockInsuficienteException</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">plato</span><span class="p">,</span><span class="w"> </span><span class="n">quedan</span><span class="p">)</span>
+<span class="w">        </span><span class="n">stock</span><span class="o">[</span><span class="n">p</span><span class="p">.</span><span class="na">plato</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">quedan</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">cantidad</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">quedan</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">cantidad</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ---------- Validar (no lanza: devuelve Validacion) ----------</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">validar</span><span class="p">(</span><span class="n">linea</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">menu</span><span class="p">:</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="n">Validacion</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">partes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">linea</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">";"</span><span class="p">).</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">partes</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Validacion</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="n">linea</span><span class="p">,</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Formato: mesa;plato;cantidad"</span><span class="p">))</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="p">(</span><span class="nv">mesaTxt</span><span class="p">,</span><span class="w"> </span><span class="nv">plato</span><span class="p">,</span><span class="w"> </span><span class="nv">cantTxt</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">partes</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">motivos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildList</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mesaTxt</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mesa</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="s">"Mesa '</span><span class="si">$</span><span class="n">mesaTxt</span><span class="s">' no es un número"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mesa</span><span class="w"> </span><span class="k">!in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">20</span><span class="p">)</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="s">"La mesa </span><span class="si">$</span><span class="n">mesa</span><span class="s"> no existe (1-20)"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">isBlank</span><span class="p">())</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="s">"Falta el plato"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="w"> </span><span class="k">!in</span><span class="w"> </span><span class="n">menu</span><span class="p">)</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="s">"'</span><span class="si">$</span><span class="n">plato</span><span class="s">' no está en el menú"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cantTxt</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cantidad</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="s">"Cantidad '</span><span class="si">$</span><span class="n">cantTxt</span><span class="s">' no es un número"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cantidad</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="s">"La cantidad debe ser mayor que 0"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">motivos</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="n">Validacion</span><span class="p">.</span><span class="na">Ok</span><span class="p">(</span><span class="n">Pedido</span><span class="p">(</span><span class="n">mesaTxt</span><span class="p">.</span><span class="na">toInt</span><span class="p">(),</span><span class="w"> </span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">cantTxt</span><span class="p">.</span><span class="na">toInt</span><span class="p">()))</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="n">Validacion</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="n">linea</span><span class="p">,</span><span class="w"> </span><span class="n">motivos</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">menu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">setOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cocina</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cocina</span><span class="p">(</span><span class="n">mutableMapOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">2</span><span class="p">))</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">entradas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"3; Ajiaco; 2"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"25; Ajiaco; 1"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"x; Sushi; -1"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"4; Bandeja; 3"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"5;Arepa;4"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"sin formato"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"7; Ajiaco; 4"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">procesados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">linea</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">entradas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">validar</span><span class="p">(</span><span class="n">linea</span><span class="p">,</span><span class="w"> </span><span class="n">menu</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">Validacion</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">println</span><span class="p">(</span><span class="s">"❌ \"</span><span class="si">${</span><span class="n">v</span><span class="p">.</span><span class="na">linea</span><span class="si">}</span><span class="s">\""</span><span class="p">)</span>
+<span class="w">                </span><span class="n">v</span><span class="p">.</span><span class="na">motivos</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"     · </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">Validacion</span><span class="p">.</span><span class="na">Ok</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// Aquí sí puede haber excepciones: las atrapamos una a una</span>
+<span class="w">                </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kd">val</span><span class="w"> </span><span class="nv">quedan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cocina</span><span class="p">.</span><span class="na">preparar</span><span class="p">(</span><span class="n">v</span><span class="p">.</span><span class="na">pedido</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">procesados</span><span class="o">++</span>
+<span class="w">                    </span><span class="n">println</span><span class="p">(</span><span class="s">"✅ Mesa </span><span class="si">${</span><span class="n">v</span><span class="p">.</span><span class="na">pedido</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">v</span><span class="p">.</span><span class="na">pedido</span><span class="p">.</span><span class="na">cantidad</span><span class="si">}</span><span class="s"> × </span><span class="si">${</span><span class="n">v</span><span class="p">.</span><span class="na">pedido</span><span class="p">.</span><span class="na">plato</span><span class="si">}</span><span class="s"> (quedan </span><span class="si">$</span><span class="n">quedan</span><span class="s">)"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">StockInsuficienteException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">println</span><span class="p">(</span><span class="s">"⚠️ Mesa </span><span class="si">${</span><span class="n">v</span><span class="p">.</span><span class="na">pedido</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">. ¿Servimos </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">quedan</span><span class="si">}</span><span class="s">?"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">println</span><span class="p">(</span><span class="s">"🛑 </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="c1">// se ejecuta para cada pedido válido, haya ido bien o mal</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">cocina</span><span class="p">.</span><span class="na">abierta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ultimo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cocina</span><span class="p">.</span><span class="na">preparar</span><span class="p">(</span><span class="n">Pedido</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Después de cerrar: </span><span class="si">${</span><span class="n">ultimo</span><span class="p">.</span><span class="na">exceptionOrNull</span><span class="p">()</span><span class="o">?.</span><span class="na">message</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"</span><span class="n">preparado</span><span class="s">"</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"\nProcesados </span><span class="si">$</span><span class="n">procesados</span><span class="s"> de </span><span class="si">${</span><span class="n">entradas</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Salida:</p>
+<div class="code"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>✅ Mesa 3: 2 × Ajiaco (quedan 3)
+❌ "25; Ajiaco; 1"
+     · La mesa 25 no existe (1-20)
+❌ "x; Sushi; -1"
+     · Mesa 'x' no es un número
+     · 'Sushi' no está en el menú
+     · La cantidad debe ser mayor que 0
+⚠️ Mesa 4: Solo quedan 2 de Bandeja. ¿Servimos 2?
+✅ Mesa 5: 4 × Arepa (quedan 6)
+❌ "sin formato"
+     · Formato: mesa;plato;cantidad
+⚠️ Mesa 7: Solo quedan 3 de Ajiaco. ¿Servimos 3?
+Después de cerrar: La cocina está cerrada
+
+Procesados 2 de 7</code></pre></div>
+<p>Fíjate en las dos estrategias: los <strong>errores del usuario</strong> se devuelven como <code>Validacion.Error</code> (se juntan todos y se explican), y los <strong>problemas de la cocina</strong> se lanzan como excepciones y se atrapan donde sabemos qué hacer.</p>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atrapar un error</td>
+<td><code>try { } catch (e: Tipo) { }</code></td>
+</tr>
+<tr>
+<td>Limpiar siempre</td>
+<td><code>finally { }</code> o <code>.use { }</code></td>
+</tr>
+<tr>
+<td>Un valor por defecto si falla</td>
+<td><code>val x = try { ... } catch (e: ...) { default }</code></td>
+</tr>
+<tr>
+<td>Lanzar un error</td>
+<td><code>throw IllegalArgumentException("...")</code></td>
+</tr>
+<tr>
+<td>Validar parámetros</td>
+<td><code>require(cond) { "msg" }</code></td>
+</tr>
+<tr>
+<td>Validar el estado</td>
+<td><code>check(cond) { "msg" }</code></td>
+</tr>
+<tr>
+<td>"No debería pasar"</td>
+<td><code>error("msg")</code></td>
+</tr>
+<tr>
+<td>Mi propio error</td>
+<td><code>class MiError(...) : Exception("...")</code></td>
+</tr>
+<tr>
+<td>Ejecutar sin que lance</td>
+<td><code>runCatching { }</code> → <code>Result</code></td>
+</tr>
+<tr>
+<td>Error esperado para la UI</td>
+<td><code>sealed interface</code> con <code>Ok</code> / <code>Error</code></td>
+</tr>
+<tr>
+<td>En corrutinas</td>
+<td>Relanzar <code>CancellationException</code>; <code>supervisorScope</code>; <code>CoroutineExceptionHandler</code></td>
+</tr>
+<tr>
+<td>En un Flow</td>
+<td>Operador <code>.catch { }</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong><code>catch (e: Exception) { }</code> vacío</strong>: el error desaparece en silencio. Registra o muestra algo.</li>
+<li><strong>Atrapar <code>CancellationException</code></strong> en corrutinas sin relanzarla: la corrutina no se cancela.</li>
+<li><strong>Usar excepciones para el flujo normal</strong> (por ejemplo, <code>try { lista[i] } catch</code> para saber si existe): es lento y confuso. Usa <code>getOrNull</code>.</li>
+<li><strong><code>catch</code> genérico antes que el específico</strong>: el específico nunca se alcanza.</li>
+<li><strong>No leer el stack trace</strong>: la respuesta casi siempre está en la primera línea de tu paquete.</li>
+<li><strong>Lanzar <code>Exception</code> genérica</strong>: quien llama no puede distinguir. Usa una más concreta o la tuya.</li>
+<li><strong><code>try</code> dentro de un composable</strong>: el manejo de errores va en el ViewModel; la UI solo muestra el estado.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Lee el error.</strong> Escribe <code>listOf(1, 2, 3)[5]</code>, ejecútalo y explica qué dice cada línea del stack trace.</li>
+<li><strong>Calculadora segura.</strong> <code>fun dividir(a: Int, b: Int): Int</code> que lance <code>IllegalArgumentException</code> si <code>b == 0</code> (con <code>require</code>). Llámala con <code>runCatching</code> y muestra el mensaje.</li>
+<li><strong>Mesa.</strong> Usa la clase <code>Mesa</code> del punto 4.1: crea una de 4 sillas, sienta 3 y luego 2 personas. Atrapa el error y muestra "Mesa llena".</li>
+<li><strong>Excepción propia.</strong> Crea <code>PagoRechazadoException(val motivo: String)</code> y una función <code>pagar(monto: Int)</code> que la lance si el monto es mayor que 500 000.</li>
+<li><strong>Corrutina.</strong> En <a href="https://play.kotlinlang.org" target="_blank" rel="noopener">play.kotlinlang.org</a>, lanza una corrutina con <code>try/catch (e: Exception)</code> alrededor de <code>delay(5000)</code> y cancélala a los 100 ms. ¿Qué se imprime? Arréglalo relanzando la cancelación.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://kotlinlang.org/docs/exceptions.html" target="_blank" rel="noopener">Excepciones (kotlinlang.org)</a></li>
+<li><a href="https://kotlinlang.org/docs/exceptions.html#precondition-functions" target="_blank" rel="noopener">Funciones de precondición: <code>require</code>, <code>check</code>, <code>error</code></a></li>
+<li><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-result/" target="_blank" rel="noopener"><code>Result</code> y <code>runCatching</code></a></li>
+<li><a href="https://kotlinlang.org/docs/exception-handling.html" target="_blank" rel="noopener">Excepciones en corrutinas</a></li>
+<li><a href="https://kotlinlang.org/docs/cancellation-and-timeouts.html" target="_blank" rel="noopener">Cancelación y <code>CancellationException</code></a></li>
+<li><a href="https://developer.android.com/kotlin/coroutines/coroutines-best-practices" target="_blank" rel="noopener">Buenas prácticas de corrutinas en Android</a></li>
+</ul><nav class="pager"><a class="prev" href="38-kotlin-funciones.html"><small>← Anterior</small><span>Funciones, lambdas y colecciones</span></a><a class="next" href="59-kotlin-clases.html"><small>Siguiente →</small><span>Clases, herencia, data class y sealed</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-un-error-que-sube">1. La idea: un error que &quot;sube&quot;</a><a class="lvl-2" href="#2-las-excepciones-mas-comunes">2. Las excepciones más comunes</a><a class="lvl-2" href="#3-atrapar-try-catch-finally">3. Atrapar: try / catch / finally</a><a class="lvl-3" href="#31-varios-catch">3.1 Varios catch</a><a class="lvl-3" href="#32-try-es-una-expresion">3.2 try es una expresión</a><a class="lvl-3" href="#33-finally-para-limpiar">3.3 finally para limpiar</a><a class="lvl-2" href="#4-lanzar-throw">4. Lanzar: throw</a><a class="lvl-3" href="#41-require-check-y-error-los-atajos">4.1 require, check y error: los atajos</a><a class="lvl-2" href="#5-tus-propias-excepciones">5. Tus propias excepciones</a><a class="lvl-3" href="#una-familia-con-sealed">Una familia con sealed</a><a class="lvl-2" href="#6-sin-excepciones-runcatching-result-y-estados">6. Sin excepciones: runCatching, Result y estados</a><a class="lvl-3" href="#61-runcatching-y-result">6.1 runCatching y Result</a><a class="lvl-3" href="#62-tu-propio-resultado-con-sealed">6.2 Tu propio &quot;resultado&quot; con sealed</a><a class="lvl-2" href="#7-excepciones-en-corrutinas">7. Excepciones en corrutinas</a><a class="lvl-3" href="#71-cancellationexception-no-se-traga">7.1 CancellationException no se traga</a><a class="lvl-3" href="#72-un-error-en-un-hijo-cancela-al-padre">7.2 Un error en un hijo cancela al padre</a><a class="lvl-3" href="#73-coroutineexceptionhandler-la-red-de-seguridad">7.3 CoroutineExceptionHandler: la red de seguridad</a><a class="lvl-3" href="#74-en-flow">7.4 En Flow</a><a class="lvl-2" href="#8-donde-atrapar-en-una-app-android">8. Dónde atrapar en una app Android</a><a class="lvl-2" href="#9-proyecto-validador-de-pedidos-que-nunca-se-cae">9. Proyecto: validador de pedidos que nunca se cae</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

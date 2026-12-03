@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin: clases, herencia, data class, object y sealed · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link active" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 1 · Fundamentos de Kotlin <span>/</span> Clases, herencia, data class y sealed</p><h1>Kotlin: clases, herencia, data class, object y sealed</h1>
+<blockquote>
+<p>Todo lo que necesitas saber sobre <strong>clases</strong> en Kotlin, de cero a avanzado: constructores, <strong>visibilidad</strong> (<code>public</code>, <code>private</code>, <code>protected</code>, <code>internal</code>), <strong>herencia</strong> con <code>open</code> y <code>override</code>, <strong>clases abstractas</strong> e <strong>interfaces</strong>, <strong>data class</strong>, <strong>object</strong> y <code>companion object</code>, <strong>enum class</strong>, <strong>sealed class / sealed interface</strong> y <strong>value class</strong>.
+Al final, el <strong>modelo del restaurante TatisNela</strong>: platos, pedidos, empleados y el <code>UiState</code> de la pantalla, cada pieza con el tipo de clase que le toca.
+Tema anterior: <a href="39-kotlin-excepciones.html">Excepciones</a>. Siguiente: <a href="26-poo-singleton.html">POO y patrón Singleton</a>, que profundiza en <code>object</code>, <code>lazy</code> y <code>@Singleton</code> con Hilt.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-el-molde-y-las-galletas">1. La idea: el molde y las galletas<a class="anchor" href="#1-la-idea-el-molde-y-las-galletas" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una <strong>clase</strong> es un molde. Un <strong>objeto</strong> (o <em>instancia</em>) es cada galleta que sale de ese molde.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w">   </span><span class="c1">// el molde</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">ajiaco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="m">18</span><span class="n">_000</span><span class="p">)</span><span class="w">                </span><span class="c1">// una galleta</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">arepa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="n">_000</span><span class="p">)</span><span class="w">                   </span><span class="c1">// otra galleta</span>
+<span class="n">println</span><span class="p">(</span><span class="n">ajiaco</span><span class="p">.</span><span class="na">nombre</span><span class="p">)</span><span class="w">                              </span><span class="c1">// Ajiaco</span></code></pre></div>
+<p>En Kotlin no se escribe <code>new</code>: basta con llamar a la clase como si fuera una función.</p>
+<h3 id="11-el-constructor-primario">1.1 El constructor primario<a class="anchor" href="#11-el-constructor-primario" aria-label="Enlace a esta sección">#</a></h3>
+<p>Lo que va entre paréntesis después del nombre es el <strong>constructor primario</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w">          </span><span class="c1">// val -&gt; propiedad de solo lectura</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w">             </span><span class="c1">// var -&gt; propiedad que se puede cambiar</span>
+<span class="w">    </span><span class="n">disponible</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">  </span><span class="c1">// sin val/var -&gt; solo un parámetro, NO es propiedad</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">disponible</span><span class="p">)</span><span class="w"> </span><span class="s">"Disponible"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Agotado"</span><span class="w">   </span><span class="c1">// lo uso aquí y ya</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>Con <code>val</code> o <code>var</code>, el parámetro se convierte en <strong>propiedad</strong> de la clase.</li>
+<li>Sin <code>val</code> ni <code>var</code>, solo existe mientras se construye el objeto.</li>
+<li>Puedes dar <strong>valores por defecto</strong> y llamar con <strong>nombre</strong>: <code>Plato(nombre = "Arepa", precio = 6_000)</code>.</li>
+</ul>
+<h3 id="12-init-codigo-al-crear-el-objeto">1.2 <code>init</code>: código al crear el objeto<a class="anchor" href="#12-init-codigo-al-crear-el-objeto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">require</span><span class="p">(</span><span class="n">nombre</span><span class="p">.</span><span class="na">isNotBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"El plato necesita nombre"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">require</span><span class="p">(</span><span class="n">precio</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"El precio debe ser positivo"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Los bloques <code>init</code> y las propiedades del cuerpo se ejecutan <strong>en el orden en que aparecen</strong>. <code>require</code> lanza <code>IllegalArgumentException</code> si la condición falla (lo viste en <a href="39-kotlin-excepciones.html">Excepciones</a>).</p>
+<h3 id="13-constructores-secundarios">1.3 Constructores secundarios<a class="anchor" href="#13-constructores-secundarios" aria-label="Enlace a esta sección">#</a></h3>
+<p>Casi nunca los necesitas, porque los valores por defecto hacen el mismo trabajo. Si los usas, deben llamar al primario con <code>this(...)</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Mesa</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">numero</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">puestos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">constructor</span><span class="p">(</span><span class="n">numero</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">this</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">puestos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">)</span><span class="w">   </span><span class="c1">// mesa estándar de 4</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="14-propiedades-con-getter-y-setter-propios">1.4 Propiedades con getter y setter propios<a class="anchor" href="#14-propiedades-con-getter-y-setter-propios" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Pedido</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">precioPlatos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">propina</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="k">set</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// setter: valida antes de guardar</span>
+<span class="w">            </span><span class="n">field</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valor</span><span class="p">.</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="c1">// field = el valor guardado de verdad</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w">                         </span><span class="c1">// getter: se calcula cada vez que lo lees</span>
+<span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precioPlatos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">propina</span>
+<span class="p">}</span></code></pre></div>
+<p><code>total</code> no guarda nada en memoria: se calcula al leerlo, así nunca queda desactualizado.</p>
+<h3 id="15-lateinit-lo-lleno-despues">1.5 <code>lateinit</code>: "lo lleno después"<a class="anchor" href="#15-lateinit-lo-lleno-despues" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaPantalla</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">cocinero</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w">          </span><span class="c1">// aún no lo sé al crear el objeto</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">empezarTurno</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cocinero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Solo sirve con <code>var</code>, tipos <strong>no nulos</strong> y que no sean primitivos (<code>Int</code>, <code>Boolean</code>…). Si lo lees antes de asignarlo: <code>UninitializedPropertyAccessException</code>. Si dudas, usa un tipo nulo (<code>String?</code>).</p>
+<hr />
+<h2 id="2-visibilidad-public-private-protected-e-internal">2. Visibilidad: <code>public</code>, <code>private</code>, <code>protected</code> e <code>internal</code><a class="anchor" href="#2-visibilidad-public-private-protected-e-internal" aria-label="Enlace a esta sección">#</a></h2>
+<p>La visibilidad decide <strong>quién puede ver y usar</strong> cada clase, propiedad o función. Es como las zonas del restaurante: el comedor es para todos, la cocina solo para el personal y la caja fuerte solo para la dueña.</p>
+<figure class="diagrama"><img src="../assets/img/clases-visibilidad.svg" alt="Los cuatro niveles de visibilidad, de más abierto a más cerrado" loading="lazy"><figcaption>Los cuatro niveles de visibilidad, de más abierto a más cerrado</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modificador</th>
+<th>Quién lo ve</th>
+<th>En el restaurante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code> (por defecto)</td>
+<td><strong>Todo el mundo</strong></td>
+<td>El comedor</td>
+</tr>
+<tr>
+<td><code>internal</code></td>
+<td>Todo el <strong>mismo módulo</strong> (por ejemplo, todo <code>:app</code>)</td>
+<td>El personal del restaurante</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>La clase <strong>y sus hijas</strong></td>
+<td>La familia de cocineros</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>Solo <strong>dentro de la clase</strong> (o del archivo, si está arriba del todo)</td>
+<td>La caja fuerte</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="21-public-lo-que-no-marcas">2.1 <code>public</code>: lo que no marcas<a class="anchor" href="#21-public-lo-que-no-marcas" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si no escribes nada, es <code>public</code>. Kotlin es al revés que Java, donde por defecto era "del paquete".</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w">   </span><span class="c1">// public class con public val</span></code></pre></div>
+<h3 id="22-private-escondido">2.2 <code>private</code>: escondido<a class="anchor" href="#22-private-escondido" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Caja</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">efectivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w">                   </span><span class="c1">// nadie de fuera lo toca</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cobrar</span><span class="p">(</span><span class="n">valor</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">require</span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">efectivo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">valor</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cuadre</span><span class="p">():</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">efectivo</span><span class="w">               </span><span class="c1">// de fuera solo se LEE con esta función</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">caja</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Caja</span><span class="p">()</span>
+<span class="n">caja</span><span class="p">.</span><span class="na">cobrar</span><span class="p">(</span><span class="m">18</span><span class="n">_000</span><span class="p">)</span>
+<span class="c1">// caja.efectivo = 1_000_000   ❌ no compila: efectivo es private</span></code></pre></div>
+<p>Así nadie puede poner el efectivo en un número inventado: solo se cambia con <code>cobrar</code>, que valida.</p>
+<p><code>private</code> en un archivo (fuera de una clase) significa "solo en <strong>este archivo</strong>":</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// PedidoMapper.kt</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">IVA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.19</span><span class="w">                    </span><span class="c1">// solo lo ven las funciones de este archivo</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">precioConIva</span><span class="p">(</span><span class="n">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVA</span><span class="p">)).</span><span class="na">toInt</span><span class="p">()</span></code></pre></div>
+<h3 id="23-private-set-leer-si-cambiar-no">2.3 <code>private set</code>: leer sí, cambiar no<a class="anchor" href="#23-private-set-leer-si-cambiar-no" aria-label="Enlace a esta sección">#</a></h3>
+<p>El caso más típico en un ViewModel:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">ContadorPedidos</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="n">private</span><span class="w"> </span><span class="k">set</span><span class="w">                            </span><span class="c1">// de fuera se lee, pero solo la clase lo cambia</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">sumar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cantidad</span><span class="o">++</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Y su primo de siempre, el <code>StateFlow</code> privado + público:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w">      </span><span class="c1">// la clase lo cambia</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="w">           </span><span class="c1">// la pantalla solo lo lee</span></code></pre></div>
+<h3 id="24-protected-para-las-hijas">2.4 <code>protected</code>: para las hijas<a class="anchor" href="#24-protected-para-las-hijas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">open</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Empleado</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">horasTrabajadas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w">           </span><span class="c1">// las hijas lo ven, la pantalla no</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">ficharSalida</span><span class="p">(</span><span class="n">horas</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">horasTrabajadas</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">horas</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Cocinero</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Empleado</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cansado</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">horasTrabajadas</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">8</span><span class="w">         </span><span class="c1">// ✅ la hija sí lo puede usar</span>
+<span class="p">}</span>
+
+<span class="c1">// Cocinero("Tati").horasTrabajadas            ❌ no compila desde fuera</span></code></pre></div>
+<p><code>protected</code> no existe para cosas sueltas en un archivo: solo dentro de clases.</p>
+<h3 id="25-internal-dentro-del-modulo">2.5 <code>internal</code>: dentro del módulo<a class="anchor" href="#25-internal-dentro-del-modulo" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un <strong>módulo</strong> es un trozo de proyecto que se compila junto: <code>:app</code>, <code>:core:data</code>, una librería… Todo lo <code>internal</code> se ve dentro de ese módulo, pero no desde otro.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En el módulo :core:data</span>
+<span class="kd">internal</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoDto</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa_num</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w">   </span><span class="c1">// detalle de la API</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PedidoRepository</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* público: lo usa :app */</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Si tu app tiene un solo módulo (<code>:app</code>), <code>internal</code> y <code>public</code> se comportan casi igual. Brilla cuando separas el proyecto en módulos o haces una librería: escondes los detalles y solo enseñas lo que el otro módulo necesita.</p>
+<blockquote>
+<p><strong>Regla práctica:</strong> empieza todo lo que puedas como <code>private</code>, y abre la puerta solo cuando otra parte del código lo necesite de verdad.</p>
+</blockquote>
+<hr />
+<h2 id="3-herencia-hijas-que-reciben-todo-de-la-madre">3. Herencia: hijas que reciben todo de la madre<a class="anchor" href="#3-herencia-hijas-que-reciben-todo-de-la-madre" aria-label="Enlace a esta sección">#</a></h2>
+<p>La <strong>herencia</strong> permite crear una clase nueva a partir de otra: la hija recibe las propiedades y funciones de la madre y puede añadir o cambiar cosas.</p>
+<figure class="diagrama"><img src="../assets/img/clases-herencia.svg" alt="Plato es la clase madre; PlatoFuerte y Postre heredan de ella" loading="lazy"><figcaption>Plato es la clase madre; PlatoFuerte y Postre heredan de ella</figcaption></figure>
+<h3 id="31-open-en-kotlin-todo-esta-cerrado-por-defecto">3.1 <code>open</code>: en Kotlin todo está cerrado por defecto<a class="anchor" href="#31-open-en-kotlin-todo-esta-cerrado-por-defecto" aria-label="Enlace a esta sección">#</a></h3>
+<p>Una clase normal es <strong>final</strong>: nadie puede heredar de ella. Para permitirlo, márcala con <code>open</code>. Lo mismo con cada función que la hija pueda cambiar.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">open</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">open</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">descripcion</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">nombre</span><span class="s"> - </span><span class="err">$</span><span class="si">$</span><span class="n">precio</span><span class="s">"</span><span class="w">      </span><span class="c1">// la hija PUEDE cambiarla</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">precioConIva</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1.19</span><span class="p">).</span><span class="na">toInt</span><span class="p">()</span><span class="w">      </span><span class="c1">// la hija NO puede cambiarla</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">PlatoFuerte</span><span class="p">(</span>
+<span class="w">    </span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">acompanante</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">precio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// : Madre(argumentos del constructor)</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">descripcion</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="k">super</span><span class="p">.</span><span class="na">descripcion</span><span class="p">()</span><span class="si">}</span><span class="s"> con </span><span class="si">$</span><span class="n">acompanante</span><span class="s">"</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Postre</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">esFrio</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">precio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">descripcion</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">esFrio</span><span class="p">)</span><span class="w"> </span><span class="s">"🍨 </span><span class="si">$</span><span class="n">nombre</span><span class="s">"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"🍮 </span><span class="si">$</span><span class="n">nombre</span><span class="s">"</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>: Plato(nombre, precio)</code> dice de quién hereda <strong>y</strong> llama a su constructor.</li>
+<li><code>override</code> es obligatorio para cambiar una función de la madre: así nunca cambias algo sin querer.</li>
+<li><code>super.descripcion()</code> llama a la versión de la madre.</li>
+</ul>
+<h3 id="32-polimorfismo-tratar-a-todas-las-hijas-igual">3.2 Polimorfismo: tratar a todas las hijas igual<a class="anchor" href="#32-polimorfismo-tratar-a-todas-las-hijas-igual" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">carta</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">    </span><span class="n">PlatoFuerte</span><span class="p">(</span><span class="s">"Bandeja paisa"</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="n">_000</span><span class="p">,</span><span class="w"> </span><span class="s">"arepa"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Postre</span><span class="p">(</span><span class="s">"Natas"</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="n">_000</span><span class="p">,</span><span class="w"> </span><span class="n">esFrio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Plato</span><span class="p">(</span><span class="s">"Limonada"</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="n">_000</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">carta</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">descripcion</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="c1">// Bandeja paisa - $25000 con arepa</span>
+<span class="c1">// 🍮 Natas</span>
+<span class="c1">// Limonada - $5000</span></code></pre></div>
+<p>La lista es de <code>Plato</code>, pero cada objeto responde con <strong>su propia</strong> versión de <code>descripcion()</code>. Eso es el <strong>polimorfismo</strong>.</p>
+<h3 id="33-saber-de-que-tipo-es-is-y-as">3.3 Saber de qué tipo es: <code>is</code> y <code>as</code><a class="anchor" href="#33-saber-de-que-tipo-es-is-y-as" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">carta</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">Postre</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">plato</span><span class="p">.</span><span class="na">nombre</span><span class="si">}</span><span class="s">: frío = </span><span class="si">${</span><span class="n">plato</span><span class="p">.</span><span class="na">esFrio</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w">   </span><span class="c1">// smart cast: ya es Postre</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">postre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">carta</span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w"> </span><span class="k">as?</span><span class="w"> </span><span class="n">Postre</span><span class="w">      </span><span class="c1">// as? devuelve null si no es Postre (no se cae)</span></code></pre></div>
+<h3 id="34-cerrar-de-nuevo-final-override">3.4 Cerrar de nuevo: <code>final override</code><a class="anchor" href="#34-cerrar-de-nuevo-final-override" aria-label="Enlace a esta sección">#</a></h3>
+<p>Una función con <code>override</code> sigue abierta para los nietos. Si no quieres eso:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">open</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PlatoFuerte</span><span class="p">(</span><span class="cm">/*…*/</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="cm">/*…*/</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">descripcion</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"…"</span><span class="w">   </span><span class="c1">// los nietos ya no pueden cambiarla</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="35-any-la-madre-de-todas">3.5 <code>Any</code>: la madre de todas<a class="anchor" href="#35-any-la-madre-de-todas" aria-label="Enlace a esta sección">#</a></h3>
+<p>Toda clase hereda de <code>Any</code>, que trae <code>toString()</code>, <code>equals()</code> y <code>hashCode()</code>. Por eso puedes hacer <code>override fun toString()</code> en cualquier clase.</p>
+<hr />
+<h2 id="4-clases-abstractas-un-molde-a-medio-hacer">4. Clases abstractas: un molde a medio hacer<a class="anchor" href="#4-clases-abstractas-un-molde-a-medio-hacer" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una clase <strong>abstracta</strong> es un molde incompleto: deja algunas partes sin hacer (<code>abstract</code>) para que cada hija las complete. <strong>No se puede crear un objeto directamente de ella.</strong></p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Empleado</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">          </span><span class="c1">// abstract ya implica open</span>
+<span class="w">    </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rol</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w">                           </span><span class="c1">// cada hija dice cuál</span>
+<span class="w">    </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">turno</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w">                       </span><span class="c1">// cada hija lo implementa</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">presentarse</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Soy </span><span class="si">$</span><span class="n">nombre</span><span class="s">, </span><span class="si">$</span><span class="n">rol</span><span class="s">, turno de </span><span class="si">${</span><span class="n">turno</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="w">   </span><span class="c1">// código común</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Cocinero</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Empleado</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cocinero"</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">turno</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mañana"</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Mesero</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Empleado</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mesero"</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">turno</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"noche"</span>
+<span class="p">}</span>
+
+<span class="c1">// val e = Empleado("Ana")       ❌ no compila: es abstracta</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tati</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cocinero</span><span class="p">(</span><span class="s">"Tati"</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">tati</span><span class="p">.</span><span class="na">presentarse</span><span class="p">())</span><span class="w">      </span><span class="c1">// Soy Tati, cocinero, turno de mañana</span></code></pre></div>
+<p>Úsala cuando las hijas <strong>comparten estado y código</strong> (aquí <code>nombre</code> y <code>presentarse()</code>), pero cada una debe completar una parte.</p>
+<hr />
+<h2 id="5-interfaces-un-contrato-de-lo-que-sabes-hacer">5. Interfaces: un contrato de lo que sabes hacer<a class="anchor" href="#5-interfaces-un-contrato-de-lo-que-sabes-hacer" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una <strong>interfaz</strong> dice <strong>qué</strong> sabe hacer una clase, sin decir quién es. No guarda estado (no tiene constructor ni campos), pero sí puede traer funciones con cuerpo por defecto.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">interface</span><span class="w"> </span><span class="nc">Cobrable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">porcentajePropina</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="w">                       </span><span class="c1">// propiedad abstracta</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cobrar</span><span class="p">(</span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">porcentajePropina</span><span class="p">)).</span><span class="na">toInt</span><span class="p">()</span><span class="w">   </span><span class="c1">// con cuerpo</span>
+<span class="p">}</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nc">Avisable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">avisar</span><span class="p">(</span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w">                         </span><span class="c1">// sin cuerpo: obligatorio implementarla</span>
+<span class="p">}</span></code></pre></div>
+<p>Una clase puede <strong>heredar de una sola clase</strong>, pero <strong>implementar todas las interfaces que quiera</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Mesero</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Empleado</span><span class="p">(</span><span class="n">nombre</span><span class="p">),</span><span class="w"> </span><span class="n">Cobrable</span><span class="p">,</span><span class="w"> </span><span class="n">Avisable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mesero"</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">turno</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"noche"</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">porcentajePropina</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.10</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">avisar</span><span class="p">(</span><span class="n">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"📣 </span><span class="si">$</span><span class="n">nombre</span><span class="s">: </span><span class="si">$</span><span class="n">mensaje</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<figure class="diagrama"><img src="../assets/img/clases-abstracta-interfaz.svg" alt="Mesero hereda de la clase abstracta Empleado e implementa dos interfaces" loading="lazy"><figcaption>Mesero hereda de la clase abstracta Empleado e implementa dos interfaces</figcaption></figure>
+<p>Fíjate: después de <code>Empleado</code> van paréntesis (se llama a su constructor); después de las interfaces <strong>no</strong>, porque no tienen constructor.</p>
+<h3 id="51-abstracta-vs-interfaz">5.1 Abstracta vs interfaz<a class="anchor" href="#51-abstracta-vs-interfaz" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Clase abstracta</th>
+<th>Interfaz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Cuántas puedo usar?</td>
+<td><strong>Una</strong> sola madre</td>
+<td><strong>Todas</strong> las que quiera</td>
+</tr>
+<tr>
+<td>¿Guarda estado (campos)?</td>
+<td>Sí (<code>val nombre</code>)</td>
+<td>No (solo propiedades abstractas o con getter)</td>
+</tr>
+<tr>
+<td>¿Tiene constructor?</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td>¿Funciones con cuerpo?</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Qué expresa?</td>
+<td>"<strong>Es un</strong> empleado"</td>
+<td>"<strong>Sabe</strong> cobrar"</td>
+</tr>
+<tr>
+<td>Ejemplo Android</td>
+<td><code>ViewModel</code>, <code>RoomDatabase</code>, <code>Worker</code></td>
+<td><code>PedidoRepository</code>, <code>Dao</code>, la API de Retrofit</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Regla práctica:</strong> empieza con una interfaz. Pasa a clase abstracta solo si las hijas necesitan compartir <strong>estado</strong> o un constructor.</p>
+</blockquote>
+<h3 id="52-dos-interfaces-con-la-misma-funcion">5.2 Dos interfaces con la misma función<a class="anchor" href="#52-dos-interfaces-con-la-misma-funcion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">interface</span><span class="w"> </span><span class="nc">Saluda</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">hola</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hola"</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nc">SaludaPaisa</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">hola</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"¡Quiubo!"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">MeseroPaisa</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Saluda</span><span class="p">,</span><span class="w"> </span><span class="n">SaludaPaisa</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">hola</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="k">super</span><span class="o">&lt;</span><span class="n">Saluda</span><span class="o">&gt;</span><span class="p">.</span><span class="na">hola</span><span class="p">()</span><span class="si">}</span><span class="s"> y </span><span class="si">${</span><span class="k">super</span><span class="o">&lt;</span><span class="n">SaludaPaisa</span><span class="o">&gt;</span><span class="p">.</span><span class="na">hola</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="w">   </span><span class="c1">// eliges cuál</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="53-fun-interface-una-interfaz-de-una-sola-funcion">5.3 <code>fun interface</code>: una interfaz de una sola función<a class="anchor" href="#53-fun-interface-una-interfaz-de-una-sola-funcion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">FiltroPlato</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">acepta</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">baratos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FiltroPlato</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">precio</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">10</span><span class="n">_000</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// se escribe como una lambda</span></code></pre></div>
+<hr />
+<h2 id="6-data-class-clases-que-solo-guardan-datos">6. <code>data class</code>: clases que solo guardan datos<a class="anchor" href="#6-data-class-clases-que-solo-guardan-datos" aria-label="Enlace a esta sección">#</a></h2>
+<p>La mayoría de clases de tu app solo <strong>guardan datos</strong>: un plato, un pedido, un usuario. Para eso existe <code>data class</code>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pedido</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"PENDIENTE"</span><span class="p">,</span>
+<span class="p">)</span></code></pre></div>
+<p>Con solo poner <code>data</code>, Kotlin escribe por ti cinco cosas, usando <strong>las propiedades del constructor primario</strong>:</p>
+<figure class="diagrama"><img src="../assets/img/clases-data-copy.svg" alt="copy() crea un objeto nuevo y deja el original igual" loading="lazy"><figcaption>copy() crea un objeto nuevo y deja el original igual</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Te da</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>toString()</code></td>
+<td>Texto legible</td>
+<td><code>Pedido(id=7, mesa=3, estado=PENDIENTE)</code></td>
+</tr>
+<tr>
+<td><code>equals()</code></td>
+<td>Compara <strong>valores</strong></td>
+<td><code>Pedido(7, 3) == Pedido(7, 3)</code> → <code>true</code></td>
+</tr>
+<tr>
+<td><code>hashCode()</code></td>
+<td>Funciona bien en <code>Set</code> y como clave de <code>Map</code></td>
+<td><code>setOf(p1, p1.copy())</code> → 1 elemento</td>
+</tr>
+<tr>
+<td><code>copy()</code></td>
+<td>Copia cambiando solo lo que digas</td>
+<td><code>p.copy(estado = "LISTO")</code></td>
+</tr>
+<tr>
+<td><code>componentN()</code></td>
+<td>Desestructurar</td>
+<td><code>val (id, mesa) = p</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="61-la-diferencia-con-una-clase-normal">6.1 La diferencia con una clase normal<a class="anchor" href="#61-la-diferencia-con-una-clase-normal" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">PlatoNormal</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PlatoData</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+
+<span class="n">println</span><span class="p">(</span><span class="n">PlatoNormal</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PlatoNormal</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">))</span><span class="w">   </span><span class="c1">// false: son dos objetos distintos</span>
+<span class="n">println</span><span class="p">(</span><span class="n">PlatoData</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PlatoData</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">))</span><span class="w">       </span><span class="c1">// true: tienen los mismos datos</span>
+
+<span class="n">println</span><span class="p">(</span><span class="n">PlatoNormal</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">))</span><span class="w">   </span><span class="c1">// PlatoNormal@1b6d3586  (no dice nada)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">PlatoData</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">))</span><span class="w">     </span><span class="c1">// PlatoData(nombre=Ajiaco)</span></code></pre></div>
+<p><code>==</code> llama a <code>equals()</code> (compara contenido). <code>===</code> compara si es <strong>el mismo objeto</strong> en memoria.</p>
+<h3 id="62-copy-la-forma-de-cambiar-datos-inmutables">6.2 <code>copy()</code>: la forma de "cambiar" datos inmutables<a class="anchor" href="#62-copy-la-forma-de-cambiar-datos-inmutables" aria-label="Enlace a esta sección">#</a></h3>
+<p>En Compose y en los ViewModels los datos son <strong>inmutables</strong> (<code>val</code>). Para cambiar algo, creas una copia:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">Pedido</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">marcarListo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"LISTO"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// nuevo objeto -&gt; Compose se entera</span>
+<span class="p">}</span></code></pre></div>
+<p>Si usaras <code>var</code> y cambiaras el campo directamente, el <code>StateFlow</code> seguiría teniendo <strong>el mismo objeto</strong> y la pantalla no se redibujaría. Más en <a href="10-estado-en-compose.html">Estado en Compose</a>.</p>
+<h3 id="63-desestructurar">6.3 Desestructurar<a class="anchor" href="#63-desestructurar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="p">(</span><span class="nv">id</span><span class="p">,</span><span class="w"> </span><span class="nv">mesa</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pedido</span><span class="p">(</span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w">                 </span><span class="c1">// por posición, no por nombre</span>
+<span class="k">for</span><span class="w"> </span><span class="p">((</span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">precio</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">18</span><span class="n">_000</span><span class="p">))</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"</span><span class="si">$</span><span class="n">nombre</span><span class="s">: </span><span class="si">$</span><span class="n">precio</span><span class="s">"</span><span class="p">)</span></code></pre></div>
+<h3 id="64-las-reglas-de-una-data-class">6.4 Las reglas de una <code>data class</code><a class="anchor" href="#64-las-reglas-de-una-data-class" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li>Necesita <strong>al menos un parámetro</strong> en el constructor primario, y todos con <code>val</code> o <code>var</code>.</li>
+<li>No puede ser <code>open</code>, <code>abstract</code>, <code>sealed</code> ni <code>inner</code>. Sí puede heredar de otra clase o implementar interfaces.</li>
+<li>Solo cuentan las propiedades <strong>del constructor</strong>. Lo que declares en el cuerpo no sale en <code>equals</code>, <code>toString</code> ni <code>copy</code>:</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">vecesPedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w">          </span><span class="c1">// NO cuenta para equals ni toString</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>copy()</code> es <strong>superficial</strong>: si el pedido tiene una <code>MutableList</code>, la copia comparte la misma lista. Usa <code>List</code> (inmutable) y no tendrás ese problema.</li>
+</ul>
+<hr />
+<h2 id="7-object-una-sola-instancia">7. <code>object</code>: una sola instancia<a class="anchor" href="#7-object-una-sola-instancia" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>object</code> declara una clase <strong>y</strong> crea su único objeto al mismo tiempo. Es el patrón <strong>Singleton</strong> de Kotlin en una palabra (el tema <a href="26-poo-singleton.html">POO y patrón Singleton</a> lo explica a fondo).</p>
+<figure class="diagrama"><img src="../assets/img/clases-object.svg" alt="Tres pantallas usan el mismo object Carrito; a la derecha, un companion object" loading="lazy"><figcaption>Tres pantallas usan el mismo object Carrito; a la derecha, un companion object</figcaption></figure>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">Restaurante</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">NOMBRE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TatisNela"</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">MAX_MESAS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">abierto</span><span class="p">(</span><span class="n">hora</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hora</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">11.</span><span class="p">.</span><span class="m">22</span>
+<span class="p">}</span>
+
+<span class="n">println</span><span class="p">(</span><span class="n">Restaurante</span><span class="p">.</span><span class="na">NOMBRE</span><span class="p">)</span><span class="w">        </span><span class="c1">// se usa por su nombre, sin crear nada</span></code></pre></div>
+<ul>
+<li>Se crea <strong>la primera vez que se usa</strong> y vive mientras viva la app.</li>
+<li>No tiene constructor (no puedes pasarle parámetros).</li>
+<li><code>const val</code> solo admite tipos simples (<code>Int</code>, <code>String</code>, <code>Boolean</code>…) y vive en <code>object</code>, <code>companion object</code> o arriba del archivo.</li>
+</ul>
+<h3 id="71-companion-object-cosas-de-la-clase-no-de-cada-objeto">7.1 <code>companion object</code>: cosas de la clase, no de cada objeto<a class="anchor" href="#71-companion-object-cosas-de-la-clase-no-de-cada-objeto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pedido</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">MAX_PLATOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span>
+<span class="w">        </span><span class="kd">fun</span><span class="w"> </span><span class="nf">vacio</span><span class="p">(</span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pedido</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mesa</span><span class="p">,</span><span class="w"> </span><span class="n">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())</span><span class="w">   </span><span class="c1">// "fábrica"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pedido</span><span class="p">.</span><span class="na">vacio</span><span class="p">(</span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">)</span><span class="w">   </span><span class="c1">// se llama sobre la CLASE</span></code></pre></div>
+<p>Es lo que en Java serían los <code>static</code>. Sirve para constantes de la clase y funciones fábrica.</p>
+<h3 id="72-objeto-anonimo-object-interfaz">7.2 Objeto anónimo: <code>object : Interfaz</code><a class="anchor" href="#72-objeto-anonimo-object-interfaz" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cuando necesitas un objeto <strong>una sola vez</strong> que implemente una interfaz:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cajaDePrueba</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Cobrable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">porcentajePropina</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.0</span>
+<span class="p">}</span>
+<span class="n">println</span><span class="p">(</span><span class="n">cajaDePrueba</span><span class="p">.</span><span class="na">cobrar</span><span class="p">(</span><span class="m">10</span><span class="n">_000</span><span class="p">))</span><span class="w">   </span><span class="c1">// 10000</span></code></pre></div>
+<h3 id="73-data-object">7.3 <code>data object</code><a class="anchor" href="#73-data-object" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un <code>object</code> con un <code>toString()</code> bonito. Se usa sobre todo dentro de una <code>sealed interface</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">Cargando1</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Cargando2</span>
+
+<span class="n">println</span><span class="p">(</span><span class="n">Cargando1</span><span class="p">)</span><span class="w">   </span><span class="c1">// Cargando1@4e25154f</span>
+<span class="n">println</span><span class="p">(</span><span class="n">Cargando2</span><span class="p">)</span><span class="w">   </span><span class="c1">// Cargando2</span></code></pre></div>
+<hr />
+<h2 id="8-enum-class-una-lista-fija-de-valores">8. <code>enum class</code>: una lista fija de valores<a class="anchor" href="#8-enum-class-una-lista-fija-de-valores" aria-label="Enlace a esta sección">#</a></h2>
+<p>Cuando una cosa solo puede tener <strong>unos pocos valores conocidos</strong>, todos iguales en forma:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Categoria</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">etiqueta</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">emoji</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SOPA</span><span class="p">(</span><span class="s">"Sopa"</span><span class="p">,</span><span class="w"> </span><span class="s">"🍲"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">FUERTE</span><span class="p">(</span><span class="s">"Plato fuerte"</span><span class="p">,</span><span class="w"> </span><span class="s">"🍛"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">POSTRE</span><span class="p">(</span><span class="s">"Postre"</span><span class="p">,</span><span class="w"> </span><span class="s">"🍮"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">BEBIDA</span><span class="p">(</span><span class="s">"Bebida"</span><span class="p">,</span><span class="w"> </span><span class="s">"🥤"</span><span class="p">);</span><span class="w">          </span><span class="c1">// ; si después hay funciones</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">titulo</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">emoji</span><span class="s"> </span><span class="si">$</span><span class="n">etiqueta</span><span class="s">"</span>
+<span class="p">}</span>
+
+<span class="n">Categoria</span><span class="p">.</span><span class="na">SOPA</span><span class="p">.</span><span class="na">titulo</span><span class="p">()</span><span class="w">                  </span><span class="c1">// 🍲 Sopa</span>
+<span class="n">Categoria</span><span class="p">.</span><span class="na">entries</span><span class="w">                        </span><span class="c1">// la lista de todos (antes values())</span>
+<span class="n">Categoria</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="s">"POSTRE"</span><span class="p">)</span><span class="w">              </span><span class="c1">// del texto al enum (falla si no existe)</span>
+<span class="n">Categoria</span><span class="p">.</span><span class="na">FUERTE</span><span class="p">.</span><span class="na">name</span><span class="w">                    </span><span class="c1">// "FUERTE"</span>
+<span class="n">Categoria</span><span class="p">.</span><span class="na">FUERTE</span><span class="p">.</span><span class="na">ordinal</span><span class="w">                 </span><span class="c1">// 1 (posición)</span></code></pre></div>
+<p>Y con <code>when</code> no necesitas <code>else</code> si cubres todos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">minutosPreparacion</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">Categoria</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Categoria</span><span class="p">.</span><span class="na">SOPA</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">25</span>
+<span class="w">    </span><span class="n">Categoria</span><span class="p">.</span><span class="na">FUERTE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">30</span>
+<span class="w">    </span><span class="n">Categoria</span><span class="p">.</span><span class="na">POSTRE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">10</span>
+<span class="w">    </span><span class="n">Categoria</span><span class="p">.</span><span class="na">BEBIDA</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">3</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>No guardes <code>ordinal</code> en la base de datos: si reordenas el enum, los números cambian. Guarda <code>name</code>.</p>
+</blockquote>
+<hr />
+<h2 id="9-sealed-class-y-sealed-interface-casos-cerrados-con-datos-distintos">9. <code>sealed class</code> y <code>sealed interface</code>: casos cerrados con datos distintos<a class="anchor" href="#9-sealed-class-y-sealed-interface-casos-cerrados-con-datos-distintos" aria-label="Enlace a esta sección">#</a></h2>
+<p>El <code>enum</code> se queda corto cuando cada caso necesita <strong>datos diferentes</strong>. Por ejemplo, el estado de una pantalla: cargando (sin datos), éxito (con la lista) o error (con un mensaje). Para eso está <code>sealed</code>.</p>
+<figure class="diagrama"><img src="../assets/img/clases-sealed.svg" alt="PedidosUiState con sus tres casos y un when que los cubre todos" loading="lazy"><figcaption>PedidosUiState con sus tres casos y un when que los cubre todos</figcaption></figure>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">PedidosUiState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Cargando</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosUiState</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Exito</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pedido</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosUiState</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosUiState</span>
+<span class="p">}</span></code></pre></div>
+<p><strong>Sellada</strong> significa que la lista de hijas está <strong>cerrada</strong>: todas deben estar en el mismo paquete y módulo. Como el compilador las conoce todas, el <code>when</code> no necesita <code>else</code>, y si mañana añades un caso, <strong>no compila</strong> hasta que lo atiendas en cada <code>when</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PedidosContenido</span><span class="p">(</span><span class="n">estado</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CircularProgressIndicator</span><span class="p">()</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Exito</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ListaPedidos</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">pedidos</span><span class="p">)</span><span class="w">   </span><span class="c1">// smart cast: ya tiene .pedidos</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">mensaje</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Fíjate: <code>Cargando</code> (un objeto) se compara directo; <code>Exito</code> y <code>Error</code> (clases) se miran con <code>is</code>.</p>
+<h3 id="91-sealed-class-o-sealed-interface">9.1 ¿<code>sealed class</code> o <code>sealed interface</code>?<a class="anchor" href="#91-sealed-class-o-sealed-interface" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>sealed class</code></th>
+<th><code>sealed interface</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado común en la madre</td>
+<td>Sí (constructor, campos)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Una hija puede pertenecer a <strong>varias</strong></td>
+<td>No (una sola madre)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Las hijas pueden ser <code>enum</code></td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Uso típico</td>
+<td>Casos que comparten un dato (<code>val id</code>)</td>
+<td><code>UiState</code>, eventos, resultados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hoy se prefiere <strong><code>sealed interface</code></strong> salvo que necesites estado común:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Notificacion</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// todas tienen mesa</span>
+<span class="w">    </span><span class="kd">class</span><span class="w"> </span><span class="nc">PlatoListo</span><span class="p">(</span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Notificacion</span><span class="p">(</span><span class="n">mesa</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">class</span><span class="w"> </span><span class="nc">PideCuenta</span><span class="p">(</span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Notificacion</span><span class="p">(</span><span class="n">mesa</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="92-un-resultado-generico-reutilizable">9.2 Un <code>Resultado</code> genérico reutilizable<a class="anchor" href="#92-un-resultado-generico-reutilizable" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">Resultado</span><span class="o">&lt;</span><span class="k">out</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Exito</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">datos</span><span class="p">:</span><span class="w"> </span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Resultado</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Fallo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">error</span><span class="p">:</span><span class="w"> </span><span class="n">Throwable</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Resultado</span><span class="o">&lt;</span><span class="n">Nothing</span><span class="o">&gt;</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cargarMenu</span><span class="p">():</span><span class="w"> </span><span class="n">Resultado</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Resultado</span><span class="p">.</span><span class="na">Exito</span><span class="p">(</span><span class="n">api</span><span class="p">.</span><span class="na">menu</span><span class="p">())</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Resultado</span><span class="p">.</span><span class="na">Fallo</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p><code>Nothing</code> es el tipo "de nada" que encaja en cualquier <code>T</code> (lo viste en <a href="36-kotlin-tipos-datos.html">Variables y tipos de datos</a>).</p>
+<h3 id="93-eventos-de-una-sola-vez">9.3 Eventos de una sola vez<a class="anchor" href="#93-eventos-de-una-sola-vez" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">PedidosEvento</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">MostrarMensaje</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosEvento</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">IrADetalle</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosEvento</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Volver</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosEvento</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="10-mas-tipos-de-clase">10. Más tipos de clase<a class="anchor" href="#10-mas-tipos-de-clase" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="101-value-class-un-tipo-propio-sin-coste">10.1 <code>value class</code>: un tipo propio sin coste<a class="anchor" href="#101-value-class-un-tipo-propio-sin-coste" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@JvmInline</span>
+<span class="kd">value</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoId</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">valor</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="nd">@JvmInline</span>
+<span class="kd">value</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pesos</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">valor</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">require</span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">plus</span><span class="p">(</span><span class="n">otro</span><span class="p">:</span><span class="w"> </span><span class="n">Pesos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">otro</span><span class="p">.</span><span class="na">valor</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">buscarPedido</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="n">PedidoId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/*…*/</span><span class="w"> </span><span class="p">}</span>
+<span class="c1">// buscarPedido(7)              ❌ no compila: no es un PedidoId</span>
+<span class="n">buscarPedido</span><span class="p">(</span><span class="n">PedidoId</span><span class="p">(</span><span class="m">7</span><span class="p">))</span><span class="w">       </span><span class="c1">// ✅</span></code></pre></div>
+<p>Evita confundir un <code>mesa: Int</code> con un <code>pedidoId: Int</code>. Al compilar desaparece y queda un <code>Int</code> normal, así que no gasta memoria extra. Solo admite <strong>una</strong> propiedad.</p>
+<h3 id="102-clase-anidada-vs-inner">10.2 Clase anidada vs <code>inner</code><a class="anchor" href="#102-clase-anidada-vs-inner" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">Restaurante</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">class</span><span class="w"> </span><span class="nc">Mesa</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">numero</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w">                         </span><span class="c1">// anidada: NO ve a Restaurante</span>
+<span class="w">    </span><span class="kd">inner</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Reserva</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">hora</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">             </span><span class="c1">// inner: SÍ ve a Restaurante</span>
+<span class="w">        </span><span class="kd">fun</span><span class="w"> </span><span class="nf">texto</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">nombre</span><span class="s"> a las </span><span class="si">$</span><span class="n">hora</span><span class="s">"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Restaurante</span><span class="p">.</span><span class="na">Mesa</span><span class="p">(</span><span class="m">4</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">reserva</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Restaurante</span><span class="p">(</span><span class="s">"TatisNela"</span><span class="p">).</span><span class="na">Reserva</span><span class="p">(</span><span class="s">"8 pm"</span><span class="p">)</span><span class="w">  </span><span class="c1">// necesita un Restaurante</span></code></pre></div>
+<p>Por defecto son anidadas (no guardan referencia a la de fuera), y eso es lo que quieres casi siempre.</p>
+<hr />
+<h2 id="11-cual-elijo">11. ¿Cuál elijo?<a class="anchor" href="#11-cual-elijo" aria-label="Enlace a esta sección">#</a></h2>
+<figure class="diagrama"><img src="../assets/img/clases-cual-elijo.svg" alt="Árbol de decisión para elegir el tipo de clase" loading="lazy"><figcaption>Árbol de decisión para elegir el tipo de clase</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero modelar…</th>
+<th>Uso</th>
+<th>Ejemplo TatisNela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datos (algo que se guarda o se muestra)</td>
+<td><code>data class</code></td>
+<td><code>Plato</code>, <code>Pedido</code>, <code>Usuario</code></td>
+</tr>
+<tr>
+<td>Algo único en toda la app</td>
+<td><code>object</code></td>
+<td><code>Restaurante</code>, <code>Rutas</code></td>
+</tr>
+<tr>
+<td>Constantes y fábricas de una clase</td>
+<td><code>companion object</code></td>
+<td><code>Pedido.vacio(mesa)</code></td>
+</tr>
+<tr>
+<td>Valores fijos, todos con la misma forma</td>
+<td><code>enum class</code></td>
+<td><code>Categoria</code>, <code>Turno</code></td>
+</tr>
+<tr>
+<td>Casos cerrados con datos distintos</td>
+<td><code>sealed interface</code></td>
+<td><code>PedidosUiState</code>, <code>Resultado</code></td>
+</tr>
+<tr>
+<td>Un caso sin datos dentro de un sealed</td>
+<td><code>data object</code></td>
+<td><code>Cargando</code>, <code>Volver</code></td>
+</tr>
+<tr>
+<td>Hijas que comparten estado y código</td>
+<td><code>abstract class</code></td>
+<td><code>Empleado</code></td>
+</tr>
+<tr>
+<td>Lo que una clase sabe hacer</td>
+<td><code>interface</code></td>
+<td><code>PedidoRepository</code>, <code>Cobrable</code></td>
+</tr>
+<tr>
+<td>Un id que no se confunda con otro <code>Int</code></td>
+<td><code>value class</code></td>
+<td><code>PedidoId</code>, <code>Pesos</code></td>
+</tr>
+<tr>
+<td>Algo con comportamiento y estado interno</td>
+<td><code>class</code></td>
+<td><code>Caja</code>, <code>PedidoRepositoryImpl</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-proyecto-el-modelo-de-tatisnela">12. Proyecto: el modelo de TatisNela<a class="anchor" href="#12-proyecto-el-modelo-de-tatisnela" aria-label="Enlace a esta sección">#</a></h2>
+<p>Vamos a modelar el restaurante usando <strong>cada tipo de clase donde le toca</strong>, y después conectarlo a una pantalla con MVVM y Hilt. La primera parte es Kotlin puro: puedes probarla en un <code>main()</code> o en <a href="https://play.kotlinlang.org" target="_blank" rel="noopener">play.kotlinlang.org</a>.</p>
+<h3 id="121-el-dominio-domainmodel">12.1 El dominio (<code>domain/model/</code>)<a class="anchor" href="#121-el-dominio-domainmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// domain/model/Restaurante.kt</span>
+<span class="k">package</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.domain.model</span>
+
+<span class="kd">object</span><span class="w"> </span><span class="nc">Restaurante</span><span class="w"> </span><span class="p">{</span><span class="w">                                            </span><span class="c1">// único</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">NOMBRE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TatisNela"</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">MAX_MESAS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span>
+<span class="p">}</span>
+
+<span class="nd">@JvmInline</span>
+<span class="kd">value</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoId</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">valor</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w">                            </span><span class="c1">// id que no se confunde</span>
+
+<span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Categoria</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">etiqueta</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// valores fijos</span>
+<span class="w">    </span><span class="n">SOPA</span><span class="p">(</span><span class="s">"Sopa"</span><span class="p">),</span><span class="w"> </span><span class="n">FUERTE</span><span class="p">(</span><span class="s">"Plato fuerte"</span><span class="p">),</span><span class="w"> </span><span class="n">POSTRE</span><span class="p">(</span><span class="s">"Postre"</span><span class="p">),</span><span class="w"> </span><span class="n">BEBIDA</span><span class="p">(</span><span class="s">"Bebida"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span><span class="w">                                               </span><span class="c1">// solo datos</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">categoria</span><span class="p">:</span><span class="w"> </span><span class="n">Categoria</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">require</span><span class="p">(</span><span class="n">precio</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Precio inválido para </span><span class="si">$</span><span class="n">nombre</span><span class="s">"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">LineaPedido</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">subtotal</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cantidad</span><span class="w">           </span><span class="c1">// calculado, no guardado</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// domain/model/EstadoPedido.kt</span>
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">EstadoPedido</span><span class="w"> </span><span class="p">{</span><span class="w">                                 </span><span class="c1">// casos con datos distintos</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Pendiente</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">EnCocina</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">cocinero</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Listo</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Cancelado</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">motivo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="nf">texto</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                </span><span class="c1">// sin else</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Pendiente</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Pendiente"</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">EnCocina</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"En cocina con </span><span class="si">$</span><span class="n">cocinero</span><span class="s">"</span>
+<span class="w">    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Listo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Listo para servir"</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Cancelado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Cancelado: </span><span class="si">$</span><span class="n">motivo</span><span class="s">"</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// domain/model/Pedido.kt</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pedido</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="n">PedidoId</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lineas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">LineaPedido</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Pendiente</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">require</span><span class="p">(</span><span class="n">mesa</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="na">Restaurante</span><span class="p">.</span><span class="na">MAX_MESAS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Mesa </span><span class="si">$</span><span class="n">mesa</span><span class="s"> no existe"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lineas</span><span class="p">.</span><span class="na">sumOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">subtotal</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">agregar</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">):</span><span class="w"> </span><span class="n">Pedido</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1">// devuelve una COPIA</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">existente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lineas</span><span class="p">.</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">plato</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nuevas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">existente</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">lineas</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LineaPedido</span><span class="p">(</span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">lineas</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">existente</span><span class="p">)</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">cantidad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">copy</span><span class="p">(</span><span class="n">lineas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevas</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">fun</span><span class="w"> </span><span class="nf">nuevo</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pedido</span><span class="p">(</span><span class="n">PedidoId</span><span class="p">(</span><span class="n">id</span><span class="p">),</span><span class="w"> </span><span class="n">mesa</span><span class="p">)</span><span class="w">   </span><span class="c1">// fábrica</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="122-empleados-abstracta-interfaces">12.2 Empleados: abstracta + interfaces<a class="anchor" href="#122-empleados-abstracta-interfaces" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// domain/model/Empleado.kt</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nc">Cobrable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">porcentajePropina</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cobrar</span><span class="p">(</span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">pedido</span><span class="p">.</span><span class="na">total</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">porcentajePropina</span><span class="p">)).</span><span class="na">toInt</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Empleado</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rol</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">puedeCambiarA</span><span class="p">(</span><span class="n">nuevo</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w">   </span><span class="c1">// solo las hijas</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cambiarEstado</span><span class="p">(</span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">,</span><span class="w"> </span><span class="n">nuevo</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">):</span><span class="w"> </span><span class="n">Pedido</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">check</span><span class="p">(</span><span class="n">puedeCambiarA</span><span class="p">(</span><span class="n">nuevo</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">nombre</span><span class="s"> (</span><span class="si">$</span><span class="n">rol</span><span class="s">) no puede pasar a </span><span class="si">${</span><span class="n">nuevo</span><span class="p">.</span><span class="na">texto</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevo</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Cocinero</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Empleado</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cocinero"</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">puedeCambiarA</span><span class="p">(</span><span class="n">nuevo</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">nuevo</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">EnCocina</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Listo</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Mesero</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Empleado</span><span class="p">(</span><span class="n">nombre</span><span class="p">),</span><span class="w"> </span><span class="n">Cobrable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mesero"</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">porcentajePropina</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.10</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">puedeCambiarA</span><span class="p">(</span><span class="n">nuevo</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Cancelado</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="123-pruebalo-en-un-main">12.3 Pruébalo en un <code>main()</code><a class="anchor" href="#123-pruebalo-en-un-main" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ajiaco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="m">18</span><span class="n">_000</span><span class="p">,</span><span class="w"> </span><span class="n">Categoria</span><span class="p">.</span><span class="na">SOPA</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">limonada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"Limonada"</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="n">_000</span><span class="p">,</span><span class="w"> </span><span class="n">Categoria</span><span class="p">.</span><span class="na">BEBIDA</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tati</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cocinero</span><span class="p">(</span><span class="s">"Tati"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nela</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mesero</span><span class="p">(</span><span class="s">"Nela"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">pedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pedido</span><span class="p">.</span><span class="na">nuevo</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">agregar</span><span class="p">(</span><span class="n">ajiaco</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">agregar</span><span class="p">(</span><span class="n">ajiaco</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">agregar</span><span class="p">(</span><span class="n">limonada</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">pedido</span><span class="p">.</span><span class="na">total</span><span class="p">)</span><span class="w">                                         </span><span class="c1">// 41000</span>
+<span class="w">    </span><span class="n">pedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tati</span><span class="p">.</span><span class="na">cambiarEstado</span><span class="p">(</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">EnCocina</span><span class="p">(</span><span class="n">tati</span><span class="p">.</span><span class="na">nombre</span><span class="p">))</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">pedido</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">texto</span><span class="p">())</span><span class="w">                                </span><span class="c1">// En cocina con Tati</span>
+<span class="w">    </span><span class="n">pedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tati</span><span class="p">.</span><span class="na">cambiarEstado</span><span class="p">(</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Listo</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">nela</span><span class="p">.</span><span class="na">cobrar</span><span class="p">(</span><span class="n">pedido</span><span class="p">))</span><span class="w">                                  </span><span class="c1">// 45100</span>
+
+<span class="w">    </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">nela</span><span class="p">.</span><span class="na">cambiarEstado</span><span class="p">(</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Listo</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">onFailure</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">message</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">                        </span><span class="c1">// Nela (mesero) no puede pasar a Listo para servir</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="124-el-repositorio-interfaz-implementacion">12.4 El repositorio: interfaz + implementación<a class="anchor" href="#124-el-repositorio-interfaz-implementacion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// domain/repository/PedidoRepository.kt</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nc">PedidoRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">observarPedidos</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pedido</span><span class="o">&gt;&gt;</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardar</span><span class="p">(</span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// data/repository/PedidoRepositoryEnMemoria.kt</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PedidoRepositoryEnMemoria</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidoRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pedido</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">emptyList</span><span class="p">())</span><span class="w">   </span><span class="c1">// private: nadie lo toca</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">observarPedidos</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pedido</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedidos</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardar</span><span class="p">(</span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">pedidos</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lista</span><span class="p">.</span><span class="na">filterNot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pedido</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// di/RepositorioModule.kt</span>
+<span class="nd">@Module</span>
+<span class="nd">@InstallIn</span><span class="p">(</span><span class="n">SingletonComponent</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RepositorioModule</span><span class="w"> </span><span class="p">{</span><span class="w">                     </span><span class="c1">// abstracta: Hilt genera el resto</span>
+<span class="w">    </span><span class="nd">@Binds</span>
+<span class="w">    </span><span class="nd">@Singleton</span>
+<span class="w">    </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">bindPedidoRepository</span><span class="p">(</span><span class="n">impl</span><span class="p">:</span><span class="w"> </span><span class="n">PedidoRepositoryEnMemoria</span><span class="p">):</span><span class="w"> </span><span class="n">PedidoRepository</span>
+<span class="p">}</span></code></pre></div>
+<p>Mañana cambias <code>PedidoRepositoryEnMemoria</code> por uno con <a href="05-room.html">Room</a> y nada más se entera, porque todos dependen de la <strong>interfaz</strong>. Así funciona la arquitectura de <a href="01-estructura-mvvm.html">MVVM</a>.</p>
+<h3 id="125-el-viewmodel-con-su-sealed-interface">12.5 El ViewModel con su <code>sealed interface</code><a class="anchor" href="#125-el-viewmodel-con-su-sealed-interface" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// presentation/pedidos/PedidosUiState.kt</span>
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">PedidosUiState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Cargando</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosUiState</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Exito</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pedido</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">totalDelDia</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedidos</span><span class="p">.</span><span class="na">sumOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">total</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosUiState</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// presentation/pedidos/PedidosViewModel.kt</span>
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PedidosViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repository</span><span class="p">:</span><span class="w"> </span><span class="n">PedidoRepository</span><span class="p">,</span><span class="w">               </span><span class="c1">// private: solo el VM lo usa</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cocinero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cocinero</span><span class="p">(</span><span class="s">"Tati"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">PedidosUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repository</span><span class="p">.</span><span class="na">observarPedidos</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pedido</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Exito</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">message</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Error al cargar"</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Cargando</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">avanzar</span><span class="p">(</span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">siguiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">pedido</span><span class="p">.</span><span class="na">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Pendiente</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">EnCocina</span><span class="p">(</span><span class="n">cocinero</span><span class="p">.</span><span class="na">nombre</span><span class="p">)</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">EnCocina</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Listo</span>
+<span class="w">            </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Listo</span><span class="p">,</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">Cancelado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">return</span><span class="w">     </span><span class="c1">// ya no avanza</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">repository</span><span class="p">.</span><span class="na">guardar</span><span class="p">(</span><span class="n">cocinero</span><span class="p">.</span><span class="na">cambiarEstado</span><span class="p">(</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">siguiente</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="126-la-pantalla">12.6 La pantalla<a class="anchor" href="#126-la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// presentation/pedidos/PedidosScreen.kt</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PedidosScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">CircularProgressIndicator</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">mensaje</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span><span class="p">)</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">PedidosUiState</span><span class="p">.</span><span class="na">Exito</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">LazyColumn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Total del día: </span><span class="err">$</span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">totalDelDia</span><span class="si">}</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">items</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">pedidos</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="p">.</span><span class="na">valor</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pedido</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mesa </span><span class="si">${</span><span class="n">pedido</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s"> · </span><span class="err">$</span><span class="si">${</span><span class="n">pedido</span><span class="p">.</span><span class="na">total</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">pedido</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">texto</span><span class="p">())</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">clickable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">avanzar</span><span class="p">(</span><span class="n">pedido</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>when (val e = estado)</code> guarda el valor en <code>e</code> para que el <em>smart cast</em> funcione (una propiedad delegada con <code>by</code> no se puede "castear" sola).</p>
+<p>Resumen de lo que usó cada pieza:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Tipo</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Restaurante</code></td>
+<td><code>object</code></td>
+<td>Hay uno solo</td>
+</tr>
+<tr>
+<td><code>PedidoId</code></td>
+<td><code>value class</code></td>
+<td>No confundir con la mesa</td>
+</tr>
+<tr>
+<td><code>Categoria</code></td>
+<td><code>enum class</code></td>
+<td>Valores fijos</td>
+</tr>
+<tr>
+<td><code>Plato</code>, <code>LineaPedido</code>, <code>Pedido</code></td>
+<td><code>data class</code></td>
+<td>Solo datos, inmutables con <code>copy</code></td>
+</tr>
+<tr>
+<td><code>Pedido.nuevo()</code></td>
+<td><code>companion object</code></td>
+<td>Fábrica</td>
+</tr>
+<tr>
+<td><code>EstadoPedido</code>, <code>PedidosUiState</code></td>
+<td><code>sealed interface</code></td>
+<td>Casos con datos distintos</td>
+</tr>
+<tr>
+<td><code>Pendiente</code>, <code>Listo</code>, <code>Cargando</code></td>
+<td><code>data object</code></td>
+<td>Casos sin datos</td>
+</tr>
+<tr>
+<td><code>Empleado</code></td>
+<td><code>abstract class</code></td>
+<td>Comparte <code>nombre</code> y <code>cambiarEstado</code></td>
+</tr>
+<tr>
+<td><code>Cobrable</code>, <code>PedidoRepository</code></td>
+<td><code>interface</code></td>
+<td>Contratos</td>
+</tr>
+<tr>
+<td><code>Cocinero</code>, <code>Mesero</code></td>
+<td><code>class</code> que hereda</td>
+<td>Completan la parte abstracta</td>
+</tr>
+<tr>
+<td><code>puedeCambiarA</code></td>
+<td><code>protected</code></td>
+<td>Solo lo usan madre e hijas</td>
+</tr>
+<tr>
+<td><code>pedidos</code> del repositorio</td>
+<td><code>private</code></td>
+<td>Solo se cambia con <code>guardar</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una clase con propiedades</td>
+<td><code>class Plato(val nombre: String, var precio: Int)</code></td>
+</tr>
+<tr>
+<td>Validar al crear</td>
+<td><code>init { require(...) }</code></td>
+</tr>
+<tr>
+<td>Esconder algo</td>
+<td><code>private val x</code></td>
+</tr>
+<tr>
+<td>Leer sí, cambiar no</td>
+<td><code>var x = 0; private set</code></td>
+</tr>
+<tr>
+<td>Para las hijas</td>
+<td><code>protected fun x()</code></td>
+</tr>
+<tr>
+<td>Solo dentro del módulo</td>
+<td><code>internal class X</code></td>
+</tr>
+<tr>
+<td>Permitir heredar</td>
+<td><code>open class Plato</code> + <code>open fun</code></td>
+</tr>
+<tr>
+<td>Cambiar una función de la madre</td>
+<td><code>override fun</code> + <code>super.f()</code></td>
+</tr>
+<tr>
+<td>Molde a medio hacer</td>
+<td><code>abstract class</code> + <code>abstract fun</code></td>
+</tr>
+<tr>
+<td>Un contrato</td>
+<td><code>interface Cobrable</code></td>
+</tr>
+<tr>
+<td>Solo datos</td>
+<td><code>data class Pedido(...)</code> + <code>copy()</code></td>
+</tr>
+<tr>
+<td>Una sola instancia</td>
+<td><code>object Restaurante</code></td>
+</tr>
+<tr>
+<td>Constantes / fábrica de una clase</td>
+<td><code>companion object { }</code></td>
+</tr>
+<tr>
+<td>Valores fijos</td>
+<td><code>enum class Categoria</code></td>
+</tr>
+<tr>
+<td>Casos cerrados con datos</td>
+<td><code>sealed interface UiState</code></td>
+</tr>
+<tr>
+<td>Caso sin datos</td>
+<td><code>data object Cargando</code></td>
+</tr>
+<tr>
+<td>Tipo propio sin coste</td>
+<td><code>@JvmInline value class PedidoId(val valor: Int)</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>"This type is final, so it cannot be inherited from"</strong>: olvidaste <code>open</code> en la clase madre. Lo mismo con funciones: "'descripcion' in 'Plato' is final and cannot be overridden".</li>
+<li><strong>Olvidar los paréntesis de la madre</strong>: <code>class Cocinero : Empleado</code> no compila; es <code>: Empleado(nombre)</code>. Con interfaces es al revés: <code>: Cobrable</code> sin paréntesis.</li>
+<li><strong>Llamar a una función <code>open</code> desde el <code>init</code> de la madre</strong>: se ejecuta la versión de la hija <strong>antes</strong> de que la hija haya inicializado sus propiedades, y te puede salir <code>null</code> o <code>0</code> donde no esperas.</li>
+<li><strong>Usar <code>var</code> en una <code>data class</code> del estado y modificarla</strong>: el <code>StateFlow</code> no emite porque es el mismo objeto. Usa <code>val</code> y <code>copy()</code>.</li>
+<li><strong>Pensar que <code>copy()</code> copia todo</strong>: es superficial. Con <code>MutableList</code> dentro, original y copia comparten la lista.</li>
+<li><strong>Propiedades en el cuerpo de una <code>data class</code></strong> que esperas ver en <code>equals</code> o <code>toString</code>: solo cuentan las del constructor.</li>
+<li><strong>Poner <code>else</code> en el <code>when</code> de un sealed</strong>: funciona, pero pierdes el aviso del compilador cuando añades un caso nuevo. Déjalo sin <code>else</code>.</li>
+<li><strong><code>'public' function exposes its 'internal' parameter type</code></strong>: una función pública no puede recibir o devolver un tipo <code>internal</code> o <code>private</code>. Baja también la visibilidad de la función o sube la del tipo.</li>
+<li><strong>Guardar <code>ordinal</code> de un enum en Room o DataStore</strong>: si reordenas el enum, los datos viejos apuntan a otro valor. Guarda <code>name</code>.</li>
+<li><strong>Usar <code>object</code> con estado mutable para la sesión o el carrito</strong>: sobrevive a todo y es difícil de probar. Mejor una clase con <code>@Singleton</code> de <a href="04-hilt.html">Hilt</a>.</li>
+<li><strong>Leer un <code>lateinit</code> antes de asignarlo</strong>: <code>UninitializedPropertyAccessException</code>. Revisa con <code>::cocinero.isInitialized</code> o usa un tipo nulo.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Visibilidad.</strong> Crea <code>class Inventario</code> con un <code>private val stock = mutableMapOf&lt;String, Int&gt;()</code>, una función <code>agregar(plato, cantidad)</code> que no acepte negativos y una <code>fun disponible(plato): Int</code>. Comprueba que desde fuera no puedes tocar <code>stock</code>.</li>
+<li><strong>Herencia.</strong> Añade <code>class Bebida(nombre, precio, val conHielo: Boolean) : Plato(...)</code> al punto 3 con su <code>descripcion()</code>. Luego marca <code>descripcion()</code> de <code>PlatoFuerte</code> como <code>final override</code> y crea un nieto para ver el error.</li>
+<li><strong>Abstracta.</strong> Añade a <code>Empleado</code> una función abstracta <code>sueldoBase(): Int</code> y una normal <code>sueldoConExtras(horasExtra: Int)</code> que use la anterior. Impleméntala en <code>Cocinero</code> y <code>Mesero</code>.</li>
+<li><strong>Data class.</strong> Crea <code>data class Reserva(val nombre: String, val mesa: Int, val personas: Int)</code>. Mete tres reservas (dos iguales) en un <code>Set</code> y comprueba que quedan dos. Luego cambia a <code>class</code> normal y mira qué pasa.</li>
+<li><strong>Sealed.</strong> Añade <code>data class Pagado(val metodo: MetodoPago) : EstadoPedido</code> donde <code>MetodoPago</code> es un <code>enum</code> (<code>EFECTIVO</code>, <code>TARJETA</code>, <code>NEQUI</code>). Compila y arregla todos los <code>when</code> que el compilador te señale.</li>
+<li><strong>Proyecto.</strong> Añade a <code>PedidosViewModel</code> un <code>SharedFlow&lt;PedidosEvento&gt;</code> (sealed interface del punto 9.3) que emita <code>MostrarMensaje("Mesa 3 lista")</code> cuando un pedido pase a <code>Listo</code>, y muéstralo en un <code>Snackbar</code>.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://kotlinlang.org/docs/classes.html" target="_blank" rel="noopener">Clases (kotlinlang.org)</a></li>
+<li><a href="https://kotlinlang.org/docs/inheritance.html" target="_blank" rel="noopener">Herencia</a></li>
+<li><a href="https://kotlinlang.org/docs/properties.html" target="_blank" rel="noopener">Propiedades</a></li>
+<li><a href="https://kotlinlang.org/docs/visibility-modifiers.html" target="_blank" rel="noopener">Modificadores de visibilidad</a></li>
+<li><a href="https://kotlinlang.org/docs/interfaces.html" target="_blank" rel="noopener">Interfaces</a></li>
+<li><a href="https://kotlinlang.org/docs/fun-interfaces.html" target="_blank" rel="noopener">Interfaces funcionales (fun interface)</a></li>
+<li><a href="https://kotlinlang.org/docs/data-classes.html" target="_blank" rel="noopener">Data classes</a></li>
+<li><a href="https://kotlinlang.org/docs/sealed-classes.html" target="_blank" rel="noopener">Clases e interfaces selladas</a></li>
+<li><a href="https://kotlinlang.org/docs/object-declarations.html" target="_blank" rel="noopener">Object declarations y expressions</a></li>
+<li><a href="https://kotlinlang.org/docs/enum-classes.html" target="_blank" rel="noopener">Enum classes</a></li>
+<li><a href="https://kotlinlang.org/docs/inline-classes.html" target="_blank" rel="noopener">Inline value classes</a></li>
+<li><a href="https://kotlinlang.org/docs/nested-classes.html" target="_blank" rel="noopener">Clases anidadas e inner</a></li>
+<li><a href="https://developer.android.com/topic/architecture/ui-layer" target="_blank" rel="noopener">Capa de UI y estado (Android Developers)</a></li>
+</ul><nav class="pager"><a class="prev" href="39-kotlin-excepciones.html"><small>← Anterior</small><span>Excepciones</span></a><a class="next" href="26-poo-singleton.html"><small>Siguiente →</small><span>POO y patrón Singleton</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-el-molde-y-las-galletas">1. La idea: el molde y las galletas</a><a class="lvl-3" href="#11-el-constructor-primario">1.1 El constructor primario</a><a class="lvl-3" href="#12-init-codigo-al-crear-el-objeto">1.2 init: código al crear el objeto</a><a class="lvl-3" href="#13-constructores-secundarios">1.3 Constructores secundarios</a><a class="lvl-3" href="#14-propiedades-con-getter-y-setter-propios">1.4 Propiedades con getter y setter propios</a><a class="lvl-3" href="#15-lateinit-lo-lleno-despues">1.5 lateinit: &quot;lo lleno después&quot;</a><a class="lvl-2" href="#2-visibilidad-public-private-protected-e-internal">2. Visibilidad: public, private, protected e internal</a><a class="lvl-3" href="#21-public-lo-que-no-marcas">2.1 public: lo que no marcas</a><a class="lvl-3" href="#22-private-escondido">2.2 private: escondido</a><a class="lvl-3" href="#23-private-set-leer-si-cambiar-no">2.3 private set: leer sí, cambiar no</a><a class="lvl-3" href="#24-protected-para-las-hijas">2.4 protected: para las hijas</a><a class="lvl-3" href="#25-internal-dentro-del-modulo">2.5 internal: dentro del módulo</a><a class="lvl-2" href="#3-herencia-hijas-que-reciben-todo-de-la-madre">3. Herencia: hijas que reciben todo de la madre</a><a class="lvl-3" href="#31-open-en-kotlin-todo-esta-cerrado-por-defecto">3.1 open: en Kotlin todo está cerrado por defecto</a><a class="lvl-3" href="#32-polimorfismo-tratar-a-todas-las-hijas-igual">3.2 Polimorfismo: tratar a todas las hijas igual</a><a class="lvl-3" href="#33-saber-de-que-tipo-es-is-y-as">3.3 Saber de qué tipo es: is y as</a><a class="lvl-3" href="#34-cerrar-de-nuevo-final-override">3.4 Cerrar de nuevo: final override</a><a class="lvl-3" href="#35-any-la-madre-de-todas">3.5 Any: la madre de todas</a><a class="lvl-2" href="#4-clases-abstractas-un-molde-a-medio-hacer">4. Clases abstractas: un molde a medio hacer</a><a class="lvl-2" href="#5-interfaces-un-contrato-de-lo-que-sabes-hacer">5. Interfaces: un contrato de lo que sabes hacer</a><a class="lvl-3" href="#51-abstracta-vs-interfaz">5.1 Abstracta vs interfaz</a><a class="lvl-3" href="#52-dos-interfaces-con-la-misma-funcion">5.2 Dos interfaces con la misma función</a><a class="lvl-3" href="#53-fun-interface-una-interfaz-de-una-sola-funcion">5.3 fun interface: una interfaz de una sola función</a><a class="lvl-2" href="#6-data-class-clases-que-solo-guardan-datos">6. data class: clases que solo guardan datos</a><a class="lvl-3" href="#61-la-diferencia-con-una-clase-normal">6.1 La diferencia con una clase normal</a><a class="lvl-3" href="#62-copy-la-forma-de-cambiar-datos-inmutables">6.2 copy(): la forma de &quot;cambiar&quot; datos inmutables</a><a class="lvl-3" href="#63-desestructurar">6.3 Desestructurar</a><a class="lvl-3" href="#64-las-reglas-de-una-data-class">6.4 Las reglas de una data class</a><a class="lvl-2" href="#7-object-una-sola-instancia">7. object: una sola instancia</a><a class="lvl-3" href="#71-companion-object-cosas-de-la-clase-no-de-cada-objeto">7.1 companion object: cosas de la clase, no de cada objeto</a><a class="lvl-3" href="#72-objeto-anonimo-object-interfaz">7.2 Objeto anónimo: object : Interfaz</a><a class="lvl-3" href="#73-data-object">7.3 data object</a><a class="lvl-2" href="#8-enum-class-una-lista-fija-de-valores">8. enum class: una lista fija de valores</a><a class="lvl-2" href="#9-sealed-class-y-sealed-interface-casos-cerrados-con-datos-distintos">9. sealed class y sealed interface: casos cerrados con datos distintos</a><a class="lvl-3" href="#91-sealed-class-o-sealed-interface">9.1 ¿sealed class o sealed interface?</a><a class="lvl-3" href="#92-un-resultado-generico-reutilizable">9.2 Un Resultado genérico reutilizable</a><a class="lvl-3" href="#93-eventos-de-una-sola-vez">9.3 Eventos de una sola vez</a><a class="lvl-2" href="#10-mas-tipos-de-clase">10. Más tipos de clase</a><a class="lvl-3" href="#101-value-class-un-tipo-propio-sin-coste">10.1 value class: un tipo propio sin coste</a><a class="lvl-3" href="#102-clase-anidada-vs-inner">10.2 Clase anidada vs inner</a><a class="lvl-2" href="#11-cual-elijo">11. ¿Cuál elijo?</a><a class="lvl-2" href="#12-proyecto-el-modelo-de-tatisnela">12. Proyecto: el modelo de TatisNela</a><a class="lvl-3" href="#121-el-dominio-domainmodel">12.1 El dominio (domain/model/)</a><a class="lvl-3" href="#122-empleados-abstracta-interfaces">12.2 Empleados: abstracta + interfaces</a><a class="lvl-3" href="#123-pruebalo-en-un-main">12.3 Pruébalo en un main()</a><a class="lvl-3" href="#124-el-repositorio-interfaz-implementacion">12.4 El repositorio: interfaz + implementación</a><a class="lvl-3" href="#125-el-viewmodel-con-su-sealed-interface">12.5 El ViewModel con su sealed interface</a><a class="lvl-3" href="#126-la-pantalla">12.6 La pantalla</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

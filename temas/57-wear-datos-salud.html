@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wear OS 4: datos, teléfono, notificaciones y salud · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link active" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 14 · Wear OS <span>/</span> Wear OS: datos, teléfono y salud</p><h1>Wear OS 4: datos, teléfono, notificaciones y salud</h1>
+<blockquote>
+<p>El reloj casi nunca trabaja solo: recibe <strong>datos del móvil</strong>, se conecta a <strong>internet</strong>, muestra <strong>notificaciones</strong>, mantiene algo <strong>en curso</strong> en la esfera (un temporizador, un entrenamiento) y lee <strong>sensores de salud</strong> como el ritmo cardiaco o los pasos.
+Vemos cómo sale a <strong>internet</strong> el reloj, la <strong>Data Layer API</strong> para hablar con la app del móvil (mensajes, datos sincronizados, capacidades), <strong>abrir algo en el móvil</strong> desde el reloj, cómo llegan las <strong>notificaciones</strong> y cómo evitar duplicados, las <strong>Live Updates</strong> de Wear OS 7 y las <strong>actividades en curso</strong> de versiones anteriores, y <strong>Health Services</strong> para sensores (con los permisos nuevos de Wear OS 6).
+Al final, <strong>la cocina conectada</strong>: el móvil del jefe de cocina envía los pedidos al reloj, el reloj marca "Listo" y avisa al móvil, un temporizador de plato aparece en la esfera, y el reloj cuenta los <strong>pasos del turno</strong> del mesero.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Dependencia</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Layer (móvil ↔ reloj)</td>
+<td><code>com.google.android.gms:play-services-wearable</code></td>
+<td>19.0.0</td>
+</tr>
+<tr>
+<td><code>await()</code> para <code>Task</code></td>
+<td><code>org.jetbrains.kotlinx:kotlinx-coroutines-play-services</code></td>
+<td>1.10.2</td>
+</tr>
+<tr>
+<td>Abrir cosas en el móvil</td>
+<td><code>androidx.wear:wear-remote-interactions</code></td>
+<td>1.1.0</td>
+</tr>
+<tr>
+<td>Actividades en curso (hasta Wear OS 6)</td>
+<td><code>androidx.wear:wear-ongoing</code></td>
+<td>1.1.0</td>
+</tr>
+<tr>
+<td>Sensores de salud</td>
+<td><code>androidx.health:health-services-client</code></td>
+<td>Consulta la última en sus notas de versión</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes, los temas <a href="54-wear-fundamentos.html">1</a>, <a href="55-wear-interfaz-navegacion.html">2</a> y <a href="56-wear-widgets-tiles-complicaciones.html">3</a> de Wear OS.</p>
+<hr />
+<h2 id="1-internet-en-el-reloj">1. Internet en el reloj<a class="anchor" href="#1-internet-en-el-reloj" aria-label="Enlace a esta sección">#</a></h2>
+<p>El reloj tiene tres caminos a internet, y el sistema elige solo:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Camino</th>
+<th>Cuándo</th>
+<th>Velocidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bluetooth a través del móvil</strong></td>
+<td>El móvil está cerca</td>
+<td>Lenta</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi</strong></td>
+<td>Hay una red conocida</td>
+<td>Rápida</td>
+</tr>
+<tr>
+<td><strong>LTE</strong></td>
+<td>Relojes con SIM</td>
+<td>Media, gasta batería</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para tu código es <strong>transparente</strong>: <a href="03-retrofit.html">Retrofit</a>, <a href="46-firebase.html">Firebase</a> y Coil funcionan igual que en el móvil.</p>
+<p>Reglas en el reloj:</p>
+<ul>
+<li><strong>Pide poco y pocas veces</strong>: cada conexión despierta la radio y gasta batería.</li>
+<li>Para <strong>descargas grandes</strong> (un podcast), pide una red rápida con <code>ConnectivityManager.requestNetwork</code> (Wi-Fi) y suéltala al terminar.</li>
+<li>Para tareas periódicas, <a href="29-alarmas-segundo-plano.html">WorkManager</a> con restricciones (<code>NetworkType.CONNECTED</code>, <code>requiresCharging</code> para lo pesado).</li>
+</ul>
+<blockquote>
+<p><strong>¿Firestore directo en el reloj o a través del móvil?</strong> Si el reloj es <strong>independiente</strong>, lo normal es que use Firestore o tu API <strong>directamente</strong> con su propia sesión. La Data Layer es para cuando quieres que <strong>el móvil</strong> sea la fuente (por ejemplo, porque el reloj no tiene sesión o para ahorrar batería).</p>
+</blockquote>
+<hr />
+<h2 id="2-data-layer-api-hablar-con-el-movil">2. Data Layer API: hablar con el móvil<a class="anchor" href="#2-data-layer-api-hablar-con-el-movil" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-requisitos">2.1 Requisitos<a class="anchor" href="#21-requisitos" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li>La app del móvil y la del reloj tienen <strong>el mismo <code>applicationId</code></strong>.</li>
+<li>Están <strong>firmadas con la misma clave</strong> (en debug, la misma <code>debug.keystore</code>; en Play, ambas por Play).</li>
+<li>Los dos dispositivos están <strong>emparejados</strong>.</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En los dos módulos: app (móvil) y wear (reloj)</span>
+<span class="n">implementation</span><span class="p">(</span><span class="s">"com.google.android.gms:play-services-wearable:19.0.0"</span><span class="p">)</span>
+<span class="n">implementation</span><span class="p">(</span><span class="s">"org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2"</span><span class="p">)</span></code></pre></div>
+<h3 id="22-los-clientes">2.2 Los clientes<a class="anchor" href="#22-los-clientes" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Para</th>
+<th>Parecido a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>MessageClient</code></strong></td>
+<td>Mensajes cortos de "dispara y olvida" ("pedido 42 listo")</td>
+<td>Un SMS</td>
+</tr>
+<tr>
+<td><strong><code>DataClient</code></strong></td>
+<td>Datos <strong>sincronizados</strong> que los dos ven (la lista de pedidos). Se guardan y llegan aunque el otro esté desconectado</td>
+<td>Una carpeta compartida</td>
+</tr>
+<tr>
+<td><strong><code>ChannelClient</code></strong></td>
+<td>Archivos grandes o flujos (audio, fotos)</td>
+<td>Una transferencia de archivo</td>
+</tr>
+<tr>
+<td><strong><code>CapabilityClient</code></strong></td>
+<td>Saber <strong>qué dispositivo</strong> tiene tu app instalada</td>
+<td>Preguntar "¿quién está?"</td>
+</tr>
+<tr>
+<td><strong><code>NodeClient</code></strong></td>
+<td>Ver los dispositivos conectados</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se obtienen con <code>Wearable.getMessageClient(context)</code>, <code>Wearable.getDataClient(context)</code>, etc.</p>
+<h3 id="23-capacidades-encontrar-al-otro">2.3 Capacidades: encontrar al otro<a class="anchor" href="#23-capacidades-encontrar-al-otro" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cada app <strong>anuncia</strong> lo que sabe hacer en <code>res/values/wear.xml</code>:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- app/src/main/res/values/wear.xml (móvil) --&gt;</span>
+<span class="nt">&lt;resources&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string-array</span><span class="w"> </span><span class="na">name=</span><span class="s">"android_wear_capabilities"</span><span class="w"> </span><span class="na">translatable=</span><span class="s">"false"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item&gt;</span>tatisnela_movil<span class="nt">&lt;/item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/string-array&gt;</span>
+<span class="nt">&lt;/resources&gt;</span>
+
+<span class="cm">&lt;!-- wear/src/main/res/values/wear.xml (reloj) --&gt;</span>
+<span class="nt">&lt;resources&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string-array</span><span class="w"> </span><span class="na">name=</span><span class="s">"android_wear_capabilities"</span><span class="w"> </span><span class="na">translatable=</span><span class="s">"false"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item&gt;</span>tatisnela_reloj<span class="nt">&lt;/item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/string-array&gt;</span>
+<span class="nt">&lt;/resources&gt;</span></code></pre></div>
+<p>Y el otro lado lo busca:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">nodosConMovil</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">Node</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">Wearable</span><span class="p">.</span><span class="na">getCapabilityClient</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">getCapability</span><span class="p">(</span><span class="s">"tatisnela_movil"</span><span class="p">,</span><span class="w"> </span><span class="n">CapabilityClient</span><span class="p">.</span><span class="na">FILTER_REACHABLE</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">await</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">nodes</span></code></pre></div>
+<blockquote>
+<p>Si la lista está <strong>vacía</strong>, el móvil no tiene tu app instalada (o no está cerca). Muestra "Instala TatisNela en tu teléfono" con un botón que abra Play en el móvil (sección 3).</p>
+</blockquote>
+<h3 id="24-enviar-un-mensaje">2.4 Enviar un mensaje<a class="anchor" href="#24-enviar-un-mensaje" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">avisarPedidoListo</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nodos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nodosConMovil</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Wearable</span><span class="p">.</span><span class="na">getMessageClient</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">    </span><span class="n">nodos</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">nodo</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">cliente</span><span class="p">.</span><span class="na">sendMessage</span><span class="p">(</span><span class="n">nodo</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="s">"/pedido/listo"</span><span class="p">,</span><span class="w"> </span><span class="n">pedidoId</span><span class="p">.</span><span class="na">encodeToByteArray</span><span class="p">()).</span><span class="na">await</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nodo.id</code></td>
+<td>A qué dispositivo</td>
+</tr>
+<tr>
+<td><code>"/pedido/listo"</code></td>
+<td>Una <strong>ruta</strong> que tú inventas, para saber qué tipo de mensaje es</td>
+</tr>
+<tr>
+<td><code>ByteArray</code></td>
+<td>El contenido. Para objetos, usa JSON con <a href="03-retrofit.html">kotlinx.serialization</a></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Los mensajes <strong>no se guardan</strong>: si el otro no está conectado, se pierden. Para eso está el <code>DataClient</code>.</p>
+</blockquote>
+<h3 id="25-sincronizar-datos">2.5 Sincronizar datos<a class="anchor" href="#25-sincronizar-datos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoSync</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">resumen</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">creadoEn</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">publicarPedidos</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoSync</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PutDataMapRequest</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"/pedidos"</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dataMap</span><span class="p">.</span><span class="na">putString</span><span class="p">(</span><span class="s">"json"</span><span class="p">,</span><span class="w"> </span><span class="n">Json</span><span class="p">.</span><span class="na">encodeToString</span><span class="p">(</span><span class="n">pedidos</span><span class="p">))</span>
+<span class="w">        </span><span class="n">dataMap</span><span class="p">.</span><span class="na">putLong</span><span class="p">(</span><span class="s">"actualizado"</span><span class="p">,</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">())</span><span class="w">   </span><span class="c1">// fuerza el cambio aunque el JSON sea igual</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">asPutDataRequest</span><span class="p">().</span><span class="na">setUrgent</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Wearable</span><span class="p">.</span><span class="na">getDataClient</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">putDataItem</span><span class="p">(</span><span class="n">request</span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Detalle</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruta <code>/pedidos</code></td>
+<td>Identifica el dato; publicar otra vez en la misma ruta <strong>lo reemplaza</strong></td>
+</tr>
+<tr>
+<td><code>actualizado</code></td>
+<td>Si el contenido es idéntico, la Data Layer no avisa de cambios. El tiempo lo evita</td>
+</tr>
+<tr>
+<td><code>setUrgent()</code></td>
+<td>Se envía ya; sin ella, puede esperar varios minutos para ahorrar batería</td>
+</tr>
+<tr>
+<td>Tamaño</td>
+<td>Un <code>DataItem</code> admite hasta <strong>100 KB</strong>. Para más, <code>Asset</code> o <code>ChannelClient</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="26-escuchar-mientras-la-app-esta-abierta">2.6 Escuchar mientras la app está abierta<a class="anchor" href="#26-escuchar-mientras-la-app-esta-abierta" aria-label="Enlace a esta sección">#</a></h3>
+<p>Como un <code>Flow</code>, con el patrón de <a href="40-kotlin-flows.html">callbackFlow</a>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">pedidosDesdeMovil</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoSync</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">callbackFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Wearable</span><span class="p">.</span><span class="na">getDataClient</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// 1. Lo que ya hay guardado</span>
+<span class="w">    </span><span class="n">cliente</span><span class="p">.</span><span class="na">dataItems</span><span class="p">.</span><span class="na">await</span><span class="p">().</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">items</span><span class="p">.</span><span class="na">firstOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">uri</span><span class="p">.</span><span class="na">path</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"/pedidos"</span><span class="w"> </span><span class="p">}</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">trySend</span><span class="p">(</span><span class="n">leer</span><span class="p">(</span><span class="nb">it</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 2. Los cambios</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">listener</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DataClient</span><span class="p">.</span><span class="na">OnDataChangedListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">eventos</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">eventos</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DataEvent</span><span class="p">.</span><span class="na">TYPE_CHANGED</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">dataItem</span><span class="p">.</span><span class="na">uri</span><span class="p">.</span><span class="na">path</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"/pedidos"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">trySend</span><span class="p">(</span><span class="n">leer</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">dataItem</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">cliente</span><span class="p">.</span><span class="na">addListener</span><span class="p">(</span><span class="n">listener</span><span class="p">)</span>
+<span class="w">    </span><span class="n">awaitClose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cliente</span><span class="p">.</span><span class="na">removeListener</span><span class="p">(</span><span class="n">listener</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leer</span><span class="p">(</span><span class="n">item</span><span class="p">:</span><span class="w"> </span><span class="n">DataItem</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoSync</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DataMapItem</span><span class="p">.</span><span class="na">fromDataItem</span><span class="p">(</span><span class="n">item</span><span class="p">).</span><span class="na">dataMap</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"json"</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Json</span><span class="p">.</span><span class="na">decodeFromString</span><span class="p">(</span><span class="n">json</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>DataEventBuffer</code> y <code>DataItemBuffer</code> deben <strong>liberarse</strong> (<code>use { }</code> o <code>release()</code>), o se filtra memoria.</p>
+</blockquote>
+<h3 id="27-escuchar-con-la-app-cerrada-wearablelistenerservice">2.7 Escuchar con la app cerrada: <code>WearableListenerService</code><a class="anchor" href="#27-escuchar-con-la-app-cerrada-wearablelistenerservice" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para enterarte aunque la app no esté abierta (por ejemplo, para actualizar el tile):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">EscuchaMovilService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">WearableListenerService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRelojRepository</span>
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">superficies</span><span class="p">:</span><span class="w"> </span><span class="n">SuperficiesReloj</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDataChanged</span><span class="p">(</span><span class="n">eventos</span><span class="p">:</span><span class="w"> </span><span class="n">DataEventBuffer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">eventos</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DataEvent</span><span class="p">.</span><span class="na">TYPE_CHANGED</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">dataItem</span><span class="p">.</span><span class="na">uri</span><span class="p">.</span><span class="na">path</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"/pedidos"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">repo</span><span class="p">.</span><span class="na">guardarDesdeMovil</span><span class="p">(</span><span class="n">leer</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">dataItem</span><span class="p">))</span>
+<span class="w">                </span><span class="n">superficies</span><span class="p">.</span><span class="na">actualizarTodo</span><span class="p">()</span><span class="w">       </span><span class="c1">// tile, widget y complicación (tema 3)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onMessageReceived</span><span class="p">(</span><span class="n">m</span><span class="p">:</span><span class="w"> </span><span class="n">MessageEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">path</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"/temporizador/iniciar"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;service</span><span class="w"> </span><span class="na">android:name=</span><span class="s">".datos.EscuchaMovilService"</span><span class="w"> </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"com.google.android.gms.wearable.DATA_CHANGED"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:scheme=</span><span class="s">"wear"</span><span class="w"> </span><span class="na">android:host=</span><span class="s">"*"</span><span class="w"> </span><span class="na">android:pathPrefix=</span><span class="s">"/pedidos"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"com.google.android.gms.wearable.MESSAGE_RECEIVED"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:scheme=</span><span class="s">"wear"</span><span class="w"> </span><span class="na">android:host=</span><span class="s">"*"</span><span class="w"> </span><span class="na">android:pathPrefix=</span><span class="s">"/temporizador"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="nt">&lt;/service&gt;</span></code></pre></div>
+<blockquote>
+<p>Filtra siempre con <code>pathPrefix</code>: así el sistema solo despierta tu servicio para <strong>tus</strong> rutas, no para cualquier cambio.</p>
+</blockquote>
+<p>En el <strong>móvil</strong>, el mismo tipo de servicio recibe <code>/pedido/listo</code> del reloj.</p>
+<hr />
+<h2 id="3-abrir-algo-en-el-movil-desde-el-reloj">3. Abrir algo en el móvil desde el reloj<a class="anchor" href="#3-abrir-algo-en-el-movil-desde-el-reloj" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para tareas largas (pagar, leer una receta entera), lleva al usuario al móvil:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// wear/build.gradle.kts</span>
+<span class="n">implementation</span><span class="p">(</span><span class="s">"androidx.wear:wear-remote-interactions:1.1.0"</span><span class="p">)</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">abrirEnMovil</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nodo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nodosConMovil</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">firstOrNull</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_VIEW</span><span class="p">,</span><span class="w"> </span><span class="n">uri</span><span class="p">).</span><span class="na">addCategory</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">CATEGORY_BROWSABLE</span><span class="p">)</span>
+<span class="w">    </span><span class="n">RemoteActivityHelper</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">startRemoteActivity</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span><span class="w"> </span><span class="n">nodo</span><span class="o">?.</span><span class="na">id</span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="c1">// Por ejemplo, un deep link a la receta (tema de Deep links)</span>
+<span class="n">abrirEnMovil</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"https://tatisnela.com/plato/7"</span><span class="p">))</span>
+
+<span class="c1">// O la ficha de Play si no tiene la app</span>
+<span class="n">abrirEnMovil</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"market://details?id=com.example.tatisnelaexcercise"</span><span class="p">))</span></code></pre></div>
+<p>Muestra a la vez el <code>OpenOnPhoneDialog</code> del <a href="55-wear-interfaz-navegacion.html">tema 2</a> para que el usuario sepa que tiene que mirar el móvil.</p>
+<hr />
+<h2 id="4-iniciar-sesion-en-el-reloj">4. Iniciar sesión en el reloj<a class="anchor" href="#4-iniciar-sesion-en-el-reloj" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pasar el token desde el móvil</strong></td>
+<td>El móvil, ya con sesión, publica el token por la Data Layer (o mejor, un token <strong>específico</strong> para el reloj)</td>
+</tr>
+<tr>
+<td><strong>Credential Manager</strong></td>
+<td>En relojes recientes existe Credential Manager con passkeys, contraseñas y Google, con la misma API que en el móvil (<a href="44-inicio-sesion.html">Inicio de sesión</a>)</td>
+</tr>
+<tr>
+<td><strong>OAuth en el móvil</strong></td>
+<td><code>RemoteAuthClient</code> (de <code>wear-phone-interactions</code>) abre la página de login en el móvil y devuelve el resultado al reloj</td>
+</tr>
+<tr>
+<td>Escribir contraseña en el reloj</td>
+<td>Último recurso</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Nunca obligues a escribir una contraseña en el reloj si hay otra opción.</p>
+</blockquote>
+<hr />
+<h2 id="5-notificaciones">5. Notificaciones<a class="anchor" href="#5-notificaciones" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="51-las-del-movil-llegan-solas">5.1 Las del móvil llegan solas<a class="anchor" href="#51-las-del-movil-llegan-solas" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si tu app del móvil muestra una notificación, <strong>aparece también en el reloj</strong> (se "puentea"). Con acciones incluidas: si el usuario pulsa "Marcar listo" en el reloj, el <code>PendingIntent</code> se ejecuta <strong>en el móvil</strong>.</p>
+<p>Ajustes útiles al crearla en el móvil (<a href="31-notificaciones-push-fcm.html">Notificaciones</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">PEDIDOS</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="p">.</span><span class="na">extend</span><span class="p">(</span>
+<span class="w">        </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">WearableExtender</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">accionSoloReloj</span><span class="p">)</span><span class="w">                    </span><span class="c1">// acción que solo se ve en el reloj</span>
+<span class="w">    </span><span class="p">)</span></code></pre></div>
+<h3 id="52-evitar-duplicados">5.2 Evitar duplicados<a class="anchor" href="#52-evitar-duplicados" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si el <strong>reloj</strong> también muestra su propia notificación del mismo pedido, el usuario la verá <strong>dos veces</strong>. Opciones:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.setLocalOnly(true)</code> en la notificación del <strong>móvil</strong></td>
+<td>No se puentea al reloj</td>
+</tr>
+<tr>
+<td>Misma etiqueta de puente (<code>setBridgeTag</code>) en ambas</td>
+<td>El sistema sabe que son la misma y muestra una</td>
+</tr>
+<tr>
+<td>Desactivar el puente para toda la app</td>
+<td><code>meta-data</code> <code>com.google.android.wearable.notificationBridgeMode = NO_BRIDGING</code> en el manifest del <strong>reloj</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Regla práctica: si el reloj es <strong>independiente</strong> y recibe sus propias push de <a href="31-notificaciones-push-fcm.html">FCM</a>, desactiva el puente; si no, deja que el móvil haga el trabajo.</p>
+</blockquote>
+<hr />
+<h2 id="6-algo-en-curso-live-updates-y-actividades-en-curso">6. Algo en curso: Live Updates y actividades en curso<a class="anchor" href="#6-algo-en-curso-live-updates-y-actividades-en-curso" aria-label="Enlace a esta sección">#</a></h2>
+<p>Cuando algo está <strong>pasando ahora</strong> (un temporizador, una entrega en camino, un entrenamiento), el usuario quiere verlo <strong>sin abrir la app</strong>: un icono en la esfera, un indicador en el carrusel.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Wear OS</th>
+<th>API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wear OS 7</strong></td>
+<td><strong>Live Updates</strong>: las notificaciones "promovidas" de Android 16+ con progreso (<code>Notification.ProgressStyle</code>, <code>setRequestPromotedOngoing(true)</code>). Funcionan en local en el reloj, y algunos fabricantes <strong>pasan</strong> al reloj las Live Updates del móvil</td>
+</tr>
+<tr>
+<td>Wear OS 3 a 6</td>
+<td><strong>Ongoing Activity API</strong> (<code>androidx.wear:wear-ongoing</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="61-actividad-en-curso-relojes-hasta-wear-os-6">6.1 Actividad en curso (relojes hasta Wear OS 6)<a class="anchor" href="#61-actividad-en-curso-relojes-hasta-wear-os-6" aria-label="Enlace a esta sección">#</a></h3>
+<p>Va <strong>unida</strong> a la notificación de un <strong>servicio en primer plano</strong> (<a href="29-alarmas-segundo-plano.html">Alarmas y segundo plano</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">iniciarTemporizadorEnCurso</span><span class="p">(</span><span class="n">service</span><span class="p">:</span><span class="w"> </span><span class="n">Service</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">terminaEn</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">abrir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span>
+<span class="w">        </span><span class="n">service</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">service</span><span class="p">,</span><span class="w"> </span><span class="n">WearActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">),</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">notificacion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">service</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">TEMPORIZADOR</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_olla</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">plato</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setCategory</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">CATEGORY_STOPWATCH</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setOngoing</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setContentIntent</span><span class="p">(</span><span class="n">abrir</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Status</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addTemplate</span><span class="p">(</span><span class="s">"#plato# · #tiempo#"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addPart</span><span class="p">(</span><span class="s">"plato"</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p">.</span><span class="na">TextPart</span><span class="p">(</span><span class="n">plato</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addPart</span><span class="p">(</span><span class="s">"tiempo"</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p">.</span><span class="na">TimerPart</span><span class="p">(</span><span class="n">terminaEn</span><span class="p">))</span><span class="w">     </span><span class="c1">// cuenta atrás que dibuja el sistema</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">OngoingActivity</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">service</span><span class="p">,</span><span class="w"> </span><span class="n">ID_TEMPORIZADOR</span><span class="p">,</span><span class="w"> </span><span class="n">notificacion</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setStaticIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_olla</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setTouchIntent</span><span class="p">(</span><span class="n">abrir</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setStatus</span><span class="p">(</span><span class="n">estado</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">apply</span><span class="p">(</span><span class="n">service</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">service</span><span class="p">.</span><span class="na">startForeground</span><span class="p">(</span><span class="n">ID_TEMPORIZADOR</span><span class="p">,</span><span class="w"> </span><span class="n">notificacion</span><span class="p">.</span><span class="na">build</span><span class="p">())</span>
+<span class="p">}</span></code></pre></div>
+<p>El icono de la olla aparece en la esfera y en el lanzador de apps; tocarlo vuelve a tu temporizador.</p>
+<h3 id="62-live-update-wear-os-7">6.2 Live Update (Wear OS 7)<a class="anchor" href="#62-live-update-wear-os-7" aria-label="Enlace a esta sección">#</a></h3>
+<p>En Wear OS 7, Google recomienda <strong>Live Updates</strong> en vez de la Ongoing Activity API. Es una notificación con estilo de progreso que el sistema "promueve" a un lugar destacado:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">37</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estilo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Notification</span><span class="p">.</span><span class="na">ProgressStyle</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setProgress</span><span class="p">(</span><span class="n">transcurridos</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setProgressSegments</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">Notification</span><span class="p">.</span><span class="na">ProgressStyle</span><span class="p">.</span><span class="na">Segment</span><span class="p">(</span><span class="n">total</span><span class="p">)))</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Notification</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Canales</span><span class="p">.</span><span class="na">TEMPORIZADOR</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_olla</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="s">"Faltan 8 min"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setStyle</span><span class="p">(</span><span class="n">estilo</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setOngoing</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setRequestPromotedOngoing</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">      </span><span class="c1">// pide ser Live Update</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="n">notificationManager</span><span class="p">.</span><span class="na">notify</span><span class="p">(</span><span class="n">ID_TEMPORIZADOR</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Las Live Updates tienen <strong>reglas</strong> (deben ser algo en curso, iniciado por el usuario, con un final claro). El sistema puede no promoverlas si no las cumplen. Revisa la guía de Live Updates antes de usarlas.</p>
+</blockquote>
+<hr />
+<h2 id="7-salud-health-services">7. Salud: Health Services<a class="anchor" href="#7-salud-health-services" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-que-ofrece">7.1 Qué ofrece<a class="anchor" href="#71-que-ofrece" aria-label="Enlace a esta sección">#</a></h3>
+<p><strong>Health Services</strong> es la forma oficial de leer los sensores de salud del reloj, con buena batería (el sistema junta las lecturas):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Para</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MeasureClient</code></td>
+<td>Medir <strong>ahora</strong>, con la app abierta</td>
+<td>Ritmo cardiaco en pantalla</td>
+</tr>
+<tr>
+<td><code>PassiveMonitoringClient</code></td>
+<td>Datos <strong>en segundo plano</strong> todo el día</td>
+<td>Pasos diarios, objetivos</td>
+</tr>
+<tr>
+<td><code>ExerciseClient</code></td>
+<td>Un <strong>entrenamiento</strong> completo (con GPS, pausas, vueltas)</td>
+<td>Correr, andar</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>En <strong>Wear OS 7</strong> llega el <strong>Wear Workout Tracker</strong>, una experiencia estándar de entrenamientos del sistema. Si tu app es de deporte, mira si te conviene integrarte con ella en vez de hacer todo con <code>ExerciseClient</code>.</p>
+<p>En el <strong>móvil</strong>, los datos de salud de todas las apps se juntan en <strong>Health Connect</strong>. Puedes escribir allí lo que mide tu reloj.</p>
+</blockquote>
+<h3 id="72-permisos-cambiaron-en-wear-os-6">7.2 Permisos (cambiaron en Wear OS 6)<a class="anchor" href="#72-permisos-cambiaron-en-wear-os-6" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Wear OS</th>
+<th>Ritmo cardiaco</th>
+<th>En segundo plano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hasta 5.1 (API 35)</td>
+<td><code>BODY_SENSORS</code></td>
+<td><code>BODY_SENSORS_BACKGROUND</code> (Wear OS 4 a 5.1)</td>
+</tr>
+<tr>
+<td><strong>6 o más (API 36+)</strong></td>
+<td><code>android.permission.health.READ_HEART_RATE</code></td>
+<td><code>android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND</code></td>
+</tr>
+<tr>
+<td>Todas</td>
+<td>Pasos, calorías, distancia: <code>ACTIVITY_RECOGNITION</code></td>
+<td>Ubicación en ejercicio: <code>ACCESS_FINE_LOCATION</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BODY_SENSORS"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"35"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.health.READ_HEART_RATE"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.ACTIVITY_RECOGNITION"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">permisos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildList</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">add</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACTIVITY_RECOGNITION</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">BAKLAVA</span><span class="p">)</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">HealthPermissions</span><span class="p">.</span><span class="na">READ_HEART_RATE</span><span class="p">)</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">BODY_SENSORS</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Se piden en tiempo de ejecución como en <a href="27-permisos.html">Permisos</a>.</p>
+<h3 id="73-lo-tiene-este-reloj">7.3 ¿Lo tiene este reloj?<a class="anchor" href="#73-lo-tiene-este-reloj" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">tieneRitmoCardiaco</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HealthServices</span><span class="p">.</span><span class="na">getClient</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">measureClient</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">DataType</span><span class="p">.</span><span class="na">HEART_RATE_BPM</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">measure</span><span class="p">.</span><span class="na">getCapabilitiesAsync</span><span class="p">().</span><span class="na">await</span><span class="p">().</span><span class="na">supportedDataTypesMeasure</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="74-medir-el-ritmo-cardiaco-en-pantalla">7.4 Medir el ritmo cardiaco en pantalla<a class="anchor" href="#74-medir-el-ritmo-cardiaco-en-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">LecturaPulso</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Valor</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">bpm</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">LecturaPulso</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Disponibilidad</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">disponible</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">LecturaPulso</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">pulsoEnVivo</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">LecturaPulso</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">callbackFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">measure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HealthServices</span><span class="p">.</span><span class="na">getClient</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">measureClient</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">MeasureCallback</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onAvailabilityChanged</span><span class="p">(</span><span class="n">dataType</span><span class="p">:</span><span class="w"> </span><span class="n">DeltaDataType</span><span class="o">&lt;*</span><span class="p">,</span><span class="w"> </span><span class="o">*&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">availability</span><span class="p">:</span><span class="w"> </span><span class="n">Availability</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">availability</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">DataTypeAvailability</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">trySend</span><span class="p">(</span><span class="n">LecturaPulso</span><span class="p">.</span><span class="na">Disponibilidad</span><span class="p">(</span><span class="n">availability</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DataTypeAvailability</span><span class="p">.</span><span class="na">AVAILABLE</span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDataReceived</span><span class="p">(</span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="n">DataPointContainer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">data</span><span class="p">.</span><span class="na">getData</span><span class="p">(</span><span class="n">DataType</span><span class="p">.</span><span class="na">HEART_RATE_BPM</span><span class="p">).</span><span class="na">lastOrNull</span><span class="p">()</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">trySend</span><span class="p">(</span><span class="n">LecturaPulso</span><span class="p">.</span><span class="na">Valor</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">value</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">measure</span><span class="p">.</span><span class="na">registerMeasureCallback</span><span class="p">(</span><span class="n">DataType</span><span class="p">.</span><span class="na">HEART_RATE_BPM</span><span class="p">,</span><span class="w"> </span><span class="n">callback</span><span class="p">)</span>
+<span class="w">    </span><span class="n">awaitClose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">measure</span><span class="p">.</span><span class="na">unregisterMeasureCallbackAsync</span><span class="p">(</span><span class="n">DataType</span><span class="p">.</span><span class="na">HEART_RATE_BPM</span><span class="p">,</span><span class="w"> </span><span class="n">callback</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Recolecta este Flow <strong>solo mientras la pantalla está visible</strong> (<code>collectAsStateWithLifecycle</code> o <code>WhileSubscribed</code>). El sensor de pulso con la luz verde encendida gasta mucha batería.</p>
+</blockquote>
+<h3 id="75-pasos-en-segundo-plano">7.5 Pasos en segundo plano<a class="anchor" href="#75-pasos-en-segundo-plano" aria-label="Enlace a esta sección">#</a></h3>
+<p>Con <code>PassiveMonitoringClient</code> el sistema te envía datos aunque tu app esté cerrada, a un servicio:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Registrar una vez (por ejemplo, al activar la opción en Ajustes)</span>
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">registrarPasos</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PassiveListenerConfig</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setDataTypes</span><span class="p">(</span><span class="n">setOf</span><span class="p">(</span><span class="n">DataType</span><span class="p">.</span><span class="na">STEPS_DAILY</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="n">HealthServices</span><span class="p">.</span><span class="na">getClient</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">passiveMonitoringClient</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setPassiveListenerServiceAsync</span><span class="p">(</span><span class="n">PasosService</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">await</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">PasosService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PassiveListenerService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onNewDataPointsReceived</span><span class="p">(</span><span class="n">dataPoints</span><span class="p">:</span><span class="w"> </span><span class="n">DataPointContainer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pasos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataPoints</span><span class="p">.</span><span class="na">getData</span><span class="p">(</span><span class="n">DataType</span><span class="p">.</span><span class="na">STEPS_DAILY</span><span class="p">).</span><span class="na">lastOrNull</span><span class="p">()</span><span class="o">?.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="c1">// Guardar en DataStore/Room y actualizar la complicación</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;service</span>
+<span class="w">    </span><span class="na">android:name=</span><span class="s">".salud.PasosService"</span>
+<span class="w">    </span><span class="na">android:exported=</span><span class="s">"true"</span>
+<span class="w">    </span><span class="na">android:permission=</span><span class="s">"com.google.android.wearable.healthservices.permission.PASSIVE_DATA_BINDING"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<hr />
+<h2 id="8-proyecto-la-cocina-conectada">8. Proyecto: la cocina conectada<a class="anchor" href="#8-proyecto-la-cocina-conectada" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="81-que-vamos-a-hacer">8.1 Qué vamos a hacer<a class="anchor" href="#81-que-vamos-a-hacer" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lado</th>
+<th>Hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Móvil</strong> (jefe de cocina)</td>
+<td>Cada vez que cambian los pedidos (Firestore), los publica en <code>/pedidos</code> por la Data Layer</td>
+</tr>
+<tr>
+<td><strong>Reloj</strong></td>
+<td>Escucha <code>/pedidos</code>, los guarda en su repositorio y actualiza la lista, el tile y la complicación</td>
+</tr>
+<tr>
+<td><strong>Reloj → móvil</strong></td>
+<td>Al marcar "Listo", envía <code>/pedido/listo</code> con el id; el móvil actualiza Firestore</td>
+</tr>
+<tr>
+<td><strong>Reloj</strong></td>
+<td>"Temporizador 10 min" crea una actividad en curso (o Live Update en Wear OS 7)</td>
+</tr>
+<tr>
+<td><strong>Reloj</strong></td>
+<td>Cuenta los pasos del turno del mesero</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-movil-publicar-los-pedidos">8.2 Móvil: publicar los pedidos<a class="anchor" href="#82-movil-publicar-los-pedidos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En el módulo app (móvil)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PuenteReloj</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRepository</span><span class="p">,</span><span class="w">           </span><span class="c1">// el de Firestore (tema 46)</span>
+<span class="w">    </span><span class="nd">@AppScope</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">iniciar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">pedidos</span><span class="p">.</span><span class="na">observarActivos</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lista</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PedidoSync</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">mesa</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">cliente</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">name</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">creado</span><span class="o">?.</span><span class="na">toEpochMilli</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">distinctUntilChanged</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">debounce</span><span class="p">(</span><span class="m">500</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">publicarPedidos</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">launchIn</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Llama a <code>puenteReloj.iniciar()</code> en <code>Application.onCreate()</code> del móvil (solo si hay sesión).</p>
+<h3 id="83-movil-recibir-listo">8.3 Móvil: recibir "Listo"<a class="anchor" href="#83-movil-recibir-listo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">EscuchaRelojService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">WearableListenerService</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRepository</span>
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="nd">@AppScope</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">scope</span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineScope</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onMessageReceived</span><span class="p">(</span><span class="n">m</span><span class="p">:</span><span class="w"> </span><span class="n">MessageEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">path</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"/pedido/listo"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">data</span><span class="p">.</span><span class="na">decodeToString</span><span class="p">()</span>
+<span class="w">            </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pedidos</span><span class="p">.</span><span class="na">cambiarEstado</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">LISTO</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- app/src/main/AndroidManifest.xml (móvil) --&gt;</span>
+<span class="nt">&lt;service</span><span class="w"> </span><span class="na">android:name=</span><span class="s">".reloj.EscuchaRelojService"</span><span class="w"> </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"com.google.android.gms.wearable.MESSAGE_RECEIVED"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:scheme=</span><span class="s">"wear"</span><span class="w"> </span><span class="na">android:host=</span><span class="s">"*"</span><span class="w"> </span><span class="na">android:pathPrefix=</span><span class="s">"/pedido"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="nt">&lt;/service&gt;</span></code></pre></div>
+<h3 id="84-reloj-el-repositorio">8.4 Reloj: el repositorio<a class="anchor" href="#84-reloj-el-repositorio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PedidosRelojRepositoryImpl</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRelojRepository</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoReloj</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">emptyList</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">observarActivos</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoReloj</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">merge</span><span class="p">(</span><span class="n">cache</span><span class="p">,</span><span class="w"> </span><span class="n">pedidosDesdeMovil</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">PedidoSync</span><span class="o">::</span><span class="n">aReloj</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cache</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">})</span>
+<span class="w">            </span><span class="p">.</span><span class="na">distinctUntilChanged</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardarDesdeMovil</span><span class="p">(</span><span class="n">lista</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoSync</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cache</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lista</span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">PedidoSync</span><span class="o">::</span><span class="n">aReloj</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">marcarListo</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cache</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">LISTO</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// optimista</span>
+<span class="w">        </span><span class="n">avisarPedidoListo</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">totalHoy</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cache</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">size</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">PedidoSync</span><span class="p">.</span><span class="nf">aReloj</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PedidoReloj</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="p">,</span><span class="w"> </span><span class="n">resumen</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">estado</span><span class="p">),</span><span class="w"> </span><span class="n">creadoEn</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p>La actualización <strong>optimista</strong> (cambiar la lista antes de que el móvil confirme) hace que el reloj responda al instante. Cuando el móvil actualice Firestore y vuelva a publicar <code>/pedidos</code>, todo queda en orden.</p>
+</blockquote>
+<h3 id="85-reloj-viewmodel">8.5 Reloj: ViewModel<a class="anchor" href="#85-reloj-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PedidosRelojViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRelojRepositoryImpl</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">PedidosRelojUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">observarActivos</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PedidosRelojUiState</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">PedidosRelojUiState</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">hayMovil</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="kt">Boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emit</span><span class="p">(</span><span class="n">nodosConMovil</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">isNotEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">avanzar</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">marcarListo</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Si <code>hayMovil</code> es <code>false</code>, la lista muestra una tarjeta "Abre TatisNela en tu teléfono".</p>
+<h3 id="86-pasos-del-turno">8.6 Pasos del turno<a class="anchor" href="#86-pasos-del-turno" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">TurnoViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">store</span><span class="p">:</span><span class="w"> </span><span class="n">TurnoStore</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Pasos del día al empezar el turno y los actuales (los guarda PasosService)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pasosTurno</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="kt">Long</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">combine</span><span class="p">(</span><span class="n">store</span><span class="p">.</span><span class="na">pasosInicioTurno</span><span class="p">,</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="na">pasosHoy</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">inicio</span><span class="p">,</span><span class="w"> </span><span class="n">hoy</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">hoy</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">inicio</span><span class="p">).</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">empezarTurno</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="na">marcarInicioTurno</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Muéstralos en una pantalla grande y en una complicación <code>GOAL_PROGRESS</code> (objetivo: 8.000 pasos por turno).</p>
+<h3 id="87-probarlo">8.7 Probarlo<a class="anchor" href="#87-probarlo" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>Empareja un emulador de <strong>móvil</strong> con uno de <strong>reloj</strong> (Device Manager → Pair Wearable).</li>
+<li>Instala las dos apps (<code>:app:installDebug</code> y <code>:wear:installDebug</code>) con la <strong>misma</strong> clave de debug.</li>
+<li>Crea un pedido en el móvil: aparece en el reloj en uno o dos segundos.</li>
+<li>Pulsa "Listo" en el reloj: el móvil y Firestore se actualizan.</li>
+<li>Cierra la app del reloj y crea otro pedido: el tile y la complicación cambian igual (gracias al <code>WearableListenerService</code>).</li>
+<li>Inicia un temporizador: aparece el icono en la esfera.</li>
+<li>En el emulador, <strong>Extended controls → Virtual sensors → Health Services</strong> (o el panel de sensores) para simular pasos y pulso.</li>
+</ol>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet en el reloj</td>
+<td>Igual que en el móvil (Retrofit, Firebase); pide poco</td>
+</tr>
+<tr>
+<td>Encontrar la app del móvil</td>
+<td><code>CapabilityClient</code> + <code>android_wear_capabilities</code></td>
+</tr>
+<tr>
+<td>Mensaje corto</td>
+<td><code>MessageClient.sendMessage(nodo, ruta, bytes)</code></td>
+</tr>
+<tr>
+<td>Datos sincronizados</td>
+<td><code>DataClient.putDataItem(PutDataMapRequest...setUrgent())</code></td>
+</tr>
+<tr>
+<td>Escuchar con la app abierta</td>
+<td><code>addListener</code> en un <code>callbackFlow</code></td>
+</tr>
+<tr>
+<td>Escuchar con la app cerrada</td>
+<td><code>WearableListenerService</code> + <code>pathPrefix</code></td>
+</tr>
+<tr>
+<td>Abrir algo en el móvil</td>
+<td><code>RemoteActivityHelper.startRemoteActivity</code></td>
+</tr>
+<tr>
+<td>Notificaciones</td>
+<td>Las del móvil llegan solas; <code>setLocalOnly</code> o <code>NO_BRIDGING</code> para evitar duplicados</td>
+</tr>
+<tr>
+<td>Algo en curso (Wear OS 7)</td>
+<td>Live Update (<code>setRequestPromotedOngoing</code>)</td>
+</tr>
+<tr>
+<td>Algo en curso (hasta Wear OS 6)</td>
+<td><code>OngoingActivity</code> + servicio en primer plano</td>
+</tr>
+<tr>
+<td>Pulso en pantalla</td>
+<td><code>MeasureClient</code> + <code>DataType.HEART_RATE_BPM</code></td>
+</tr>
+<tr>
+<td>Pasos en segundo plano</td>
+<td><code>PassiveMonitoringClient</code> + <code>PassiveListenerService</code></td>
+</tr>
+<tr>
+<td>Permiso de pulso en Wear OS 6+</td>
+<td><code>android.permission.health.READ_HEART_RATE</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>El reloj no encuentra el móvil</strong>: <code>applicationId</code> distinto, firmas distintas o falta <code>android_wear_capabilities</code> en el móvil.</li>
+<li><strong>Los mensajes no llegan</strong>: el otro dispositivo no estaba conectado (los mensajes no se guardan). Usa <code>DataClient</code> para lo importante.</li>
+<li><strong>El <code>DataClient</code> no avisa del cambio</strong>: publicaste exactamente el mismo contenido. Añade una marca de tiempo.</li>
+<li><strong>Los datos tardan minutos en llegar</strong>: falta <code>setUrgent()</code>.</li>
+<li><strong><code>WearableListenerService</code> nunca se llama</strong>: falta el <code>intent-filter</code> con <code>scheme="wear"</code> y <code>pathPrefix</code>, o el servicio no está <code>exported</code>.</li>
+<li><strong>Fugas de memoria</strong>: no liberas <code>DataEventBuffer</code>/<code>DataItemBuffer</code>.</li>
+<li><strong>Notificaciones duplicadas en el reloj</strong>: la del móvil se puentea y el reloj crea la suya.</li>
+<li><strong><code>SecurityException</code> al medir el pulso en Wear OS 6</strong>: pediste <code>BODY_SENSORS</code> en vez de <code>READ_HEART_RATE</code>.</li>
+<li><strong>Batería agotada</strong>: medir el pulso con la pantalla apagada o publicar en la Data Layer cada segundo.</li>
+<li><strong>La actividad en curso no aparece</strong>: no está unida a la notificación de un servicio en primer plano.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Foto del plato.</strong> Envía la foto del plato del día del móvil al reloj con un <code>Asset</code> dentro de un <code>DataItem</code> y muéstrala en el tile.</li>
+<li><strong>Abrir la receta en el móvil.</strong> En el detalle del pedido del reloj, un botón "Ver en el teléfono" que abra el plato con <code>RemoteActivityHelper</code> y muestre <code>OpenOnPhoneDialog</code>.</li>
+<li><strong>Sin teléfono.</strong> Si <code>hayMovil</code> es <code>false</code>, usa Firestore directamente desde el reloj (modo independiente).</li>
+<li><strong>Pulso en el descanso.</strong> Pantalla "Descanso" que muestre el ritmo cardiaco en vivo y deje de medir al salir.</li>
+<li><strong>Live Update.</strong> Haz que el temporizador use Live Updates en Wear OS 7 y la Ongoing Activity API en versiones anteriores, con un solo punto de entrada.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/training/wearables/data/data-layer" target="_blank" rel="noopener">Enviar y sincronizar datos en Wear OS (Data Layer)</a></li>
+<li><a href="https://developer.android.com/training/wearables/data/messages" target="_blank" rel="noopener">Intercambiar mensajes</a></li>
+<li><a href="https://developer.android.com/training/wearables/data/data-items" target="_blank" rel="noopener">Sincronizar elementos de datos</a></li>
+<li><a href="https://developer.android.com/training/wearables/data/events" target="_blank" rel="noopener">Escuchar eventos de la Data Layer</a></li>
+<li><a href="https://developer.android.com/training/wearables/data/network-access" target="_blank" rel="noopener">Red en Wear OS</a></li>
+<li><a href="https://developer.android.com/training/wearables/apps/standalone-apps#detecting-your-app" target="_blank" rel="noopener">Abrir actividades en el teléfono</a></li>
+<li><a href="https://developer.android.com/training/wearables/apps/auth-wear" target="_blank" rel="noopener">Autenticación en Wear OS</a></li>
+<li><a href="https://developer.android.com/training/wearables/notifications" target="_blank" rel="noopener">Notificaciones en Wear OS</a></li>
+<li><a href="https://developer.android.com/training/wearables/ongoing-activity" target="_blank" rel="noopener">Actividades en curso</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/notifications/live-update" target="_blank" rel="noopener">Live Updates</a></li>
+<li><a href="https://developer.android.com/health-and-fitness/health-services" target="_blank" rel="noopener">Health Services en Wear OS</a></li>
+<li><a href="https://developer.android.com/health-and-fitness/health-services/permissions" target="_blank" rel="noopener">Permisos de Health Services</a></li>
+<li><a href="https://android-developers.googleblog.com/2026/05/whats-new-wear-os-7.html" target="_blank" rel="noopener">Novedades de Wear OS 7</a></li>
+</ul><nav class="pager"><a class="prev" href="56-wear-widgets-tiles-complicaciones.html"><small>← Anterior</small><span>Wear OS: widgets, tiles y complicaciones</span></a><a class="next" href="58-wear-esferas-publicar.html"><small>Siguiente →</small><span>Wear OS: esferas y publicación</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-internet-en-el-reloj">1. Internet en el reloj</a><a class="lvl-2" href="#2-data-layer-api-hablar-con-el-movil">2. Data Layer API: hablar con el móvil</a><a class="lvl-3" href="#21-requisitos">2.1 Requisitos</a><a class="lvl-3" href="#22-los-clientes">2.2 Los clientes</a><a class="lvl-3" href="#23-capacidades-encontrar-al-otro">2.3 Capacidades: encontrar al otro</a><a class="lvl-3" href="#24-enviar-un-mensaje">2.4 Enviar un mensaje</a><a class="lvl-3" href="#25-sincronizar-datos">2.5 Sincronizar datos</a><a class="lvl-3" href="#26-escuchar-mientras-la-app-esta-abierta">2.6 Escuchar mientras la app está abierta</a><a class="lvl-3" href="#27-escuchar-con-la-app-cerrada-wearablelistenerservice">2.7 Escuchar con la app cerrada: WearableListenerService</a><a class="lvl-2" href="#3-abrir-algo-en-el-movil-desde-el-reloj">3. Abrir algo en el móvil desde el reloj</a><a class="lvl-2" href="#4-iniciar-sesion-en-el-reloj">4. Iniciar sesión en el reloj</a><a class="lvl-2" href="#5-notificaciones">5. Notificaciones</a><a class="lvl-3" href="#51-las-del-movil-llegan-solas">5.1 Las del móvil llegan solas</a><a class="lvl-3" href="#52-evitar-duplicados">5.2 Evitar duplicados</a><a class="lvl-2" href="#6-algo-en-curso-live-updates-y-actividades-en-curso">6. Algo en curso: Live Updates y actividades en curso</a><a class="lvl-3" href="#61-actividad-en-curso-relojes-hasta-wear-os-6">6.1 Actividad en curso (relojes hasta Wear OS 6)</a><a class="lvl-3" href="#62-live-update-wear-os-7">6.2 Live Update (Wear OS 7)</a><a class="lvl-2" href="#7-salud-health-services">7. Salud: Health Services</a><a class="lvl-3" href="#71-que-ofrece">7.1 Qué ofrece</a><a class="lvl-3" href="#72-permisos-cambiaron-en-wear-os-6">7.2 Permisos (cambiaron en Wear OS 6)</a><a class="lvl-3" href="#73-lo-tiene-este-reloj">7.3 ¿Lo tiene este reloj?</a><a class="lvl-3" href="#74-medir-el-ritmo-cardiaco-en-pantalla">7.4 Medir el ritmo cardiaco en pantalla</a><a class="lvl-3" href="#75-pasos-en-segundo-plano">7.5 Pasos en segundo plano</a><a class="lvl-2" href="#8-proyecto-la-cocina-conectada">8. Proyecto: la cocina conectada</a><a class="lvl-3" href="#81-que-vamos-a-hacer">8.1 Qué vamos a hacer</a><a class="lvl-3" href="#82-movil-publicar-los-pedidos">8.2 Móvil: publicar los pedidos</a><a class="lvl-3" href="#83-movil-recibir-listo">8.3 Móvil: recibir &quot;Listo&quot;</a><a class="lvl-3" href="#84-reloj-el-repositorio">8.4 Reloj: el repositorio</a><a class="lvl-3" href="#85-reloj-viewmodel">8.5 Reloj: ViewModel</a><a class="lvl-3" href="#86-pasos-del-turno">8.6 Pasos del turno</a><a class="lvl-3" href="#87-probarlo">8.7 Probarlo</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

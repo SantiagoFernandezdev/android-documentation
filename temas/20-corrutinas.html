@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrutinas con la app de cocina · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link active" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 1 · Fundamentos de Kotlin <span>/</span> Corrutinas</p><h1>Corrutinas con la app de cocina</h1>
+<blockquote>
+<p>Una corrutina es una <strong>tarea que puede pausarse sin bloquear</strong> a nadie. Es como un cocinero que pone el arroz a hervir y, mientras espera, corta la cebolla: no se queda mirando la olla.
+Ejemplo: tu app de cocina (<code>Plato</code>, <code>CocinaUiState</code>, <code>CocinaViewModel</code>), donde cada plato se cocina en su propia corrutina y se puede pausar.
+Ya vienen con Android: <code>kotlinx-coroutines-android</code> llega con <code>lifecycle-viewmodel-ktx</code> y Compose. No hay que añadir nada.</p>
+</blockquote>
+<hr />
+<h2 id="1-el-problema-el-hilo-principal">1. El problema: el hilo principal<a class="anchor" href="#1-el-problema-el-hilo-principal" aria-label="Enlace a esta sección">#</a></h2>
+<p>Android dibuja la pantalla y responde a los toques en <strong>un solo hilo</strong>, el <em>hilo principal</em> (Main). Si lo bloqueas, la app se congela; a los 5 segundos Android muestra "La app no responde".</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// ❌ MAL: congela la app 3 segundos</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cocinarMal</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="m">3000</span><span class="p">)</span><span class="w">          </span><span class="c1">// el hilo principal se queda DORMIDO</span>
+<span class="w">    </span><span class="n">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">progreso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100f</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// ✅ BIEN: la corrutina se pausa, el hilo sigue libre</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cocinarBien</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">3000</span><span class="p">)</span><span class="w">             </span><span class="c1">// la CORRUTINA espera; el hilo sigue dibujando</span>
+<span class="w">        </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">progreso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>Thread.sleep(3000)</code></th>
+<th><code>delay(3000)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué se para</td>
+<td>El <strong>hilo</strong> entero</td>
+<td>Solo <strong>esa corrutina</strong></td>
+</tr>
+<tr>
+<td>¿La pantalla responde?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Se puede cancelar?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Dónde se puede usar?</td>
+<td>En cualquier sitio</td>
+<td>Solo dentro de una corrutina o función <code>suspend</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-suspend-funciones-que-pueden-pausarse">2. <code>suspend</code>: funciones que pueden pausarse<a class="anchor" href="#2-suspend-funciones-que-pueden-pausarse" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una función <code>suspend</code> puede <strong>pausarse a mitad</strong> y continuar después, sin bloquear el hilo. Solo se puede llamar desde otra <code>suspend</code> o desde una corrutina.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">hervirAgua</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="m">2000</span><span class="p">)</span><span class="w">          </span><span class="c1">// pausa 2 s (sin bloquear)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"Agua hirviendo"</span>
+<span class="p">}</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">prepararSopa</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">agua</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hervirAgua</span><span class="p">()</span><span class="w">      </span><span class="c1">// espera aquí hasta que termine</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="m">1000</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"Sopa lista (</span><span class="si">$</span><span class="n">agua</span><span class="s">)"</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>suspend</code> <strong>no</strong> crea un hilo ni hace nada en segundo plano por sí solo. Solo dice "esta función puede esperar".</li>
+<li>Se lee de arriba abajo, como código normal. No hace falta callbacks.</li>
+<li>Los <strong>puntos de pausa</strong> son las llamadas a otras funciones <code>suspend</code> (<code>delay</code>, <code>withContext</code>, <code>retrofit.getX()</code>, <code>dao.insert()</code>…). En Android Studio aparecen con un icono de flecha en el margen.</li>
+</ul>
+<hr />
+<h2 id="3-donde-lanzar-corrutinas-los-scopes">3. Dónde lanzar corrutinas: los <em>scopes</em><a class="anchor" href="#3-donde-lanzar-corrutinas-los-scopes" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una corrutina siempre vive dentro de un <strong>scope</strong> (ámbito). Cuando el scope muere, <strong>cancela todas sus corrutinas</strong>. Así nunca quedan tareas sueltas.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Dónde</th>
+<th>Muere cuando…</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>viewModelScope</code></td>
+<td>ViewModel</td>
+<td>El ViewModel se destruye (sales de la pantalla para siempre)</td>
+<td>Cargar datos, cocinar platos, guardar</td>
+</tr>
+<tr>
+<td><code>LaunchedEffect(llave)</code></td>
+<td>Composable</td>
+<td>El composable sale de la pantalla o cambia la llave</td>
+<td>Reaccionar a un estado (snackbar, scroll)</td>
+</tr>
+<tr>
+<td><code>rememberCoroutineScope()</code></td>
+<td>Composable</td>
+<td>El composable sale de la pantalla</td>
+<td>Lanzar desde un <code>onClick</code> (animar, abrir cajón)</td>
+</tr>
+<tr>
+<td><code>lifecycleScope</code></td>
+<td>Activity</td>
+<td>La Activity se destruye</td>
+<td>Poco usado en Compose</td>
+</tr>
+<tr>
+<td><code>runBlocking</code></td>
+<td>—</td>
+<td>—</td>
+<td><strong>Solo para practicar</strong> en play.kotlinlang.org. Nunca en Android: bloquea el hilo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="en-el-viewmodel-lo-normal">En el ViewModel (lo normal)<a class="anchor" href="#en-el-viewmodel-lo-normal" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaViewModel</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cocinarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// aquí puedes usar delay, llamar a Retrofit, a Room…</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Al girar el teléfono, el ViewModel <strong>sobrevive</strong>, así que los platos siguen cocinándose. Al salir de la pantalla del todo, se cancelan solos.</p>
+<h3 id="en-un-onclick-remembercoroutinescope">En un <code>onClick</code>: <code>rememberCoroutineScope</code><a class="anchor" href="#en-un-onclick-remembercoroutinescope" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un <code>onClick</code> <strong>no</strong> es <code>suspend</code>. Si necesitas llamar a algo <code>suspend</code> de la UI (snackbar, scroll, animación):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">listState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLazyListState</span><span class="p">()</span>
+
+<span class="n">FloatingActionButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">listState</span><span class="p">.</span><span class="na">animateScrollToItem</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// volver arriba de la lista</span>
+<span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">ArrowUpward</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Si lo que quieres hacer es <strong>lógica</strong> (cocinar, guardar), no lances nada aquí: llama al ViewModel (<code>onClick = { vm.cocinarPlato(id) }</code>) y que él lance la corrutina.</p>
+<h3 id="reaccionar-a-un-estado-launchedeffect">Reaccionar a un estado: <code>LaunchedEffect</code><a class="anchor" href="#reaccionar-a-un-estado-launchedeffect" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">showMessage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">state</span><span class="p">.</span><span class="na">showMessage</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">snackbar</span><span class="p">.</span><span class="na">showSnackbar</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span>
+<span class="w">        </span><span class="n">vm</span><span class="p">.</span><span class="na">yaMostre</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Es tu código. Se relanza cada vez que cambia <code>showMessage</code>.</p>
+<hr />
+<h2 id="4-launch-y-job-lanzar-y-controlar">4. <code>launch</code> y <code>Job</code>: lanzar y controlar<a class="anchor" href="#4-launch-y-job-lanzar-y-controlar" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>launch</code> arranca una corrutina y <strong>devuelve un <code>Job</code></strong>: el "ticket" de esa tarea. Con él puedes pausarla (cancelarla) o saber si sigue viva.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">job</span><span class="p">:</span><span class="w"> </span><span class="n">Job</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">repeat</span><span class="p">(</span><span class="m">50</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span>
+<span class="w">        </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">avanzar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">job</span><span class="p">.</span><span class="na">isActive</span><span class="w">      </span><span class="c1">// true mientras se está cocinando</span>
+<span class="n">job</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span><span class="w">      </span><span class="c1">// detenerla</span>
+<span class="n">job</span><span class="p">.</span><span class="na">join</span><span class="p">()</span><span class="w">        </span><span class="c1">// (suspend) esperar a que termine</span></code></pre></div>
+<h3 id="un-job-por-plato-pausar-cada-uno-por-separado">Un Job por plato: pausar cada uno por separado<a class="anchor" href="#un-job-por-plato-pausar-cada-uno-por-separado" aria-label="Enlace a esta sección">#</a></h3>
+<p>Es lo que ya haces en tu app con <code>jobs: MutableMap&lt;Int, Job&gt;</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">jobs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableMapOf</span><span class="o">&lt;</span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">Job</span><span class="o">&gt;</span><span class="p">()</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cocinarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">jobs</span><span class="o">[</span><span class="n">id</span><span class="o">]?.</span><span class="na">isActive</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">          </span><span class="c1">// ya se está cocinando</span>
+<span class="w">    </span><span class="n">jobs</span><span class="o">[</span><span class="n">id</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* cocinar */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">pausarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">jobs</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span><span class="w">                         </span><span class="c1">// saca el ticket y cancela</span>
+<span class="w">    </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>jobs.remove(id)</code> devuelve el <code>Job</code> que había (o <code>null</code>), y <code>?.cancel()</code> lo cancela si existía. Todo en una línea.</p>
+<hr />
+<h2 id="5-cancelar-como-funciona-de-verdad">5. Cancelar: cómo funciona de verdad<a class="anchor" href="#5-cancelar-como-funciona-de-verdad" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>cancel()</code> <strong>no mata</strong> la corrutina al instante. Le pone una marca de "cancelada", y la corrutina se detiene en el <strong>siguiente punto de pausa</strong> (<code>delay</code>, <code>withContext</code>…), donde se lanza una <code>CancellationException</code>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">jobs</span><span class="o">[</span><span class="n">id</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">plato</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="na">listo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="w">                           </span><span class="c1">// ← aquí se detiene si la cancelaron</span>
+<span class="w">        </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">avanzar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Si dentro del bucle <strong>no hay ningún punto de pausa</strong> (un cálculo pesado), la cancelación nunca se nota. Compruébalo tú:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">Default</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">1</span><span class="n">_000_000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ensureActive</span><span class="p">()</span><span class="w">          </span><span class="c1">// si me cancelaron, me detengo aquí</span>
+<span class="w">        </span><span class="n">calcularAlgo</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>ensureActive()</code> (o <code>if (!isActive) return@launch</code>) hace que el bucle se pueda cancelar.</p>
+<h3 id="limpiar-al-cancelar-try-finally">Limpiar al cancelar: <code>try / finally</code><a class="anchor" href="#limpiar-al-cancelar-try-finally" aria-label="Enlace a esta sección">#</a></h3>
+<p>Al pausar un plato, quieres que <code>cocinando</code> vuelva a <code>false</code> <strong>siempre</strong>: termine bien, lo cancelen o falle. Para eso es <code>finally</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">jobs</span><span class="o">[</span><span class="n">id</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">plato</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="na">listo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span>
+<span class="w">            </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">avanzar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// se ejecuta SIEMPRE: al terminar, al pausar o si hay un error</span>
+<span class="w">        </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Así <code>pausarPlato</code> solo tiene que hacer <code>jobs.remove(id)?.cancel()</code>; la limpieza la hace el <code>finally</code>.</p>
+<p>Dentro del <code>finally</code> no puedes llamar a funciones <code>suspend</code> (la corrutina ya está cancelada). Si de verdad lo necesitas (guardar en Room al pausar), envuélvelo en <code>withContext(NonCancellable) { dao.guardar(...) }</code>.</p>
+<h3 id="no-te-tragues-la-cancelacion">No te tragues la cancelación<a class="anchor" href="#no-te-tragues-la-cancelacion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// ❌ MAL: atrapa también la CancellationException y la corrutina sigue viva</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Log</span><span class="p">.</span><span class="na">e</span><span class="p">(</span><span class="s">"COCINA"</span><span class="p">,</span><span class="w"> </span><span class="s">"error"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// ✅ BIEN: atrapa solo lo que esperas</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">api</span><span class="p">.</span><span class="na">enviarPedido</span><span class="p">(</span><span class="n">pedido</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">_uiState</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">showMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sin conexión"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Si de verdad necesitas <code>catch (e: Exception)</code>, relanza la cancelación: <code>if (e is CancellationException) throw e</code>. Lo mismo con <code>runCatching { }</code>, que también la atrapa.</p>
+<h3 id="terminar-una-corrutina-desde-dentro">Terminar una corrutina desde dentro<a class="anchor" href="#terminar-una-corrutina-desde-dentro" aria-label="Enlace a esta sección">#</a></h3>
+<p>Dentro de la corrutina <strong>no</strong> te canceles a ti mismo (<code>jobs[id]?.cancel()</code>). Para salir, usa <code>return@launch</code> o <code>break</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span>
+<span class="w">        </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">avanzar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="na">listo</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="w">          </span><span class="c1">// salgo del bucle</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// sigue aquí con normalidad</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="6-revisemos-tu-cocinarplato">6. Revisemos tu <code>cocinarPlato</code><a class="anchor" href="#6-revisemos-tu-cocinarplato" aria-label="Enlace a esta sección">#</a></h2>
+<p>Tu versión actual funciona, pero tiene tres detalles que vale la pena mejorar:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Tu versión (resumida)</span>
+<span class="n">jobs</span><span class="o">[</span><span class="n">id</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">_UiState</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">_UiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="o">[</span><span class="n">index</span><span class="o">]</span><span class="p">.</span><span class="na">listo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// ① usa el index guardado</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span>
+<span class="w">        </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">avanzar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">jobs</span><span class="o">[</span><span class="n">id</span><span class="o">]?.</span><span class="na">cancel</span><span class="p">()</span><span class="w">                                     </span><span class="c1">// ② se cancela a sí misma</span>
+<span class="w">    </span><span class="n">jobs</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">    </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// ③ no se ejecuta al pausar</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_UiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">cocinando</span><span class="w"> </span><span class="p">}.</span><span class="na">size</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_UiState</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ol>
+<li><strong>El <code>index</code> guardado</strong>: si la lista cambia de orden o se quita un plato mientras cocina, <code>listPedidos[index]</code> ya no es el mismo plato. Mejor buscarlo por <code>id</code> cada vez.</li>
+<li><strong><code>jobs[id]?.cancel()</code> dentro de su propio Job</strong>: la corrutina se cancela a sí misma. Funciona solo porque después no hay ningún punto de pausa; si mañana añades un <code>delay</code>, el resto ya no se ejecutaría. Al terminar el bucle ya ha acabado, no hace falta cancelar nada.</li>
+<li><strong>La limpieza solo ocurre si termina bien</strong>: cuando la pausas, el código de después del <code>while</code> no corre. Por eso <code>pausarPlato</code> tiene que repetirlo. Con <code>finally</code> se hace en un solo sitio.</li>
+</ol>
+<h3 id="version-mejorada">Versión mejorada<a class="anchor" href="#version-mejorada" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">cocinarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">jobs</span><span class="o">[</span><span class="n">id</span><span class="o">]?.</span><span class="na">isActive</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buscarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">listo</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+
+<span class="w">    </span><span class="n">jobs</span><span class="o">[</span><span class="n">id</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StatusPedido</span><span class="p">.</span><span class="na">PREPARANDO</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">buscarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="o">?.</span><span class="na">listo</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">delay</span><span class="p">(</span><span class="m">100</span><span class="p">)</span>
+<span class="w">                </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">avanzar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StatusPedido</span><span class="p">.</span><span class="na">TERMINADO</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cocinando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="c1">// Quita el ticket solo si sigue siendo el de esta corrutina</span>
+<span class="w">            </span><span class="n">jobs</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">coroutineContext</span><span class="p">.</span><span class="na">job</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">pausarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">jobs</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span><span class="w">       </span><span class="c1">// el finally pone cocinando = false</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">Plato?</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">_UiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="p">.</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Y el <code>cocinando</code> general se calcula solo en el estado, así nunca se desincroniza:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">listPedidos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cm">/* ... */</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">showMessage</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cocinando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listPedidos</span><span class="p">.</span><span class="na">any</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">cocinando</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bandejaLista</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">listPedidos</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">estado</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">StatusPedido</span><span class="p">.</span><span class="na">CANCELADO</span><span class="w"> </span><span class="p">}.</span><span class="na">all</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">listo</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>jobs.remove(id, coroutineContext.job)</code> borra la entrada <strong>solo si</strong> el valor guardado es este mismo Job. Evita un fallo sutil: si pausas y vuelves a cocinar muy rápido, el <code>finally</code> de la corrutina vieja no borra el ticket de la nueva.</p>
+<hr />
+<h2 id="7-varias-cosas-a-la-vez-async-y-await">7. Varias cosas a la vez: <code>async</code> y <code>await</code><a class="anchor" href="#7-varias-cosas-a-la-vez-async-y-await" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>launch</code> es "hazlo y no me devuelvas nada". <code>async</code> es "hazlo y <strong>dame el resultado</strong> cuando esté". Sirve para hacer cosas <strong>en paralelo</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">prepararBandeja</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">coroutineScope</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">arroz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cocinar</span><span class="p">(</span><span class="s">"Arroz"</span><span class="p">,</span><span class="w"> </span><span class="m">2000</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c1">// empieza ya</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">carne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cocinar</span><span class="p">(</span><span class="s">"Carne"</span><span class="p">,</span><span class="w"> </span><span class="m">3000</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c1">// empieza ya también</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ensalada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cocinar</span><span class="p">(</span><span class="s">"Ensalada"</span><span class="p">,</span><span class="w"> </span><span class="m">1000</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// y esta</span>
+
+<span class="w">    </span><span class="c1">// await() espera el resultado de cada una</span>
+<span class="w">    </span><span class="s">"Bandeja: </span><span class="si">${</span><span class="n">arroz</span><span class="p">.</span><span class="na">await</span><span class="p">()</span><span class="si">}</span><span class="s">, </span><span class="si">${</span><span class="n">carne</span><span class="p">.</span><span class="na">await</span><span class="p">()</span><span class="si">}</span><span class="s">, </span><span class="si">${</span><span class="n">ensalada</span><span class="p">.</span><span class="na">await</span><span class="p">()</span><span class="si">}</span><span class="s">"</span>
+<span class="p">}</span><span class="w">   </span><span class="c1">// tarda ≈ 3 s (la más lenta), no 6 s</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cocinar</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="n">ms</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">nombre</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Secuencial</th>
+<th>Con <code>async</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código</td>
+<td><code>val a = cocinar(...)</code> <code>val b = cocinar(...)</code></td>
+<td><code>val a = async { ... }</code> <code>val b = async { ... }</code></td>
+</tr>
+<tr>
+<td>Tiempo</td>
+<td>2 + 3 + 1 = <strong>6 s</strong></td>
+<td>máx(2, 3, 1) = <strong>3 s</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>En Android lo típico es pedir dos cosas a la red a la vez:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">cargarMenu</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">getPlatos</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bebidas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">async</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">getBebidas</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">_uiState</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">platos</span><span class="p">.</span><span class="na">await</span><span class="p">(),</span><span class="w"> </span><span class="n">bebidas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bebidas</span><span class="p">.</span><span class="na">await</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>coroutineScope { }</code> crea un scope dentro de una función <code>suspend</code> y <strong>espera a que terminen todas</strong> sus hijas antes de devolver.</p>
+<hr />
+<h2 id="8-hilos-dispatchers-y-withcontext">8. Hilos: <code>Dispatchers</code> y <code>withContext</code><a class="anchor" href="#8-hilos-dispatchers-y-withcontext" aria-label="Enlace a esta sección">#</a></h2>
+<p>El <em>dispatcher</em> decide <strong>en qué hilo</strong> corre la corrutina.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dispatcher</th>
+<th>Hilo</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dispatchers.Main</code></td>
+<td>Principal</td>
+<td>Actualizar la UI. Es el de <code>viewModelScope</code> por defecto</td>
+</tr>
+<tr>
+<td><code>Dispatchers.IO</code></td>
+<td>Varios hilos de espera</td>
+<td>Archivos, red sin Retrofit, base de datos sin Room</td>
+</tr>
+<tr>
+<td><code>Dispatchers.Default</code></td>
+<td>Hilos de cálculo (uno por núcleo)</td>
+<td>Cálculos pesados: ordenar 10 000 pedidos, procesar imágenes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para cambiar de hilo <strong>un trozo</strong>, usa <code>withContext</code>. Al terminar vuelve solo al hilo de antes:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoRepository</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">exportarPedidos</span><span class="p">(</span><span class="n">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="n">File</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">archivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">filesDir</span><span class="p">,</span><span class="w"> </span><span class="s">"pedidos.csv"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">archivo</span><span class="p">.</span><span class="na">writeText</span><span class="p">(</span><span class="n">pedidos</span><span class="p">.</span><span class="na">joinToString</span><span class="p">(</span><span class="s">"\n"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="nb">it</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">,</span><span class="si">${</span><span class="nb">it</span><span class="p">.</span><span class="na">price</span><span class="si">}</span><span class="s">"</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="n">archivo</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// En el ViewModel: llamas normal, sin preocuparte del hilo</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">exportar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">archivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repository</span><span class="p">.</span><span class="na">exportarPedidos</span><span class="p">(</span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="p">)</span><span class="w">  </span><span class="c1">// va a IO y vuelve</span>
+<span class="w">    </span><span class="n">_uiState</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">showMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Guardado en </span><span class="si">${</span><span class="n">archivo</span><span class="p">.</span><span class="na">name</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// ya estás en Main</span>
+<span class="p">}</span></code></pre></div>
+<p><strong>Regla de oro:</strong> la función <code>suspend</code> que hace el trabajo pesado es la que pone el <code>withContext</code>. Así quien la llama no tiene que saber nada de hilos (se dice que es <em>main-safe</em>).</p>
+<p><strong>Retrofit y Room ya son main-safe</strong>: sus funciones <code>suspend</code> cambian de hilo solas. No pongas <code>withContext(Dispatchers.IO)</code> alrededor de <code>api.getPlatos()</code> ni de <code>dao.insert()</code>.</p>
+<hr />
+<h2 id="9-concurrencia-estructurada-padres-e-hijas">9. Concurrencia estructurada: padres e hijas<a class="anchor" href="#9-concurrencia-estructurada-padres-e-hijas" aria-label="Enlace a esta sección">#</a></h2>
+<p>Las corrutinas forman un <strong>árbol</strong>: las que lanzas dentro de otra son sus hijas.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>viewModelScope
+ ├── cocinar todo (launch)
+ │    ├── plato 1 (launch)
+ │    ├── plato 2 (launch)
+ │    └── plato 3 (launch)
+ └── cargar menú (launch)</code></pre></div>
+<p>Reglas:</p>
+<ul>
+<li><strong>Cancelar al padre cancela a todas las hijas.</strong> Pausar "cocinar todo" pausa los tres platos.</li>
+<li><strong>El padre espera a sus hijas</strong> antes de terminar.</li>
+<li><strong>Si una hija falla, falla el padre</strong> y cancela a sus hermanas.</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">cocinaJob</span><span class="p">:</span><span class="w"> </span><span class="n">Job?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">cocinarTodo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cocinaJob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cocinarHastaListo</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// hija</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w">   </span><span class="c1">// este Job termina cuando terminan los tres</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">pausarTodo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cocinaJob</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span><span class="w">                                </span><span class="c1">// cancela a los tres de golpe</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="que-el-fallo-de-un-plato-no-tumbe-a-los-demas-supervisorscope">Que el fallo de un plato no tumbe a los demás: <code>supervisorScope</code><a class="anchor" href="#que-el-fallo-de-un-plato-no-tumbe-a-los-demas-supervisorscope" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cocinarBandeja</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">supervisorScope</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ids</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">cocinarHastaListo</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">actualizarPlato</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StatusPedido</span><span class="p">.</span><span class="na">CANCELADO</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Con <code>supervisorScope</code>, si el plato 2 falla, el 1 y el 3 siguen. Con <code>coroutineScope</code>, se cancelarían los tres.</p>
+<hr />
+<h2 id="10-tiempo-maximo-withtimeout">10. Tiempo máximo: <code>withTimeout</code><a class="anchor" href="#10-tiempo-maximo-withtimeout" aria-label="Enlace a esta sección">#</a></h2>
+<p>Si un pedido a la red tarda demasiado, mejor rendirse:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">enviarPedido</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withTimeoutOrNull</span><span class="p">(</span><span class="m">10</span><span class="n">_000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// máximo 10 s</span>
+<span class="w">        </span><span class="n">api</span><span class="p">.</span><span class="na">enviarPedido</span><span class="p">(</span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">respuesta</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_uiState</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">showMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"La cocina no responde, inténtalo de nuevo"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>withTimeoutOrNull</code> devuelve <code>null</code> si se pasa del tiempo.</li>
+<li><code>withTimeout</code> (sin <em>OrNull</em>) lanza <code>TimeoutCancellationException</code>.</li>
+</ul>
+<hr />
+<h2 id="11-corrutinas-y-flow">11. Corrutinas y Flow<a class="anchor" href="#11-corrutinas-y-flow" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un <code>Flow</code> es una corrutina que <strong>emite varios valores</strong> en el tiempo. <code>collect</code> es una función <code>suspend</code>, así que siempre vive dentro de una corrutina:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Un temporizador de cocina como Flow</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">temporizador</span><span class="p">(</span><span class="n">segundos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">segundos</span><span class="w"> </span><span class="n">downTo</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">emit</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">1000</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// En el ViewModel</span>
+<span class="k">init</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">temporizador</span><span class="p">(</span><span class="m">30</span><span class="p">).</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">_uiState</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">segundosRestantes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Para convertir un Flow en estado de pantalla se usa <code>stateIn</code>. Ver <a href="02-viewmodel.html">ViewModel</a> y <a href="10-estado-en-compose.html">Estado del ViewModel a la pantalla</a>.</p>
+<hr />
+<h2 id="12-probar-corrutinas-sin-esperar">12. Probar corrutinas sin esperar<a class="anchor" href="#12-probar-corrutinas-sin-esperar" aria-label="Enlace a esta sección">#</a></h2>
+<p>Con <code>delay(100)</code> × 50 pasos, un test tardaría 5 s. <code>runTest</code> <strong>salta el tiempo virtual</strong> y tarda milisegundos.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// build.gradle.kts</span>
+<span class="n">testImplementation</span><span class="p">(</span><span class="s">"org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2"</span><span class="p">)</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaViewModelTest</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Before</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">setMain</span><span class="p">(</span><span class="n">StandardTestDispatcher</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nd">@After</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">resetMain</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">`un plato termina de cocinarse`</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">vm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CocinaViewModel</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">vm</span><span class="p">.</span><span class="na">cocinarPlato</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="n">advanceUntilIdle</span><span class="p">()</span><span class="w">          </span><span class="c1">// avanza el reloj hasta que no quede nada pendiente</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">UiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="p">.</span><span class="na">first</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">assertTrue</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">listo</span><span class="p">)</span>
+<span class="w">        </span><span class="n">assertFalse</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">cocinando</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">`pausar detiene el progreso`</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">vm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CocinaViewModel</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">vm</span><span class="p">.</span><span class="na">cocinarPlato</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="n">advanceTimeBy</span><span class="p">(</span><span class="m">1</span><span class="n">_000</span><span class="p">)</span><span class="w">        </span><span class="c1">// solo 1 segundo virtual</span>
+<span class="w">        </span><span class="n">vm</span><span class="p">.</span><span class="na">pausarPlato</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">progreso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">UiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="p">.</span><span class="na">first</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">}.</span><span class="na">progreso</span>
+<span class="w">        </span><span class="n">advanceUntilIdle</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="n">progreso</span><span class="p">,</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">UiState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">listPedidos</span><span class="p">.</span><span class="na">first</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">}.</span><span class="na">progreso</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>Dispatchers.setMain</code> es necesario porque en los tests no existe el hilo principal de Android y <code>viewModelScope</code> lo usa.</p>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esperar sin bloquear</td>
+<td><code>delay(ms)</code></td>
+</tr>
+<tr>
+<td>Una función que espera</td>
+<td><code>suspend fun</code></td>
+</tr>
+<tr>
+<td>Lanzar desde el ViewModel</td>
+<td><code>viewModelScope.launch { }</code></td>
+</tr>
+<tr>
+<td>Lanzar desde un <code>onClick</code></td>
+<td><code>rememberCoroutineScope().launch { }</code></td>
+</tr>
+<tr>
+<td>Reaccionar a un estado en Compose</td>
+<td><code>LaunchedEffect(llave) { }</code></td>
+</tr>
+<tr>
+<td>Pausar una tarea</td>
+<td>Guardar el <code>Job</code> y <code>job.cancel()</code></td>
+</tr>
+<tr>
+<td>Limpiar siempre al terminar o cancelar</td>
+<td><code>try { } finally { }</code></td>
+</tr>
+<tr>
+<td>Dos cosas en paralelo con resultado</td>
+<td><code>async { }</code> + <code>await()</code></td>
+</tr>
+<tr>
+<td>Trabajo pesado fuera del hilo principal</td>
+<td><code>withContext(Dispatchers.IO / Default)</code></td>
+</tr>
+<tr>
+<td>Que un fallo no cancele a las hermanas</td>
+<td><code>supervisorScope { }</code></td>
+</tr>
+<tr>
+<td>Rendirse si tarda</td>
+<td><code>withTimeoutOrNull(ms) { }</code></td>
+</tr>
+<tr>
+<td>Probar sin esperar</td>
+<td><code>runTest</code> + <code>advanceUntilIdle()</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong><code>runBlocking</code> o <code>Thread.sleep</code> en Android</strong>: congelan la app.</li>
+<li><strong><code>GlobalScope.launch</code></strong>: la corrutina no muere nunca y puede seguir trabajando con una pantalla que ya no existe. Usa <code>viewModelScope</code>.</li>
+<li><strong><code>catch (e: Exception)</code> sin relanzar la <code>CancellationException</code></strong>: la pausa no funciona.</li>
+<li><strong>Bucles sin puntos de pausa</strong>: <code>cancel()</code> no surte efecto. Añade <code>ensureActive()</code>.</li>
+<li><strong>Cancelarse a sí misma</strong> (<code>jobs[id]?.cancel()</code> dentro de su propio <code>launch</code>): usa <code>break</code> o <code>return@launch</code>.</li>
+<li><strong>Lanzar lógica desde la UI</strong> con <code>rememberCoroutineScope</code> (guardar, cocinar): al girar el teléfono se cancela. Va en el ViewModel.</li>
+<li><strong><code>withContext(Dispatchers.IO)</code> alrededor de Retrofit o Room</strong>: no hace falta, ya cambian de hilo solos.</li>
+<li><strong>Mutar el plato</strong> (<code>plato.progreso += 2</code>) en vez de <code>copy</code>: el <code>StateFlow</code> no emite y la pantalla no se entera.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong><code>Thread.sleep</code> vs <code>delay</code>.</strong> Pon un botón que haga <code>Thread.sleep(3000)</code> y otro con <code>delay(3000)</code> en <code>viewModelScope</code>. ¿Qué pasa con la barra de progreso de los platos mientras tanto?</li>
+<li><strong><code>finally</code>.</strong> Cambia tu <code>cocinarPlato</code> por la versión del punto 6 y deja <code>pausarPlato</code> en una sola línea.</li>
+<li><strong><code>async</code>.</strong> Escribe <code>prepararBandeja()</code> del punto 7 en play.kotlinlang.org y mide el tiempo con <code>measureTimeMillis { }</code>. Luego quítale los <code>async</code> y compara.</li>
+<li><strong>Temporizador.</strong> Añade al plato un contador de segundos restantes con el <code>Flow</code> del punto 11.</li>
+<li><strong><code>supervisorScope</code>.</strong> Haz que "Frijoles paisas" lance un error a mitad. Con <code>coroutineScope</code>, ¿qué pasa con los otros platos? ¿Y con <code>supervisorScope</code>?</li>
+<li><strong>Test.</strong> Escribe el test "pausar detiene el progreso" y hazlo pasar.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/kotlin/coroutines" target="_blank" rel="noopener">Corrutinas de Kotlin en Android</a></li>
+<li><a href="https://developer.android.com/kotlin/coroutines/coroutines-best-practices" target="_blank" rel="noopener">Prácticas recomendadas para corrutinas</a></li>
+<li><a href="https://developer.android.com/kotlin/coroutines/coroutines-adv" target="_blank" rel="noopener">Mejora el rendimiento con corrutinas (dispatchers y withContext)</a></li>
+<li><a href="https://developer.android.com/topic/libraries/architecture/coroutines" target="_blank" rel="noopener">Corrutinas y ciclo de vida (scopes)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/side-effects" target="_blank" rel="noopener">Efectos secundarios en Compose (<code>LaunchedEffect</code>, <code>rememberCoroutineScope</code>)</a></li>
+<li><a href="https://developer.android.com/kotlin/coroutines/test" target="_blank" rel="noopener">Probar corrutinas</a></li>
+<li><a href="https://kotlinlang.org/docs/coroutines-guide.html" target="_blank" rel="noopener">Guía oficial de corrutinas de Kotlin</a></li>
+</ul><nav class="pager"><a class="prev" href="26-poo-singleton.html"><small>← Anterior</small><span>POO y patrón Singleton</span></a><a class="next" href="40-kotlin-flows.html"><small>Siguiente →</small><span>Flows</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-el-problema-el-hilo-principal">1. El problema: el hilo principal</a><a class="lvl-2" href="#2-suspend-funciones-que-pueden-pausarse">2. suspend: funciones que pueden pausarse</a><a class="lvl-2" href="#3-donde-lanzar-corrutinas-los-scopes">3. Dónde lanzar corrutinas: los scopes</a><a class="lvl-3" href="#en-el-viewmodel-lo-normal">En el ViewModel (lo normal)</a><a class="lvl-3" href="#en-un-onclick-remembercoroutinescope">En un onClick: rememberCoroutineScope</a><a class="lvl-3" href="#reaccionar-a-un-estado-launchedeffect">Reaccionar a un estado: LaunchedEffect</a><a class="lvl-2" href="#4-launch-y-job-lanzar-y-controlar">4. launch y Job: lanzar y controlar</a><a class="lvl-3" href="#un-job-por-plato-pausar-cada-uno-por-separado">Un Job por plato: pausar cada uno por separado</a><a class="lvl-2" href="#5-cancelar-como-funciona-de-verdad">5. Cancelar: cómo funciona de verdad</a><a class="lvl-3" href="#limpiar-al-cancelar-try-finally">Limpiar al cancelar: try / finally</a><a class="lvl-3" href="#no-te-tragues-la-cancelacion">No te tragues la cancelación</a><a class="lvl-3" href="#terminar-una-corrutina-desde-dentro">Terminar una corrutina desde dentro</a><a class="lvl-2" href="#6-revisemos-tu-cocinarplato">6. Revisemos tu cocinarPlato</a><a class="lvl-3" href="#version-mejorada">Versión mejorada</a><a class="lvl-2" href="#7-varias-cosas-a-la-vez-async-y-await">7. Varias cosas a la vez: async y await</a><a class="lvl-2" href="#8-hilos-dispatchers-y-withcontext">8. Hilos: Dispatchers y withContext</a><a class="lvl-2" href="#9-concurrencia-estructurada-padres-e-hijas">9. Concurrencia estructurada: padres e hijas</a><a class="lvl-3" href="#que-el-fallo-de-un-plato-no-tumbe-a-los-demas-supervisorscope">Que el fallo de un plato no tumbe a los demás: supervisorScope</a><a class="lvl-2" href="#10-tiempo-maximo-withtimeout">10. Tiempo máximo: withTimeout</a><a class="lvl-2" href="#11-corrutinas-y-flow">11. Corrutinas y Flow</a><a class="lvl-2" href="#12-probar-corrutinas-sin-esperar">12. Probar corrutinas sin esperar</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

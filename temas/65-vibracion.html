@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibración y respuesta háptica · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link active" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 6 · El dispositivo: permisos, archivos y sensores <span>/</span> Vibración y respuesta háptica</p><h1>Vibración y respuesta háptica</h1>
+<blockquote>
+<p>Hacer <strong>vibrar</strong> el teléfono, de lo más simple a lo más fino: la respuesta háptica de los botones en Compose (sin permisos), las vibraciones del <code>Vibrator</code> (un golpe, patrones, efectos predefinidos), las <strong>composiciones</strong> de primitivas para vibraciones "premium", los atributos de vibración y las <strong>envolventes</strong> de Android 16. También cómo respetar los ajustes de la persona y cómo probar.
+Proyecto: la <strong>cocina háptica</strong>: un <code>Hapticos</code> reutilizable con una <code>sealed interface</code> de sensaciones (toque, éxito, error, pedido nuevo) y un temporizador de cocción que vibra como alarma hasta que lo apagas.
+La vibración de las <strong>notificaciones</strong> (y sus sonidos personalizados) está en <a href="31-notificaciones-push-fcm.html#28-sonidos-personalizados">Notificaciones</a>. Tema anterior: <a href="35-sensores.html">Sensores</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-de-lo-mas-facil-a-lo-mas-fino">1. La idea: de lo más fácil a lo más fino<a class="anchor" href="#1-la-idea-de-lo-mas-facil-a-lo-mas-fino" aria-label="Enlace a esta sección">#</a></h2>
+<p>Android tiene varias capas para vibrar. Usa siempre <strong>la más alta que te sirva</strong>: cuanto más alta, menos código, menos permisos y mejor se ve en cada teléfono.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Para qué</th>
+<th>¿Permiso <code>VIBRATE</code>?</th>
+<th>Desde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Háptica de la interfaz</strong> (<code>HapticFeedback</code> en Compose, <code>performHapticFeedback</code> en Views)</td>
+<td>Tocar un botón, confirmar, error, interruptores</td>
+<td><strong>No</strong></td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><strong>Efectos predefinidos</strong> (<code>EFFECT_CLICK</code>, <code>EFFECT_TICK</code>…)</td>
+<td>Un "clic" bien hecho</td>
+<td>Sí</td>
+<td>Android 10</td>
+</tr>
+<tr>
+<td><strong>Composición de primitivas</strong></td>
+<td>Efectos ricos: subidas, caídas, golpes</td>
+<td>Sí</td>
+<td>Android 11 / 12</td>
+</tr>
+<tr>
+<td><strong>Un golpe y patrones</strong> (<code>createOneShot</code>, <code>createWaveform</code>)</td>
+<td>Alarmas, temporizadores, avisos largos</td>
+<td>Sí</td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><strong>Envolventes</strong> (<code>BasicEnvelopeBuilder</code>…)</td>
+<td>Diseñar la curva de vibración a mano</td>
+<td>Sí</td>
+<td>Android 16</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Una vibración larga y fuerte cansa. Una vibración corta y nítida se siente <strong>premium</strong>. La mayoría de veces, la primera fila es todo lo que necesitas.</p>
+</blockquote>
+<hr />
+<h2 id="2-haptica-de-la-interfaz-sin-permisos">2. Háptica de la interfaz (sin permisos)<a class="anchor" href="#2-haptica-de-la-interfaz-sin-permisos" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-en-compose">2.1 En Compose<a class="anchor" href="#21-en-compose" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonPedir</span><span class="p">(</span><span class="n">onPedir</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">haptica</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalHapticFeedback</span><span class="p">.</span><span class="na">current</span>
+
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onPedir</span><span class="p">()</span>
+<span class="w">        </span><span class="n">haptica</span><span class="p">.</span><span class="na">performHapticFeedback</span><span class="p">(</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ok</span><span class="p">)</span><span class="w"> </span><span class="n">HapticFeedbackType</span><span class="p">.</span><span class="na">Confirm</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">HapticFeedbackType</span><span class="p">.</span><span class="na">Reject</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Pedir"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Los tipos más útiles:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>HapticFeedbackType</code></th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Confirm</code></td>
+<td>Algo salió bien (pedido enviado)</td>
+</tr>
+<tr>
+<td><code>Reject</code></td>
+<td>Algo falló (sin internet, dato inválido)</td>
+</tr>
+<tr>
+<td><code>ToggleOn</code> / <code>ToggleOff</code></td>
+<td>Encender o apagar un <code>Switch</code></td>
+</tr>
+<tr>
+<td><code>LongPress</code></td>
+<td>Mantener presionado</td>
+</tr>
+<tr>
+<td><code>SegmentTick</code></td>
+<td>Cada paso de un <code>Slider</code> o selector</td>
+</tr>
+<tr>
+<td><code>VirtualKey</code></td>
+<td>Tocar una tecla de un teclado propio</td>
+</tr>
+<tr>
+<td><code>TextHandleMove</code></td>
+<td>Mover el cursor de texto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Algunos componentes de Material 3 ya vibran solos (por ejemplo, el <code>Switch</code> y las pulsaciones largas). No los dupliques.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">var</span><span class="w"> </span><span class="nv">conHielo</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="n">Switch</span><span class="p">(</span>
+<span class="w">    </span><span class="n">checked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conHielo</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onCheckedChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">conHielo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span>
+<span class="w">        </span><span class="n">haptica</span><span class="p">.</span><span class="na">performHapticFeedback</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="n">HapticFeedbackType</span><span class="p">.</span><span class="na">ToggleOn</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">HapticFeedbackType</span><span class="p">.</span><span class="na">ToggleOff</span><span class="p">)</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="22-en-views">2.2 En Views<a class="anchor" href="#22-en-views" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">boton</span><span class="p">.</span><span class="na">setOnClickListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vista</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">vista</span><span class="p">.</span><span class="na">performHapticFeedback</span><span class="p">(</span><span class="n">HapticFeedbackConstants</span><span class="p">.</span><span class="na">CONFIRM</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p><code>HapticFeedbackConstants</code> tiene <code>CONFIRM</code>, <code>REJECT</code>, <code>VIRTUAL_KEY</code>, <code>LONG_PRESS</code>, <code>TOGGLE_ON</code>, <code>TOGGLE_OFF</code> y más. Si una constante no existe en un teléfono viejo, Android usa una parecida.</p>
+<blockquote>
+<p>Ventaja grande: la háptica de interfaz <strong>respeta sola</strong> el ajuste "Respuesta táctil" del teléfono. Si la persona la apagó, no vibra.</p>
+</blockquote>
+<hr />
+<h2 id="3-el-vibrator-control-total">3. El <code>Vibrator</code>: control total<a class="anchor" href="#3-el-vibrator-control-total" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="31-permiso-y-como-conseguirlo">3.1 Permiso y cómo conseguirlo<a class="anchor" href="#31-permiso-y-como-conseguirlo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.VIBRATE"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<p>Es un permiso <strong>normal</strong>: se concede al instalar, no hay que pedirlo en pantalla.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">vibrador</span><span class="p">():</span><span class="w"> </span><span class="n">Vibrator</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">getSystemService</span><span class="p">(</span><span class="n">VibratorManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">defaultVibrator</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nd">@Suppress</span><span class="p">(</span><span class="s">"DEPRECATION"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">getSystemService</span><span class="p">(</span><span class="n">Context</span><span class="p">.</span><span class="na">VIBRATOR_SERVICE</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Vibrator</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">vibrador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">vibrador</span><span class="p">()</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vibrador</span><span class="p">.</span><span class="na">hasVibrator</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="w">     </span><span class="c1">// tablets y algunos dispositivos no tienen motor</span></code></pre></div>
+<p>Desde Android 12 (API 31) se usa <code>VibratorManager</code>, porque un dispositivo puede tener <strong>varios</strong> motores. <code>defaultVibrator</code> es el principal.</p>
+<h3 id="32-un-solo-golpe">3.2 Un solo golpe<a class="anchor" href="#32-un-solo-golpe" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createOneShot</span><span class="p">(</span><span class="m">200</span><span class="p">,</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">DEFAULT_AMPLITUDE</span><span class="p">))</span><span class="w">   </span><span class="c1">// 200 ms</span></code></pre></div>
+<ul>
+<li>El primer número es la duración en milisegundos.</li>
+<li>La <strong>amplitud</strong> va de <code>1</code> a <code>255</code>. <code>DEFAULT_AMPLITUDE</code> usa la del sistema.</li>
+<li>Si el motor no puede cambiar la fuerza (<code>vibrador.hasAmplitudeControl() == false</code>), cualquier amplitud mayor que 0 vibra al 100 %.</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">fuerza</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vibrador</span><span class="p">.</span><span class="na">hasAmplitudeControl</span><span class="p">())</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">DEFAULT_AMPLITUDE</span>
+<span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createOneShot</span><span class="p">(</span><span class="m">60</span><span class="p">,</span><span class="w"> </span><span class="n">fuerza</span><span class="p">))</span><span class="w">   </span><span class="c1">// golpecito suave</span></code></pre></div>
+<h3 id="33-efectos-predefinidos-android-10">3.3 Efectos predefinidos (Android 10+)<a class="anchor" href="#33-efectos-predefinidos-android-10" aria-label="Enlace a esta sección">#</a></h3>
+<p>Están afinados por el fabricante para <strong>cada</strong> teléfono. Se sienten mucho mejor que un <code>createOneShot(20)</code>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">Q</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createPredefined</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">EFFECT_CLICK</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Efecto</th>
+<th>Sensación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EFFECT_TICK</code></td>
+<td>Muy suave, para pasos pequeños</td>
+</tr>
+<tr>
+<td><code>EFFECT_CLICK</code></td>
+<td>Un clic normal</td>
+</tr>
+<tr>
+<td><code>EFFECT_HEAVY_CLICK</code></td>
+<td>Un clic fuerte</td>
+</tr>
+<tr>
+<td><code>EFFECT_DOUBLE_CLICK</code></td>
+<td>Dos clics seguidos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Puedes preguntar si están optimizados en ese teléfono con <code>vibrador.areAllEffectsSupported(VibrationEffect.EFFECT_CLICK)</code>. Si responde <code>VIBRATION_EFFECT_SUPPORT_NO</code>, igual vibra, pero con una versión genérica.</p>
+<hr />
+<h2 id="4-patrones-createwaveform">4. Patrones: <code>createWaveform</code><a class="anchor" href="#4-patrones-createwaveform" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para avisos más largos (un temporizador, una alarma), describes el patrón como una lista de tiempos que <strong>alternan</strong>: espera, vibra, espera, vibra…</p>
+<figure class="diagrama"><img src="../assets/img/vibracion-patron.svg" alt="Un patrón de vibración: espera, vibra, espera, vibra, con su lista de tiempos" loading="lazy"><figcaption>Un patrón de vibración: espera, vibra, espera, vibra, con su lista de tiempos</figcaption></figure>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// espera 0, vibra 200, espera 100, vibra 200, espera 100, vibra 500</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tiempos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">200</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">200</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">500</span><span class="p">)</span>
+<span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createWaveform</span><span class="p">(</span><span class="n">tiempos</span><span class="p">,</span><span class="w"> </span><span class="cm">/* repetir = */</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">))</span></code></pre></div>
+<ul>
+<li>La <strong>primera</strong> posición siempre es una <strong>espera</strong> (pon <code>0</code> para empezar ya).</li>
+<li><code>repetir = -1</code> lo hace una sola vez. Un número <code>&gt;= 0</code> es el <strong>índice</strong> desde el que se repite <strong>para siempre</strong>, hasta que llames a <code>vibrador.cancel()</code>.</li>
+</ul>
+<h3 id="41-con-fuerza-distinta-en-cada-tramo">4.1 Con fuerza distinta en cada tramo<a class="anchor" href="#41-con-fuerza-distinta-en-cada-tramo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">tiempos</span><span class="w"> </span><span class="o">=</span><span class="w">     </span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="m">80</span><span class="p">,</span><span class="w"> </span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="m">80</span><span class="p">,</span><span class="w"> </span><span class="m">400</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">amplitudes</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">intArrayOf</span><span class="p">(</span><span class="w">  </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">120</span><span class="p">,</span><span class="w">  </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">180</span><span class="p">,</span><span class="w">  </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">255</span><span class="p">)</span><span class="w">   </span><span class="c1">// 0 = quieto</span>
+<span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createWaveform</span><span class="p">(</span><span class="n">tiempos</span><span class="p">,</span><span class="w"> </span><span class="n">amplitudes</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">))</span></code></pre></div>
+<p>Las dos listas deben tener <strong>el mismo largo</strong>. Esto solo se nota si <code>hasAmplitudeControl()</code> es <code>true</code>.</p>
+<h3 id="42-alarma-que-se-repite">4.2 Alarma que se repite<a class="anchor" href="#42-alarma-que-se-repite" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">alarma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createWaveform</span><span class="p">(</span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">600</span><span class="p">,</span><span class="w"> </span><span class="m">400</span><span class="p">),</span><span class="w"> </span><span class="cm">/* repetir desde = */</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">alarma</span><span class="p">)</span><span class="w">     </span><span class="c1">// vibra 600, para 400, vibra 600, para 400…</span>
+<span class="c1">// …</span>
+<span class="n">vibrador</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span><span class="w">            </span><span class="c1">// ¡no lo olvides!</span></code></pre></div>
+<blockquote>
+<p>Usa los patrones con moderación: vibraciones largas y repetidas gastan batería y molestan.</p>
+</blockquote>
+<hr />
+<h2 id="5-composiciones-de-primitivas-android-11">5. Composiciones de primitivas (Android 11+)<a class="anchor" href="#5-composiciones-de-primitivas-android-11" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para efectos <strong>ricos</strong> (como los de los juegos o los teclados buenos), combinas <strong>primitivas</strong>: pequeños efectos que el fabricante afinó, con fuerza y pausas.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@RequiresApi</span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="n">Vibrator</span><span class="p">.</span><span class="nf">pedidoListo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">primitivas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intArrayOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_SLOW_RISE</span><span class="p">,</span>
+<span class="w">        </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_CLICK</span><span class="p">,</span>
+<span class="w">        </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_THUD</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">areAllPrimitivesSupported</span><span class="p">(</span><span class="o">*</span><span class="n">primitivas</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vibrate</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createPredefined</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">EFFECT_DOUBLE_CLICK</span><span class="p">))</span><span class="w">   </span><span class="c1">// plan B</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">vibrate</span><span class="p">(</span>
+<span class="w">        </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">startComposition</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addPrimitive</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_SLOW_RISE</span><span class="p">,</span><span class="w"> </span><span class="m">0.5f</span><span class="p">)</span><span class="w">          </span><span class="c1">// sube despacio</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addPrimitive</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_CLICK</span><span class="p">,</span><span class="w"> </span><span class="m">1.0f</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">)</span><span class="w">         </span><span class="c1">// clic, 100 ms después</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addPrimitive</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_THUD</span><span class="p">,</span><span class="w"> </span><span class="m">0.8f</span><span class="p">,</span><span class="w"> </span><span class="m">50</span><span class="p">)</span><span class="w">           </span><span class="c1">// golpe sordo</span>
+<span class="w">            </span><span class="p">.</span><span class="na">compose</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Primitiva</th>
+<th>Sensación</th>
+<th>Desde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRIMITIVE_CLICK</code></td>
+<td>Clic nítido</td>
+<td>Android 11</td>
+</tr>
+<tr>
+<td><code>PRIMITIVE_TICK</code></td>
+<td>Tic muy corto</td>
+<td>Android 11</td>
+</tr>
+<tr>
+<td><code>PRIMITIVE_LOW_TICK</code></td>
+<td>Tic grave</td>
+<td>Android 12</td>
+</tr>
+<tr>
+<td><code>PRIMITIVE_QUICK_RISE</code> / <code>QUICK_FALL</code></td>
+<td>Sube o baja rápido</td>
+<td>Android 11</td>
+</tr>
+<tr>
+<td><code>PRIMITIVE_SLOW_RISE</code></td>
+<td>Sube despacio</td>
+<td>Android 11</td>
+</tr>
+<tr>
+<td><code>PRIMITIVE_SPIN</code></td>
+<td>Giro</td>
+<td>Android 12</td>
+</tr>
+<tr>
+<td><code>PRIMITIVE_THUD</code></td>
+<td>Golpe sordo y grave</td>
+<td>Android 12</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>addPrimitive(id, escala, retrasoMs)</code>: la escala va de <code>0f</code> a <code>1f</code>.</li>
+<li><strong>No hay plan B automático</strong>: si <strong>una</strong> primitiva no está soportada, <strong>no vibra nada</strong>. Por eso se comprueba con <code>areAllPrimitivesSupported</code> y se ofrece otra cosa.</li>
+</ul>
+<hr />
+<h2 id="6-atributos-decirle-a-android-para-que-vibras">6. Atributos: decirle a Android <strong>para qué</strong> vibras<a class="anchor" href="#6-atributos-decirle-a-android-para-que-vibras" aria-label="Enlace a esta sección">#</a></h2>
+<p>Desde Android 13 puedes decir el <strong>uso</strong> de la vibración. Así Android aplica los ajustes de la persona (por ejemplo, si apagó la vibración al tocar, o la intensidad de las alarmas):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span>
+<span class="w">        </span><span class="n">efecto</span><span class="p">,</span>
+<span class="w">        </span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">createForUsage</span><span class="p">(</span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">USAGE_ALARM</span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">efecto</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USAGE_TOUCH</code></td>
+<td>Respuesta al tocar la interfaz</td>
+</tr>
+<tr>
+<td><code>USAGE_NOTIFICATION</code></td>
+<td>Avisos (normalmente lo maneja la notificación)</td>
+</tr>
+<tr>
+<td><code>USAGE_ALARM</code></td>
+<td>Alarmas y temporizadores</td>
+</tr>
+<tr>
+<td><code>USAGE_MEDIA</code></td>
+<td>Vibración sincronizada con un video o juego</td>
+</tr>
+<tr>
+<td><code>USAGE_ACCESSIBILITY</code></td>
+<td>Ayudas de accesibilidad</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Android puede <strong>ignorar</strong> vibraciones de apps que están en <strong>segundo plano</strong>. Si necesitas avisar con la app cerrada, usa una <a href="31-notificaciones-push-fcm.html">notificación</a> con vibración, o una alarma.</p>
+</blockquote>
+<hr />
+<h2 id="7-envolventes-android-16">7. Envolventes (Android 16)<a class="anchor" href="#7-envolventes-android-16" aria-label="Enlace a esta sección">#</a></h2>
+<p>Android 16 añade una forma de <strong>dibujar</strong> la vibración: defines puntos de control con <strong>intensidad</strong> y <strong>nitidez</strong> (<em>sharpness</em>) en el tiempo, y Android traza líneas rectas entre ellos.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@RequiresApi</span><span class="p">(</span><span class="m">36</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="n">Vibrator</span><span class="p">.</span><span class="nf">ola</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">areEnvelopeEffectsSupported</span><span class="p">())</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="n">vibrate</span><span class="p">(</span>
+<span class="w">        </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">BasicEnvelopeBuilder</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addControlPoint</span><span class="p">(</span><span class="cm">/* intensidad */</span><span class="w"> </span><span class="m">0.6f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* nitidez */</span><span class="w"> </span><span class="m">0.3f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* ms */</span><span class="w"> </span><span class="m">150</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addControlPoint</span><span class="p">(</span><span class="m">1.0f</span><span class="p">,</span><span class="w"> </span><span class="m">0.8f</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addControlPoint</span><span class="p">(</span><span class="m">0.0f</span><span class="p">,</span><span class="w"> </span><span class="m">0.8f</span><span class="p">,</span><span class="w"> </span><span class="m">200</span><span class="p">)</span><span class="w">     </span><span class="c1">// siempre termina en 0</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>Muy pocos teléfonos lo soportan todavía: comprueba con <code>areEnvelopeEffectsSupported()</code>.</li>
+<li>Hay límites de puntos y de duración por teléfono, y Android ajusta el efecto si los pasas.</li>
+<li>En las versiones más nuevas de Android 16 llega además <code>VibrationEffect.Builder</code>, que combina efectos en una línea de tiempo <strong>con plan B automático</strong>. Para empezar, las capas de arriba son suficientes.</li>
+</ul>
+<hr />
+<h2 id="8-buenas-practicas">8. Buenas prácticas<a class="anchor" href="#8-buenas-practicas" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Respeta a la persona</strong>: dale un interruptor "Vibración" en los ajustes de tu app y guárdalo en <a href="06-datastore.html">DataStore</a>.</li>
+<li><strong>No dependas solo de la vibración</strong>: acompáñala de algo visual o sonoro (accesibilidad, teléfonos sin motor, modo silencio).</li>
+<li><strong>Corto y nítido</strong> para la interfaz; <strong>patrones</strong> solo para alarmas.</li>
+<li><strong>Cancela</strong> lo que repite (<code>cancel()</code>), también en <code>onCleared()</code> del ViewModel o al salir de la pantalla.</li>
+<li><strong>Plan B</strong> en cada capa: predefinido → <code>createOneShot</code>.</li>
+<li><strong>No vibres en cada recomposición</strong>: hazlo en eventos (clic, resultado), no en el cuerpo de un <code>@Composable</code>.</li>
+</ul>
+<hr />
+<h2 id="9-probar">9. Probar<a class="anchor" href="#9-probar" aria-label="Enlace a esta sección">#</a></h2>
+<p>El <strong>emulador no vibra</strong> (como mucho, muestra algo en el log). Prueba en un teléfono real. Para ver qué vibraciones pidió tu app:</p>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>adb<span class="w"> </span>shell<span class="w"> </span>dumpsys<span class="w"> </span>vibrator_manager</code></pre></div>
+<p>Muestra las últimas vibraciones, su uso y si se ignoraron (por ejemplo, porque la persona apagó la vibración al tocar).</p>
+<hr />
+<h2 id="10-proyecto-la-cocina-haptica">10. Proyecto: la cocina háptica<a class="anchor" href="#10-proyecto-la-cocina-haptica" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="101-las-sensaciones">10.1 Las sensaciones<a class="anchor" href="#101-las-sensaciones" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">Sensacion</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Toque</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Sensacion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Exito</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Sensacion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Sensacion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">PedidoNuevo</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Sensacion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">PedidoListo</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Sensacion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">AlarmaCoccion</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Sensacion</span><span class="w">        </span><span class="c1">// se repite hasta parar</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="102-el-servicio-de-hapticos">10.2 El servicio de hápticos<a class="anchor" href="#102-el-servicio-de-hapticos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">Hapticos</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ajustes</span><span class="p">:</span><span class="w"> </span><span class="n">AjustesRepository</span><span class="p">,</span><span class="w">          </span><span class="c1">// DataStore con "vibracionActiva"</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">vibrador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">vibrador</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">sentir</span><span class="p">(</span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="n">Sensacion</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vibrador</span><span class="p">.</span><span class="na">hasVibrator</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">ajustes</span><span class="p">.</span><span class="na">vibracionActiva</span><span class="p">.</span><span class="na">first</span><span class="p">())</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="p">(</span><span class="nv">efecto</span><span class="p">,</span><span class="w"> </span><span class="nv">uso</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Sensacion</span><span class="p">.</span><span class="na">Toque</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">predefinido</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">EFFECT_TICK</span><span class="p">)</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">USAGE_TOUCH</span>
+<span class="w">            </span><span class="n">Sensacion</span><span class="p">.</span><span class="na">Exito</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">predefinido</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">EFFECT_CLICK</span><span class="p">)</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">USAGE_TOUCH</span>
+<span class="w">            </span><span class="n">Sensacion</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">errorDoble</span><span class="p">()</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">USAGE_TOUCH</span>
+<span class="w">            </span><span class="n">Sensacion</span><span class="p">.</span><span class="na">PedidoNuevo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">pedidoNuevo</span><span class="p">()</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">USAGE_NOTIFICATION</span>
+<span class="w">            </span><span class="n">Sensacion</span><span class="p">.</span><span class="na">PedidoListo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">pedidoListo</span><span class="p">()</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">USAGE_NOTIFICATION</span>
+<span class="w">            </span><span class="n">Sensacion</span><span class="p">.</span><span class="na">AlarmaCoccion</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createWaveform</span><span class="p">(</span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">600</span><span class="p">,</span><span class="w"> </span><span class="m">400</span><span class="p">),</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">USAGE_ALARM</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">vibrar</span><span class="p">(</span><span class="n">efecto</span><span class="p">,</span><span class="w"> </span><span class="n">uso</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">parar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vibrador</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span>
+
+<span class="w">    </span><span class="c1">// --- plan B en cada nivel ---</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">predefinido</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">Q</span><span class="p">)</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createPredefined</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createOneShot</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">EFFECT_TICK</span><span class="p">)</span><span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">DEFAULT_AMPLITUDE</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">errorDoble</span><span class="p">():</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createWaveform</span><span class="p">(</span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">60</span><span class="p">,</span><span class="w"> </span><span class="m">80</span><span class="p">,</span><span class="w"> </span><span class="m">60</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pedidoNuevo</span><span class="p">():</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="n">vibrador</span><span class="p">.</span><span class="na">areAllPrimitivesSupported</span><span class="p">(</span>
+<span class="w">                </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_QUICK_RISE</span><span class="p">,</span>
+<span class="w">                </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_CLICK</span><span class="p">,</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">startComposition</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">addPrimitive</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_QUICK_RISE</span><span class="p">,</span><span class="w"> </span><span class="m">0.6f</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">addPrimitive</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_CLICK</span><span class="p">,</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="m">60</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">compose</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">predefinido</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">EFFECT_DOUBLE_CLICK</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pedidoListo</span><span class="p">():</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="n">vibrador</span><span class="p">.</span><span class="na">areAllPrimitivesSupported</span><span class="p">(</span>
+<span class="w">                </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_SLOW_RISE</span><span class="p">,</span>
+<span class="w">                </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_THUD</span><span class="p">,</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">startComposition</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">addPrimitive</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_SLOW_RISE</span><span class="p">,</span><span class="w"> </span><span class="m">0.5f</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">addPrimitive</span><span class="p">(</span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">Composition</span><span class="p">.</span><span class="na">PRIMITIVE_THUD</span><span class="p">,</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="m">80</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">compose</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">VibrationEffect</span><span class="p">.</span><span class="na">createWaveform</span><span class="p">(</span><span class="n">longArrayOf</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">300</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">vibrar</span><span class="p">(</span><span class="n">efecto</span><span class="p">:</span><span class="w"> </span><span class="n">VibrationEffect</span><span class="p">,</span><span class="w"> </span><span class="n">uso</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">efecto</span><span class="p">,</span><span class="w"> </span><span class="n">VibrationAttributes</span><span class="p">.</span><span class="na">createForUsage</span><span class="p">(</span><span class="n">uso</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">vibrador</span><span class="p">.</span><span class="na">vibrate</span><span class="p">(</span><span class="n">efecto</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Usamos constantes como <code>VibrationEffect.EFFECT_CLICK</code> (Android 10) y <code>VibrationAttributes.USAGE_TOUCH</code> (Android 13) aunque el teléfono sea más viejo: son simples números que se copian al compilar, y las APIs que las reciben solo se llaman dentro de los <code>if</code> de versión. Android Studio puede mostrar un aviso <em>InlinedApi</em>: es seguro aquí.</p>
+</blockquote>
+<h3 id="103-el-viewmodel-temporizador-de-coccion">10.3 El ViewModel: temporizador de cocción<a class="anchor" href="#103-el-viewmodel-temporizador-de-coccion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">CoccionViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">hapticos</span><span class="p">:</span><span class="w"> </span><span class="n">Hapticos</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_segundos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="m">0</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">segundos</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_segundos</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_sonando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sonando</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="kt">Boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_sonando</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">cuenta</span><span class="p">:</span><span class="w"> </span><span class="n">Job?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">iniciar</span><span class="p">(</span><span class="n">totalSegundos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cuenta</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">cuenta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hapticos</span><span class="p">.</span><span class="na">sentir</span><span class="p">(</span><span class="n">Sensacion</span><span class="p">.</span><span class="na">Exito</span><span class="p">)</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">totalSegundos</span><span class="w"> </span><span class="n">downTo</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">_segundos</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="n">hapticos</span><span class="p">.</span><span class="na">sentir</span><span class="p">(</span><span class="n">Sensacion</span><span class="p">.</span><span class="na">Toque</span><span class="p">)</span><span class="w">     </span><span class="c1">// tic en los últimos 3 segundos</span>
+<span class="w">                </span><span class="n">delay</span><span class="p">(</span><span class="m">1</span><span class="n">_000</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">_sonando</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">            </span><span class="n">hapticos</span><span class="p">.</span><span class="na">sentir</span><span class="p">(</span><span class="n">Sensacion</span><span class="p">.</span><span class="na">AlarmaCoccion</span><span class="p">)</span><span class="w">                 </span><span class="c1">// se repite hasta parar()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">parar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cuenta</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">hapticos</span><span class="p">.</span><span class="na">parar</span><span class="p">()</span>
+<span class="w">        </span><span class="n">_sonando</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCleared</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hapticos</span><span class="p">.</span><span class="na">parar</span><span class="p">()</span><span class="w">                  </span><span class="c1">// nunca dejes vibrando</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="104-la-pantalla">10.4 La pantalla<a class="anchor" href="#104-la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CoccionScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">CoccionViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">segundos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">segundos</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sonando</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">sonando</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">haptica</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalHapticFeedback</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">minutos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableFloatStateOf</span><span class="p">(</span><span class="m">5f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"%d:%02d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">segundos</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">60</span><span class="p">,</span><span class="w"> </span><span class="n">segundos</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="m">60</span><span class="p">),</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">displayLarge</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">Slider</span><span class="p">(</span>
+<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">minutos</span><span class="p">,</span>
+<span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">roundToInt</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">minutos</span><span class="p">.</span><span class="na">roundToInt</span><span class="p">())</span><span class="w"> </span><span class="n">haptica</span><span class="p">.</span><span class="na">performHapticFeedback</span><span class="p">(</span><span class="n">HapticFeedbackType</span><span class="p">.</span><span class="na">SegmentTick</span><span class="p">)</span>
+<span class="w">                </span><span class="n">minutos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="n">valueRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">..</span><span class="m">30f</span><span class="p">,</span>
+<span class="w">            </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">28</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">minutos</span><span class="p">.</span><span class="na">roundToInt</span><span class="p">()</span><span class="si">}</span><span class="s"> minutos"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sonando</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">parar</span><span class="p">,</span><span class="w"> </span><span class="n">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ButtonDefaults</span><span class="p">.</span><span class="na">buttonColors</span><span class="p">(</span><span class="n">containerColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">"¡Listo! Parar alarma"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">iniciar</span><span class="p">(</span><span class="n">minutos</span><span class="p">.</span><span class="na">roundToInt</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Empezar a cocinar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Si el temporizador debe sonar con la app cerrada, la vibración de la app no basta: programa una alarma o una notificación como en <a href="29-alarmas-segundo-plano.html">Alarmas y segundo plano</a>.</p>
+</blockquote>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vibrar al tocar en Compose (sin permiso)</td>
+<td><code>LocalHapticFeedback.current.performHapticFeedback(HapticFeedbackType.Confirm)</code></td>
+</tr>
+<tr>
+<td>Lo mismo en Views</td>
+<td><code>view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)</code></td>
+</tr>
+<tr>
+<td>Conseguir el vibrador</td>
+<td><code>VibratorManager.defaultVibrator</code> (API 31+) o <code>VIBRATOR_SERVICE</code></td>
+</tr>
+<tr>
+<td>¿Tiene motor? ¿Controla la fuerza?</td>
+<td><code>hasVibrator()</code> / <code>hasAmplitudeControl()</code></td>
+</tr>
+<tr>
+<td>Un golpe</td>
+<td><code>VibrationEffect.createOneShot(ms, amplitud)</code></td>
+</tr>
+<tr>
+<td>Un clic bien hecho</td>
+<td><code>VibrationEffect.createPredefined(EFFECT_CLICK)</code> (API 29+)</td>
+</tr>
+<tr>
+<td>Un patrón</td>
+<td><code>createWaveform(tiempos, repetir)</code> (con <code>amplitudes</code> opcional)</td>
+</tr>
+<tr>
+<td>Repetir hasta parar</td>
+<td><code>repetir &gt;= 0</code> + <code>cancel()</code></td>
+</tr>
+<tr>
+<td>Efecto rico</td>
+<td><code>startComposition().addPrimitive(…).compose()</code> + <code>areAllPrimitivesSupported</code></td>
+</tr>
+<tr>
+<td>Decir para qué vibro</td>
+<td><code>vibrate(efecto, VibrationAttributes.createForUsage(USAGE_ALARM))</code> (API 33+)</td>
+</tr>
+<tr>
+<td>Dibujar la curva</td>
+<td><code>BasicEnvelopeBuilder</code> (API 36) + <code>areEnvelopeEffectsSupported()</code></td>
+</tr>
+<tr>
+<td>Ver qué vibró</td>
+<td><code>adb shell dumpsys vibrator_manager</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Olvidar <code>&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;</code></strong>: <code>SecurityException</code> al llamar a <code>vibrate</code>. (La háptica de interfaz no lo necesita.)</li>
+<li><strong>Usar <code>vibrate(500)</code></strong> (la API vieja con milisegundos): está obsoleta. Usa <code>VibrationEffect</code>.</li>
+<li><strong>Repetir un patrón y no cancelarlo</strong>: el teléfono sigue vibrando aunque salgas de la pantalla. Llama a <code>cancel()</code> en <code>onCleared()</code> o al salir.</li>
+<li><strong>Confundir los tiempos del patrón</strong>: la primera posición es <strong>espera</strong>, no vibración.</li>
+<li><strong>Listas de tiempos y amplitudes de distinto largo</strong>: <code>IllegalArgumentException</code>.</li>
+<li><strong>Componer primitivas sin comprobar soporte</strong>: en teléfonos que no las tienen, no vibra nada.</li>
+<li><strong>Vibrar dentro del cuerpo de un <code>@Composable</code></strong>: vibra en cada recomposición. Hazlo en <code>onClick</code>, en un <code>LaunchedEffect</code> o desde el ViewModel.</li>
+<li><strong>Probar en el emulador</strong> y pensar que no funciona: el emulador no vibra.</li>
+<li><strong>Ignorar los ajustes de la persona</strong>: ofrece un interruptor para apagar la vibración de tu app.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Botones.</strong> Añade <code>Confirm</code> al enviar un pedido y <code>Reject</code> cuando falla la validación del formulario.</li>
+<li><strong>Slider.</strong> Haz que un selector de cantidad (1 a 10 platos) dé un <code>SegmentTick</code> en cada número.</li>
+<li><strong>Patrón propio.</strong> Diseña un patrón "SOS" (tres cortos, tres largos, tres cortos) con <code>createWaveform</code>.</li>
+<li><strong>Primitivas.</strong> Crea una "celebración" con <code>QUICK_RISE</code>, dos <code>CLICK</code> y un <code>THUD</code> para cuando un pedido se entrega, con plan B.</li>
+<li><strong>Ajustes.</strong> Añade el interruptor "Vibración" en la pantalla de ajustes y guárdalo en DataStore. Comprueba con <code>dumpsys vibrator_manager</code> que ya no se piden vibraciones.</li>
+<li><strong>Proyecto.</strong> Usa <code>Hapticos</code> en la <a href="62-websockets.html">Cocina en vivo</a>: vibra con <code>PedidoNuevo</code> cuando llegue un pedido y con <code>PedidoListo</code> cuando uno quede listo.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/views/haptics" target="_blank" rel="noopener">Háptica en Android: visión general</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/haptics/haptic-feedback" target="_blank" rel="noopener">Añadir respuesta háptica a eventos</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/haptics/haptics-apis" target="_blank" rel="noopener">Las capas de APIs hápticas</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/haptics/custom-haptic-effects" target="_blank" rel="noopener">Efectos personalizados (composiciones y patrones)</a></li>
+<li><a href="https://developer.android.com/reference/android/os/VibrationEffect" target="_blank" rel="noopener">VibrationEffect</a></li>
+<li><a href="https://developer.android.com/reference/android/os/VibrationEffect.BasicEnvelopeBuilder" target="_blank" rel="noopener">VibrationEffect.BasicEnvelopeBuilder</a></li>
+<li><a href="https://developer.android.com/reference/android/os/VibrationAttributes" target="_blank" rel="noopener">VibrationAttributes</a></li>
+<li><a href="https://developer.android.com/reference/kotlin/androidx/compose/ui/hapticfeedback/HapticFeedbackType" target="_blank" rel="noopener">HapticFeedbackType en Compose</a></li>
+<li><a href="https://source.android.com/docs/core/interaction/haptics/haptics-pwle" target="_blank" rel="noopener">Envolventes lineales por tramos (AOSP)</a></li>
+</ul><nav class="pager"><a class="prev" href="35-sensores.html"><small>← Anterior</small><span>Sensores</span></a><a class="next" href="32-camarax-fotos.html"><small>Siguiente →</small><span>CameraX: fotos</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-de-lo-mas-facil-a-lo-mas-fino">1. La idea: de lo más fácil a lo más fino</a><a class="lvl-2" href="#2-haptica-de-la-interfaz-sin-permisos">2. Háptica de la interfaz (sin permisos)</a><a class="lvl-3" href="#21-en-compose">2.1 En Compose</a><a class="lvl-3" href="#22-en-views">2.2 En Views</a><a class="lvl-2" href="#3-el-vibrator-control-total">3. El Vibrator: control total</a><a class="lvl-3" href="#31-permiso-y-como-conseguirlo">3.1 Permiso y cómo conseguirlo</a><a class="lvl-3" href="#32-un-solo-golpe">3.2 Un solo golpe</a><a class="lvl-3" href="#33-efectos-predefinidos-android-10">3.3 Efectos predefinidos (Android 10+)</a><a class="lvl-2" href="#4-patrones-createwaveform">4. Patrones: createWaveform</a><a class="lvl-3" href="#41-con-fuerza-distinta-en-cada-tramo">4.1 Con fuerza distinta en cada tramo</a><a class="lvl-3" href="#42-alarma-que-se-repite">4.2 Alarma que se repite</a><a class="lvl-2" href="#5-composiciones-de-primitivas-android-11">5. Composiciones de primitivas (Android 11+)</a><a class="lvl-2" href="#6-atributos-decirle-a-android-para-que-vibras">6. Atributos: decirle a Android para qué vibras</a><a class="lvl-2" href="#7-envolventes-android-16">7. Envolventes (Android 16)</a><a class="lvl-2" href="#8-buenas-practicas">8. Buenas prácticas</a><a class="lvl-2" href="#9-probar">9. Probar</a><a class="lvl-2" href="#10-proyecto-la-cocina-haptica">10. Proyecto: la cocina háptica</a><a class="lvl-3" href="#101-las-sensaciones">10.1 Las sensaciones</a><a class="lvl-3" href="#102-el-servicio-de-hapticos">10.2 El servicio de hápticos</a><a class="lvl-3" href="#103-el-viewmodel-temporizador-de-coccion">10.3 El ViewModel: temporizador de cocción</a><a class="lvl-3" href="#104-la-pantalla">10.4 La pantalla</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

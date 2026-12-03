@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Información del dispositivo · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 6 · El dispositivo: permisos, archivos y sensores <span>/</span> Información del dispositivo</p><h1>Información del dispositivo</h1>
+<blockquote>
+<p>Cómo sabe tu app <strong>en qué aparato está corriendo</strong>: la versión de Android, la marca, el modelo, si es un teléfono, una tablet, un televisor, un reloj o un coche, y datos de pantalla, memoria, almacenamiento y batería.
+Al final juntamos todo en una pantalla <strong>"Acerca de este dispositivo"</strong> con MVVM y Hilt.
+Todo viene con Android (<code>android.os.Build</code>, <code>PackageManager</code>, <code>UiModeManager</code>...). No hay que añadir dependencias.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-preguntarle-a-android">1. La idea: preguntarle a Android<a class="anchor" href="#1-la-idea-preguntarle-a-android" aria-label="Enlace a esta sección">#</a></h2>
+<p>Android guarda los datos del aparato en varios sitios. Cada uno responde a una pregunta distinta:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Dónde se lee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué versión de Android tiene?</td>
+<td><code>Build.VERSION</code></td>
+</tr>
+<tr>
+<td>¿Qué marca y modelo es?</td>
+<td><code>Build</code></td>
+</tr>
+<tr>
+<td>¿Es teléfono, TV, reloj, coche?</td>
+<td><code>UiModeManager</code> y <code>PackageManager</code></td>
+</tr>
+<tr>
+<td>¿Es tablet?</td>
+<td>El ancho de la pantalla (<code>Configuration</code>)</td>
+</tr>
+<tr>
+<td>¿Cuánta pantalla, memoria, disco y batería?</td>
+<td><code>DisplayMetrics</code>, <code>ActivityManager</code>, <code>StatFs</code>, <code>BatteryManager</code></td>
+</tr>
+<tr>
+<td>¿Qué versión tiene <strong>mi app</strong>?</td>
+<td><code>PackageManager.getPackageInfo</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Build</code> y <code>Build.VERSION</code> son <strong>constantes</strong>: se leen sin <code>Context</code> y sin permisos. Para lo demás hace falta un <code>Context</code>.</p>
+<hr />
+<h2 id="2-la-version-de-android-buildversion">2. La versión de Android: <code>Build.VERSION</code><a class="anchor" href="#2-la-version-de-android-buildversion" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">android.os.Build</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">RELEASE</span><span class="w">        </span><span class="c1">// "15"   -&gt; lo que ve el usuario</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w">            </span><span class="c1">// 35     -&gt; el número que usas en el código</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">parche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SECURITY_PATCH</span><span class="w">  </span><span class="c1">// "2026-11-05" (desde API 23)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">codigo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">CODENAME</span><span class="w">        </span><span class="c1">// "REL" en versiones finales</span></code></pre></div>
+<p>La diferencia importante:</p>
+<ul>
+<li><strong><code>RELEASE</code></strong> es un <strong>texto</strong> para mostrar ("14", "15", "16"). Algunos fabricantes ponen cosas raras, así que <strong>no lo uses para comparar</strong>.</li>
+<li><strong><code>SDK_INT</code></strong> es un <strong>número entero</strong> (el <em>nivel de API</em>). Es el que usas en los <code>if</code>.</li>
+</ul>
+<h3 id="tabla-de-versiones">Tabla de versiones<a class="anchor" href="#tabla-de-versiones" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Android</th>
+<th>API (<code>SDK_INT</code>)</th>
+<th>Constante en <code>Build.VERSION_CODES</code></th>
+<th>Nombre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>23</td>
+<td><code>M</code></td>
+<td>Marshmallow</td>
+</tr>
+<tr>
+<td>7</td>
+<td>24 / 25</td>
+<td><code>N</code> / <code>N_MR1</code></td>
+<td>Nougat</td>
+</tr>
+<tr>
+<td>8</td>
+<td>26 / 27</td>
+<td><code>O</code> / <code>O_MR1</code></td>
+<td>Oreo</td>
+</tr>
+<tr>
+<td>9</td>
+<td>28</td>
+<td><code>P</code></td>
+<td>Pie</td>
+</tr>
+<tr>
+<td>10</td>
+<td>29</td>
+<td><code>Q</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td>30</td>
+<td><code>R</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>31 / 32</td>
+<td><code>S</code> / <code>S_V2</code></td>
+<td>— (12L es la 32)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>33</td>
+<td><code>TIRAMISU</code></td>
+<td>Tiramisu</td>
+</tr>
+<tr>
+<td>14</td>
+<td>34</td>
+<td><code>UPSIDE_DOWN_CAKE</code></td>
+<td>Upside Down Cake</td>
+</tr>
+<tr>
+<td>15</td>
+<td>35</td>
+<td><code>VANILLA_ICE_CREAM</code></td>
+<td>Vanilla Ice Cream</td>
+</tr>
+<tr>
+<td>16</td>
+<td>36</td>
+<td><code>BAKLAVA</code></td>
+<td>Baklava</td>
+</tr>
+<tr>
+<td>17</td>
+<td>37</td>
+<td>(compara con el número si tu <code>compileSdk</code> no la trae)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Desde Android 10 Google ya no usa postres en público, pero <strong>las constantes del código sí los siguen usando</strong>.</p>
+<h3 id="comprobar-la-version-antes-de-usar-algo-nuevo">Comprobar la versión antes de usar algo nuevo<a class="anchor" href="#comprobar-la-version-antes-de-usar-algo-nuevo" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si llamas a una función que no existe en una versión vieja, la app <strong>se cae</strong> en ese teléfono. Por eso se pregunta antes:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Android 13 o más: aquí sí existe el permiso de notificaciones</span>
+<span class="w">    </span><span class="n">pedirPermiso</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">POST_NOTIFICATIONS</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Android 12 o menos: no hace falta pedirlo</span>
+<span class="p">}</span></code></pre></div>
+<p>Truco: si haces una función de ayuda, márcala con <code>@ChecksSdkIntAtLeast</code> para que Android Studio entienda que ya comprobaste la versión y no te pinte avisos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">androidx.annotation.ChecksSdkIntAtLeast</span>
+
+<span class="nd">@ChecksSdkIntAtLeast</span><span class="p">(</span><span class="n">api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">esAndroid13oMas</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span></code></pre></div>
+<h3 id="del-numero-al-nombre">Del número al nombre<a class="anchor" href="#del-numero-al-nombre" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">nombreAndroid</span><span class="p">(</span><span class="n">api</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">api</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="m">23</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 6 (Marshmallow)"</span>
+<span class="w">    </span><span class="m">24</span><span class="p">,</span><span class="w"> </span><span class="m">25</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 7 (Nougat)"</span>
+<span class="w">    </span><span class="m">26</span><span class="p">,</span><span class="w"> </span><span class="m">27</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 8 (Oreo)"</span>
+<span class="w">    </span><span class="m">28</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 9 (Pie)"</span>
+<span class="w">    </span><span class="m">29</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 10"</span>
+<span class="w">    </span><span class="m">30</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 11"</span>
+<span class="w">    </span><span class="m">31</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 12"</span>
+<span class="w">    </span><span class="m">32</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 12L"</span>
+<span class="w">    </span><span class="m">33</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 13"</span>
+<span class="w">    </span><span class="m">34</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 14"</span>
+<span class="w">    </span><span class="m">35</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 15"</span>
+<span class="w">    </span><span class="m">36</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 16"</span>
+<span class="w">    </span><span class="m">37</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Android 17"</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">api</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">37</span><span class="p">)</span><span class="w"> </span><span class="s">"Android nuevo (API </span><span class="si">$</span><span class="n">api</span><span class="s">)"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Android antiguo (API </span><span class="si">$</span><span class="n">api</span><span class="s">)"</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="3-marca-modelo-y-fabricante-build">3. Marca, modelo y fabricante: <code>Build</code><a class="anchor" href="#3-marca-modelo-y-fabricante-build" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Build</span><span class="p">.</span><span class="na">MANUFACTURER</span><span class="w">   </span><span class="c1">// "samsung"       -&gt; quién lo fabricó</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">BRAND</span><span class="w">          </span><span class="c1">// "samsung"       -&gt; la marca comercial (Xiaomi fabrica "Redmi", "POCO"...)</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">MODEL</span><span class="w">          </span><span class="c1">// "SM-S921B"      -&gt; el modelo que ve el usuario (a veces un código)</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">DEVICE</span><span class="w">         </span><span class="c1">// "e1s"           -&gt; nombre interno del aparato</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">PRODUCT</span><span class="w">        </span><span class="c1">// "e1sxeea"       -&gt; nombre del producto</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">HARDWARE</span><span class="w">       </span><span class="c1">// "s5e9945"       -&gt; la placa / chip</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">BOARD</span><span class="w">          </span><span class="c1">// "s5e9945"</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">SUPPORTED_ABIS</span><span class="w"> </span><span class="c1">// ["arm64-v8a", ...] -&gt; tipos de procesador soportados</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">FINGERPRINT</span><span class="w">    </span><span class="c1">// "samsung/e1sxeea/e1s:15/..." -&gt; identifica la compilación exacta</span>
+<span class="n">Build</span><span class="p">.</span><span class="na">DISPLAY</span><span class="w">        </span><span class="c1">// número de compilación que se ve en Ajustes</span></code></pre></div>
+<p>Desde Android 12 (API 31) también tienes el chip:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Build</span><span class="p">.</span><span class="na">SOC_MANUFACTURER</span><span class="w">  </span><span class="c1">// "Samsung", "Qualcomm", "Google"...</span>
+<span class="w">    </span><span class="n">Build</span><span class="p">.</span><span class="na">SOC_MODEL</span><span class="w">         </span><span class="c1">// "s5e9945", "SM8650"...</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="un-nombre-bonito-para-mostrar">Un nombre bonito para mostrar<a class="anchor" href="#un-nombre-bonito-para-mostrar" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>MODEL</code> a veces ya incluye la marca ("Pixel 9" frente a "SM-S921B"). Esta función evita escribir "Google Google Pixel 9":</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">nombreDispositivo</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fabricante</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">MANUFACTURER</span><span class="p">.</span><span class="na">replaceFirstChar</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">uppercase</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">MODEL</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">modelo</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">MANUFACTURER</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">))</span><span class="w"> </span><span class="n">modelo</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">fabricante</span><span class="s"> </span><span class="si">$</span><span class="n">modelo</span><span class="s">"</span>
+<span class="p">}</span>
+<span class="c1">// "Samsung SM-S921B", "Pixel 9"</span></code></pre></div>
+<p>El nombre que el usuario le puso al teléfono ("Teléfono de Santiago") se lee así (API 25+; algunos fabricantes no lo rellenan):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">nombreUsuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Settings</span><span class="p">.</span><span class="na">Global</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">contentResolver</span><span class="p">,</span><span class="w"> </span><span class="n">Settings</span><span class="p">.</span><span class="na">Global</span><span class="p">.</span><span class="na">DEVICE_NAME</span><span class="p">)</span></code></pre></div>
+<h3 id="estoy-en-un-emulador">¿Estoy en un emulador?<a class="anchor" href="#estoy-en-un-emulador" aria-label="Enlace a esta sección">#</a></h3>
+<p>No hay una forma oficial. Esta comprobación sirve para depurar, <strong>no para seguridad</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">esEmulador</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">Build</span><span class="p">.</span><span class="na">FINGERPRINT</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"generic"</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">    </span><span class="n">Build</span><span class="p">.</span><span class="na">FINGERPRINT</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"emulator"</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">    </span><span class="n">Build</span><span class="p">.</span><span class="na">HARDWARE</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">setOf</span><span class="p">(</span><span class="s">"goldfish"</span><span class="p">,</span><span class="w"> </span><span class="s">"ranchu"</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">    </span><span class="n">Build</span><span class="p">.</span><span class="na">MODEL</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"sdk_gphone"</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span></code></pre></div>
+<h3 id="lo-que-ya-no-puedes-leer">Lo que ya NO puedes leer<a class="anchor" href="#lo-que-ya-no-puedes-leer" aria-label="Enlace a esta sección">#</a></h3>
+<p>Desde Android 10 las apps normales <strong>no pueden</strong> leer el IMEI ni el número de serie (<code>Build.getSerial()</code> lanza <code>SecurityException</code>). Si necesitas identificar la instalación:</p>
+<ul>
+<li>Lo recomendable: genera un <code>UUID.randomUUID()</code> la primera vez y guárdalo en <a href="06-datastore.html">DataStore</a>.</li>
+<li><code>Settings.Secure.ANDROID_ID</code>: es distinto por app y por usuario, y cambia si se restablece el teléfono.</li>
+</ul>
+<hr />
+<h2 id="4-telefono-tablet-televisor-reloj-o-coche">4. ¿Teléfono, tablet, televisor, reloj o coche?<a class="anchor" href="#4-telefono-tablet-televisor-reloj-o-coche" aria-label="Enlace a esta sección">#</a></h2>
+<p>Hay dos herramientas y conviene usar las dos:</p>
+<h3 id="uimodemanager-como-se-esta-usando-ahora"><code>UiModeManager</code>: cómo se está usando ahora<a class="anchor" href="#uimodemanager-como-se-esta-usando-ahora" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">android.app.UiModeManager</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">android.content.res.Configuration</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">uiModeManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">Context</span><span class="p">.</span><span class="na">UI_MODE_SERVICE</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">UiModeManager</span>
+
+<span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">uiModeManager</span><span class="p">.</span><span class="na">currentModeType</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_TELEVISION</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Televisor"</span>
+<span class="w">    </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_WATCH</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Reloj"</span>
+<span class="w">    </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_CAR</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Coche (Android Auto / Automotive)"</span>
+<span class="w">    </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_DESK</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"En una base de escritorio"</span>
+<span class="w">    </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_APPLIANCE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Electrodoméstico (sin pantalla)"</span>
+<span class="w">    </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_VR_HEADSET</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Gafas de realidad virtual"</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Normal (teléfono o tablet)"</span><span class="w"> </span><span class="c1">// UI_MODE_TYPE_NORMAL</span>
+<span class="p">}</span></code></pre></div>
+<p>En Compose lo tienes sin pedir el servicio:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">configuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalConfiguration</span><span class="p">.</span><span class="na">current</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">configuration</span><span class="p">.</span><span class="na">uiMode</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_MASK</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">esTele</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipo</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_TELEVISION</span></code></pre></div>
+<h3 id="packagemanager-que-sabe-hacer-el-aparato"><code>PackageManager</code>: qué sabe hacer el aparato<a class="anchor" href="#packagemanager-que-sabe-hacer-el-aparato" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cada aparato declara sus <strong>features</strong> (capacidades). Son fijas: no cambian aunque lo conectes a algo.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">pm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">packageManager</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">esReloj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_WATCH</span><span class="p">)</span><span class="w">            </span><span class="c1">// Wear OS</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">esTele</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_LEANBACK</span><span class="p">)</span><span class="w">          </span><span class="c1">// Android TV / Google TV</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">esCoche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_AUTOMOTIVE</span><span class="p">)</span><span class="w">       </span><span class="c1">// Android Automotive</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">puedeLlamar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_TELEPHONY</span><span class="p">)</span><span class="w">    </span><span class="c1">// tiene SIM / red móvil</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">esPC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_PC</span><span class="p">)</span><span class="w">                  </span><span class="c1">// ChromeOS y escritorio (API 27+)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tieneBisagra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_SENSOR_HINGE_ANGLE</span><span class="p">)</span><span class="w"> </span><span class="c1">// plegable (API 30+)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tieneCamara</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_CAMERA_ANY</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tieneNfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_NFC</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p><code>FEATURE_TELEVISION</code> existe pero está <strong>obsoleta</strong>. Usa <code>FEATURE_LEANBACK</code>.</p>
+</blockquote>
+<h3 id="y-la-tablet">¿Y la tablet?<a class="anchor" href="#y-la-tablet" aria-label="Enlace a esta sección">#</a></h3>
+<p>Android <strong>no tiene</strong> una feature "tablet". Se decide por el tamaño: si el <strong>lado más corto</strong> de la pantalla mide 600 dp o más, es una tablet (o un plegable abierto).</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">esTablet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">resources</span><span class="p">.</span><span class="na">configuration</span><span class="p">.</span><span class="na">smallestScreenWidthDp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">600</span></code></pre></div>
+<blockquote>
+<p>No uses <code>FEATURE_TELEPHONY</code> para separar teléfono de tablet: hay tablets con SIM y teléfonos sin ella. Y para <strong>decidir el diseño</strong> de la pantalla no preguntes "¿es tablet?": usa las <a href="14-clases-tamano-ventana.html">clases de tamaño de ventana</a>, porque una tablet en pantalla dividida es tan estrecha como un teléfono.</p>
+</blockquote>
+<h3 id="todo-junto-un-enum-con-el-tipo">Todo junto: un <code>enum</code> con el tipo<a class="anchor" href="#todo-junto-un-enum-con-el-tipo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">TipoDispositivo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TELEFONO</span><span class="p">(</span><span class="s">"Teléfono"</span><span class="p">),</span><span class="w"> </span><span class="n">TABLET</span><span class="p">(</span><span class="s">"Tablet"</span><span class="p">),</span><span class="w"> </span><span class="n">PLEGABLE</span><span class="p">(</span><span class="s">"Plegable"</span><span class="p">),</span><span class="w"> </span><span class="n">TELEVISOR</span><span class="p">(</span><span class="s">"Televisor"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">RELOJ</span><span class="p">(</span><span class="s">"Reloj"</span><span class="p">),</span><span class="w"> </span><span class="n">COCHE</span><span class="p">(</span><span class="s">"Coche"</span><span class="p">),</span><span class="w"> </span><span class="n">ORDENADOR</span><span class="p">(</span><span class="s">"Ordenador / ChromeOS"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">detectarTipo</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">packageManager</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uiMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">Context</span><span class="p">.</span><span class="na">UI_MODE_SERVICE</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">UiModeManager</span><span class="p">).</span><span class="na">currentModeType</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_WATCH</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">            </span><span class="n">uiMode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_WATCH</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">RELOJ</span>
+<span class="w">        </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_LEANBACK</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">            </span><span class="n">uiMode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_TELEVISION</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">TELEVISOR</span>
+<span class="w">        </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_AUTOMOTIVE</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">            </span><span class="n">uiMode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Configuration</span><span class="p">.</span><span class="na">UI_MODE_TYPE_CAR</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">COCHE</span>
+<span class="w">        </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">O_MR1</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_PC</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">ORDENADOR</span>
+<span class="w">        </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">R</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="n">pm</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_SENSOR_HINGE_ANGLE</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">PLEGABLE</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">resources</span><span class="p">.</span><span class="na">configuration</span><span class="p">.</span><span class="na">smallestScreenWidthDp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">TABLET</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">TELEFONO</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>El orden importa: primero lo más específico (reloj, tele, coche) y al final lo genérico (teléfono).</p>
+<h3 id="si-tu-app-tambien-va-en-tv-o-reloj">Si tu app también va en TV o reloj<a class="anchor" href="#si-tu-app-tambien-va-en-tv-o-reloj" aria-label="Enlace a esta sección">#</a></h3>
+<p>Declara en el <code>AndroidManifest.xml</code> que esas cosas <strong>no son obligatorias</strong>, o Google Play no te la dejará instalar allí:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.touchscreen"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.software.leanback"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.telephony"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<hr />
+<h2 id="5-la-pantalla">5. La pantalla<a class="anchor" href="#5-la-pantalla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">resources</span><span class="p">.</span><span class="na">displayMetrics</span>
+<span class="n">metrics</span><span class="p">.</span><span class="na">widthPixels</span><span class="w">      </span><span class="c1">// 1080  píxeles reales de ancho</span>
+<span class="n">metrics</span><span class="p">.</span><span class="na">heightPixels</span><span class="w">     </span><span class="c1">// 2340</span>
+<span class="n">metrics</span><span class="p">.</span><span class="na">density</span><span class="w">          </span><span class="c1">// 2.625 (1 dp = 2.625 px)</span>
+<span class="n">metrics</span><span class="p">.</span><span class="na">densityDpi</span><span class="w">       </span><span class="c1">// 420   puntos por pulgada</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">resources</span><span class="p">.</span><span class="na">configuration</span>
+<span class="n">config</span><span class="p">.</span><span class="na">screenWidthDp</span><span class="w">     </span><span class="c1">// 411   ancho en dp de la ventana</span>
+<span class="n">config</span><span class="p">.</span><span class="na">screenHeightDp</span><span class="w">    </span><span class="c1">// 891</span>
+<span class="n">config</span><span class="p">.</span><span class="na">smallestScreenWidthDp</span><span class="w"> </span><span class="c1">// 411</span>
+<span class="n">config</span><span class="p">.</span><span class="na">orientation</span><span class="w">       </span><span class="c1">// ORIENTATION_PORTRAIT o ORIENTATION_LANDSCAPE</span></code></pre></div>
+<p>En Compose:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalConfiguration</span><span class="p">.</span><span class="na">current</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">density</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDensity</span><span class="p">.</span><span class="na">current</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">anchoDp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="na">screenWidthDp</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tamanoVentanaPx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalWindowInfo</span><span class="p">.</span><span class="na">current</span><span class="p">.</span><span class="na">containerSize</span><span class="w"> </span><span class="c1">// IntSize en píxeles</span></code></pre></div>
+<p>La <strong>tasa de refresco</strong> (60, 90, 120 Hz), desde API 30:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">hz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">R</span><span class="p">)</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">display</span><span class="o">?.</span><span class="na">refreshRate</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="kc">null</span></code></pre></div>
+<blockquote>
+<p><code>displayMetrics</code> y <code>screenWidthDp</code> hablan de <strong>la ventana de tu app</strong>, no de la pantalla física. En multiventana salen números más pequeños, y eso es lo correcto para dibujar.</p>
+</blockquote>
+<hr />
+<h2 id="6-memoria-almacenamiento-procesador-y-bateria">6. Memoria, almacenamiento, procesador y batería<a class="anchor" href="#6-memoria-almacenamiento-procesador-y-bateria" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="memoria-ram">Memoria RAM<a class="anchor" href="#memoria-ram" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">am</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">Context</span><span class="p">.</span><span class="na">ACTIVITY_SERVICE</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">ActivityManager</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ActivityManager</span><span class="p">.</span><span class="na">MemoryInfo</span><span class="p">().</span><span class="na">also</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="na">getMemoryInfo</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">info</span><span class="p">.</span><span class="na">totalMem</span><span class="w">        </span><span class="c1">// RAM total en bytes</span>
+<span class="n">info</span><span class="p">.</span><span class="na">availMem</span><span class="w">        </span><span class="c1">// RAM libre ahora mismo</span>
+<span class="n">info</span><span class="p">.</span><span class="na">lowMemory</span><span class="w">       </span><span class="c1">// true si el sistema anda justo</span>
+<span class="n">am</span><span class="p">.</span><span class="na">isLowRamDevice</span><span class="w">    </span><span class="c1">// true en teléfonos de gama baja (Android Go): carga menos imágenes</span>
+<span class="n">am</span><span class="p">.</span><span class="na">memoryClass</span><span class="w">       </span><span class="c1">// MB que puede usar TU app (p. ej. 256)</span></code></pre></div>
+<h3 id="almacenamiento-interno">Almacenamiento interno<a class="anchor" href="#almacenamiento-interno" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StatFs</span><span class="p">(</span><span class="n">Environment</span><span class="p">.</span><span class="na">getDataDirectory</span><span class="p">().</span><span class="na">path</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stat</span><span class="p">.</span><span class="na">totalBytes</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">libre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stat</span><span class="p">.</span><span class="na">availableBytes</span></code></pre></div>
+<p>Para pasarlo a algo legible, Android ya trae una función:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Formatter</span><span class="p">.</span><span class="na">formatFileSize</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">libre</span><span class="p">)</span><span class="w"> </span><span class="c1">// "48,3 GB"   (android.text.format.Formatter)</span></code></pre></div>
+<h3 id="procesador">Procesador<a class="anchor" href="#procesador" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">nucleos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Runtime</span><span class="p">.</span><span class="na">getRuntime</span><span class="p">().</span><span class="na">availableProcessors</span><span class="p">()</span><span class="w"> </span><span class="c1">// 8</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">abi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">SUPPORTED_ABIS</span><span class="p">.</span><span class="na">first</span><span class="p">()</span><span class="w">                   </span><span class="c1">// "arm64-v8a"</span></code></pre></div>
+<h3 id="bateria">Batería<a class="anchor" href="#bateria" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">bm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">Context</span><span class="p">.</span><span class="na">BATTERY_SERVICE</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">BatteryManager</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">porcentaje</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bm</span><span class="p">.</span><span class="na">getIntProperty</span><span class="p">(</span><span class="n">BatteryManager</span><span class="p">.</span><span class="na">BATTERY_PROPERTY_CAPACITY</span><span class="p">)</span><span class="w"> </span><span class="c1">// 0..100</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bm</span><span class="p">.</span><span class="na">isCharging</span><span class="w">                                                  </span><span class="c1">// API 23+</span></code></pre></div>
+<p>Ninguno de estos datos necesita permisos.</p>
+<hr />
+<h2 id="7-idioma-tema-y-la-version-de-tu-app">7. Idioma, tema y la versión de tu app<a class="anchor" href="#7-idioma-tema-y-la-version-de-tu-app" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Idioma del sistema</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">idioma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalConfiguration</span><span class="p">.</span><span class="na">current</span><span class="p">.</span><span class="na">locales</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">      </span><span class="c1">// es_CO</span>
+<span class="n">idioma</span><span class="p">.</span><span class="na">displayName</span><span class="w">                                       </span><span class="c1">// "español (Colombia)"</span>
+
+<span class="c1">// Modo oscuro (Compose)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">oscuro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isSystemInDarkTheme</span><span class="p">()</span>
+
+<span class="c1">// Versión de TU app (la del build.gradle: versionName y versionCode)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="na">packageManager</span><span class="p">.</span><span class="na">getPackageInfo</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="p">,</span><span class="w"> </span><span class="n">PackageManager</span><span class="p">.</span><span class="na">PackageInfoFlags</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="m">0</span><span class="p">))</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Suppress</span><span class="p">(</span><span class="s">"DEPRECATION"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="na">packageManager</span><span class="p">.</span><span class="na">getPackageInfo</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">versionApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="na">versionName</span><span class="w">                         </span><span class="c1">// "1.2.0"</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">codigoApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PackageInfoCompat</span><span class="p">.</span><span class="na">getLongVersionCode</span><span class="p">(</span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="c1">// 12  (androidx.core)</span></code></pre></div>
+<p>Más fácil todavía: activa <code>buildConfig = true</code> en <code>buildFeatures</code> del <code>build.gradle.kts</code> y usa <code>BuildConfig.VERSION_NAME</code>.</p>
+<hr />
+<h2 id="8-ejemplo-completo-pantalla-acerca-de-este-dispositivo-mvvm-hilt">8. Ejemplo completo: pantalla "Acerca de este dispositivo" (MVVM + Hilt)<a class="anchor" href="#8-ejemplo-completo-pantalla-acerca-de-este-dispositivo-mvvm-hilt" aria-label="Enlace a esta sección">#</a></h2>
+<p>Siguiendo la <a href="01-estructura-mvvm.html">estructura MVVM</a>:</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>data/
+  DeviceInfoRepository.kt
+domain/
+  DeviceInfo.kt
+presentation/
+  deviceinfo/
+    DeviceInfoViewModel.kt
+    DeviceInfoScreen.kt</code></pre></div>
+<h3 id="el-modelo">El modelo<a class="anchor" href="#el-modelo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">DeviceInfo</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fabricante</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">marca</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">modelo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tipo</span><span class="p">:</span><span class="w"> </span><span class="n">TipoDispositivo</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">versionAndroid</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">api</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">parcheSeguridad</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pantalla</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ram</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">almacenamiento</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nucleos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bateria</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">esEmulador</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="el-repositorio">El repositorio<a class="anchor" href="#el-repositorio" aria-label="Enlace a esta sección">#</a></h3>
+<p>Necesita un <code>Context</code>. Con Hilt pedimos el de la <strong>aplicación</strong> (<code>@ApplicationContext</code>), nunca el de una Activity, para no provocar fugas de memoria (lo vemos en <a href="26-poo-singleton.html">Singleton</a>).</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DeviceInfoRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leer</span><span class="p">():</span><span class="w"> </span><span class="n">DeviceInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">am</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">Context</span><span class="p">.</span><span class="na">ACTIVITY_SERVICE</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">ActivityManager</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">mem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ActivityManager</span><span class="p">.</span><span class="na">MemoryInfo</span><span class="p">().</span><span class="na">also</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="na">getMemoryInfo</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StatFs</span><span class="p">(</span><span class="n">Environment</span><span class="p">.</span><span class="na">getDataDirectory</span><span class="p">().</span><span class="na">path</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">bm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">Context</span><span class="p">.</span><span class="na">BATTERY_SERVICE</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">BatteryManager</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">dm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">resources</span><span class="p">.</span><span class="na">displayMetrics</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">DeviceInfo</span><span class="p">(</span>
+<span class="w">            </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombreDispositivo</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">fabricante</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">MANUFACTURER</span><span class="p">,</span>
+<span class="w">            </span><span class="n">marca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">BRAND</span><span class="p">,</span>
+<span class="w">            </span><span class="n">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">MODEL</span><span class="p">,</span>
+<span class="w">            </span><span class="n">tipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">detectarTipo</span><span class="p">(</span><span class="n">context</span><span class="p">),</span>
+<span class="w">            </span><span class="n">versionAndroid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombreAndroid</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="p">,</span>
+<span class="w">            </span><span class="n">parcheSeguridad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SECURITY_PATCH</span><span class="p">,</span>
+<span class="w">            </span><span class="n">pantalla</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">dm</span><span class="p">.</span><span class="na">widthPixels</span><span class="si">}</span><span class="s"> × </span><span class="si">${</span><span class="n">dm</span><span class="p">.</span><span class="na">heightPixels</span><span class="si">}</span><span class="s"> px · </span><span class="si">${</span><span class="n">dm</span><span class="p">.</span><span class="na">densityDpi</span><span class="si">}</span><span class="s"> dpi"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">ram</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatFileSize</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">mem</span><span class="p">.</span><span class="na">totalMem</span><span class="p">),</span>
+<span class="w">            </span><span class="n">almacenamiento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatFileSize</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">stat</span><span class="p">.</span><span class="na">availableBytes</span><span class="p">)</span><span class="si">}</span><span class="s"> libres de "</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="n">Formatter</span><span class="p">.</span><span class="na">formatFileSize</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">stat</span><span class="p">.</span><span class="na">totalBytes</span><span class="p">),</span>
+<span class="w">            </span><span class="n">nucleos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Runtime</span><span class="p">.</span><span class="na">getRuntime</span><span class="p">().</span><span class="na">availableProcessors</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">bateria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bm</span><span class="p">.</span><span class="na">getIntProperty</span><span class="p">(</span><span class="n">BatteryManager</span><span class="p">.</span><span class="na">BATTERY_PROPERTY_CAPACITY</span><span class="p">),</span>
+<span class="w">            </span><span class="n">esEmulador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">esEmulador</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="el-viewmodel">El ViewModel<a class="anchor" href="#el-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DeviceInfoViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repository</span><span class="p">:</span><span class="w"> </span><span class="n">DeviceInfoRepository</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">DeviceInfo?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">DeviceInfo?</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_info</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">refrescar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">refrescar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">Default</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">_info</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repository</span><span class="p">.</span><span class="na">leer</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="la-pantalla">La pantalla<a class="anchor" href="#la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DeviceInfoScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">DeviceInfoViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">info</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">null</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">CircularProgressIndicator</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">LazyColumn</span><span class="p">(</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="na">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineSmall</span><span class="p">)</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">d</span><span class="p">.</span><span class="na">tipo</span><span class="p">.</span><span class="na">nombre</span><span class="si">}</span><span class="s"> · </span><span class="si">${</span><span class="n">d</span><span class="p">.</span><span class="na">versionAndroid</span><span class="si">}</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primary</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">TarjetaInfo</span><span class="p">(</span><span class="s">"Sistema"</span><span class="p">,</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">                    </span><span class="s">"Android"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">versionAndroid</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"Nivel de API"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">api</span><span class="p">.</span><span class="na">toString</span><span class="p">(),</span>
+<span class="w">                    </span><span class="s">"Parche de seguridad"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">parcheSeguridad</span>
+<span class="w">                </span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">TarjetaInfo</span><span class="p">(</span><span class="s">"Aparato"</span><span class="p">,</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">                    </span><span class="s">"Fabricante"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">fabricante</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"Marca"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">marca</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"Modelo"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">modelo</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"Tipo"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">tipo</span><span class="p">.</span><span class="na">nombre</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"Emulador"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="p">.</span><span class="na">esEmulador</span><span class="p">)</span><span class="w"> </span><span class="s">"Sí"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"No"</span>
+<span class="w">                </span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">TarjetaInfo</span><span class="p">(</span><span class="s">"Hardware"</span><span class="p">,</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">                    </span><span class="s">"Pantalla"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">pantalla</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"RAM"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">ram</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"Almacenamiento"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">almacenamiento</span><span class="p">,</span>
+<span class="w">                    </span><span class="s">"Núcleos"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="na">nucleos</span><span class="p">.</span><span class="na">toString</span><span class="p">(),</span>
+<span class="w">                    </span><span class="s">"Batería"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">d</span><span class="p">.</span><span class="na">bateria</span><span class="si">}</span><span class="s"> %"</span>
+<span class="w">                </span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">refrescar</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Actualizar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">TarjetaInfo</span><span class="p">(</span><span class="n">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">filas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Card</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">titulo</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">filas</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="n">etiqueta</span><span class="p">,</span><span class="w"> </span><span class="n">valor</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">Row</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">etiqueta</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">onSurfaceVariant</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">valor</span><span class="p">,</span><span class="w"> </span><span class="n">fontWeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FontWeight</span><span class="p">.</span><span class="na">Medium</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="9-usar-el-tipo-de-dispositivo-para-cambiar-la-app">9. Usar el tipo de dispositivo para cambiar la app<a class="anchor" href="#9-usar-el-tipo-de-dispositivo-para-cambiar-la-app" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un ejemplo real: en la TV no hay pantalla táctil y se navega con el mando, así que muestras botones grandes; en el reloj, una lista corta.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PantallaInicio</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">detectarTipo</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">tipo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">TELEVISOR</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">InicioTele</span><span class="p">()</span><span class="w">     </span><span class="c1">// botones grandes, foco con el mando</span>
+<span class="w">        </span><span class="n">TipoDispositivo</span><span class="p">.</span><span class="na">RELOJ</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">InicioReloj</span><span class="p">()</span><span class="w">        </span><span class="c1">// lo mínimo</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">InicioNormal</span><span class="p">()</span><span class="w">                        </span><span class="c1">// teléfono, tablet, plegable...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>remember</code> hace que solo se calcule una vez y no en cada recomposición.</p>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero saber</th>
+<th>Código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versión para mostrar</td>
+<td><code>Build.VERSION.RELEASE</code></td>
+</tr>
+<tr>
+<td>Versión para comparar</td>
+<td><code>Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.X</code></td>
+</tr>
+<tr>
+<td>Parche de seguridad</td>
+<td><code>Build.VERSION.SECURITY_PATCH</code></td>
+</tr>
+<tr>
+<td>Fabricante / marca / modelo</td>
+<td><code>Build.MANUFACTURER</code> / <code>Build.BRAND</code> / <code>Build.MODEL</code></td>
+</tr>
+<tr>
+<td>¿Es reloj?</td>
+<td><code>hasSystemFeature(FEATURE_WATCH)</code></td>
+</tr>
+<tr>
+<td>¿Es TV?</td>
+<td><code>hasSystemFeature(FEATURE_LEANBACK)</code> o <code>UI_MODE_TYPE_TELEVISION</code></td>
+</tr>
+<tr>
+<td>¿Es coche?</td>
+<td><code>hasSystemFeature(FEATURE_AUTOMOTIVE)</code> o <code>UI_MODE_TYPE_CAR</code></td>
+</tr>
+<tr>
+<td>¿Es tablet?</td>
+<td><code>smallestScreenWidthDp &gt;= 600</code></td>
+</tr>
+<tr>
+<td>¿Es plegable?</td>
+<td><code>hasSystemFeature(FEATURE_SENSOR_HINGE_ANGLE)</code></td>
+</tr>
+<tr>
+<td>Pantalla</td>
+<td><code>resources.displayMetrics</code>, <code>LocalConfiguration</code></td>
+</tr>
+<tr>
+<td>RAM</td>
+<td><code>ActivityManager.MemoryInfo</code></td>
+</tr>
+<tr>
+<td>Disco</td>
+<td><code>StatFs(Environment.getDataDirectory().path)</code></td>
+</tr>
+<tr>
+<td>Batería</td>
+<td><code>BatteryManager.BATTERY_PROPERTY_CAPACITY</code></td>
+</tr>
+<tr>
+<td>Versión de mi app</td>
+<td><code>getPackageInfo(...).versionName</code> o <code>BuildConfig.VERSION_NAME</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Comparar <code>RELEASE</code> como texto</strong> (<code>if (Build.VERSION.RELEASE &gt;= "10")</code>): "9" es mayor que "10" como texto. Usa <code>SDK_INT</code>.</li>
+<li><strong>Llamar a una API nueva sin comprobar la versión</strong>: la app se cae con <code>NoSuchMethodError</code> en teléfonos viejos. Envuelve con <code>if (SDK_INT &gt;= ...)</code>.</li>
+<li><strong>Decidir el diseño con "¿es tablet?"</strong>: usa clases de tamaño de ventana; la tablet puede estar en pantalla dividida.</li>
+<li><strong>Separar teléfono y tablet con <code>FEATURE_TELEPHONY</code></strong>: hay tablets con SIM.</li>
+<li><strong>Guardar el <code>Context</code> de una Activity</strong> en un repositorio <code>@Singleton</code>: fuga de memoria. Usa <code>@ApplicationContext</code>.</li>
+<li><strong>Intentar leer IMEI o número de serie</strong>: desde Android 10 lanza <code>SecurityException</code>. Usa un UUID propio.</li>
+<li><strong>Confiar en <code>esEmulador()</code> para seguridad</strong>: es fácil de engañar; solo sirve para depurar.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Tu teléfono.</strong> Muestra en un <code>Text</code> <code>Build.MANUFACTURER</code>, <code>Build.MODEL</code>, <code>Build.VERSION.RELEASE</code> y <code>Build.VERSION.SDK_INT</code>. Compara con <em>Ajustes → Acerca del teléfono</em>.</li>
+<li><strong>Emuladores.</strong> Crea en Android Studio un emulador de TV, uno de Wear OS y una tablet. Ejecuta <code>detectarTipo()</code> en cada uno.</li>
+<li><strong>Versión.</strong> Haz un botón que pida el permiso de notificaciones <strong>solo</strong> si el teléfono es Android 13 o más.</li>
+<li><strong>Pantalla completa.</strong> Monta la pantalla del punto 8 en TatisNelaExcercise y añádela a la <a href="07-navegacion.html">navegación</a>.</li>
+<li><strong>Batería en vivo.</strong> Investiga <code>Intent.ACTION_BATTERY_CHANGED</code> y haz que el porcentaje se actualice solo con un <code>Flow</code> (pista: <code>callbackFlow</code>).</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/reference/android/os/Build" target="_blank" rel="noopener"><code>Build</code></a> y <a href="https://developer.android.com/reference/android/os/Build.VERSION" target="_blank" rel="noopener"><code>Build.VERSION</code></a></li>
+<li><a href="https://developer.android.com/reference/android/os/Build.VERSION_CODES" target="_blank" rel="noopener"><code>Build.VERSION_CODES</code></a></li>
+<li><a href="https://developer.android.com/reference/android/app/UiModeManager" target="_blank" rel="noopener"><code>UiModeManager</code></a></li>
+<li><a href="https://developer.android.com/reference/android/content/pm/PackageManager" target="_blank" rel="noopener"><code>PackageManager</code> (features)</a></li>
+<li><a href="https://developer.android.com/guide/topics/manifest/uses-feature-element" target="_blank" rel="noopener">Filtros de Google Play y <code>&lt;uses-feature&gt;</code></a></li>
+<li><a href="https://developer.android.com/identity/user-data-ids" target="_blank" rel="noopener">Identificadores únicos: buenas prácticas</a></li>
+<li><a href="https://developer.android.com/reference/android/app/ActivityManager.MemoryInfo" target="_blank" rel="noopener"><code>ActivityManager.MemoryInfo</code></a></li>
+<li><a href="https://developer.android.com/reference/android/os/BatteryManager" target="_blank" rel="noopener"><code>BatteryManager</code></a></li>
+</ul><nav class="pager"><a class="prev" href="18-otros-dispositivos-y-calidad.html"><small>← Anterior</small><span>Otros dispositivos y calidad</span></a><a class="next" href="27-permisos.html"><small>Siguiente →</small><span>Permisos en tiempo de ejecución</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-preguntarle-a-android">1. La idea: preguntarle a Android</a><a class="lvl-2" href="#2-la-version-de-android-buildversion">2. La versión de Android: Build.VERSION</a><a class="lvl-3" href="#tabla-de-versiones">Tabla de versiones</a><a class="lvl-3" href="#comprobar-la-version-antes-de-usar-algo-nuevo">Comprobar la versión antes de usar algo nuevo</a><a class="lvl-3" href="#del-numero-al-nombre">Del número al nombre</a><a class="lvl-2" href="#3-marca-modelo-y-fabricante-build">3. Marca, modelo y fabricante: Build</a><a class="lvl-3" href="#un-nombre-bonito-para-mostrar">Un nombre bonito para mostrar</a><a class="lvl-3" href="#estoy-en-un-emulador">¿Estoy en un emulador?</a><a class="lvl-3" href="#lo-que-ya-no-puedes-leer">Lo que ya NO puedes leer</a><a class="lvl-2" href="#4-telefono-tablet-televisor-reloj-o-coche">4. ¿Teléfono, tablet, televisor, reloj o coche?</a><a class="lvl-3" href="#uimodemanager-como-se-esta-usando-ahora">UiModeManager: cómo se está usando ahora</a><a class="lvl-3" href="#packagemanager-que-sabe-hacer-el-aparato">PackageManager: qué sabe hacer el aparato</a><a class="lvl-3" href="#y-la-tablet">¿Y la tablet?</a><a class="lvl-3" href="#todo-junto-un-enum-con-el-tipo">Todo junto: un enum con el tipo</a><a class="lvl-3" href="#si-tu-app-tambien-va-en-tv-o-reloj">Si tu app también va en TV o reloj</a><a class="lvl-2" href="#5-la-pantalla">5. La pantalla</a><a class="lvl-2" href="#6-memoria-almacenamiento-procesador-y-bateria">6. Memoria, almacenamiento, procesador y batería</a><a class="lvl-3" href="#memoria-ram">Memoria RAM</a><a class="lvl-3" href="#almacenamiento-interno">Almacenamiento interno</a><a class="lvl-3" href="#procesador">Procesador</a><a class="lvl-3" href="#bateria">Batería</a><a class="lvl-2" href="#7-idioma-tema-y-la-version-de-tu-app">7. Idioma, tema y la versión de tu app</a><a class="lvl-2" href="#8-ejemplo-completo-pantalla-acerca-de-este-dispositivo-mvvm-hilt">8. Ejemplo completo: pantalla &quot;Acerca de este dispositivo&quot; (MVVM + Hilt)</a><a class="lvl-3" href="#el-modelo">El modelo</a><a class="lvl-3" href="#el-repositorio">El repositorio</a><a class="lvl-3" href="#el-viewmodel">El ViewModel</a><a class="lvl-3" href="#la-pantalla">La pantalla</a><a class="lvl-2" href="#9-usar-el-tipo-de-dispositivo-para-cambiar-la-app">9. Usar el tipo de dispositivo para cambiar la app</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

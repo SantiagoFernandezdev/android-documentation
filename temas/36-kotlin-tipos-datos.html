@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin: variables y tipos de datos · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 1 · Fundamentos de Kotlin <span>/</span> Variables y tipos de datos</p><h1>Kotlin: variables y tipos de datos</h1>
+<blockquote>
+<p>El punto de partida de todo: cómo guardar un dato en Kotlin. Vemos <code>val</code> y <code>var</code>, los tipos básicos (números, texto, booleanos, caracteres), cómo convertir de uno a otro, los textos con plantillas, el <strong>null safety</strong> (<code>?</code>, <code>?.</code>, <code>?:</code>, <code>!!</code>) y los tipos especiales <code>Any</code>, <code>Unit</code> y <code>Nothing</code>.
+Al final hacemos la <strong>ficha de un plato</strong> en consola, que puedes ejecutar en <a href="https://play.kotlinlang.org" target="_blank" rel="noopener">play.kotlinlang.org</a>.
+Siguiente tema: <a href="67-kotlin-textos-formatos.html">Textos y formatos a fondo</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-una-caja-con-nombre">1. La idea: una caja con nombre<a class="anchor" href="#1-la-idea-una-caja-con-nombre" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una <strong>variable</strong> es una caja con un nombre donde guardas un dato. En Kotlin hay dos tipos de caja:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="w">   </span><span class="c1">// val: no se puede cambiar (value)</span>
+<span class="kd">var</span><span class="w"> </span><span class="nv">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="w">        </span><span class="c1">// var: se puede cambiar (variable)</span>
+
+<span class="n">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="w">            </span><span class="c1">// ✅</span>
+<span class="c1">// nombre = "Arepa"     // ❌ error: Val cannot be reassigned</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>Se puede reasignar</th>
+<th>Úsala</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>val</code></td>
+<td>No</td>
+<td><strong>Siempre que puedas</strong></td>
+</tr>
+<tr>
+<td><code>var</code></td>
+<td>Sí</td>
+<td>Solo cuando el valor tiene que cambiar (un contador, un acumulador)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Regla de oro:</strong> empieza siempre con <code>val</code>. Cámbialo a <code>var</code> solo si el compilador te lo pide. El código con menos <code>var</code> tiene menos errores.</p>
+</blockquote>
+<p>Ojo: <code>val</code> significa que <strong>la caja</strong> no cambia, no que su <strong>contenido</strong> sea inmutable:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">)</span>
+<span class="n">platos</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">"Arepa"</span><span class="p">)</span><span class="w">          </span><span class="c1">// ✅ la lista cambia por dentro</span>
+<span class="c1">// platos = mutableListOf()  // ❌ pero no puedes poner otra lista</span></code></pre></div>
+<hr />
+<h2 id="2-inferencia-de-tipos">2. Inferencia de tipos<a class="anchor" href="#2-inferencia-de-tipos" aria-label="Enlace a esta sección">#</a></h2>
+<p>Kotlin <strong>adivina</strong> el tipo por el valor. Puedes escribirlo tú si quieres ser explícito:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">18000</span><span class="w">            </span><span class="c1">// Kotlin sabe que es Int</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">precio2</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">18000</span><span class="w">      </span><span class="c1">// lo mismo, explícito</span>
+
+<span class="kd">var</span><span class="w"> </span><span class="nv">descripcion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w">       </span><span class="c1">// sin valor inicial: aquí sí hay que decir el tipo</span>
+<span class="n">descripcion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sopa bogotana"</span></code></pre></div>
+<p>Una vez que una variable tiene un tipo, <strong>no puede cambiarlo</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">var</span><span class="w"> </span><span class="nv">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
+<span class="c1">// cantidad = "dos"   // ❌ Type mismatch: inferred type is String but Int was expected</span></code></pre></div>
+<hr />
+<h2 id="3-los-tipos-basicos">3. Los tipos básicos<a class="anchor" href="#3-los-tipos-basicos" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="31-numeros-enteros">3.1 Números enteros<a class="anchor" href="#31-numeros-enteros" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Tamaño</th>
+<th>Rango</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Byte</code></td>
+<td>8 bits</td>
+<td>−128 … 127</td>
+<td>Datos de Bluetooth</td>
+</tr>
+<tr>
+<td><code>Short</code></td>
+<td>16 bits</td>
+<td>−32 768 … 32 767</td>
+<td>Casi nunca</td>
+</tr>
+<tr>
+<td><code>Int</code></td>
+<td>32 bits</td>
+<td>± 2 147 483 647</td>
+<td><strong>El normal</strong></td>
+</tr>
+<tr>
+<td><code>Long</code></td>
+<td>64 bits</td>
+<td>± 9,2 trillones</td>
+<td>Fechas en milisegundos, ids grandes</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">mesas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12</span><span class="w">               </span><span class="c1">// Int</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">ahora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="n">_733_150_000_000L</span><span class="w">   </span><span class="c1">// Long (la L al final); los _ solo ayudan a leer</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">hex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="n">xFF</span><span class="w">               </span><span class="c1">// 255 en hexadecimal</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">binario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="n">b1010</span><span class="w">         </span><span class="c1">// 10 en binario</span></code></pre></div>
+<h3 id="32-numeros-con-decimales">3.2 Números con decimales<a class="anchor" href="#32-numeros-con-decimales" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Precisión</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Double</code></td>
+<td>~15-16 dígitos</td>
+<td><strong>El normal</strong>: <code>3.14</code></td>
+</tr>
+<tr>
+<td><code>Float</code></td>
+<td>~6-7 dígitos</td>
+<td>Compose y gráficos: <code>0.5f</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">iva</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.19</span><span class="w">               </span><span class="c1">// Double</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">alfa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5f</span><span class="w">              </span><span class="c1">// Float (la f al final)</span></code></pre></div>
+<blockquote>
+<p><strong>No uses <code>Double</code> para dinero</strong> si necesitas exactitud: <code>0.1 + 0.2</code> da <code>0.30000000000000004</code>. Para pesos colombianos (sin centavos) usa <code>Int</code> o <code>Long</code>; para dinero con decimales, <code>BigDecimal</code>.</p>
+</blockquote>
+<h3 id="33-operaciones">3.3 Operaciones<a class="anchor" href="#33-operaciones" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
+
+<span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w">      </span><span class="c1">// 9</span>
+<span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="w">      </span><span class="c1">// 5</span>
+<span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w">      </span><span class="c1">// 14</span>
+<span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="w">      </span><span class="c1">// 3   ← ¡entero! la división de Int corta los decimales</span>
+<span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">b</span><span class="w">      </span><span class="c1">// 1   (resto)</span>
+<span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2.0</span><span class="w">    </span><span class="c1">// 3.5 (si uno es Double, el resultado es Double)</span>
+
+<span class="kd">var</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="m">5000</span><span class="w">      </span><span class="c1">// total = total + 5000</span>
+<span class="n">total</span><span class="o">++</span><span class="w">            </span><span class="c1">// suma 1</span></code></pre></div>
+<h3 id="34-booleanos">3.4 Booleanos<a class="anchor" href="#34-booleanos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">abierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tieneMesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+
+<span class="n">abierto</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">tieneMesa</span><span class="w">   </span><span class="c1">// false  (y)</span>
+<span class="n">abierto</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">tieneMesa</span><span class="w">   </span><span class="c1">// true   (o)</span>
+<span class="o">!</span><span class="n">abierto</span><span class="w">               </span><span class="c1">// false  (no)</span></code></pre></div>
+<h3 id="35-caracteres-y-textos">3.5 Caracteres y textos<a class="anchor" href="#35-caracteres-y-textos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">letra</span><span class="p">:</span><span class="w"> </span><span class="kt">Char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'A'</span><span class="w">          </span><span class="c1">// comillas simples: un solo carácter</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="w">   </span><span class="c1">// comillas dobles: texto</span></code></pre></div>
+<hr />
+<h2 id="4-textos-string">4. Textos (<code>String</code>)<a class="anchor" href="#4-textos-string" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-plantillas-meter-valores-dentro-del-texto">4.1 Plantillas: meter valores dentro del texto<a class="anchor" href="#41-plantillas-meter-valores-dentro-del-texto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">18000</span>
+
+<span class="n">println</span><span class="p">(</span><span class="s">"El </span><span class="si">$</span><span class="n">plato</span><span class="s"> cuesta </span><span class="si">$</span><span class="n">precio</span><span class="s">"</span><span class="p">)</span><span class="w">                </span><span class="c1">// variable: $nombre</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"Con IVA: </span><span class="si">${</span><span class="n">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1.19</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w">               </span><span class="c1">// expresión: ${ ... }</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"Tiene </span><span class="si">${</span><span class="n">plato</span><span class="p">.</span><span class="na">length</span><span class="si">}</span><span class="s"> letras"</span><span class="p">)</span></code></pre></div>
+<h3 id="42-lo-que-mas-se-usa">4.2 Lo que más se usa<a class="anchor" href="#42-lo-que-mas-se-usa" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"  Ajiaco Santafereño  "</span>
+
+<span class="n">s</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span><span class="w">                    </span><span class="c1">// "Ajiaco Santafereño"</span>
+<span class="n">s</span><span class="p">.</span><span class="na">uppercase</span><span class="p">()</span><span class="w">               </span><span class="c1">// "  AJIACO SANTAFEREÑO  "</span>
+<span class="n">s</span><span class="p">.</span><span class="na">lowercase</span><span class="p">()</span>
+<span class="n">s</span><span class="p">.</span><span class="na">length</span><span class="w">                    </span><span class="c1">// 22</span>
+<span class="n">s</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"aji"</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">   </span><span class="c1">// true</span>
+<span class="n">s</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"Aji"</span><span class="p">)</span><span class="w">  </span><span class="c1">// true</span>
+<span class="n">s</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="s">"Santafereño"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bogotano"</span><span class="p">)</span>
+<span class="n">s</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">split</span><span class="p">(</span><span class="s">" "</span><span class="p">)</span><span class="w">         </span><span class="c1">// ["Ajiaco", "Santafereño"]</span>
+<span class="n">s</span><span class="p">.</span><span class="na">isBlank</span><span class="p">()</span><span class="w">                 </span><span class="c1">// false (true si solo hay espacios)</span>
+<span class="s">"Arepa"</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                  </span><span class="c1">// 'A'</span>
+<span class="s">"Arepa"</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w">             </span><span class="c1">// "Are"</span>
+<span class="s">"7"</span><span class="p">.</span><span class="na">padStart</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="sc">'0'</span><span class="p">)</span><span class="w">        </span><span class="c1">// "007"</span></code></pre></div>
+<h3 id="43-texto-de-varias-lineas">4.3 Texto de varias líneas<a class="anchor" href="#43-texto-de-varias-lineas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">receta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+<span class="s">    Ajiaco:</span>
+<span class="s">    1. Cocinar el pollo</span>
+<span class="s">    2. Añadir las papas</span>
+<span class="s">"""</span><span class="p">.</span><span class="na">trimIndent</span><span class="p">()</span></code></pre></div>
+<h3 id="44-formatear-numeros">4.4 Formatear números<a class="anchor" href="#44-formatear-numeros" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"%.2f"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">3.14159</span><span class="p">)</span><span class="w">          </span><span class="c1">// "3.14"</span>
+<span class="s">"%,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">1800000</span><span class="p">)</span><span class="w">           </span><span class="c1">// "1,800,000"</span>
+<span class="s">"%02d:%02d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w">        </span><span class="c1">// "05:03"</span></code></pre></div>
+<blockquote>
+<p>Todo sobre los textos (el <code>$</code> para precios, <code>format</code> completo, moneda en pesos, <code>strings.xml</code>, tildes y <code>Regex</code>) está en <a href="67-kotlin-textos-formatos.html">Textos y formatos a fondo</a>.</p>
+<p>Los <code>String</code> son <strong>inmutables</strong>: <code>uppercase()</code> no cambia el original, devuelve uno nuevo. Para construir un texto largo poco a poco, usa <code>buildString { append(...) }</code>.</p>
+</blockquote>
+<hr />
+<h2 id="5-convertir-entre-tipos">5. Convertir entre tipos<a class="anchor" href="#5-convertir-entre-tipos" aria-label="Enlace a esta sección">#</a></h2>
+<p>Kotlin <strong>no convierte solo</strong> entre números (para evitar errores silenciosos):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">entero</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>
+<span class="c1">// val largo: Long = entero     // ❌ Type mismatch</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">largo</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entero</span><span class="p">.</span><span class="na">toLong</span><span class="p">()</span><span class="w">   </span><span class="c1">// ✅</span>
+
+<span class="m">5.</span><span class="n">toDouble</span><span class="p">()</span><span class="w">        </span><span class="c1">// 5.0</span>
+<span class="m">3.99</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w">        </span><span class="c1">// 3   (corta, no redondea)</span>
+<span class="m">3.5</span><span class="p">.</span><span class="na">roundToInt</span><span class="p">()</span><span class="w">    </span><span class="c1">// 4   (import kotlin.math.roundToInt)</span>
+<span class="m">65.</span><span class="n">toChar</span><span class="p">()</span><span class="w">         </span><span class="c1">// 'A'</span>
+<span class="sc">'A'</span><span class="p">.</span><span class="na">code</span><span class="w">            </span><span class="c1">// 65</span>
+<span class="m">42.</span><span class="n">toString</span><span class="p">()</span><span class="w">       </span><span class="c1">// "42"</span></code></pre></div>
+<h3 id="de-texto-a-numero">De texto a número<a class="anchor" href="#de-texto-a-numero" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"42"</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w">            </span><span class="c1">// 42</span>
+<span class="s">"hola"</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w">          </span><span class="c1">// 💥 NumberFormatException</span>
+
+<span class="s">"42"</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w">      </span><span class="c1">// 42</span>
+<span class="s">"hola"</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w">    </span><span class="c1">// null  ← la forma segura</span>
+<span class="s">"3.5"</span><span class="p">.</span><span class="na">toDoubleOrNull</span><span class="p">()</span><span class="w">  </span><span class="c1">// 3.5</span></code></pre></div>
+<blockquote>
+<p>En Android, lo que escribe el usuario en un <code>TextField</code> es siempre <code>String</code>. Usa <strong>siempre</strong> <code>toIntOrNull()</code> / <code>toDoubleOrNull()</code> para convertirlo.</p>
+</blockquote>
+<hr />
+<h2 id="6-null-safety-el">6. Null safety: el <code>?</code><a class="anchor" href="#6-null-safety-el" aria-label="Enlace a esta sección">#</a></h2>
+<p>En muchos lenguajes, cualquier variable puede estar vacía (<code>null</code>), y usarla hace que la app se caiga (<em>NullPointerException</em>). Kotlin lo evita: <strong>por defecto, nada puede ser <code>null</code></strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">var</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span>
+<span class="c1">// plato = null            // ❌ Null can not be a value of a non-null type String</span>
+
+<span class="kd">var</span><span class="w"> </span><span class="nv">nota</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w">   </span><span class="c1">// con ? sí puede ser null</span>
+<span class="n">nota</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sin cebolla"</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Puede ser null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>String</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>String?</code></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>Int?</code>, <code>Plato?</code>, <code>List&lt;String&gt;?</code></td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con un tipo <code>?</code>, Kotlin <strong>no te deja</strong> usarlo directamente:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">nota</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obtenerNota</span><span class="p">()</span>
+<span class="c1">// nota.length          // ❌ Only safe (?.) or non-null asserted (!!.) calls are allowed</span></code></pre></div>
+<h3 id="61-las-herramientas">6.1 Las herramientas<a class="anchor" href="#61-las-herramientas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">nota</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obtenerNota</span><span class="p">()</span>
+
+<span class="c1">// 1. Comprobar con if (Kotlin "recuerda" que ya no es null: smart cast)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nota</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">nota</span><span class="p">.</span><span class="na">length</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// 2. Llamada segura ?. : si es null, el resultado es null (no se cae)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">largo</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nota</span><span class="o">?.</span><span class="na">length</span>
+
+<span class="c1">// 3. Elvis ?: : un valor por defecto si es null</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">largo2</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nota</span><span class="o">?.</span><span class="na">length</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nota</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Sin notas"</span>
+
+<span class="c1">// 4. let: ejecutar algo solo si no es null</span>
+<span class="n">nota</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Nota: </span><span class="si">$</span><span class="n">it</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// 5. !! : "te prometo que no es null" (si lo es, 💥 NullPointerException)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">largo3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nota</span><span class="o">!!</span><span class="p">.</span><span class="na">length</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Se lee</th>
+<th>Si es null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>?.</code></td>
+<td>"si existe, entonces…"</td>
+<td>Devuelve <code>null</code></td>
+</tr>
+<tr>
+<td><code>?:</code></td>
+<td>"o si no…"</td>
+<td>Usa el valor de la derecha</td>
+</tr>
+<tr>
+<td><code>!!</code></td>
+<td>"seguro que existe"</td>
+<td><strong>Se cae</strong></td>
+</tr>
+<tr>
+<td><code>as?</code></td>
+<td>"intenta convertir"</td>
+<td>Devuelve <code>null</code> en vez de fallar</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Evita <code>!!</code>.</strong> Cada <code>!!</code> es un posible cierre de la app. Casi siempre hay una forma mejor con <code>?.</code>, <code>?:</code> o <code>if</code>.</p>
+</blockquote>
+<h3 id="62-elvis-con-return">6.2 Elvis con <code>return</code><a class="anchor" href="#62-elvis-con-return" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un patrón muy usado en Android: salir de la función si falta algo.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">mostrarPedido</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">idSeguro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w">          </span><span class="c1">// si es null, sale de la función</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Pedido </span><span class="si">$</span><span class="n">idSeguro</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="63-cadenas-de">6.3 Cadenas de <code>?.</code><a class="anchor" href="#63-cadenas-de" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">ciudad</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedido</span><span class="o">?.</span><span class="na">cliente</span><span class="o">?.</span><span class="na">direccion</span><span class="o">?.</span><span class="na">ciudad</span>
+<span class="c1">// Si cualquiera de los pasos es null, ciudad es null. Sin if anidados.</span></code></pre></div>
+<hr />
+<h2 id="7-lateinit-y-lazy">7. <code>lateinit</code> y <code>lazy</code><a class="anchor" href="#7-lateinit-y-lazy" aria-label="Enlace a esta sección">#</a></h2>
+<p>A veces no tienes el valor al declarar la variable, pero sabes que lo tendrás antes de usarla:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">repositorio</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRepository</span><span class="w">     </span><span class="c1">// solo var y tipos no primitivos</span>
+<span class="c1">// ... más tarde</span>
+<span class="n">repositorio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PedidosRepository</span><span class="p">()</span></code></pre></div>
+<p>Si lo usas antes de asignarlo: <code>UninitializedPropertyAccessException</code>. Lo verás en Android con <code>@Inject lateinit var</code>.</p>
+<p><code>lazy</code> calcula el valor <strong>la primera vez que se usa</strong> y lo guarda:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">menuCompleto</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">lazy</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Cargando menú…"</span><span class="p">)</span><span class="w">          </span><span class="c1">// solo se imprime una vez</span>
+<span class="w">    </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja"</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Más en <a href="26-poo-singleton.html">POO y patrón Singleton</a>.</p>
+<hr />
+<h2 id="8-const-val-constantes-de-verdad">8. <code>const val</code>: constantes de verdad<a class="anchor" href="#8-const-val-constantes-de-verdad" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para valores fijos que se conocen al compilar (textos, números):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">IVA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.19</span>
+<span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">NOMBRE_RESTAURANTE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"TatisNela Cocina"</span>
+
+<span class="kd">object</span><span class="w"> </span><span class="nc">Config</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">MAX_PLATOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span>
+<span class="p">}</span></code></pre></div>
+<p>Solo puede estar en el nivel superior del archivo o dentro de un <code>object</code>/<code>companion object</code>, y solo con tipos básicos y <code>String</code>.</p>
+<hr />
+<h2 id="9-tipos-especiales-any-unit-nothing">9. Tipos especiales: <code>Any</code>, <code>Unit</code>, <code>Nothing</code><a class="anchor" href="#9-tipos-especiales-any-unit-nothing" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué es</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Any</code></td>
+<td>El "padre" de todos los tipos (como <code>Object</code> en Java)</td>
+<td><code>val cosa: Any = 42</code></td>
+</tr>
+<tr>
+<td><code>Unit</code></td>
+<td>"No devuelvo nada útil" (como <code>void</code>)</td>
+<td><code>fun saludar(): Unit = println("Hola")</code></td>
+</tr>
+<tr>
+<td><code>Nothing</code></td>
+<td>"Nunca termino normalmente": siempre lanza un error o se queda en un bucle infinito</td>
+<td><code>fun fallar(): Nothing = throw Exception()</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cosas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">Any</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"dos"</span><span class="p">,</span><span class="w"> </span><span class="m">3.0</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">cosas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Entero: </span><span class="si">${</span><span class="n">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w">       </span><span class="c1">// smart cast: aquí c es Int</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Texto: </span><span class="si">${</span><span class="n">c</span><span class="p">.</span><span class="na">uppercase</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Otra cosa: </span><span class="si">$</span><span class="n">c</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>is</code> comprueba el tipo y, si es verdad, Kotlin <strong>convierte solo</strong> (smart cast). <code>as</code> convierte a la fuerza (y falla si no es posible); <code>as?</code> devuelve <code>null</code> si no se puede.</p>
+<hr />
+<h2 id="10-tipos-para-agrupar-datos-adelanto">10. Tipos para agrupar datos (adelanto)<a class="anchor" href="#10-tipos-para-agrupar-datos-adelanto" aria-label="Enlace a esta sección">#</a></h2>
+<p>Lo verás en detalle en otros temas, pero conviene conocerlos ya:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Una pareja y un trío</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">par</span><span class="p">:</span><span class="w"> </span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">18000</span>
+<span class="kd">val</span><span class="w"> </span><span class="p">(</span><span class="nv">nombre</span><span class="p">,</span><span class="w"> </span><span class="nv">precio</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">par</span><span class="w">          </span><span class="c1">// desestructurar</span>
+
+<span class="c1">// Un enum: una lista cerrada de valores</span>
+<span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Estado</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PENDIENTE</span><span class="p">,</span><span class="w"> </span><span class="n">COCINANDO</span><span class="p">,</span><span class="w"> </span><span class="n">LISTO</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Estado</span><span class="p">.</span><span class="na">COCINANDO</span>
+
+<span class="c1">// Una data class: un "molde" para datos</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nota</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="m">6000</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6500</span><span class="p">)</span><span class="w">      </span><span class="c1">// copia cambiando un campo</span>
+<span class="n">println</span><span class="p">(</span><span class="n">p2</span><span class="p">)</span><span class="w">                         </span><span class="c1">// Plato(nombre=Arepa, precio=6500, nota=null)</span></code></pre></div>
+<p>Las listas, mapas y conjuntos están en <a href="38-kotlin-funciones.html">Funciones y lambdas</a> (sección de colecciones).</p>
+<hr />
+<h2 id="11-proyecto-la-ficha-de-un-plato-consola">11. Proyecto: la ficha de un plato (consola)<a class="anchor" href="#11-proyecto-la-ficha-de-un-plato-consola" aria-label="Enlace a esta sección">#</a></h2>
+<p>Pega esto en <a href="https://play.kotlinlang.org" target="_blank" rel="noopener">play.kotlinlang.org</a> y ejecútalo. Usa casi todo lo del tema.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">kotlin.math.roundToInt</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">IVA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.19</span>
+
+<span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Categoria</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SOPA</span><span class="p">,</span><span class="w"> </span><span class="n">PLATO_FUERTE</span><span class="p">,</span><span class="w"> </span><span class="n">BEBIDA</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Plato</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w">                 </span><span class="c1">// en pesos, sin decimales</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">categoria</span><span class="p">:</span><span class="w"> </span><span class="n">Categoria</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">picante</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nota</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w">         </span><span class="c1">// puede no tener nota</span>
+<span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Datos que "escribió" el usuario (siempre llegan como texto)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombreEscrito</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"  ajiaco santafereño "</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">precioEscrito</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"18000"</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cantidadEscrita</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"dos"</span><span class="w">      </span><span class="c1">// error del usuario</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombreEscrito</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">replaceFirstChar</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">uppercase</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precioEscrito</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cantidadEscrita</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">1</span><span class="w">      </span><span class="c1">// si no es número, 1</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plato</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">precio</span><span class="p">,</span><span class="w"> </span><span class="n">Categoria</span><span class="p">.</span><span class="na">SOPA</span><span class="p">,</span><span class="w"> </span><span class="n">nota</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Con alcaparras aparte"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">subtotal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cantidad</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">impuesto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">subtotal</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IVA</span><span class="p">).</span><span class="na">roundToInt</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subtotal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">impuesto</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ficha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"="</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="m">30</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">nombre</span><span class="p">.</span><span class="na">uppercase</span><span class="p">())</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"Categoría: </span><span class="si">${</span><span class="n">plato</span><span class="p">.</span><span class="na">categoria</span><span class="p">.</span><span class="na">name</span><span class="p">.</span><span class="na">lowercase</span><span class="p">().</span><span class="na">replace</span><span class="p">(</span><span class="sc">'_'</span><span class="p">,</span><span class="w"> </span><span class="sc">' '</span><span class="p">)</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"Picante: </span><span class="si">${</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">picante</span><span class="p">)</span><span class="w"> </span><span class="s">"</span><span class="n">sí</span><span class="w"> </span><span class="err">🌶️</span><span class="s">"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"</span><span class="n">no</span><span class="s">"</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"Nota: </span><span class="si">${</span><span class="n">plato</span><span class="p">.</span><span class="na">nota</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"</span><span class="err">—</span><span class="s">"</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"-"</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="m">30</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"Precio:    %,10d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">precio</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"Cantidad:  %10d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">cantidad</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"Subtotal:  %,10d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">subtotal</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"IVA 19%%:   %,10d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">impuesto</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"TOTAL:     %,10d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">total</span><span class="p">))</span>
+<span class="w">        </span><span class="n">append</span><span class="p">(</span><span class="s">"="</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="m">30</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">ficha</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// Algunas comprobaciones de tipos</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">largoNota</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">nota</span><span class="o">?.</span><span class="na">length</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"La nota tiene </span><span class="si">$</span><span class="n">largoNota</span><span class="s"> letras"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">masCaro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1.1</span><span class="p">).</span><span class="na">roundToInt</span><span class="p">())</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Con subida del 10%: </span><span class="si">${</span><span class="n">masCaro</span><span class="p">.</span><span class="na">precio</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Salida:</p>
+<div class="code"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>==============================
+AJIACO SANTAFEREÑO
+Categoría: sopa
+Picante: no
+Nota: Con alcaparras aparte
+------------------------------
+Precio:        18,000
+Cantidad:           1
+Subtotal:      18,000
+IVA 19%:        3,420
+TOTAL:         21,420
+==============================
+La nota tiene 21 letras
+Con subida del 10%: 19800</code></pre></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un valor que no cambia</td>
+<td><code>val x = ...</code></td>
+</tr>
+<tr>
+<td>Un valor que cambia</td>
+<td><code>var x = ...</code></td>
+</tr>
+<tr>
+<td>Una constante de compilación</td>
+<td><code>const val X = ...</code></td>
+</tr>
+<tr>
+<td>Entero / decimal</td>
+<td><code>Int</code>, <code>Long</code> / <code>Double</code>, <code>Float</code></td>
+</tr>
+<tr>
+<td>Texto con valores dentro</td>
+<td><code>"Hola $nombre, total ${a + b}"</code></td>
+</tr>
+<tr>
+<td>Convertir texto a número</td>
+<td><code>toIntOrNull()</code>, <code>toDoubleOrNull()</code></td>
+</tr>
+<tr>
+<td>Convertir entre números</td>
+<td><code>toInt()</code>, <code>toLong()</code>, <code>toDouble()</code>, <code>roundToInt()</code></td>
+</tr>
+<tr>
+<td>Permitir null</td>
+<td><code>String?</code></td>
+</tr>
+<tr>
+<td>Usar algo que puede ser null</td>
+<td><code>?.</code>, <code>?:</code>, <code>let</code>, <code>if (x != null)</code></td>
+</tr>
+<tr>
+<td>Comprobar el tipo</td>
+<td><code>is</code> (con smart cast), <code>as?</code></td>
+</tr>
+<tr>
+<td>Inicializar más tarde</td>
+<td><code>lateinit var</code> / <code>by lazy { }</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Usar <code>var</code> para todo</strong>: el código se vuelve difícil de seguir. Empieza con <code>val</code>.</li>
+<li><strong>División entera sin darte cuenta</strong>: <code>7 / 2</code> es <code>3</code>. Usa <code>7 / 2.0</code> o convierte con <code>toDouble()</code>.</li>
+<li><strong><code>"abc".toInt()</code></strong>: se cae. Usa <code>toIntOrNull()</code>.</li>
+<li><strong>Abusar de <code>!!</code></strong>: cada uno es un posible cierre de la app.</li>
+<li><strong>Comparar textos con <code>===</code></strong>: compara si son <em>el mismo objeto</em>. Para el contenido usa <code>==</code>.</li>
+<li><strong>Olvidar la <code>L</code> o la <code>f</code></strong>: <code>val x: Long = 5</code> funciona, pero <code>val y: Float = 0.5</code> no (necesita <code>0.5f</code>).</li>
+<li><strong>Pensar que <code>val</code> hace la lista inmutable</strong>: <code>val lista = mutableListOf()</code> se puede modificar por dentro. Usa <code>List</code> (no <code>MutableList</code>) para que sea de solo lectura.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Edad.</strong> Declara tu año de nacimiento y el año actual y muestra: "Tienes X años". ¿Por qué usas <code>val</code> y no <code>var</code>?</li>
+<li><strong>Propina.</strong> Dado un total de 54 300 pesos, calcula la propina del 10 % redondeada y muestra el total con separador de miles.</li>
+<li><strong>Entrada segura.</strong> Simula que el usuario escribe <code>"12a"</code> como cantidad. Conviértelo con <code>toIntOrNull()</code> y, si es <code>null</code>, muestra "Cantidad no válida".</li>
+<li><strong>Null.</strong> Crea <code>val cliente: String? = null</code> y muestra su longitud de tres formas distintas sin usar <code>!!</code>.</li>
+<li><strong>Tipos.</strong> Con <code>val cosas = listOf(3, "ajiaco", 2.5, 'x', null)</code>, recorre la lista y di qué tipo es cada elemento usando <code>when</code> e <code>is</code>.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://kotlinlang.org/docs/basic-types.html" target="_blank" rel="noopener">Tipos básicos (kotlinlang.org)</a></li>
+<li><a href="https://kotlinlang.org/docs/numbers.html" target="_blank" rel="noopener">Números</a></li>
+<li><a href="https://kotlinlang.org/docs/strings.html" target="_blank" rel="noopener">Strings</a></li>
+<li><a href="https://kotlinlang.org/docs/null-safety.html" target="_blank" rel="noopener">Null safety</a></li>
+<li><a href="https://kotlinlang.org/docs/properties.html" target="_blank" rel="noopener">Propiedades: <code>lateinit</code>, <code>const</code></a></li>
+<li><a href="https://kotlinlang.org/docs/typecasts.html" target="_blank" rel="noopener">Conversión de tipos y smart casts</a></li>
+<li><a href="https://play.kotlinlang.org" target="_blank" rel="noopener">Kotlin Playground</a></li>
+</ul><nav class="pager"><a class="next" href="67-kotlin-textos-formatos.html"><small>Siguiente →</small><span>Textos y formatos a fondo</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-una-caja-con-nombre">1. La idea: una caja con nombre</a><a class="lvl-2" href="#2-inferencia-de-tipos">2. Inferencia de tipos</a><a class="lvl-2" href="#3-los-tipos-basicos">3. Los tipos básicos</a><a class="lvl-3" href="#31-numeros-enteros">3.1 Números enteros</a><a class="lvl-3" href="#32-numeros-con-decimales">3.2 Números con decimales</a><a class="lvl-3" href="#33-operaciones">3.3 Operaciones</a><a class="lvl-3" href="#34-booleanos">3.4 Booleanos</a><a class="lvl-3" href="#35-caracteres-y-textos">3.5 Caracteres y textos</a><a class="lvl-2" href="#4-textos-string">4. Textos (String)</a><a class="lvl-3" href="#41-plantillas-meter-valores-dentro-del-texto">4.1 Plantillas: meter valores dentro del texto</a><a class="lvl-3" href="#42-lo-que-mas-se-usa">4.2 Lo que más se usa</a><a class="lvl-3" href="#43-texto-de-varias-lineas">4.3 Texto de varias líneas</a><a class="lvl-3" href="#44-formatear-numeros">4.4 Formatear números</a><a class="lvl-2" href="#5-convertir-entre-tipos">5. Convertir entre tipos</a><a class="lvl-3" href="#de-texto-a-numero">De texto a número</a><a class="lvl-2" href="#6-null-safety-el">6. Null safety: el ?</a><a class="lvl-3" href="#61-las-herramientas">6.1 Las herramientas</a><a class="lvl-3" href="#62-elvis-con-return">6.2 Elvis con return</a><a class="lvl-3" href="#63-cadenas-de">6.3 Cadenas de ?.</a><a class="lvl-2" href="#7-lateinit-y-lazy">7. lateinit y lazy</a><a class="lvl-2" href="#8-const-val-constantes-de-verdad">8. const val: constantes de verdad</a><a class="lvl-2" href="#9-tipos-especiales-any-unit-nothing">9. Tipos especiales: Any, Unit, Nothing</a><a class="lvl-2" href="#10-tipos-para-agrupar-datos-adelanto">10. Tipos para agrupar datos (adelanto)</a><a class="lvl-2" href="#11-proyecto-la-ficha-de-un-plato-consola">11. Proyecto: la ficha de un plato (consola)</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

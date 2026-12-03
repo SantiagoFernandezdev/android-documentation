@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebSockets y tiempo real con Ktor · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link active" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 15 · IA y tiempo real <span>/</span> WebSockets y tiempo real</p><h1>WebSockets y tiempo real con Ktor</h1>
+<blockquote>
+<p>Hasta ahora la app <strong>pregunta</strong> al servidor ("¿hay pedidos nuevos?") con <a href="03-retrofit.html">Retrofit</a>. Con <strong>WebSockets</strong> la conexión se queda <strong>abierta</strong> y el servidor <strong>avisa</strong> en cuanto pasa algo: un pedido nuevo, un plato listo, un mensaje de chat.
+Usamos <strong>Ktor Client</strong> (de JetBrains, 100 % Kotlin y corrutinas). Vamos de lo básico a lo avanzado: conectar, enviar y recibir texto, mensajes tipados con <code>kotlinx.serialization</code>, convertirlo en un <code>Flow</code>, <strong>reconexión automática</strong>, estado de la conexión, autenticación, ciclo de vida y pruebas. También montamos un <strong>servidor Ktor pequeño</strong> para probar en tu computador.
+Proyecto: <strong>Cocina en vivo</strong>: la tablet de la cocina y los celulares de los meseros ven los pedidos cambiar al instante.
+Tema anterior: <a href="61-ia-en-dispositivo.html">IA en el teléfono</a>. Siguiente: <a href="63-media3-segundo-plano.html">Música en segundo plano con Media3</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-dejar-la-linea-abierta">1. La idea: dejar la línea abierta<a class="anchor" href="#1-la-idea-dejar-la-linea-abierta" aria-label="Enlace a esta sección">#</a></h2>
+<figure class="diagrama"><img src="../assets/img/websocket-vs-http.svg" alt="Con HTTP la app pregunta una y otra vez; con WebSocket el servidor avisa por una conexión abierta" loading="lazy"><figcaption>Con HTTP la app pregunta una y otra vez; con WebSocket el servidor avisa por una conexión abierta</figcaption></figure>
+<p>Con HTTP normal es como llamar a la cocina cada 5 segundos: "¿Ya está el ajiaco?". Con WebSocket es un <strong>walkie-talkie</strong>: la línea queda abierta y cualquiera de los dos habla cuando quiere.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>HTTP (Retrofit)</th>
+<th><em>Polling</em> (preguntar cada X s)</th>
+<th>WebSocket</th>
+<th>Push (FCM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién empieza</td>
+<td>La app</td>
+<td>La app, en bucle</td>
+<td><strong>Los dos</strong></td>
+<td>El servidor</td>
+</tr>
+<tr>
+<td>Retraso</td>
+<td>—</td>
+<td>Hasta X segundos</td>
+<td><strong>Casi cero</strong></td>
+<td>Segundos</td>
+</tr>
+<tr>
+<td>Batería y datos</td>
+<td>Bajo</td>
+<td>Alto</td>
+<td>Medio (mientras esté abierta)</td>
+<td>Muy bajo</td>
+</tr>
+<tr>
+<td>App cerrada</td>
+<td>No</td>
+<td>No</td>
+<td><strong>No</strong></td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td>Cargar el menú</td>
+<td>(Evítalo)</td>
+<td>Chat, pedidos en vivo, juego</td>
+<td>"Tu pedido está listo" con la app cerrada</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>WebSocket es para cuando <strong>la pantalla está abierta</strong>. Para avisar con la app cerrada, usa <a href="31-notificaciones-push-fcm.html">notificaciones push con FCM</a>. En la vida real se usan <strong>juntos</strong>.</p>
+</blockquote>
+<h3 id="11-como-funciona-por-dentro">1.1 Cómo funciona por dentro<a class="anchor" href="#11-como-funciona-por-dentro" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>La app hace una petición HTTP especial: "quiero cambiar a WebSocket" (<em>handshake</em>).</li>
+<li>El servidor responde <code>101 Switching Protocols</code>.</li>
+<li>Desde ahí, la conexión TCP queda abierta y viajan <strong>frames</strong> (mensajes) en ambas direcciones.</li>
+<li>Cada cierto tiempo se mandan <strong>ping/pong</strong> para comprobar que la línea sigue viva.</li>
+</ol>
+<p>Las URL empiezan por <code>ws://</code> (sin cifrar) o <code>wss://</code> (cifrado, como <code>https</code>). <strong>En producción, siempre <code>wss://</code>.</strong></p>
+<hr />
+<h2 id="2-preparar-el-proyecto">2. Preparar el proyecto<a class="anchor" href="#2-preparar-el-proyecto" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-gradle">2.1 Gradle<a class="anchor" href="#21-gradle" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># gradle/libs.versions.toml</span>
+<span class="k">[versions]</span>
+<span class="n">ktor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3.6.2"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">ktor-client-okhttp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"io.ktor"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ktor-client-okhttp"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ktor"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">ktor-client-websockets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"io.ktor"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ktor-client-websockets"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ktor"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">ktor-serialization-kotlinx-json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"io.ktor"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ktor-serialization-kotlinx-json"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ktor"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">ktor-client-logging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"io.ktor"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ktor-client-logging"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"ktor"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// app/build.gradle.kts</span>
+<span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">alias</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">kotlin</span><span class="p">.</span><span class="na">serialization</span><span class="p">)</span><span class="w">   </span><span class="c1">// el mismo de Retrofit con kotlinx.serialization</span>
+<span class="p">}</span>
+
+<span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">ktor</span><span class="p">.</span><span class="na">client</span><span class="p">.</span><span class="na">okhttp</span><span class="p">)</span><span class="w">            </span><span class="c1">// el "motor" que hace la conexión en Android</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">ktor</span><span class="p">.</span><span class="na">client</span><span class="p">.</span><span class="na">websockets</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">ktor</span><span class="p">.</span><span class="na">serialization</span><span class="p">.</span><span class="na">kotlinx</span><span class="p">.</span><span class="na">json</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">ktor</span><span class="p">.</span><span class="na">client</span><span class="p">.</span><span class="na">logging</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Ktor separa el <strong>cliente</strong> (la API que usas) del <strong>motor</strong> (<em>engine</em>, quien hace la conexión). En Android usamos <strong>OkHttp</strong>, el mismo que usa Retrofit por dentro.</p>
+<h3 id="22-permiso-y-ws-en-desarrollo">2.2 Permiso y <code>ws://</code> en desarrollo<a class="anchor" href="#22-permiso-y-ws-en-desarrollo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.INTERNET"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<p>Android bloquea las conexiones sin cifrar (<code>http://</code>, <code>ws://</code>). Para probar con el servidor de tu computador, permítelo <strong>solo</strong> para esa dirección:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- res/xml/network_security_config.xml --&gt;</span>
+<span class="nt">&lt;network-security-config&gt;</span>
+<span class="w">    </span><span class="nt">&lt;domain-config</span><span class="w"> </span><span class="na">cleartextTrafficPermitted=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;domain</span><span class="w"> </span><span class="na">includeSubdomains=</span><span class="s">"false"</span><span class="nt">&gt;</span>10.0.2.2<span class="nt">&lt;/domain&gt;</span><span class="w">   </span><span class="cm">&lt;!-- tu PC visto desde el emulador --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/domain-config&gt;</span>
+<span class="nt">&lt;/network-security-config&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;application</span>
+<span class="w">    </span><span class="na">android:networkSecurityConfig=</span><span class="s">"@xml/network_security_config"</span>
+<span class="w">    </span><span class="err">...</span><span class="w"> </span><span class="nt">&gt;</span></code></pre></div>
+<hr />
+<h2 id="3-la-primera-conexion">3. La primera conexión<a class="anchor" href="#3-la-primera-conexion" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="31-crear-el-cliente">3.1 Crear el cliente<a class="anchor" href="#31-crear-el-cliente" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">(</span><span class="n">OkHttp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">install</span><span class="p">(</span><span class="n">WebSockets</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="32-conectar-enviar-y-recibir">3.2 Conectar, enviar y recibir<a class="anchor" href="#32-conectar-enviar-y-recibir" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para probar sin servidor propio, usa un servidor <strong>eco</strong> público, que te devuelve lo que le mandes:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cliente</span><span class="p">.</span><span class="na">webSocket</span><span class="p">(</span><span class="s">"wss://echo.websocket.org"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// this = la sesión</span>
+<span class="w">        </span><span class="n">send</span><span class="p">(</span><span class="s">"Hola cocina 👋"</span><span class="p">)</span><span class="w">                             </span><span class="c1">// enviar texto</span>
+
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">frame</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">incoming</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1">// recibir, uno por uno</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">frame</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">Frame</span><span class="p">.</span><span class="na">Text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">println</span><span class="p">(</span><span class="s">"Llegó: </span><span class="si">${</span><span class="n">frame</span><span class="p">.</span><span class="na">readText</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w">   </span><span class="c1">// al salir del bloque, la conexión se cierra</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>webSocket(…) { }</code> abre la conexión y ejecuta el bloque <strong>mientras esté abierta</strong>.</li>
+<li><code>incoming</code> es un <code>Channel</code> de frames: el <code>for</code> se queda esperando hasta que llegue algo o se cierre.</li>
+<li><code>send("…")</code> manda un <code>Frame.Text</code>.</li>
+<li>Al salir del bloque (o al cancelar la corrutina) se cierra. También puedes cerrarla tú con <code>close(CloseReason(CloseReason.Codes.NORMAL, "Adiós"))</code>.</li>
+</ul>
+<h3 id="33-tipos-de-frame">3.3 Tipos de frame<a class="anchor" href="#33-tipos-de-frame" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Frame.Text</code></td>
+<td>Texto (casi siempre JSON). <code>readText()</code></td>
+</tr>
+<tr>
+<td><code>Frame.Binary</code></td>
+<td>Bytes (una imagen, audio). <code>readBytes()</code></td>
+</tr>
+<tr>
+<td><code>Frame.Close</code></td>
+<td>La otra parte cierra</td>
+</tr>
+<tr>
+<td><code>Frame.Ping</code> / <code>Frame.Pong</code></td>
+<td>"¿Sigues ahí?" (Ktor los maneja solo)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-mensajes-tipados-con-kotlinxserialization">4. Mensajes tipados con <code>kotlinx.serialization</code><a class="anchor" href="#4-mensajes-tipados-con-kotlinxserialization" aria-label="Enlace a esta sección">#</a></h2>
+<p>Mandar textos sueltos se vuelve un caos. Lo profesional es definir <strong>todos los mensajes posibles</strong> como una <code>sealed interface</code> (<a href="59-kotlin-clases.html">Clases y sealed</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Lo que el servidor manda a la app</span>
+<span class="nd">@Serializable</span>
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">MensajeServidor</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Serializable</span><span class="w"> </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"inicial"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Inicial</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoVivo</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MensajeServidor</span>
+
+<span class="w">    </span><span class="nd">@Serializable</span><span class="w"> </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"nuevo"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoNuevo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">PedidoVivo</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MensajeServidor</span>
+
+<span class="w">    </span><span class="nd">@Serializable</span><span class="w"> </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"estado"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CambioEstado</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoVivo</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MensajeServidor</span>
+
+<span class="w">    </span><span class="nd">@Serializable</span><span class="w"> </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"aviso"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Aviso</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MensajeServidor</span>
+<span class="p">}</span>
+
+<span class="c1">// Lo que la app manda al servidor</span>
+<span class="nd">@Serializable</span>
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">MensajeCliente</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Serializable</span><span class="w"> </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"crear"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CrearPedido</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MensajeCliente</span>
+
+<span class="w">    </span><span class="nd">@Serializable</span><span class="w"> </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"avanzar"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Avanzar</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidoId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MensajeCliente</span>
+<span class="p">}</span>
+
+<span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoVivo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoVivo</span><span class="p">)</span>
+
+<span class="nd">@Serializable</span>
+<span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">EstadoVivo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PENDIENTE</span><span class="p">,</span><span class="w"> </span><span class="n">EN_COCINA</span><span class="p">,</span><span class="w"> </span><span class="n">LISTO</span><span class="p">,</span><span class="w"> </span><span class="n">ENTREGADO</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Con una <code>sealed interface</code> serializable, el JSON lleva un campo <code>"type"</code> que dice qué caso es:</p>
+<div class="code"><div class="code-head"><span>json</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"estado"</span><span class="p">,</span><span class="nt">"pedidoId"</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span><span class="nt">"estado"</span><span class="p">:</span><span class="s2">"LISTO"</span><span class="p">}</span></code></pre></div>
+<h3 id="41-ensenarle-json-a-la-conexion">4.1 Enseñarle JSON a la conexión<a class="anchor" href="#41-ensenarle-json-a-la-conexion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="n">encodeDefaults</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">(</span><span class="n">OkHttp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">install</span><span class="p">(</span><span class="n">WebSockets</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">contentConverter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KotlinxWebsocketSerializationConverter</span><span class="p">(</span><span class="n">json</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Y ahora envías y recibes <strong>objetos</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">cliente</span><span class="p">.</span><span class="na">webSocket</span><span class="p">(</span><span class="s">"ws://10.0.2.2:8080/cocina"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">sendSerialized</span><span class="o">&lt;</span><span class="n">MensajeCliente</span><span class="o">&gt;</span><span class="p">(</span><span class="n">MensajeCliente</span><span class="p">.</span><span class="na">CrearPedido</span><span class="p">(</span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">)))</span>
+
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">receiveDeserialized</span><span class="o">&lt;</span><span class="n">MensajeServidor</span><span class="o">&gt;</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">Inicial</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Hay </span><span class="si">${</span><span class="n">m</span><span class="p">.</span><span class="na">pedidos</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s"> pedidos"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">PedidoNuevo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Nuevo: mesa </span><span class="si">${</span><span class="n">m</span><span class="p">.</span><span class="na">pedido</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">CambioEstado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"Pedido </span><span class="si">${</span><span class="n">m</span><span class="p">.</span><span class="na">pedidoId</span><span class="si">}</span><span class="s"> → </span><span class="si">${</span><span class="n">m</span><span class="p">.</span><span class="na">estado</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">Aviso</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">texto</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Fíjate en <code>sendSerialized&lt;MensajeCliente&gt;(…)</code>: indicamos el tipo <strong>padre</strong> para que el JSON incluya el <code>"type"</code>. <code>receiveDeserialized</code> lanza una excepción cuando la conexión se cierra, y eso termina el <code>while</code>.</p>
+<hr />
+<h2 id="5-convertir-la-conexion-en-un-flow">5. Convertir la conexión en un <code>Flow</code><a class="anchor" href="#5-convertir-la-conexion-en-un-flow" aria-label="Enlace a esta sección">#</a></h2>
+<p>En MVVM, la pantalla no debería saber de sockets. El repositorio expone un <strong><code>Flow</code> de mensajes</strong> (<a href="40-kotlin-flows.html">Flows</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaSocket</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="p">:</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">salida</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Channel</span><span class="o">&lt;</span><span class="n">MensajeCliente</span><span class="o">&gt;</span><span class="p">(</span><span class="n">Channel</span><span class="p">.</span><span class="na">BUFFERED</span><span class="p">)</span><span class="w">   </span><span class="c1">// cola de envíos</span>
+
+<span class="w">    </span><span class="cm">/** Mientras alguien lo recolecte, la conexión está abierta. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mensajes</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">MensajeServidor</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">channelFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cliente</span><span class="p">.</span><span class="na">webSocket</span><span class="p">(</span><span class="n">URL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">envios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">salida</span><span class="p">)</span><span class="w"> </span><span class="n">sendSerialized</span><span class="o">&lt;</span><span class="n">MensajeCliente</span><span class="o">&gt;</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w">      </span><span class="c1">// lo que pidamos enviar</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="n">send</span><span class="p">(</span><span class="n">receiveDeserialized</span><span class="o">&lt;</span><span class="n">MensajeServidor</span><span class="o">&gt;</span><span class="p">())</span><span class="w">  </span><span class="c1">// lo que llegue → al Flow</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">envios</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">enviar</span><span class="p">(</span><span class="n">m</span><span class="p">:</span><span class="w"> </span><span class="n">MensajeCliente</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">salida</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ws://10.0.2.2:8080/cocina"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>channelFlow</code> permite emitir desde dentro de la sesión del WebSocket.</li>
+<li>El <code>Flow</code> es <strong>frío</strong>: la conexión se abre cuando alguien llama a <code>collect</code> y se cierra cuando deja de hacerlo.</li>
+<li>Los envíos pasan por un <code>Channel</code> para poder enviar desde fuera (desde el ViewModel) mientras otra corrutina escucha.</li>
+</ul>
+<hr />
+<h2 id="6-reconexion-automatica-y-estado-de-la-conexion">6. Reconexión automática y estado de la conexión<a class="anchor" href="#6-reconexion-automatica-y-estado-de-la-conexion" aria-label="Enlace a esta sección">#</a></h2>
+<p>Los celulares pierden señal todo el tiempo: el mesero entra a la cámara fría, el wifi se cae... La conexión <strong>se va a cortar</strong>. Hay que reconectar solo, esperando cada vez un poco más (<em>backoff</em>).</p>
+<h3 id="61-estado-de-la-conexion">6.1 Estado de la conexión<a class="anchor" href="#61-estado-de-la-conexion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">Conexion</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Conectando</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Conexion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Conectada</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Conexion</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Reintentando</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">intento</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">enSegundos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Conexion</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="62-retrywhen-con-espera-creciente">6.2 <code>retryWhen</code> con espera creciente<a class="anchor" href="#62-retrywhen-con-espera-creciente" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaSocket</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="p">:</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">salida</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Channel</span><span class="o">&lt;</span><span class="n">MensajeCliente</span><span class="o">&gt;</span><span class="p">(</span><span class="n">Channel</span><span class="p">.</span><span class="na">BUFFERED</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_conexion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">Conexion</span><span class="o">&gt;</span><span class="p">(</span><span class="n">Conexion</span><span class="p">.</span><span class="na">Conectando</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">conexion</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">Conexion</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_conexion</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mensajes</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">MensajeServidor</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">channelFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_conexion</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Conexion</span><span class="p">.</span><span class="na">Conectando</span>
+<span class="w">        </span><span class="n">cliente</span><span class="p">.</span><span class="na">webSocket</span><span class="p">(</span><span class="n">URL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">_conexion</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Conexion</span><span class="p">.</span><span class="na">Conectada</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">envios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">salida</span><span class="p">)</span><span class="w"> </span><span class="n">sendSerialized</span><span class="o">&lt;</span><span class="n">MensajeCliente</span><span class="o">&gt;</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="n">send</span><span class="p">(</span><span class="n">receiveDeserialized</span><span class="o">&lt;</span><span class="n">MensajeServidor</span><span class="o">&gt;</span><span class="p">())</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">envios</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">IOException</span><span class="p">(</span><span class="s">"El servidor cerró la conexión"</span><span class="p">)</span><span class="w">    </span><span class="c1">// un cierre normal también reintenta</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">retryWhen</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">causa</span><span class="p">,</span><span class="w"> </span><span class="n">intento</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">causa</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="nd">@retryWhen</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">espera</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">minOf</span><span class="p">(</span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="n">shl</span><span class="w"> </span><span class="n">intento</span><span class="p">.</span><span class="na">toInt</span><span class="p">().</span><span class="na">coerceAtMost</span><span class="p">(</span><span class="m">5</span><span class="p">))</span><span class="w">   </span><span class="c1">// 1, 2, 4, 8, 16, 30 s</span>
+<span class="w">        </span><span class="n">_conexion</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Conexion</span><span class="p">.</span><span class="na">Reintentando</span><span class="p">(</span><span class="n">intento</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">espera</span><span class="p">)</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="n">espera</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1</span><span class="n">_000L</span><span class="p">)</span>
+<span class="w">        </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">enviar</span><span class="p">(</span><span class="n">m</span><span class="p">:</span><span class="w"> </span><span class="n">MensajeCliente</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">salida</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ws://10.0.2.2:8080/cocina"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>retryWhen</code> vuelve a ejecutar <strong>todo</strong> el <code>channelFlow</code> (una conexión nueva) cada vez que hay un error, y espera 1, 2, 4, 8… hasta 30 segundos entre intentos. Así no saturas el servidor cuando está caído.</p>
+<blockquote>
+<p>Al reconectar, el servidor debería mandar de nuevo el <strong>estado completo</strong> (<code>Inicial</code>), porque mientras estabas desconectado pudieron pasar cosas.</p>
+</blockquote>
+<h3 id="63-mantener-viva-la-linea-ping">6.3 Mantener viva la línea: ping<a class="anchor" href="#63-mantener-viva-la-linea-ping" aria-label="Enlace a esta sección">#</a></h3>
+<p>Con OkHttp, el intervalo de ping se configura en el motor:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">(</span><span class="n">OkHttp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">engine</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">preconfigured</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OkHttpClient</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">pingInterval</span><span class="p">(</span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">)</span><span class="w">   </span><span class="c1">// si no hay pong, la conexión se da por muerta</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">install</span><span class="p">(</span><span class="n">WebSockets</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">contentConverter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KotlinxWebsocketSerializationConverter</span><span class="p">(</span><span class="n">json</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Sin ping, una conexión "zombi" (el wifi cambió, el servidor se reinició) puede tardar minutos en notarse.</p>
+<hr />
+<h2 id="7-autenticacion">7. Autenticación<a class="anchor" href="#7-autenticacion" aria-label="Enlace a esta sección">#</a></h2>
+<p>El WebSocket <strong>no</strong> usa tu sesión de Retrofit automáticamente. Manda el token al conectar:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">cliente</span><span class="p">.</span><span class="na">webSocket</span><span class="p">(</span>
+<span class="w">    </span><span class="n">urlString</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">URL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">header</span><span class="p">(</span><span class="n">HttpHeaders</span><span class="p">.</span><span class="na">Authorization</span><span class="p">,</span><span class="w"> </span><span class="s">"Bearer </span><span class="si">${</span><span class="n">sesion</span><span class="p">.</span><span class="na">token</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* … */</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Si el servidor rechaza el token, la conexión falla en el <em>handshake</em> con una excepción. No reintentes infinitamente en ese caso: lleva al login.</p>
+<blockquote>
+<p>Nunca mandes el token en la URL (<code>?token=…</code>): queda guardado en los logs de los servidores.</p>
+</blockquote>
+<hr />
+<h2 id="8-el-ciclo-de-vida-abrir-solo-mientras-se-ve-la-pantalla">8. El ciclo de vida: abrir solo mientras se ve la pantalla<a class="anchor" href="#8-el-ciclo-de-vida-abrir-solo-mientras-se-ve-la-pantalla" aria-label="Enlace a esta sección">#</a></h2>
+<p>Gracias a que el <code>Flow</code> es frío, el ViewModel controla cuándo se abre:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoVivo</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">socket</span><span class="p">.</span><span class="na">mensajes</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">scan</span><span class="p">(</span><span class="n">emptyList</span><span class="o">&lt;</span><span class="n">PedidoVivo</span><span class="o">&gt;</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">aplicar</span><span class="p">(</span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())</span></code></pre></div>
+<p>Con <code>collectAsStateWithLifecycle()</code> en la pantalla:</p>
+<ul>
+<li>La pantalla se ve → se recolecta → <strong>se abre la conexión</strong>.</li>
+<li>La app va a segundo plano → se deja de recolectar → a los 5 s <strong>se cierra</strong>.</li>
+<li>Si giras el teléfono, esos 5 s evitan cerrar y abrir de nuevo.</li>
+</ul>
+<p>Es exactamente lo que quieres para no gastar batería. Si de verdad necesitas la conexión con la app en segundo plano (rara vez), necesitarías un <em>foreground service</em> (<a href="29-alarmas-segundo-plano.html">Alarmas y segundo plano</a>). Casi siempre, FCM es mejor para eso.</p>
+<hr />
+<h2 id="9-un-servidor-de-prueba-con-ktor">9. Un servidor de prueba con Ktor<a class="anchor" href="#9-un-servidor-de-prueba-con-ktor" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para practicar, monta un servidor pequeño en tu computador. Crea un proyecto <strong>Kotlin JVM</strong> aparte en IntelliJ IDEA (o usa el generador de <a href="https://start.ktor.io" target="_blank" rel="noopener">start.ktor.io</a>).</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// build.gradle.kts del servidor</span>
+<span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">kotlin</span><span class="p">(</span><span class="s">"jvm"</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">"2.4.21"</span>
+<span class="w">    </span><span class="n">kotlin</span><span class="p">(</span><span class="s">"plugin.serialization"</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">"2.4.21"</span>
+<span class="w">    </span><span class="n">application</span>
+<span class="p">}</span>
+
+<span class="n">application</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mainClass</span><span class="p">.</span><span class="na">set</span><span class="p">(</span><span class="s">"ServidorKt"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"io.ktor:ktor-server-netty:3.6.2"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"io.ktor:ktor-server-websockets:3.6.2"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"io.ktor:ktor-serialization-kotlinx-json:3.6.2"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"ch.qos.logback:logback-classic:1.5.18"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Usa la misma versión de Kotlin que tu app. Copia también los archivos de mensajes (<code>MensajeServidor</code>, <code>MensajeCliente</code>, <code>PedidoVivo</code>, <code>EstadoVivo</code>) al servidor. Con <a href="https://kotlinlang.org/docs/multiplatform.html" target="_blank" rel="noopener">Kotlin Multiplatform</a> podrías compartirlos en un solo módulo.</p>
+</blockquote>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// src/main/kotlin/Servidor.kt</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">encodeDefaults</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoVivo</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">emptyList</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">eventos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableSharedFlow</span><span class="o">&lt;</span><span class="n">MensajeServidor</span><span class="o">&gt;</span><span class="p">()</span><span class="w">          </span><span class="c1">// lo que se manda a TODOS</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">siguienteId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>
+
+<span class="w">    </span><span class="n">embeddedServer</span><span class="p">(</span><span class="n">Netty</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8080</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">install</span><span class="p">(</span><span class="n">WebSockets</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">contentConverter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KotlinxWebsocketSerializationConverter</span><span class="p">(</span><span class="n">json</span><span class="p">)</span>
+<span class="w">            </span><span class="n">pingPeriod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">15.</span><span class="n">seconds</span>
+<span class="w">            </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">15.</span><span class="n">seconds</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">routing</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">webSocket</span><span class="p">(</span><span class="s">"/cocina"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">sendSerialized</span><span class="o">&lt;</span><span class="n">MensajeServidor</span><span class="o">&gt;</span><span class="p">(</span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">Inicial</span><span class="p">(</span><span class="n">pedidos</span><span class="p">.</span><span class="na">value</span><span class="p">))</span><span class="w">   </span><span class="c1">// el estado completo</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">reenvio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">eventos</span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sendSerialized</span><span class="o">&lt;</span><span class="n">MensajeServidor</span><span class="o">&gt;</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">                </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">receiveDeserialized</span><span class="o">&lt;</span><span class="n">MensajeCliente</span><span class="o">&gt;</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeCliente</span><span class="p">.</span><span class="na">CrearPedido</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="kd">val</span><span class="w"> </span><span class="nv">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PedidoVivo</span><span class="p">(</span><span class="n">siguienteId</span><span class="o">++</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">mesa</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">platos</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoVivo</span><span class="p">.</span><span class="na">PENDIENTE</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">pedidos</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nuevo</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                                </span><span class="n">eventos</span><span class="p">.</span><span class="na">emit</span><span class="p">(</span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">PedidoNuevo</span><span class="p">(</span><span class="n">nuevo</span><span class="p">))</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                            </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeCliente</span><span class="p">.</span><span class="na">Avanzar</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="kd">val</span><span class="w"> </span><span class="nv">actual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedidos</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">pedidoId</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">                                </span><span class="kd">val</span><span class="w"> </span><span class="nv">siguiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EstadoVivo</span><span class="p">.</span><span class="na">entries</span><span class="p">.</span><span class="na">getOrNull</span><span class="p">(</span><span class="n">actual</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">ordinal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">                                </span><span class="n">pedidos</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lista</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">pedidoId</span><span class="p">)</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">siguiente</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                                </span><span class="n">eventos</span><span class="p">.</span><span class="na">emit</span><span class="p">(</span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">CambioEstado</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">pedidoId</span><span class="p">,</span><span class="w"> </span><span class="n">siguiente</span><span class="p">))</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">ClosedReceiveChannelException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="c1">// el cliente se fue</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">reenvio</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">start</span><span class="p">(</span><span class="n">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Ejecuta <code>./gradlew run</code> y el servidor queda en <code>ws://localhost:8080/cocina</code>, que desde el emulador es <code>ws://10.0.2.2:8080/cocina</code>. Desde un celular real, usa la IP de tu PC en el wifi (por ejemplo <code>ws://192.168.1.20:8080/cocina</code>) y añádela al <code>network_security_config</code>.</p>
+<blockquote>
+<p>Este servidor guarda todo en memoria y no tiene seguridad: es solo para aprender. <code>siguienteId++</code> no es seguro con muchas conexiones a la vez; en uno real usarías una base de datos.</p>
+</blockquote>
+<hr />
+<h2 id="10-alternativa-okhttp-directo">10. Alternativa: OkHttp directo<a class="anchor" href="#10-alternativa-okhttp-directo" aria-label="Enlace a esta sección">#</a></h2>
+<p>Si ya tienes OkHttp y no quieres Ktor, OkHttp trae WebSockets con <em>listeners</em>. Lo envuelves en un <code>callbackFlow</code> (<a href="40-kotlin-flows.html">Flows</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">OkHttpClient</span><span class="p">.</span><span class="nf">mensajes</span><span class="p">(</span><span class="n">url</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">callbackFlow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newWebSocket</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Request</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">url</span><span class="p">(</span><span class="n">url</span><span class="p">).</span><span class="na">build</span><span class="p">(),</span>
+<span class="w">        </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">WebSocketListener</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onMessage</span><span class="p">(</span><span class="n">webSocket</span><span class="p">:</span><span class="w"> </span><span class="n">WebSocket</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">trySend</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onFailure</span><span class="p">(</span><span class="n">webSocket</span><span class="p">:</span><span class="w"> </span><span class="n">WebSocket</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">:</span><span class="w"> </span><span class="n">Throwable</span><span class="p">,</span><span class="w"> </span><span class="n">response</span><span class="p">:</span><span class="w"> </span><span class="n">Response?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">close</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onClosed</span><span class="p">(</span><span class="n">webSocket</span><span class="p">:</span><span class="w"> </span><span class="n">WebSocket</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">reason</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">close</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="n">awaitClose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">socket</span><span class="p">.</span><span class="na">close</span><span class="p">(</span><span class="m">1000</span><span class="p">,</span><span class="w"> </span><span class="s">"Adiós"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Funciona igual de bien. Ktor gana en que todo es <code>suspend</code> y en que sirve también para el servidor y para Kotlin Multiplatform.</p>
+<hr />
+<h2 id="11-proyecto-cocina-en-vivo">11. Proyecto: Cocina en vivo<a class="anchor" href="#11-proyecto-cocina-en-vivo" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li>La <strong>tablet de la cocina</strong> ve todos los pedidos y los avanza: Pendiente → En cocina → Listo.</li>
+<li>Los <strong>celulares de los meseros</strong> crean pedidos y ven al instante cuando uno queda <strong>Listo</strong>.</li>
+<li>Arriba, un aviso dice si la conexión está bien o reintentando.</li>
+</ul>
+<h3 id="111-el-cliente-en-hilt">11.1 El cliente en Hilt<a class="anchor" href="#111-el-cliente-en-hilt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// di/RedModule.kt</span>
+<span class="nd">@Module</span>
+<span class="nd">@InstallIn</span><span class="p">(</span><span class="n">SingletonComponent</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="kd">object</span><span class="w"> </span><span class="nc">RedModule</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Provides</span><span class="w"> </span><span class="nd">@Singleton</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">json</span><span class="p">():</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="n">encodeDefaults</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Provides</span><span class="w"> </span><span class="nd">@Singleton</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">clienteKtor</span><span class="p">(</span><span class="n">json</span><span class="p">:</span><span class="w"> </span><span class="n">Json</span><span class="p">):</span><span class="w"> </span><span class="n">HttpClient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">(</span><span class="n">OkHttp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">engine</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">preconfigured</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OkHttpClient</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">pingInterval</span><span class="p">(</span><span class="m">20</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">install</span><span class="p">(</span><span class="n">WebSockets</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">contentConverter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KotlinxWebsocketSerializationConverter</span><span class="p">(</span><span class="n">json</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">install</span><span class="p">(</span><span class="n">Logging</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LogLevel</span><span class="p">.</span><span class="na">INFO</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>CocinaSocket</code> (sección 6.2) lleva <code>@Inject constructor</code>, y lo marcamos <code>@Singleton</code> para que toda la app comparta la misma cola de envíos.</p>
+<h3 id="112-el-viewmodel">11.2 El ViewModel<a class="anchor" href="#112-el-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaVivoUi</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoVivo</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">conexion</span><span class="p">:</span><span class="w"> </span><span class="n">Conexion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Conexion</span><span class="p">.</span><span class="na">Conectando</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">CocinaVivoViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">socket</span><span class="p">:</span><span class="w"> </span><span class="n">CocinaSocket</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">avisos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableSharedFlow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">eventos</span><span class="p">:</span><span class="w"> </span><span class="n">SharedFlow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">avisos</span><span class="p">.</span><span class="na">asSharedFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">socket</span><span class="p">.</span><span class="na">mensajes</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">onEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">CambioEstado</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">estado</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EstadoVivo</span><span class="p">.</span><span class="na">LISTO</span><span class="p">)</span><span class="w"> </span><span class="n">avisos</span><span class="p">.</span><span class="na">emit</span><span class="p">(</span><span class="s">"Pedido </span><span class="si">${</span><span class="n">m</span><span class="p">.</span><span class="na">pedidoId</span><span class="si">}</span><span class="s"> listo 🔔"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">scan</span><span class="p">(</span><span class="n">emptyList</span><span class="o">&lt;</span><span class="n">PedidoVivo</span><span class="o">&gt;</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">aplicar</span><span class="p">(</span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">CocinaVivoUi</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">combine</span><span class="p">(</span><span class="n">pedidos</span><span class="p">,</span><span class="w"> </span><span class="n">socket</span><span class="p">.</span><span class="na">conexion</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">con</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">CocinaVivoUi</span><span class="p">(</span><span class="n">lista</span><span class="p">.</span><span class="na">sortedBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">ordinal</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">con</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">CocinaVivoUi</span><span class="p">())</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">platos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">socket</span><span class="p">.</span><span class="na">enviar</span><span class="p">(</span><span class="n">MensajeCliente</span><span class="p">.</span><span class="na">CrearPedido</span><span class="p">(</span><span class="n">mesa</span><span class="p">,</span><span class="w"> </span><span class="n">platos</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">avanzar</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">socket</span><span class="p">.</span><span class="na">enviar</span><span class="p">(</span><span class="n">MensajeCliente</span><span class="p">.</span><span class="na">Avanzar</span><span class="p">(</span><span class="n">id</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">aplicar</span><span class="p">(</span><span class="n">lista</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoVivo</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">:</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoVivo</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">Inicial</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">pedidos</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">PedidoNuevo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lista</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">pedido</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">CambioEstado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lista</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">pedidoId</span><span class="p">)</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">estado</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">MensajeServidor</span><span class="p">.</span><span class="na">Aviso</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lista</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>scan</code> va construyendo la lista a partir de cada mensaje: es como un <code>fold</code> que emite cada paso. El <code>when</code> sin <code>else</code> nos obliga a manejar cada mensaje nuevo que añadamos.</p>
+<h3 id="113-la-pantalla">11.3 La pantalla<a class="anchor" href="#113-la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CocinaVivoScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">CocinaVivoViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">snackbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHostState</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">viewModel</span><span class="p">.</span><span class="na">eventos</span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">snackbar</span><span class="p">.</span><span class="na">showSnackbar</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">snackbarHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHost</span><span class="p">(</span><span class="n">snackbar</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">floatingActionButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ExtendedFloatingActionButton</span><span class="p">(</span>
+<span class="w">                </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">crear</span><span class="p">(</span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="m">1.</span><span class="p">.</span><span class="m">20</span><span class="p">).</span><span class="na">random</span><span class="p">(),</span><span class="w"> </span><span class="n">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Limonada"</span><span class="p">))</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Add</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Pedido"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">BarraConexion</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">conexion</span><span class="p">)</span>
+<span class="w">            </span><span class="n">LazyColumn</span><span class="p">(</span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">items</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">pedidos</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mesa </span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s"> · </span><span class="si">${</span><span class="n">p</span><span class="p">.</span><span class="na">platos</span><span class="p">.</span><span class="na">joinToString</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">name</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="sc">'_'</span><span class="p">,</span><span class="w"> </span><span class="sc">' '</span><span class="p">))</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">trailingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">estado</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">EstadoVivo</span><span class="p">.</span><span class="na">ENTREGADO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="n">FilledTonalButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">avanzar</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Avanzar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">},</span>
+<span class="w">                        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">animateItem</span><span class="p">(),</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">BarraConexion</span><span class="p">(</span><span class="n">conexion</span><span class="p">:</span><span class="w"> </span><span class="n">Conexion</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="p">(</span><span class="nv">texto</span><span class="p">,</span><span class="w"> </span><span class="nv">color</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">conexion</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Conexion</span><span class="p">.</span><span class="na">Conectada</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"En vivo"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primaryContainer</span>
+<span class="w">        </span><span class="n">Conexion</span><span class="p">.</span><span class="na">Conectando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Conectando…"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">surfaceVariant</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">Conexion</span><span class="p">.</span><span class="na">Reintentando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Sin conexión. Reintento </span><span class="si">${</span><span class="n">conexion</span><span class="p">.</span><span class="na">intento</span><span class="si">}</span><span class="s"> en </span><span class="si">${</span><span class="n">conexion</span><span class="p">.</span><span class="na">enSegundos</span><span class="si">}</span><span class="s"> s"</span><span class="w"> </span><span class="n">to</span>
+<span class="w">            </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">errorContainer</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Surface</span><span class="p">(</span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">textAlign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextAlign</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Abre la app en <strong>dos emuladores</strong> a la vez: cuando avanzas un pedido en uno, el otro cambia al instante.</p>
+<h3 id="114-probarlo">11.4 Probarlo<a class="anchor" href="#114-probarlo" aria-label="Enlace a esta sección">#</a></h3>
+<p>El ViewModel depende de <code>CocinaSocket</code>. Para las <a href="47-pruebas.html">pruebas</a>, extrae una interfaz <code>FuenteCocina</code> con <code>mensajes()</code>, <code>conexion</code> y <code>enviar()</code>, y crea una implementación falsa que emita mensajes con <code>flowOf(…)</code>. Con <strong>Turbine</strong> compruebas que <code>estado</code> termina con la lista correcta.</p>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente para Android</td>
+<td><code>HttpClient(OkHttp) { install(WebSockets) }</code></td>
+</tr>
+<tr>
+<td>Conectar</td>
+<td><code>cliente.webSocket("wss://…") { … }</code></td>
+</tr>
+<tr>
+<td>Enviar / recibir texto</td>
+<td><code>send("…")</code> / <code>for (frame in incoming)</code> + <code>Frame.Text.readText()</code></td>
+</tr>
+<tr>
+<td>Mensajes tipados</td>
+<td><code>sealed interface</code> <code>@Serializable</code> + <code>KotlinxWebsocketSerializationConverter</code></td>
+</tr>
+<tr>
+<td>Enviar / recibir objetos</td>
+<td><code>sendSerialized&lt;Padre&gt;(obj)</code> / <code>receiveDeserialized&lt;Padre&gt;()</code></td>
+</tr>
+<tr>
+<td>Exponerlo a MVVM</td>
+<td><code>channelFlow { cliente.webSocket { … send(…) } }</code></td>
+</tr>
+<tr>
+<td>Reconectar solo</td>
+<td><code>.retryWhen { causa, intento -&gt; delay(backoff); true }</code></td>
+</tr>
+<tr>
+<td>Detectar conexiones muertas</td>
+<td><code>OkHttpClient.Builder().pingInterval(…)</code></td>
+</tr>
+<tr>
+<td>Mandar el token</td>
+<td><code>request = { header(HttpHeaders.Authorization, "Bearer …") }</code></td>
+</tr>
+<tr>
+<td>Abrir solo con la pantalla visible</td>
+<td><code>stateIn(WhileSubscribed(5_000))</code> + <code>collectAsStateWithLifecycle</code></td>
+</tr>
+<tr>
+<td>Servidor de prueba</td>
+<td>Ktor Server: <code>embeddedServer(Netty) { install(WebSockets); routing { webSocket("/…") { } } }</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong><code>CLEARTEXT communication not permitted</code></strong>: usas <code>ws://</code> sin el <code>network_security_config</code>. En producción usa <code>wss://</code>.</li>
+<li><strong><code>localhost</code> desde el emulador</strong>: <code>localhost</code> es el propio emulador. Tu PC es <code>10.0.2.2</code>.</li>
+<li><strong>Olvidar el <code>install(WebSockets)</code></strong>: la conexión falla al hacer el <em>handshake</em>.</li>
+<li><strong>Usar un motor sin WebSockets</strong>: no todos los motores de Ktor lo soportan. En Android usa <strong>OkHttp</strong>.</li>
+<li><strong><code>sendSerialized(MensajeCliente.Avanzar(…))</code> sin el tipo padre</strong>: el JSON sale sin <code>"type"</code> y el servidor no sabe qué es. Usa <code>sendSerialized&lt;MensajeCliente&gt;(…)</code>.</li>
+<li><strong>No reconectar</strong>: el primer túnel o ascensor deja la pantalla "muerta" para siempre.</li>
+<li><strong>Reconectar sin espera</strong>: cientos de intentos por segundo cuando el servidor está caído. Usa <em>backoff</em>.</li>
+<li><strong>Dejar la conexión abierta en segundo plano</strong>: gasta batería y Android la puede matar. Ciérrala con <code>WhileSubscribed</code> y usa FCM.</li>
+<li><strong>Tocar el estado de la UI desde la corrutina del socket sin <code>StateFlow</code></strong>: condiciones de carrera. Todo pasa por el <code>Flow</code> y <code>scan</code>.</li>
+<li><strong>No pedir el estado completo al reconectar</strong>: te pierdes lo que pasó mientras estabas desconectado.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Eco.</strong> Conéctate a <code>wss://echo.websocket.org</code>, escribe un mensaje en un <code>TextField</code> y muestra la respuesta del eco en una lista.</li>
+<li><strong>Servidor.</strong> Monta el servidor de la sección 9 y añade un mensaje <code>Aviso</code> que se mande a todos cuando un pedido pasa a <code>LISTO</code>.</li>
+<li><strong>Reconexión.</strong> Apaga el servidor con la app abierta, mira la barra de "Reintentando" y vuelve a encenderlo.</li>
+<li><strong>Chat de cocina.</strong> Añade a los mensajes <code>ChatCocina(autor, texto)</code> en ambos sentidos y una pestaña de chat entre la cocina y los meseros.</li>
+<li><strong>Pruebas.</strong> Extrae la interfaz <code>FuenteCocina</code>, crea una falsa y prueba con Turbine que <code>CambioEstado</code> actualiza el pedido correcto.</li>
+<li><strong>Proyecto.</strong> Cuando llegue un pedido <code>LISTO</code> y la app esté en segundo plano, que el servidor también mande una push con <a href="31-notificaciones-push-fcm.html">FCM</a>.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://ktor.io/docs/client-websockets.html" target="_blank" rel="noopener">Ktor Client: WebSockets</a></li>
+<li><a href="https://ktor.io/docs/server-websockets.html" target="_blank" rel="noopener">Ktor Server: WebSockets</a></li>
+<li><a href="https://blog.jetbrains.com/ktor/2026/09/18/ktor-3-6-0-is-now-available/" target="_blank" rel="noopener">Ktor 3.6.0: novedades</a></li>
+<li><a href="https://ktor.io/docs/releases.html" target="_blank" rel="noopener">Ktor: lanzamientos</a></li>
+<li><a href="https://central.sonatype.com/artifact/io.ktor/ktor-client-websockets/3.5.1" target="_blank" rel="noopener">ktor-client-websockets en Maven Central</a></li>
+<li><a href="https://developer.android.com/privacy-and-security/security-config" target="_blank" rel="noopener">Configuración de seguridad de red (Android Developers)</a></li>
+<li><a href="https://square.github.io/okhttp/" target="_blank" rel="noopener">OkHttp WebSocket</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc6455" target="_blank" rel="noopener">RFC 6455: el protocolo WebSocket</a></li>
+</ul><nav class="pager"><a class="prev" href="61-ia-en-dispositivo.html"><small>← Anterior</small><span>IA en el teléfono: ML Kit y Gemini Nano</span></a><a class="next" href="63-media3-segundo-plano.html"><small>Siguiente →</small><span>Música en segundo plano con Media3</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-dejar-la-linea-abierta">1. La idea: dejar la línea abierta</a><a class="lvl-3" href="#11-como-funciona-por-dentro">1.1 Cómo funciona por dentro</a><a class="lvl-2" href="#2-preparar-el-proyecto">2. Preparar el proyecto</a><a class="lvl-3" href="#21-gradle">2.1 Gradle</a><a class="lvl-3" href="#22-permiso-y-ws-en-desarrollo">2.2 Permiso y ws:// en desarrollo</a><a class="lvl-2" href="#3-la-primera-conexion">3. La primera conexión</a><a class="lvl-3" href="#31-crear-el-cliente">3.1 Crear el cliente</a><a class="lvl-3" href="#32-conectar-enviar-y-recibir">3.2 Conectar, enviar y recibir</a><a class="lvl-3" href="#33-tipos-de-frame">3.3 Tipos de frame</a><a class="lvl-2" href="#4-mensajes-tipados-con-kotlinxserialization">4. Mensajes tipados con kotlinx.serialization</a><a class="lvl-3" href="#41-ensenarle-json-a-la-conexion">4.1 Enseñarle JSON a la conexión</a><a class="lvl-2" href="#5-convertir-la-conexion-en-un-flow">5. Convertir la conexión en un Flow</a><a class="lvl-2" href="#6-reconexion-automatica-y-estado-de-la-conexion">6. Reconexión automática y estado de la conexión</a><a class="lvl-3" href="#61-estado-de-la-conexion">6.1 Estado de la conexión</a><a class="lvl-3" href="#62-retrywhen-con-espera-creciente">6.2 retryWhen con espera creciente</a><a class="lvl-3" href="#63-mantener-viva-la-linea-ping">6.3 Mantener viva la línea: ping</a><a class="lvl-2" href="#7-autenticacion">7. Autenticación</a><a class="lvl-2" href="#8-el-ciclo-de-vida-abrir-solo-mientras-se-ve-la-pantalla">8. El ciclo de vida: abrir solo mientras se ve la pantalla</a><a class="lvl-2" href="#9-un-servidor-de-prueba-con-ktor">9. Un servidor de prueba con Ktor</a><a class="lvl-2" href="#10-alternativa-okhttp-directo">10. Alternativa: OkHttp directo</a><a class="lvl-2" href="#11-proyecto-cocina-en-vivo">11. Proyecto: Cocina en vivo</a><a class="lvl-3" href="#111-el-cliente-en-hilt">11.1 El cliente en Hilt</a><a class="lvl-3" href="#112-el-viewmodel">11.2 El ViewModel</a><a class="lvl-3" href="#113-la-pantalla">11.3 La pantalla</a><a class="lvl-3" href="#114-probarlo">11.4 Probarlo</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

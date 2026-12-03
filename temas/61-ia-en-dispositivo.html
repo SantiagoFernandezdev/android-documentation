@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA en el teléfono: ML Kit y Gemini Nano · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link active" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 15 · IA y tiempo real <span>/</span> IA en el teléfono: ML Kit y Gemini Nano</p><h1>IA en el teléfono: ML Kit y Gemini Nano</h1>
+<blockquote>
+<p>IA que corre <strong>dentro del teléfono</strong>, sin internet, gratis y sin que los datos salgan del dispositivo. Primero <strong>ML Kit</strong>, las herramientas listas de Google: leer texto de una foto, escanear códigos QR, traducir sin conexión, detectar el idioma y escanear documentos. Después, <strong>Gemini Nano</strong> con la <strong>Prompt API</strong> de ML Kit, un modelo generativo pequeño que vive en el teléfono. Y al final, cómo combinarlo con la nube (<strong>modo híbrido</strong>).
+Proyecto: el <strong>escáner de la cocina</strong>: lee la factura del proveedor, saca los ingredientes con Nano (o con la nube si el teléfono no tiene Nano), traduce el menú al inglés y escanea el QR de cada mesa.
+Tema anterior: <a href="60-ia-gemini.html">IA en la nube con Gemini</a>. Siguiente: <a href="62-websockets.html">WebSockets y tiempo real</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-dos-familias-de-ia-en-el-telefono">1. La idea: dos familias de IA en el teléfono<a class="anchor" href="#1-la-idea-dos-familias-de-ia-en-el-telefono" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>ML Kit clásico</th>
+<th>Gemini Nano (ML Kit GenAI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué es</td>
+<td>Modelos <strong>especializados</strong>: uno lee texto, otro códigos…</td>
+<td>Un modelo <strong>generativo</strong> pequeño: le hablas con un prompt</td>
+</tr>
+<tr>
+<td>Teléfonos</td>
+<td><strong>Casi todos</strong> (Android 5+ / 6+)</td>
+<td>Solo los compatibles con <strong>AICore</strong> (Pixel 9 en adelante, Galaxy S25, otros recientes)</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>Estable desde hace años</td>
+<td>Prompt API en <strong>beta</strong></td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td>OCR, QR, traducción, idioma, documentos</td>
+<td>Resumir, extraer datos, reescribir, describir una foto</td>
+</tr>
+<tr>
+<td>Tamaño</td>
+<td>Pequeño (o nada, si lo da Play Services)</td>
+<td>Lo descarga el sistema, compartido entre apps</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagrama"><img src="../assets/img/ia-nube-telefono.svg" alt="La app usa ML Kit y Gemini Nano dentro del teléfono; la nube solo si hace falta" loading="lazy"><figcaption>La app usa ML Kit y Gemini Nano dentro del teléfono; la nube solo si hace falta</figcaption></figure>
+<h3 id="11-incluido-o-de-play-services">1.1 "Incluido" o "de Play Services"<a class="anchor" href="#11-incluido-o-de-play-services" aria-label="Enlace a esta sección">#</a></h3>
+<p>Muchos modelos de ML Kit vienen en dos sabores:</p>
+<ul>
+<li><strong>Incluido</strong> (<em>bundled</em>): el modelo va <strong>dentro de tu APK</strong>. Funciona desde el primer segundo, pero la app pesa más.</li>
+<li><strong>De Google Play Services</strong> (<em>unbundled</em>): Play Services lo descarga y lo comparte entre apps. Tu APK no crece, pero la primera vez hay que esperar la descarga.</li>
+</ul>
+<p>Para aprender, usa el incluido. Para publicar, el de Play Services suele ser mejor.</p>
+<h3 id="12-las-dependencias">1.2 Las dependencias<a class="anchor" href="#12-las-dependencias" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># gradle/libs.versions.toml</span>
+<span class="k">[versions]</span>
+<span class="n">mlkitTextRecognition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"16.0.1"</span>
+<span class="n">codeScanner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"16.1.0"</span>
+<span class="n">mlkitTranslate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"17.0.3"</span>
+<span class="n">mlkitLanguageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"17.0.6"</span>
+<span class="n">documentScanner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"16.0.0"</span>
+<span class="n">genaiPrompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0-beta5"</span>
+<span class="n">coroutinesPlayServices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.10.2"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">mlkit-text-recognition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.mlkit"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"text-recognition"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"mlkitTextRecognition"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">play-services-code-scanner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.android.gms"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"play-services-code-scanner"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"codeScanner"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">mlkit-translate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.mlkit"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"translate"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"mlkitTranslate"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">mlkit-language-id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.mlkit"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"language-id"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"mlkitLanguageId"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">play-services-document-scanner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.android.gms"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"play-services-mlkit-document-scanner"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"documentScanner"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">mlkit-genai-prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.mlkit"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"genai-prompt"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"genaiPrompt"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">kotlinx-coroutines-play-services</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"org.jetbrains.kotlinx"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"kotlinx-coroutines-play-services"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"coroutinesPlayServices"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Solo añade las que uses. Las APIs clásicas de ML Kit devuelven un <code>Task</code>; con <code>kotlinx-coroutines-play-services</code> lo esperas con <code>.await()</code>, igual que en <a href="46-firebase.html">Firebase</a>.</p>
+<hr />
+<h2 id="2-leer-texto-de-una-foto-ocr">2. Leer texto de una foto (OCR)<a class="anchor" href="#2-leer-texto-de-una-foto-ocr" aria-label="Enlace a esta sección">#</a></h2>
+<p>El reconocimiento de texto convierte una foto (una factura, un letrero, una carta) en <code>String</code>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">LectorTexto</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">reconocedor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextRecognition</span><span class="p">.</span><span class="na">getClient</span><span class="p">(</span><span class="n">TextRecognizerOptions</span><span class="p">.</span><span class="na">DEFAULT_OPTIONS</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leer</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri</span><span class="p">):</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// com.google.mlkit.vision.text.Text</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">imagen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InputImage</span><span class="p">.</span><span class="na">fromFilePath</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">uri</span><span class="p">)</span><span class="w">   </span><span class="c1">// también: fromBitmap(bitmap, rotacion)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">reconocedor</span><span class="p">.</span><span class="na">process</span><span class="p">(</span><span class="n">imagen</span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>El resultado <code>Text</code> viene organizado en <strong>bloques</strong>, <strong>líneas</strong> y <strong>elementos</strong> (palabras), cada uno con su posición en la foto:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lectorTexto</span><span class="p">.</span><span class="na">leer</span><span class="p">(</span><span class="n">uri</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">resultado</span><span class="p">.</span><span class="na">text</span><span class="p">)</span><span class="w">                          </span><span class="c1">// todo el texto</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">bloque</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">resultado</span><span class="p">.</span><span class="na">textBlocks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">linea</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">bloque</span><span class="p">.</span><span class="na">lines</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">linea</span><span class="p">.</span><span class="na">text</span><span class="si">}</span><span class="s">  @ </span><span class="si">${</span><span class="n">linea</span><span class="p">.</span><span class="na">boundingBox</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w">   </span><span class="c1">// la caja donde está en la foto</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>DEFAULT_OPTIONS</code> reconoce alfabeto latino (español, inglés…). Hay opciones para chino, japonés, coreano y devanagari con otras librerías.</p>
+</blockquote>
+<h3 id="21-en-vivo-con-camerax">2.1 En vivo con CameraX<a class="anchor" href="#21-en-vivo-con-camerax" aria-label="Enlace a esta sección">#</a></h3>
+<p>Con el <code>ImageAnalysis</code> de <a href="32-camarax-fotos.html">CameraX</a> puedes leer texto mientras apuntas:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">imageAnalysis</span><span class="p">.</span><span class="na">setAnalyzer</span><span class="p">(</span><span class="n">executor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proxy</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mediaImage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">proxy</span><span class="p">.</span><span class="na">image</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proxy</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="w"> </span><span class="k">return</span><span class="nd">@setAnalyzer</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">imagen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InputImage</span><span class="p">.</span><span class="na">fromMediaImage</span><span class="p">(</span><span class="n">mediaImage</span><span class="p">,</span><span class="w"> </span><span class="n">proxy</span><span class="p">.</span><span class="na">imageInfo</span><span class="p">.</span><span class="na">rotationDegrees</span><span class="p">)</span>
+<span class="w">    </span><span class="n">reconocedor</span><span class="p">.</span><span class="na">process</span><span class="p">(</span><span class="n">imagen</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addOnSuccessListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onTexto</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">text</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addOnCompleteListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proxy</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">      </span><span class="c1">// ¡siempre cerrar!</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="3-escanear-codigos-qr-sin-pedir-permiso-de-camara">3. Escanear códigos QR sin pedir permiso de cámara<a class="anchor" href="#3-escanear-codigos-qr-sin-pedir-permiso-de-camara" aria-label="Enlace a esta sección">#</a></h2>
+<p>El <strong>escáner de códigos de Google</strong> abre su propia pantalla de cámara (la de Play Services), así <strong>tu app no necesita el permiso de cámara</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">EscanerQr</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">opciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GmsBarcodeScannerOptions</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setBarcodeFormats</span><span class="p">(</span><span class="n">Barcode</span><span class="p">.</span><span class="na">FORMAT_QR_CODE</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">enableAutoZoom</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="cm">/** Devuelve el texto del QR o null si la persona cancela. */</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">escanear</span><span class="p">():</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">GmsBarcodeScanning</span><span class="p">.</span><span class="na">getClient</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">opciones</span><span class="p">).</span><span class="na">startScan</span><span class="p">().</span><span class="na">await</span><span class="p">().</span><span class="na">rawValue</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">MlKitException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Ejemplo TatisNela: cada mesa tiene un QR con <code>tatisnela://mesa/4</code>. El mesero lo escanea y el pedido se asigna a esa mesa (como en <a href="42-deep-links.html">Deep links</a>).</p>
+<blockquote>
+<p>Si quieres <strong>tu propia</strong> pantalla de cámara (por ejemplo, escanear muchos códigos seguidos), usa <code>com.google.mlkit:barcode-scanning</code> con CameraX. Ahí sí necesitas el permiso de cámara. Lo hacemos paso a paso en <a href="66-escaner-codigos-documentos.html">Escáner de códigos y documentos</a>.</p>
+</blockquote>
+<hr />
+<h2 id="4-detectar-el-idioma-y-traducir-sin-internet">4. Detectar el idioma y traducir sin internet<a class="anchor" href="#4-detectar-el-idioma-y-traducir-sin-internet" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-en-que-idioma-esta">4.1 ¿En qué idioma está?<a class="anchor" href="#41-en-que-idioma-esta" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">idioma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LanguageIdentification</span><span class="p">.</span><span class="na">getClient</span><span class="p">().</span><span class="na">identifyLanguage</span><span class="p">(</span><span class="s">"Where is the bathroom?"</span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+<span class="c1">// "en"  ("und" si no está seguro)</span></code></pre></div>
+<h3 id="42-traducir">4.2 Traducir<a class="anchor" href="#42-traducir" aria-label="Enlace a esta sección">#</a></h3>
+<p>La traducción descarga un modelo de ~30 MB <strong>por idioma</strong> la primera vez. Después funciona <strong>sin internet</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">TraductorMenu</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">traductor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Translation</span><span class="p">.</span><span class="na">getClient</span><span class="p">(</span>
+<span class="w">        </span><span class="n">TranslatorOptions</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSourceLanguage</span><span class="p">(</span><span class="n">TranslateLanguage</span><span class="p">.</span><span class="na">SPANISH</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setTargetLanguage</span><span class="p">(</span><span class="n">TranslateLanguage</span><span class="p">.</span><span class="na">ENGLISH</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">prepararModelo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">condiciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DownloadConditions</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">requireWifi</span><span class="p">().</span><span class="na">build</span><span class="p">()</span><span class="w">   </span><span class="c1">// no gastar datos</span>
+<span class="w">        </span><span class="n">traductor</span><span class="p">.</span><span class="na">downloadModelIfNeeded</span><span class="p">(</span><span class="n">condiciones</span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">traducir</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">traductor</span><span class="p">.</span><span class="na">translate</span><span class="p">(</span><span class="n">texto</span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cerrar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">traductor</span><span class="p">.</span><span class="na">close</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">traductorMenu</span><span class="p">.</span><span class="na">prepararModelo</span><span class="p">()</span>
+<span class="n">traductorMenu</span><span class="p">.</span><span class="na">traducir</span><span class="p">(</span><span class="s">"Ajiaco santafereño con mazorca y alcaparras"</span><span class="p">)</span>
+<span class="c1">// "Santafereño ajiaco with corn on the cob and capers"</span></code></pre></div>
+<ul>
+<li>Llama a <code>close()</code> cuando ya no lo uses (por ejemplo, en <code>onCleared()</code> del ViewModel).</li>
+<li>La calidad es buena para frases cortas. Para textos largos y elegantes, la nube (<a href="60-ia-gemini.html">Gemini</a>) traduce mejor.</li>
+</ul>
+<hr />
+<h2 id="5-escanear-documentos">5. Escanear documentos<a class="anchor" href="#5-escanear-documentos" aria-label="Enlace a esta sección">#</a></h2>
+<p>El <strong>escáner de documentos</strong> abre una pantalla completa de Play Services que detecta los bordes, recorta, endereza y quita sombras. Tampoco pide permiso de cámara.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonEscanearFactura</span><span class="p">(</span><span class="n">onEscaneado</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Uri</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalActivity</span><span class="p">.</span><span class="na">current</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">opciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">GmsDocumentScannerOptions</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setGalleryImportAllowed</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setPageLimit</span><span class="p">(</span><span class="m">3</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setResultFormats</span><span class="p">(</span><span class="n">GmsDocumentScannerOptions</span><span class="p">.</span><span class="na">RESULT_FORMAT_JPEG</span><span class="p">,</span><span class="w"> </span><span class="n">GmsDocumentScannerOptions</span><span class="p">.</span><span class="na">RESULT_FORMAT_PDF</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setScannerMode</span><span class="p">(</span><span class="n">GmsDocumentScannerOptions</span><span class="p">.</span><span class="na">SCANNER_MODE_FULL</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lanzador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">StartIntentSenderForResult</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">resultCode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Activity</span><span class="p">.</span><span class="na">RESULT_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GmsDocumentScanningResult</span><span class="p">.</span><span class="na">fromActivityResultIntent</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">data</span><span class="p">)</span>
+<span class="w">            </span><span class="n">resultado</span><span class="o">?.</span><span class="na">pages</span><span class="o">?.</span><span class="na">firstOrNull</span><span class="p">()</span><span class="o">?.</span><span class="na">imageUri</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">onEscaneado</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">GmsDocumentScanning</span><span class="p">.</span><span class="na">getClient</span><span class="p">(</span><span class="n">opciones</span><span class="p">).</span><span class="na">getStartScanIntent</span><span class="p">(</span><span class="n">activity</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addOnSuccessListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lanzador</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">IntentSenderRequest</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="nb">it</span><span class="p">).</span><span class="na">build</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Escanear factura"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>resultado.pdf?.uri</code> te da el PDF con todas las páginas, listo para guardar o compartir.</p>
+<hr />
+<h2 id="6-gemini-nano-ia-generativa-dentro-del-telefono">6. Gemini Nano: IA generativa dentro del teléfono<a class="anchor" href="#6-gemini-nano-ia-generativa-dentro-del-telefono" aria-label="Enlace a esta sección">#</a></h2>
+<p><strong>Gemini Nano</strong> es la versión pequeña de Gemini. No la incluyes en tu APK: vive en <strong>AICore</strong>, un servicio del sistema que la descarga y la comparte entre apps. Tú le hablas con la <strong>Prompt API</strong> de ML Kit.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bueno para</th>
+<th>No tan bueno para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraer datos de un texto ("¿cuál es el total?")</td>
+<td>Respuestas largas (más de ~4.000 tokens de salida)</td>
+</tr>
+<tr>
+<td>Resumir una reseña o un pedido</td>
+<td>Conocimiento del mundo muy específico</td>
+</tr>
+<tr>
+<td>Reescribir un mensaje con otro tono</td>
+<td>Prompts de entrada enormes (máx. ~4.000 tokens de entrada)</td>
+</tr>
+<tr>
+<td>Describir o clasificar una foto</td>
+<td>Teléfonos viejos (no está disponible)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="61-requisitos">6.1 Requisitos<a class="anchor" href="#61-requisitos" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li><code>minSdk</code> 26 o más.</li>
+<li>Un teléfono con <strong>AICore</strong> y Gemini Nano. No funciona en teléfonos con <strong>bootloader desbloqueado</strong>.</li>
+<li>El emulador normal <strong>no</strong> tiene Nano. Prueba en un teléfono real compatible.</li>
+<li>AICore pone una <strong>cuota</strong> por app: no la llames en bucle.</li>
+</ul>
+<h3 id="62-esta-disponible">6.2 ¿Está disponible?<a class="anchor" href="#62-esta-disponible" aria-label="Enlace a esta sección">#</a></h3>
+<p>Antes de mostrar cualquier botón de IA, pregunta:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">modeloNano</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Generation</span><span class="p">.</span><span class="na">getClient</span><span class="p">()</span>
+
+<span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">modeloNano</span><span class="p">.</span><span class="na">checkStatus</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FeatureStatus</span><span class="p">.</span><span class="na">AVAILABLE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* listo para usar */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">FeatureStatus</span><span class="p">.</span><span class="na">DOWNLOADABLE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* se puede descargar */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">FeatureStatus</span><span class="p">.</span><span class="na">DOWNLOADING</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* se está descargando */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">FeatureStatus</span><span class="p">.</span><span class="na">UNAVAILABLE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* este teléfono no tiene Nano: usa la nube o esconde el botón */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="63-descargar-el-modelo">6.3 Descargar el modelo<a class="anchor" href="#63-descargar-el-modelo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">modeloNano</span><span class="p">.</span><span class="na">download</span><span class="p">().</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">DownloadStatus</span><span class="p">.</span><span class="na">DownloadStarted</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">mostrar</span><span class="p">(</span><span class="s">"Descargando el modelo…"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">DownloadStatus</span><span class="p">.</span><span class="na">DownloadProgress</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">mostrar</span><span class="p">(</span><span class="s">"Descargando…"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">DownloadStatus</span><span class="p">.</span><span class="na">DownloadCompleted</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">mostrar</span><span class="p">(</span><span class="s">"¡Listo!"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">DownloadStatus</span><span class="p">.</span><span class="na">DownloadFailed</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">mostrar</span><span class="p">(</span><span class="s">"No se pudo descargar"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Fíjate: <code>DownloadStatus</code> es una jerarquía <strong>sellada</strong> (<a href="59-kotlin-clases.html">Clases y sealed</a>), por eso el <code>when</code> no necesita <code>else</code>.</p>
+<h3 id="64-preguntar">6.4 Preguntar<a class="anchor" href="#64-preguntar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modeloNano</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span><span class="s">"Escribe un saludo corto para un cliente que cumple años"</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="n">respuesta</span><span class="p">.</span><span class="na">candidates</span><span class="p">.</span><span class="na">first</span><span class="p">().</span><span class="na">text</span><span class="p">)</span></code></pre></div>
+<p>Con opciones:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modeloNano</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span>
+<span class="w">    </span><span class="n">generateContentRequest</span><span class="p">(</span><span class="n">TextPart</span><span class="p">(</span><span class="s">"Resume en una línea: </span><span class="si">$</span><span class="n">resena</span><span class="s">"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.2f</span><span class="w">      </span><span class="c1">// preciso</span>
+<span class="w">        </span><span class="n">topK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>
+<span class="w">        </span><span class="n">maxOutputTokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">)</span></code></pre></div>
+<p>En vivo (streaming), con un <code>Flow</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">modeloNano</span><span class="p">.</span><span class="na">generateContentStream</span><span class="p">(</span><span class="s">"Inventa un nombre para un postre con arequipe"</span><span class="p">).</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pedazo</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">texto</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">pedazo</span><span class="p">.</span><span class="na">candidates</span><span class="p">.</span><span class="na">first</span><span class="p">().</span><span class="na">text</span>
+<span class="p">}</span></code></pre></div>
+<p>Con imágenes (hasta 10 por petición):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modeloNano</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span>
+<span class="w">    </span><span class="n">generateContentRequest</span><span class="p">(</span><span class="n">ImagePart</span><span class="p">(</span><span class="n">fotoPlato</span><span class="p">),</span><span class="w"> </span><span class="n">TextPart</span><span class="p">(</span><span class="s">"¿Qué plato es? Responde solo el nombre."</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="p">)</span></code></pre></div>
+<blockquote>
+<p><strong>Calentar</strong> el modelo: <code>modeloNano.warmup()</code> lo carga en memoria antes de que la persona pregunte. La primera respuesta llega más rápido.</p>
+</blockquote>
+<h3 id="65-contar-tokens">6.5 Contar tokens<a class="anchor" href="#65-contar-tokens" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modeloNano</span><span class="p">.</span><span class="na">countTokens</span><span class="p">(</span><span class="n">generateContentRequest</span><span class="p">(</span><span class="n">TextPart</span><span class="p">(</span><span class="n">textoLargo</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}).</span><span class="na">totalTokens</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">3</span><span class="n">_500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* recorta el texto o usa la nube */</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="66-las-otras-apis-de-ml-kit-genai">6.6 Las otras APIs de ML Kit GenAI<a class="anchor" href="#66-las-otras-apis-de-ml-kit-genai" aria-label="Enlace a esta sección">#</a></h3>
+<p>Además de la Prompt API (libre), hay APIs listas para tareas concretas que también usan Nano. Son más fáciles, pero con menos idiomas:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Qué hace</th>
+<th>Artefacto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Summarization</td>
+<td>Resume un texto en viñetas</td>
+<td><code>genai-summarization</code></td>
+</tr>
+<tr>
+<td>Proofreading</td>
+<td>Corrige ortografía y gramática</td>
+<td><code>genai-proofreading</code></td>
+</tr>
+<tr>
+<td>Rewriting</td>
+<td>Reescribe con otro tono (formal, corto, con emojis…)</td>
+<td><code>genai-rewriting</code></td>
+</tr>
+<tr>
+<td>Image description</td>
+<td>Describe una foto en una frase</td>
+<td><code>genai-image-description</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Están en <code>1.0.0-beta1</code> y soportan pocos idiomas (empezaron por inglés, japonés y coreano). Revisa la <a href="https://developers.google.com/ml-kit/genai" target="_blank" rel="noopener">guía de ML Kit GenAI</a> antes de usarlas en español. Para español, la <strong>Prompt API</strong> con buenas instrucciones suele ir mejor.</p>
+<hr />
+<h2 id="7-hibrido-nano-si-se-puede-nube-si-no">7. Híbrido: Nano si se puede, nube si no<a class="anchor" href="#7-hibrido-nano-si-se-puede-nube-si-no" aria-label="Enlace a esta sección">#</a></h2>
+<p>La mayoría de tus clientes <strong>no</strong> tendrán un teléfono con Nano. La solución es una <strong>interfaz</strong> con dos implementaciones (como en <a href="59-kotlin-clases.html">Clases</a>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">interface</span><span class="w"> </span><span class="nc">ExtractorIA</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">extraer</span><span class="p">(</span><span class="n">prompt</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">ExtractorNano</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ExtractorIA</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Generation</span><span class="p">.</span><span class="na">getClient</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">disponible</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">checkStatus</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FeatureStatus</span><span class="p">.</span><span class="na">AVAILABLE</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">extraer</span><span class="p">(</span><span class="n">prompt</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">modelo</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span><span class="n">generateContentRequest</span><span class="p">(</span><span class="n">TextPart</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.1f</span><span class="w"> </span><span class="p">})</span>
+<span class="w">            </span><span class="p">.</span><span class="na">candidates</span><span class="p">.</span><span class="na">first</span><span class="p">().</span><span class="na">text</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">ExtractorNube</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="nd">@Named</span><span class="p">(</span><span class="s">"extractor"</span><span class="p">)</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">modelo</span><span class="p">:</span><span class="w"> </span><span class="n">GenerativeModel</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ExtractorIA</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">extraer</span><span class="p">(</span><span class="n">prompt</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">generateContent</span><span class="p">(</span><span class="n">prompt</span><span class="p">).</span><span class="na">text</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">ExtractorHibrido</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nano</span><span class="p">:</span><span class="w"> </span><span class="n">ExtractorNano</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nube</span><span class="p">:</span><span class="w"> </span><span class="n">ExtractorNube</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ExtractorIA</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">extraer</span><span class="p">(</span><span class="n">prompt</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nano</span><span class="p">.</span><span class="na">disponible</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">nano</span><span class="p">.</span><span class="na">extraer</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrElse</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">nube</span><span class="p">.</span><span class="na">extraer</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// si Nano falla, nube</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">nube</span><span class="p">.</span><span class="na">extraer</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>El ViewModel solo conoce <code>ExtractorIA</code>. No sabe (ni le importa) dónde corre.</p>
+<h3 id="71-la-opcion-de-firebase-experimental">7.1 La opción de Firebase (experimental)<a class="anchor" href="#71-la-opcion-de-firebase-experimental" aria-label="Enlace a esta sección">#</a></h3>
+<p>Firebase AI Logic también tiene un <strong>modo híbrido</strong> que hace esto por ti con <code>onDeviceConfig = OnDeviceConfig(mode = InferenceMode.PREFER_ON_DEVICE)</code> y los modos <code>ONLY_ON_DEVICE</code>, <code>PREFER_IN_CLOUD</code> y <code>ONLY_IN_CLOUD</code>. Usa la librería <code>firebase-ai-ondevice</code> (en beta) y está marcado como <strong>experimental</strong>: puede cambiar. Vale la pena conocerlo, pero para aprender, la versión manual de arriba te enseña más.</p>
+<hr />
+<h2 id="8-proyecto-el-escaner-de-la-cocina">8. Proyecto: el escáner de la cocina<a class="anchor" href="#8-proyecto-el-escaner-de-la-cocina" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una pantalla con tres botones:</p>
+<ol>
+<li><strong>Escanear factura</strong> del proveedor → OCR → IA extrae los ingredientes y el total como JSON → lista.</li>
+<li><strong>Traducir menú</strong> al inglés, sin internet.</li>
+<li><strong>Escanear mesa</strong> (QR) → asigna la mesa.</li>
+</ol>
+<h3 id="81-los-datos">8.1 Los datos<a class="anchor" href="#81-los-datos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">LineaFactura</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">producto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Factura</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">proveedor</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">lineas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">LineaFactura</span><span class="o">&gt;</span><span class="p">)</span>
+
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">EscanerUi</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Inicio</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EscanerUi</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Trabajando</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">paso</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EscanerUi</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">FacturaLista</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">factura</span><span class="p">:</span><span class="w"> </span><span class="n">Factura</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">usoNano</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EscanerUi</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">MenuTraducido</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">lineas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EscanerUi</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">MesaAsignada</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EscanerUi</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EscanerUi</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="82-el-repositorio">8.2 El repositorio<a class="anchor" href="#82-el-repositorio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CocinaEscanerRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">lector</span><span class="p">:</span><span class="w"> </span><span class="n">LectorTexto</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">extractor</span><span class="p">:</span><span class="w"> </span><span class="n">ExtractorHibrido</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nano</span><span class="p">:</span><span class="w"> </span><span class="n">ExtractorNano</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">traductor</span><span class="p">:</span><span class="w"> </span><span class="n">TraductorMenu</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">escanerQr</span><span class="p">:</span><span class="w"> </span><span class="n">EscanerQr</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="n">isLenient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leerFactura</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri</span><span class="p">):</span><span class="w"> </span><span class="n">Pair</span><span class="o">&lt;</span><span class="n">Factura</span><span class="p">,</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">leer</span><span class="p">(</span><span class="n">uri</span><span class="p">).</span><span class="na">text</span>
+<span class="w">        </span><span class="n">require</span><span class="p">(</span><span class="n">texto</span><span class="p">.</span><span class="na">isNotBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"No encontré texto en la foto"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+<span class="s">            Del siguiente texto de una factura, extrae los datos.</span>
+<span class="s">            Responde SOLO con JSON con esta forma, sin explicaciones ni ```:</span>
+<span class="s">            {"proveedor": "texto", "total": numero, "lineas": [{"producto": "texto", "cantidad": "texto", "precio": numero}]}</span>
+<span class="s">            Los precios en pesos colombianos, sin puntos ni signos.</span>
+
+<span class="s">            Texto:</span>
+<span class="s">            </span><span class="si">${</span><span class="n">texto</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="m">6</span><span class="n">_000</span><span class="p">)</span><span class="si">}</span>
+<span class="s">        """</span><span class="p">.</span><span class="na">trimIndent</span><span class="p">()</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">usoNano</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nano</span><span class="p">.</span><span class="na">disponible</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">extractor</span><span class="p">.</span><span class="na">extraer</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">substringAfter</span><span class="p">(</span><span class="s">"{"</span><span class="p">).</span><span class="na">substringBeforeLast</span><span class="p">(</span><span class="s">"}"</span><span class="p">)</span><span class="w">          </span><span class="c1">// por si el modelo añade texto</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">json</span><span class="p">.</span><span class="na">decodeFromString</span><span class="o">&lt;</span><span class="n">Factura</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"{</span><span class="si">$</span><span class="n">respuesta</span><span class="s">}"</span><span class="p">)</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">usoNano</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">traducirMenu</span><span class="p">(</span><span class="n">platos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">traductor</span><span class="p">.</span><span class="na">prepararModelo</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">platos</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">traductor</span><span class="p">.</span><span class="na">traducir</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">escanearMesa</span><span class="p">():</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">escanerQr</span><span class="p">.</span><span class="na">escanear</span><span class="p">()</span><span class="o">?.</span><span class="na">substringAfter</span><span class="p">(</span><span class="s">"mesa/"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="o">?.</span><span class="na">toIntOrNull</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Nano no tiene <code>responseSchema</code> como la nube, así que pedimos el JSON en el prompt y limpiamos la respuesta. Si el <code>decodeFromString</code> falla, el ViewModel muestra un error amable.</p>
+</blockquote>
+<h3 id="83-el-viewmodel">8.3 El ViewModel<a class="anchor" href="#83-el-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">EscanerViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">CocinaEscanerRepository</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">traductor</span><span class="p">:</span><span class="w"> </span><span class="n">TraductorMenu</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">EscanerUi</span><span class="o">&gt;</span><span class="p">(</span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">Inicio</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">EscanerUi</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">factura</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ejecutar</span><span class="p">(</span><span class="s">"Leyendo la factura…"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="p">(</span><span class="nv">factura</span><span class="p">,</span><span class="w"> </span><span class="nv">usoNano</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">leerFactura</span><span class="p">(</span><span class="n">uri</span><span class="p">)</span>
+<span class="w">        </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">FacturaLista</span><span class="p">(</span><span class="n">factura</span><span class="p">,</span><span class="w"> </span><span class="n">usoNano</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">traducir</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ejecutar</span><span class="p">(</span><span class="s">"Traduciendo (sin internet)…"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">MenuTraducido</span><span class="p">(</span><span class="n">repo</span><span class="p">.</span><span class="na">traducirMenu</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"Ajiaco santafereño"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja paisa"</span><span class="p">,</span><span class="w"> </span><span class="s">"Natas con arequipe"</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mesa</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ejecutar</span><span class="p">(</span><span class="s">"Abriendo el escáner…"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">repo</span><span class="p">.</span><span class="na">escanearMesa</span><span class="p">()</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">MesaAsignada</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">Inicio</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">ejecutar</span><span class="p">(</span><span class="n">paso</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">bloque</span><span class="p">:</span><span class="w"> </span><span class="n">suspend</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">Trabajando</span><span class="p">(</span><span class="n">paso</span><span class="p">)</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">_estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">bloque</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">CancellationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">SerializationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"No entendí la factura. Prueba con una foto más clara."</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Algo salió mal"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCleared</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">traductor</span><span class="p">.</span><span class="na">cerrar</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="84-la-pantalla">8.4 La pantalla<a class="anchor" href="#84-la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">EscanerScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">EscanerViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">BotonEscanearFactura</span><span class="p">(</span><span class="n">onEscaneado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">factura</span><span class="p">)</span>
+<span class="w">        </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">traducir</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Traducir menú al inglés"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">mesa</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Escanear QR de la mesa"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">HorizontalDivider</span><span class="p">()</span>
+
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">Inicio</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Elige una acción"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">Trabajando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Row</span><span class="p">(</span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">CircularProgressIndicator</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">20.</span><span class="n">dp</span><span class="p">));</span><span class="w"> </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">));</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">paso</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">FacturaLista</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">AssistChip</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">usoNano</span><span class="p">)</span><span class="w"> </span><span class="s">"Hecho en el teléfono 🔒"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Hecho en la nube ☁️"</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">factura</span><span class="p">.</span><span class="na">proveedor</span><span class="si">}</span><span class="s">: </span><span class="err">$</span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">factura</span><span class="p">.</span><span class="na">total</span><span class="si">}</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">                </span><span class="n">e</span><span class="p">.</span><span class="na">factura</span><span class="p">.</span><span class="na">lineas</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"• </span><span class="si">${</span><span class="nb">it</span><span class="p">.</span><span class="na">cantidad</span><span class="si">}</span><span class="s"> </span><span class="si">${</span><span class="nb">it</span><span class="p">.</span><span class="na">producto</span><span class="si">}</span><span class="s"> — </span><span class="err">$</span><span class="si">${</span><span class="nb">it</span><span class="p">.</span><span class="na">precio</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">MenuTraducido</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">lineas</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="n">es</span><span class="p">,</span><span class="w"> </span><span class="n">en</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">$</span><span class="n">es</span><span class="s"> → </span><span class="si">$</span><span class="n">en</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">MesaAsignada</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Pedido asignado a la mesa </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">EscanerUi</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">mensaje</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leer texto de una foto</td>
+<td><code>TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(imagen)</code></td>
+</tr>
+<tr>
+<td>Crear la imagen de entrada</td>
+<td><code>InputImage.fromFilePath(context, uri)</code> / <code>fromBitmap</code> / <code>fromMediaImage</code></td>
+</tr>
+<tr>
+<td>Escanear un QR sin permiso de cámara</td>
+<td><code>GmsBarcodeScanning.getClient(context, opciones).startScan()</code></td>
+</tr>
+<tr>
+<td>Saber el idioma</td>
+<td><code>LanguageIdentification.getClient().identifyLanguage(texto)</code></td>
+</tr>
+<tr>
+<td>Traducir sin internet</td>
+<td><code>Translation.getClient(opciones)</code> + <code>downloadModelIfNeeded</code> + <code>translate</code></td>
+</tr>
+<tr>
+<td>Escanear un documento</td>
+<td><code>GmsDocumentScanning.getClient(opciones).getStartScanIntent(activity)</code></td>
+</tr>
+<tr>
+<td>Esperar un <code>Task</code></td>
+<td><code>.await()</code> (kotlinx-coroutines-play-services)</td>
+</tr>
+<tr>
+<td>Usar Gemini Nano</td>
+<td><code>Generation.getClient()</code> + <code>checkStatus()</code> + <code>generateContent</code></td>
+</tr>
+<tr>
+<td>Descargar Nano</td>
+<td><code>download()</code> (un <code>Flow&lt;DownloadStatus&gt;</code>)</td>
+</tr>
+<tr>
+<td>Opciones de Nano</td>
+<td><code>generateContentRequest(TextPart(…)) { temperature; topK; maxOutputTokens }</code></td>
+</tr>
+<tr>
+<td>Nano o nube</td>
+<td>Interfaz + implementación híbrida (o <code>OnDeviceConfig</code> de Firebase, experimental)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Mostrar el botón de IA sin llamar a <code>checkStatus()</code></strong>: en la mayoría de teléfonos Nano no existe y la función falla. Comprueba siempre y ten plan B.</li>
+<li><strong>Probar Nano en el emulador</strong>: no está. Usa un teléfono compatible.</li>
+<li><strong>Prompts de entrada enormes para Nano</strong>: el límite es de unos 4.000 tokens. Recorta (<code>take(…)</code>) o usa la nube.</li>
+<li><strong>Esperar JSON perfecto de Nano</strong>: no tiene esquema estricto. Pide el formato con claridad, limpia la respuesta y atrapa <code>SerializationException</code>.</li>
+<li><strong>No cerrar el <code>ImageProxy</code></strong> en el análisis en vivo: la cámara se congela después del primer cuadro.</li>
+<li><strong>Traducir sin descargar el modelo antes</strong>: la primera traducción falla o tarda mucho. Llama a <code>downloadModelIfNeeded</code>.</li>
+<li><strong>Descargar modelos con datos móviles</strong> sin avisar: usa <code>requireWifi()</code>.</li>
+<li><strong>Olvidar <code>close()</code></strong> en traductores y detectores: dejan memoria ocupada.</li>
+<li><strong>Pedir permiso de cámara para el escáner de Google</strong>: no hace falta; ese escáner usa la cámara de Play Services.</li>
+<li><strong>Fotos rotadas</strong>: con <code>fromBitmap</code> pasa la rotación correcta, o el OCR no encuentra nada.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>OCR.</strong> Haz una pantalla que elija una foto con el selector y muestre el texto encontrado, resaltando las líneas que tengan un número con <code>$</code>.</li>
+<li><strong>QR.</strong> Genera en tu computador un QR con <code>tatisnela://mesa/7</code> y haz que la app lo escanee y muestre "Mesa 7".</li>
+<li><strong>Idioma + traducción.</strong> Si un cliente escribe una reseña en otro idioma (<code>identifyLanguage</code> ≠ <code>"es"</code>), tradúcela al español automáticamente antes de mostrarla.</li>
+<li><strong>Nano.</strong> Si el teléfono tiene Nano, añade un botón "Resumir reseña" que la deje en una sola línea. Si no lo tiene, escóndelo.</li>
+<li><strong>Híbrido.</strong> Añade un contador que muestre cuántas veces se usó Nano y cuántas la nube en el día.</li>
+<li><strong>Proyecto.</strong> Guarda las facturas leídas en Room y haz una pantalla con el gasto del mes por proveedor.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developers.google.com/ml-kit" target="_blank" rel="noopener">ML Kit: visión general</a></li>
+<li><a href="https://developers.google.com/ml-kit/release-notes" target="_blank" rel="noopener">ML Kit: versiones de las librerías</a></li>
+<li><a href="https://developers.google.com/ml-kit/vision/text-recognition/v2/android" target="_blank" rel="noopener">Reconocimiento de texto v2 en Android</a></li>
+<li><a href="https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner" target="_blank" rel="noopener">Escáner de códigos de Google</a></li>
+<li><a href="https://developers.google.com/ml-kit/language/translation/android" target="_blank" rel="noopener">Traducción en el dispositivo</a></li>
+<li><a href="https://developers.google.com/ml-kit/language/identification/android" target="_blank" rel="noopener">Identificación de idioma</a></li>
+<li><a href="https://developers.google.com/ml-kit/vision/doc-scanner/android" target="_blank" rel="noopener">Escáner de documentos</a></li>
+<li><a href="https://developers.google.com/ml-kit/genai" target="_blank" rel="noopener">ML Kit GenAI APIs</a></li>
+<li><a href="https://developers.google.com/ml-kit/genai/prompt/android/get-started" target="_blank" rel="noopener">Prompt API: empezar</a></li>
+<li><a href="https://android-developers.googleblog.com/2025/10/ml-kit-genai-prompt-api-alpha-release.html" target="_blank" rel="noopener">Anuncio de la Prompt API (Android Developers Blog)</a></li>
+<li><a href="https://firebase.google.com/docs/ai-logic/hybrid/android/generate-structured-output" target="_blank" rel="noopener">Firebase AI Logic: experiencias híbridas en Android</a></li>
+</ul><nav class="pager"><a class="prev" href="60-ia-gemini.html"><small>← Anterior</small><span>IA en la nube con Gemini</span></a><a class="next" href="62-websockets.html"><small>Siguiente →</small><span>WebSockets y tiempo real</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-dos-familias-de-ia-en-el-telefono">1. La idea: dos familias de IA en el teléfono</a><a class="lvl-3" href="#11-incluido-o-de-play-services">1.1 &quot;Incluido&quot; o &quot;de Play Services&quot;</a><a class="lvl-3" href="#12-las-dependencias">1.2 Las dependencias</a><a class="lvl-2" href="#2-leer-texto-de-una-foto-ocr">2. Leer texto de una foto (OCR)</a><a class="lvl-3" href="#21-en-vivo-con-camerax">2.1 En vivo con CameraX</a><a class="lvl-2" href="#3-escanear-codigos-qr-sin-pedir-permiso-de-camara">3. Escanear códigos QR sin pedir permiso de cámara</a><a class="lvl-2" href="#4-detectar-el-idioma-y-traducir-sin-internet">4. Detectar el idioma y traducir sin internet</a><a class="lvl-3" href="#41-en-que-idioma-esta">4.1 ¿En qué idioma está?</a><a class="lvl-3" href="#42-traducir">4.2 Traducir</a><a class="lvl-2" href="#5-escanear-documentos">5. Escanear documentos</a><a class="lvl-2" href="#6-gemini-nano-ia-generativa-dentro-del-telefono">6. Gemini Nano: IA generativa dentro del teléfono</a><a class="lvl-3" href="#61-requisitos">6.1 Requisitos</a><a class="lvl-3" href="#62-esta-disponible">6.2 ¿Está disponible?</a><a class="lvl-3" href="#63-descargar-el-modelo">6.3 Descargar el modelo</a><a class="lvl-3" href="#64-preguntar">6.4 Preguntar</a><a class="lvl-3" href="#65-contar-tokens">6.5 Contar tokens</a><a class="lvl-3" href="#66-las-otras-apis-de-ml-kit-genai">6.6 Las otras APIs de ML Kit GenAI</a><a class="lvl-2" href="#7-hibrido-nano-si-se-puede-nube-si-no">7. Híbrido: Nano si se puede, nube si no</a><a class="lvl-3" href="#71-la-opcion-de-firebase-experimental">7.1 La opción de Firebase (experimental)</a><a class="lvl-2" href="#8-proyecto-el-escaner-de-la-cocina">8. Proyecto: el escáner de la cocina</a><a class="lvl-3" href="#81-los-datos">8.1 Los datos</a><a class="lvl-3" href="#82-el-repositorio">8.2 El repositorio</a><a class="lvl-3" href="#83-el-viewmodel">8.3 El ViewModel</a><a class="lvl-3" href="#84-la-pantalla">8.4 La pantalla</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

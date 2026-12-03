@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otros dispositivos y calidad: escritorio, monitores, cámara y pruebas · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link active" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 5 · Pantallas adaptables <span>/</span> Otros dispositivos y calidad</p><h1>Otros dispositivos y calidad: escritorio, monitores, cámara y pruebas</h1>
+<blockquote>
+<p>Tu app no solo corre en teléfonos: tablets en modo escritorio, Chromebooks, monitores conectados por cable, coches y gafas. Este tema reúne lo que falta para que DogApp se porte bien en todos y cómo comprobarlo.
+Antes: <a href="13-adaptables-fundamentos.html">Fundamentos</a> y <a href="14-clases-tamano-ventana.html">Clases de tamaño de ventana</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-que-la-app-aparezca-en-play-para-tablets-y-chromebooks">1. Que la app aparezca en Play para tablets y Chromebooks<a class="anchor" href="#1-que-la-app-aparezca-en-play-para-tablets-y-chromebooks" aria-label="Enlace a esta sección">#</a></h2>
+<p>Google Play <strong>esconde</strong> tu app en los dispositivos que no tienen algo que el manifest pide como obligatorio. El caso típico: pides la cámara o el teléfono y una tablet sin SIM no puede instalarla.</p>
+<h3 id="en-el-manifest-marca-lo-opcional">En el manifest: marca lo opcional<a class="anchor" href="#en-el-manifest-marca-lo-opcional" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- Usamos la cámara para la foto del perro, pero la app funciona sin ella --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.camera"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.camera.autofocus"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- Ni GPS ni llamadas son imprescindibles --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.location.gps"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.telephony"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.CAMERA"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/manifest&gt;</span></code></pre></div>
+<p>Ojo: algunos permisos <strong>implican</strong> una función obligatoria aunque no escribas <code>&lt;uses-feature&gt;</code>. <code>CAMERA</code> implica cámara obligatoria, por eso hay que declararla con <code>required="false"</code>.</p>
+<h3 id="en-el-codigo-pregunta-antes-de-usarla">En el código: pregunta antes de usarla<a class="anchor" href="#en-el-codigo-pregunta-antes-de-usarla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonFoto</span><span class="p">(</span><span class="n">onTomarFoto</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tieneCamara</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">packageManager</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_CAMERA_ANY</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tieneCamara</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onTomarFoto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Tomar foto"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* abrir galería */</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Elegir de la galería"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>FEATURE_CAMERA_ANY</code> es <code>true</code> si hay <strong>cualquier</strong> cámara (frontal, trasera o externa por USB). Así una tablet con solo cámara frontal también puede.</p>
+<hr />
+<h2 id="2-ventanas-de-escritorio-desktop-windowing">2. Ventanas de escritorio (desktop windowing)<a class="anchor" href="#2-ventanas-de-escritorio-desktop-windowing" aria-label="Enlace a esta sección">#</a></h2>
+<p>En tablets con Android 16 (y Chromebooks), el usuario puede activar el <strong>modo escritorio</strong>: las apps se abren en ventanas que se mueven y redimensionan como en un ordenador.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>┌──────────────────────────────────────────────────┐
+│  ┌───────────────────────┐                        │
+│  │ DogApp       _  □  ✕ │ ← barra de título       │
+│  ├───────────────────────┤   (caption bar)        │
+│  │                       │                        │
+│  │   Lista de perros     │   ┌──────────────┐     │
+│  │                       │   │ Otra app     │     │
+│  └───────────────────────┘   └──────────────┘     │
+│  [🐾] [🌐] [📁]  ← barra de tareas                │
+└──────────────────────────────────────────────────┘</code></pre></div>
+<p>Qué cambia para ti:</p>
+<ul>
+<li><strong>La ventana puede tener cualquier tamaño</strong> y cambiarlo en cualquier momento. Si usas clases de tamaño (tema 14), ya está resuelto.</li>
+<li><strong>Nunca uses el tamaño de la pantalla</strong>, siempre el de la ventana. <code>currentWindowAdaptiveInfoV2()</code> ya mide la ventana.</li>
+<li><strong>Barra de título del sistema</strong>: queda arriba de tu app. Si usas edge-to-edge (tema 11), respeta los insets:</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">    </span><span class="c1">// Scaffold ya aplica safeDrawing, que incluye la barra de título.</span>
+<span class="w">    </span><span class="n">contentWindowInsets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WindowInsets</span><span class="p">.</span><span class="na">safeDrawing</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">DogList</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<p>Si dibujas tu propia barra arriba, añade <code>Modifier.windowInsetsPadding(WindowInsets.captionBar)</code> para no quedar debajo de los botones de cerrar y minimizar.</p>
+<h3 id="varias-ventanas-de-la-misma-app">Varias ventanas de la misma app<a class="anchor" href="#varias-ventanas-de-la-misma-app" aria-label="Enlace a esta sección">#</a></h3>
+<p>En escritorio, el usuario puede querer <strong>dos ventanas</strong> de DogApp (por ejemplo, comparar dos perros). Hay que permitirlo:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;activity</span>
+<span class="w">    </span><span class="na">android:name=</span><span class="s">".MainActivity"</span>
+<span class="w">    </span><span class="na">android:launchMode=</span><span class="s">"standard"</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- Muestra la opción "Nueva ventana" en el menú del sistema --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;property</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">"android.window.PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI"</span>
+<span class="w">        </span><span class="na">android:value=</span><span class="s">"true"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/activity&gt;</span></code></pre></div>
+<p>Y para abrir una ventana nueva tú mismo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">abrirEnNuevaVentana</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">dogId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">MainActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">putExtra</span><span class="p">(</span><span class="s">"dogId"</span><span class="p">,</span><span class="w"> </span><span class="n">dogId</span><span class="p">)</span>
+<span class="w">        </span><span class="n">addFlags</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_ACTIVITY_NEW_TASK</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_ACTIVITY_MULTIPLE_TASK</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Cada ventana tiene <strong>su propio</strong> ViewModel y estado. Lo compartido (favoritos) debe vivir en Room o DataStore, para que las dos lo vean igual.</p>
+<hr />
+<h2 id="3-arrastrar-y-soltar">3. Arrastrar y soltar<a class="anchor" href="#3-arrastrar-y-soltar" aria-label="Enlace a esta sección">#</a></h2>
+<p>Con ventanas una al lado de otra, el usuario espera poder <strong>arrastrar</strong> una foto de tu app a otra (o al revés).</p>
+<h3 id="arrastrar-desde-dogapp-origen">Arrastrar desde DogApp (origen)<a class="anchor" href="#arrastrar-desde-dogapp-origen" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogFotoArrastrable</span><span class="p">(</span><span class="n">dog</span><span class="p">:</span><span class="w"> </span><span class="n">Dog</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">AsyncImage</span><span class="p">(</span>
+<span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dog</span><span class="p">.</span><span class="na">imageUrl</span><span class="p">,</span>
+<span class="w">        </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dog</span><span class="p">.</span><span class="na">name</span><span class="p">,</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">160.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">dragAndDropSource</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">DragAndDropTransferData</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">clipData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ClipData</span><span class="p">.</span><span class="na">newPlainText</span><span class="p">(</span><span class="s">"perro"</span><span class="p">,</span><span class="w"> </span><span class="n">dog</span><span class="p">.</span><span class="na">imageUrl</span><span class="p">),</span>
+<span class="w">                    </span><span class="c1">// GLOBAL = se puede soltar en otras apps, no solo en la tuya</span>
+<span class="w">                    </span><span class="n">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">View</span><span class="p">.</span><span class="na">DRAG_FLAG_GLOBAL</span><span class="p">,</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="soltar-en-dogapp-destino">Soltar en DogApp (destino)<a class="anchor" href="#soltar-en-dogapp-destino" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ZonaSoltarFoto</span><span class="p">(</span><span class="n">onUrlRecibida</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">destino</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">DragAndDropTarget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDrop</span><span class="p">(</span><span class="n">event</span><span class="p">:</span><span class="w"> </span><span class="n">DragAndDropEvent</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">clip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">event</span><span class="p">.</span><span class="na">toAndroidDragEvent</span><span class="p">().</span><span class="na">clipData</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clip</span><span class="p">.</span><span class="na">getItemAt</span><span class="p">(</span><span class="m">0</span><span class="p">).</span><span class="na">text</span><span class="o">?.</span><span class="na">toString</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">                </span><span class="n">onUrlRecibida</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="w">   </span><span class="c1">// true = lo aceptamos</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">120.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">border</span><span class="p">(</span><span class="m">2.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primary</span><span class="p">,</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">dragAndDropTarget</span><span class="p">(</span>
+<span class="w">                </span><span class="c1">// Solo aceptamos texto (la URL)</span>
+<span class="w">                </span><span class="n">shouldStartDragAndDrop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">event</span><span class="p">.</span><span class="na">mimeTypes</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">ClipDescription</span><span class="p">.</span><span class="na">MIMETYPE_TEXT_PLAIN</span><span class="p">)</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">destino</span><span class="p">,</span>
+<span class="w">            </span><span class="p">),</span>
+<span class="w">        </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Suelta aquí la foto de un perro"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>dragAndDropSource</code> y <code>dragAndDropTarget</code> son de <code>androidx.compose.foundation</code> (ya los tienes).</li>
+<li>Si recibes <strong>archivos o imágenes</strong> de otra app (no texto), tienes que pedir permiso con <code>activity.requestDragAndDropPermissions(event.toAndroidDragEvent())</code> antes de leerlos.</li>
+<li>La firma de <code>dragAndDropSource</code> cambió entre versiones de Compose. Si Android Studio te marca error, revisa la sugerencia del IDE: la idea (devolver un <code>DragAndDropTransferData</code>) es la misma.</li>
+</ul>
+<hr />
+<h2 id="4-teclado-raton-y-lapiz">4. Teclado, ratón y lápiz<a class="anchor" href="#4-teclado-raton-y-lapiz" aria-label="Enlace a esta sección">#</a></h2>
+<p>En escritorio, tablet con funda o Chromebook, mucha gente <strong>no toca la pantalla</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Qué revisar</th>
+<th>Cómo en Compose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Teclado: Tab</strong></td>
+<td>Que se pueda recorrer todo con Tab y Enter</td>
+<td>Los componentes de Material ya son enfocables</td>
+</tr>
+<tr>
+<td><strong>Atajos</strong></td>
+<td>Ctrl+F busca, Ctrl+R recarga, Esc vuelve</td>
+<td><code>Modifier.onPreviewKeyEvent { }</code></td>
+</tr>
+<tr>
+<td><strong>Ratón: pasar por encima</strong></td>
+<td>Que se note qué es clicable</td>
+<td><code>Modifier.hoverable()</code> o los estados de Material</td>
+</tr>
+<tr>
+<td><strong>Ratón: clic derecho</strong></td>
+<td>Menú contextual (Favorito, Compartir)</td>
+<td><code>Modifier.pointerInput</code> + <code>DropdownMenu</code></td>
+</tr>
+<tr>
+<td><strong>Rueda del ratón</strong></td>
+<td>Que el scroll funcione</td>
+<td><code>LazyColumn</code> ya lo hace</td>
+</tr>
+<tr>
+<td><strong>Lápiz</strong></td>
+<td>Escribir en campos de texto</td>
+<td>Funciona solo en <code>TextField</code> (escritura a mano)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ejemplo-ctrlf-para-buscar">Ejemplo: Ctrl+F para buscar<a class="anchor" href="#ejemplo-ctrlf-para-buscar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">focoBuscar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FocusRequester</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">Column</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Modifier</span><span class="p">.</span><span class="na">onPreviewKeyEvent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">evento</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">evento</span><span class="p">.</span><span class="na">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">KeyEventType</span><span class="p">.</span><span class="na">KeyDown</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">evento</span><span class="p">.</span><span class="na">isCtrlPressed</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">evento</span><span class="p">.</span><span class="na">key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Key</span><span class="p">.</span><span class="na">F</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">focoBuscar</span><span class="p">.</span><span class="na">requestFocus</span><span class="p">()</span>
+<span class="w">            </span><span class="kc">true</span><span class="w">   </span><span class="c1">// ya lo manejamos</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">        </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">consulta</span><span class="p">,</span>
+<span class="w">        </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onConsulta</span><span class="p">,</span>
+<span class="w">        </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Buscar raza"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">focusRequester</span><span class="p">(</span><span class="n">focoBuscar</span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="n">DogList</span><span class="p">(</span><span class="n">perros</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Los atajos que añadas aparecen en la ayuda del sistema (Meta + /) si los publicas con <code>onProvideKeyboardShortcuts</code> en la Activity. Es opcional.</p>
+<hr />
+<h2 id="5-monitores-conectados">5. Monitores conectados<a class="anchor" href="#5-monitores-conectados" aria-label="Enlace a esta sección">#</a></h2>
+<p>Con Android 16, algunos teléfonos y tablets se pueden conectar a un <strong>monitor externo</strong> por USB-C y mover las apps de una pantalla a otra.</p>
+<ul>
+<li>Al moverse a otra pantalla, cambian el <strong>tamaño</strong> y muchas veces la <strong>densidad</strong>. Para tu app es igual que girar o desplegar: se aplica lo del tema 17 (estado en ViewModel y <code>rememberSaveable</code>).</li>
+<li><strong>No guardes</strong> el objeto <code>Display</code> ni tamaños en <code>px</code> en variables globales: se quedan con los datos de la primera pantalla.</li>
+<li>Todo lo de escritorio (punto 2), ratón y teclado (punto 4) aplica también aquí.</li>
+</ul>
+<hr />
+<h2 id="6-camara-en-pantallas-grandes">6. Cámara en pantallas grandes<a class="anchor" href="#6-camara-en-pantallas-grandes" aria-label="Enlace a esta sección">#</a></h2>
+<p>Lo que más falla en tablets y plegables:</p>
+<ul>
+<li><strong>Vista previa girada o estirada</strong>: pasa al suponer que el sensor y la pantalla tienen la misma orientación. Usa <strong>CameraX</strong> (<code>PreviewView</code> o <code>CameraXViewfinder</code> en Compose) y se ajusta solo.</li>
+<li><strong>Suponer modo vertical</strong>: en tablets y en plegables horizontales lo natural es apaisado.</li>
+<li><strong>Bloquear la orientación</strong>: en Android 16 se ignora en pantallas ≥ 600 dp, así que tu código tiene que soportar los dos.</li>
+<li><strong>Pedir cámara obligatoria</strong>: ver punto 1.</li>
+</ul>
+<p>Android 16 tiene un "modo de compatibilidad de cámara" que recorta la vista previa de apps viejas para que no se vea mal. Si la tuya se ve con bordes negros en una tablet, es señal de que hay que pasarla a CameraX.</p>
+<hr />
+<h2 id="7-niveles-de-calidad-de-android">7. Niveles de calidad de Android<a class="anchor" href="#7-niveles-de-calidad-de-android" aria-label="Enlace a esta sección">#</a></h2>
+<p>Google define tres niveles para apps en pantallas grandes. Cada uno incluye al anterior.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Nombre</th>
+<th>Qué significa</th>
+<th>Para DogApp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3</strong></td>
+<td>Lista para adaptarse (<em>adaptive ready</em>)</td>
+<td>Funciona en pantalla completa, no pierde el estado, se puede usar con teclado y ratón</td>
+<td>Lo mínimo: tema 13 y 14</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Optimizada (<em>adaptive optimized</em>)</td>
+<td>Diseños pensados para cada tamaño, navegación adaptable, atajos de teclado, arrastrar y soltar</td>
+<td>Temas 15, 16 y puntos 3–4 de aquí</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Diferenciada (<em>adaptive differentiated</em>)</td>
+<td>Saca partido al dispositivo: posturas de plegable, lápiz, varias ventanas</td>
+<td>Tema 17 y punto 2 de aquí</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="lista-corta-para-el-nivel-3">Lista corta para el nivel 3<a class="anchor" href="#lista-corta-para-el-nivel-3" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li>☐ Ocupa toda la ventana, sin barras negras a los lados.</li>
+<li>☐ Gira, se divide en pantalla, se pliega y despliega <strong>sin perder</strong> lo que estabas haciendo.</li>
+<li>☐ Ningún texto ni botón queda cortado o encima del pliegue.</li>
+<li>☐ Se puede usar entera con teclado (Tab y Enter) y con ratón.</li>
+<li>☐ La cámara y los videos se ven bien en vertical y apaisado.</li>
+<li>☐ Teclado en pantalla no tapa el campo donde escribes (<code>imePadding</code>).</li>
+</ul>
+<p>Play premia a las apps que cumplen estos niveles y avisa a los usuarios de tablet cuando una app <strong>no</strong> está optimizada.</p>
+<hr />
+<h2 id="8-como-probar">8. Cómo probar<a class="anchor" href="#8-como-probar" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="emuladores-device-manager-de-android-studio">Emuladores (Device Manager de Android Studio)<a class="anchor" href="#emuladores-device-manager-de-android-studio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Emulador</th>
+<th>Para probar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Medium Phone</em></td>
+<td>Ventana compacta</td>
+</tr>
+<tr>
+<td><em>Pixel 9 Pro Fold</em></td>
+<td>Plegado / desplegado, posturas</td>
+</tr>
+<tr>
+<td><em>Pixel Tablet</em></td>
+<td>Ventana expandida, apaisado</td>
+</tr>
+<tr>
+<td><em>Resizable (Experimental)</em></td>
+<td>Cambia entre teléfono, plegable, tablet y escritorio con un botón</td>
+</tr>
+<tr>
+<td><em>Medium Desktop</em></td>
+<td>Ventanas de escritorio, ratón y teclado</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="en-preview">En Preview<a class="anchor" href="#en-preview" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@PreviewScreenSizes</span><span class="w">          </span><span class="c1">// teléfono, plegable, tablet y escritorio de una vez</span>
+<span class="nd">@PreviewFontScale</span><span class="w">            </span><span class="c1">// letra pequeña, normal y grande</span>
+<span class="nd">@PreviewLightDark</span><span class="w">            </span><span class="c1">// claro y oscuro</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogListPreview</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DogAppTheme</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">DogList</span><span class="p">(</span><span class="n">perros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">perrosDeEjemplo</span><span class="p">,</span><span class="w"> </span><span class="n">onDogClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="en-tests-automaticos">En tests automáticos<a class="anchor" href="#en-tests-automaticos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Test</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">enTabletSeVenDosPaneles</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">composeTestRule</span><span class="p">.</span><span class="na">setContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DeviceConfigurationOverride</span><span class="p">(</span>
+<span class="w">            </span><span class="n">DeviceConfigurationOverride</span><span class="p">.</span><span class="na">ForcedSize</span><span class="p">(</span><span class="n">DpSize</span><span class="p">(</span><span class="m">1280.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">800.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">DogListDetail</span><span class="p">(</span><span class="n">perros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">perrosDeEjemplo</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">composeTestRule</span><span class="p">.</span><span class="na">onNodeWithText</span><span class="p">(</span><span class="s">"Elige un perro"</span><span class="p">).</span><span class="na">assertIsDisplayed</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<p><code>DeviceConfigurationOverride</code> (de <code>ui-test</code>) finge un tamaño sin necesitar otro emulador. También tiene <code>FontScale</code>, <code>DarkMode</code> y <code>LayoutDirection</code>.</p>
+<h3 id="a-mano-en-cualquier-dispositivo">A mano, en cualquier dispositivo<a class="anchor" href="#a-mano-en-cualquier-dispositivo" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li><strong>Pantalla dividida</strong>: abre DogApp y otra app lado a lado; mueve la barra del medio.</li>
+<li><strong>Opciones de desarrollador → "Forzar que todas las actividades sean redimensionables"</strong>: para ver cómo queda en ventanas raras.</li>
+<li><strong>Teclado físico</strong>: en el emulador se usa el del ordenador; prueba Tab, Enter y tus atajos.</li>
+</ul>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Pedir la cámara como obligatoria</strong> (o solo con el permiso): la app desaparece de Play en algunas tablets.</li>
+<li><strong>Medir la pantalla en vez de la ventana</strong>: en escritorio y pantalla dividida da tamaños falsos.</li>
+<li><strong>Dibujar debajo de la barra de título</strong> en modo escritorio por no aplicar los insets.</li>
+<li><strong>Compartir estado entre ventanas en memoria</strong> (un <code>object</code> global): cada ventana debe leer de Room o DataStore.</li>
+<li><strong>Olvidar <code>DRAG_FLAG_GLOBAL</code></strong>: el arrastre solo funciona dentro de tu propia app.</li>
+<li><strong>Probar solo en tu teléfono</strong>: usa al menos el emulador <em>Resizable</em>.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li>Revisa el manifest de DogApp: ¿pides algo como obligatorio que no lo es? Márcalo con <code>required="false"</code>.</li>
+<li>Añade Ctrl+F para enfocar el buscador de razas.</li>
+<li>Haz que la foto de un perro se pueda arrastrar a otra app (por ejemplo, a Keep o Gmail en el emulador de tablet).</li>
+<li>Escribe un test con <code>DeviceConfigurationOverride.ForcedSize</code> que compruebe que en 1280 × 800 dp se ven lista y detalle a la vez.</li>
+<li>Pasa la lista corta del nivel 3 con el emulador <em>Resizable</em> y anota qué falla.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/app-availability" target="_blank" rel="noopener">Disponibilidad de la app en pantallas grandes</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/support-desktop-windowing" target="_blank" rel="noopener">Ventanas de escritorio</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/support-connected-displays" target="_blank" rel="noopener">Compatibilidad con pantallas conectadas</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/touch-input/user-interactions/drag-and-drop" target="_blank" rel="noopener">Arrastrar y soltar en Compose</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/support-input-on-large-screens" target="_blank" rel="noopener">Compatibilidad de entrada en pantallas grandes</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/camera-on-large-screens" target="_blank" rel="noopener">Cámara en pantallas grandes</a></li>
+<li><a href="https://developer.android.com/docs/quality-guidelines/adaptive-app-quality" target="_blank" rel="noopener">Lineamientos de calidad de apps adaptables</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/test-adaptive-apps" target="_blank" rel="noopener">Probar en pantallas grandes</a></li>
+</ul><nav class="pager"><a class="prev" href="17-plegables.html"><small>← Anterior</small><span>Plegables</span></a><a class="next" href="25-informacion-dispositivo.html"><small>Siguiente →</small><span>Información del dispositivo</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-que-la-app-aparezca-en-play-para-tablets-y-chromebooks">1. Que la app aparezca en Play para tablets y Chromebooks</a><a class="lvl-3" href="#en-el-manifest-marca-lo-opcional">En el manifest: marca lo opcional</a><a class="lvl-3" href="#en-el-codigo-pregunta-antes-de-usarla">En el código: pregunta antes de usarla</a><a class="lvl-2" href="#2-ventanas-de-escritorio-desktop-windowing">2. Ventanas de escritorio (desktop windowing)</a><a class="lvl-3" href="#varias-ventanas-de-la-misma-app">Varias ventanas de la misma app</a><a class="lvl-2" href="#3-arrastrar-y-soltar">3. Arrastrar y soltar</a><a class="lvl-3" href="#arrastrar-desde-dogapp-origen">Arrastrar desde DogApp (origen)</a><a class="lvl-3" href="#soltar-en-dogapp-destino">Soltar en DogApp (destino)</a><a class="lvl-2" href="#4-teclado-raton-y-lapiz">4. Teclado, ratón y lápiz</a><a class="lvl-3" href="#ejemplo-ctrlf-para-buscar">Ejemplo: Ctrl+F para buscar</a><a class="lvl-2" href="#5-monitores-conectados">5. Monitores conectados</a><a class="lvl-2" href="#6-camara-en-pantallas-grandes">6. Cámara en pantallas grandes</a><a class="lvl-2" href="#7-niveles-de-calidad-de-android">7. Niveles de calidad de Android</a><a class="lvl-3" href="#lista-corta-para-el-nivel-3">Lista corta para el nivel 3</a><a class="lvl-2" href="#8-como-probar">8. Cómo probar</a><a class="lvl-3" href="#emuladores-device-manager-de-android-studio">Emuladores (Device Manager de Android Studio)</a><a class="lvl-3" href="#en-preview">En Preview</a><a class="lvl-3" href="#en-tests-automaticos">En tests automáticos</a><a class="lvl-3" href="#a-mano-en-cualquier-dispositivo">A mano, en cualquier dispositivo</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

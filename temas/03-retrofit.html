@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP con Android: Retrofit desde cero · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 4 · Datos: red y almacenamiento local <span>/</span> Retrofit</p><h1>HTTP con Android: Retrofit desde cero</h1>
+<blockquote>
+<p>Módulo 1 · Sin arquitectura todavía (nada de ViewModel, repositorio ni inyección de dependencias).
+La idea es ver <strong>la pieza Retrofit sola</strong>, entender cada línea, y después (en otro módulo) moverla a su capa.</p>
+</blockquote>
+<p>Ejemplo de todo el módulo: buscar <strong>recetas</strong> en una API pública y gratuita de cocina,
+<a href="https://www.themealdb.com/api.php" target="_blank" rel="noopener">TheMealDB</a>. No necesita clave ni registro.</p>
+<hr />
+<h2 id="0-teoria-minima-que-es-una-peticion-http">0. Teoría mínima: ¿qué es una petición HTTP?<a class="anchor" href="#0-teoria-minima-que-es-una-peticion-http" aria-label="Enlace a esta sección">#</a></h2>
+<p>Tu app le pide algo a un servidor y el servidor responde. Una petición tiene:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Ejemplo</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Método</strong></td>
+<td><code>GET</code></td>
+<td>Qué quieres hacer. <code>GET</code> = leer, <code>POST</code> = crear/enviar, <code>PUT</code>/<code>PATCH</code> = modificar, <code>DELETE</code> = borrar</td>
+</tr>
+<tr>
+<td><strong>URL</strong></td>
+<td><code>https://www.themealdb.com/api/json/v1/1/search.php?s=chicken</code></td>
+<td>A dónde va</td>
+</tr>
+<tr>
+<td>↳ URL base</td>
+<td><code>https://www.themealdb.com/api/json/v1/1/</code></td>
+<td>La parte que se repite en todas las peticiones</td>
+</tr>
+<tr>
+<td>↳ Endpoint</td>
+<td><code>search.php</code></td>
+<td>La "ruta" concreta</td>
+</tr>
+<tr>
+<td>↳ Query</td>
+<td><code>?s=chicken</code></td>
+<td>Parámetros <code>clave=valor</code> después del <code>?</code></td>
+</tr>
+<tr>
+<td><strong>Cuerpo (body)</strong></td>
+<td><code>{"nombre": "Ajiaco"}</code></td>
+<td>Datos que envías (solo en POST/PUT/PATCH)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y la respuesta trae:</p>
+<ul>
+<li><strong>Código de estado</strong>: <code>200</code> = OK, <code>201</code> = creado, <code>400</code> = la petición está mal, <code>401</code> = sin permiso, <code>404</code> = no existe, <code>500</code> = el servidor falló.</li>
+<li><strong>Cuerpo</strong>: normalmente <strong>JSON</strong>, texto con esta forma:</li>
+</ul>
+<div class="code"><div class="code-head"><span>json</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"meals"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"idMeal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"52795"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strMeal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chicken Handi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strCategory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chicken"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strArea"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Indian"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strMealThumb"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://..."</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"idMeal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"52796"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strMeal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chicken Alfredo Primavera"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strCategory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chicken"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strArea"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Italian"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strMealThumb"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://..."</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span></code></pre></div>
+<p><code>{ }</code> = un objeto (en Kotlin, una <code>data class</code>), <code>[ ]</code> = una lista (<code>List&lt;...&gt;</code>).</p>
+<blockquote>
+<p>Pruébalo: abre esa URL en el navegador del computador y verás el JSON real.</p>
+</blockquote>
+<hr />
+<h2 id="1-que-es-retrofit-y-por-que-no-hacerlo-a-mano">1. ¿Qué es Retrofit y por qué no hacerlo "a mano"?<a class="anchor" href="#1-que-es-retrofit-y-por-que-no-hacerlo-a-mano" aria-label="Enlace a esta sección">#</a></h2>
+<p>Hacer HTTP a mano implica abrir la conexión, armar la URL, leer bytes, convertir el texto JSON a objetos, manejar hilos… Retrofit hace todo eso por ti. Tú solo <strong>describes</strong> la API con una interfaz de Kotlin y anotaciones, y Retrofit genera el código que hace la llamada.</p>
+<p>Tres piezas trabajan juntas:</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Tu código ──► Interfaz (RecetasApi) ──► Retrofit ──► OkHttp ──► Internet
+                                           │
+Tu código ◄── data class (Receta) ◄── Converter (kotlinx.serialization) ◄── JSON</code></pre></div>
+<ul>
+<li><strong>Retrofit</strong>: lee tu interfaz y sabe qué URL armar y qué tipo devolver.</li>
+<li><strong>OkHttp</strong>: la librería que de verdad envía los bytes por la red. Viene incluida con Retrofit, no la agregas tú.</li>
+<li><strong>Converter</strong>: traduce JSON ⇄ <code>data class</code>. Retrofit sin converter no sabe leer JSON. Hoy se usa <strong>kotlinx.serialization</strong> (de JetBrains, pensada para Kotlin). Gson es la opción vieja que verás en tutoriales antiguos: funciona, pero ignora la nulabilidad de Kotlin y usa reflexión.</li>
+</ul>
+<blockquote>
+<p>Ojo con el nombre: kotlinx.serialization <strong>también se conecta como converter</strong>. Lo que cambia es <em>cuál</em> converter: <code>converter-kotlinx-serialization</code> en vez de <code>converter-gson</code>. Desde Retrofit 2.10 ese converter es oficial de Square.</p>
+</blockquote>
+<hr />
+<h2 id="2-importarlo">2. Importarlo<a class="anchor" href="#2-importarlo" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-gradlelibsversionstoml">2.1 <code>gradle/libs.versions.toml</code><a class="anchor" href="#21-gradlelibsversionstoml" aria-label="Enlace a esta sección">#</a></h3>
+<p>Tu proyecto usa el catálogo de versiones (igual que hiciste con DataStore). Agrega:</p>
+<p>Miré tu <code>libs.versions.toml</code> (sin cambiar nada): ya tienes el <strong>plugin</strong> de serialización (<code>jetbrains-kotlin-serialization</code>, aplicado en <code>app/build.gradle.kts</code> para Navigation 3) y <code>kotlinx-serialization-core</code> 1.9.0. Te faltan solo tres cosas:</p>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="c1"># ...lo que ya tienes...</span>
+<span class="n">retrofit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3.0.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="c1"># ...lo que ya tienes...</span>
+<span class="n">retrofit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.squareup.retrofit2"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"retrofit"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"retrofit"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">retrofit-converter-kotlinx-serialization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.squareup.retrofit2"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"converter-kotlinx-serialization"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"retrofit"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">kotlinx-serialization-json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"org.jetbrains.kotlinx:kotlinx-serialization-json"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"kotlinxSerializationCore"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<ul>
+<li><code>[versions]</code>: la versión de Retrofit, escrita <strong>una sola vez</strong>. Retrofit y su converter usan la misma (<code>version.ref = "retrofit"</code>), así nunca quedan desalineadas.</li>
+<li><code>[libraries]</code>: le das un nombre corto a cada dependencia. <code>group</code> + <code>name</code> + versión = la coordenada <code>com.squareup.retrofit2:retrofit:3.0.0</code>.</li>
+<li><strong><code>kotlinx-serialization-json</code></strong>: <code>core</code> (lo que ya tienes) trae las anotaciones, pero el lector de <strong>JSON</strong> (<code>Json</code>) está en este artefacto. Reutiliza tu versión <code>kotlinxSerializationCore</code> (1.9.0).</li>
+<li><strong>El plugin</strong> es lo que hace funcionar <code>@Serializable</code>: genera en tiempo de compilación el código que lee y escribe cada clase (sin reflexión, por eso es más rápido que Gson). Ya lo tienes, no lo agregues otra vez.</li>
+<li>Detalle: tu plugin está en <code>2.2.21</code> y Kotlin en <code>2.2.10</code>. Lo normal es que el plugin use <strong>la misma versión que Kotlin</strong> (<code>version.ref = "kotlin"</code>). Si compila, déjalo; si Gradle se queja, iguálalos.</li>
+<li>Si Android Studio te sugiere otra versión de Retrofit 2.11.x o 3.x, cualquiera funciona igual.</li>
+</ul>
+<h3 id="22-appbuildgradlekts-el-del-modulo-app-no-el-de-la-raiz">2.2 <code>app/build.gradle.kts</code> (el del módulo <strong>app</strong>, no el de la raíz)<a class="anchor" href="#22-appbuildgradlekts-el-del-modulo-app-no-el-de-la-raiz" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...lo que ya tienes...</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">retrofit</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">retrofit</span><span class="p">.</span><span class="na">converter</span><span class="p">.</span><span class="na">kotlinx</span><span class="p">.</span><span class="na">serialization</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">kotlinx</span><span class="p">.</span><span class="na">serialization</span><span class="p">.</span><span class="na">json</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>Los guiones del <code>.toml</code> se vuelven puntos: <code>retrofit-converter-kotlinx-serialization</code> → <code>libs.retrofit.converter.kotlinx.serialization</code>.</li>
+<li>El bloque <code>plugins { alias(libs.plugins.jetbrains.kotlin.serialization) }</code> arriba del archivo ya lo tienes. En un proyecto nuevo tendrías que agregarlo; sin él, <code>@Serializable</code> no hace nada y falla en ejecución.</li>
+<li>Pulsa <strong>Sync Now</strong> (barra amarilla arriba). Si no sincronizas, los <code>import</code> salen en rojo.</li>
+</ul>
+<h3 id="23-permiso-de-internet-appsrcmainandroidmanifestxml">2.3 Permiso de Internet: <code>app/src/main/AndroidManifest.xml</code><a class="anchor" href="#23-permiso-de-internet-appsrcmainandroidmanifestxml" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.INTERNET"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">        </span>...
+<span class="w">    </span><span class="nt">&lt;/application&gt;</span>
+<span class="nt">&lt;/manifest&gt;</span></code></pre></div>
+<ul>
+<li>Va <strong>fuera</strong> de <code>&lt;application&gt;</code>, directamente dentro de <code>&lt;manifest&gt;</code>.</li>
+<li>Es un permiso "normal": no hay que pedírselo al usuario con un diálogo, basta con declararlo.</li>
+<li>Sin esta línea la app falla con <code>SecurityException: Permission denied (missing INTERNET permission?)</code>.</li>
+</ul>
+<hr />
+<h2 id="3-los-modelos-de-json-a-data-class">3. Los modelos: de JSON a <code>data class</code><a class="anchor" href="#3-los-modelos-de-json-a-data-class" aria-label="Enlace a esta sección">#</a></h2>
+<p>Miras el JSON y lo copias a Kotlin, objeto por objeto, de afuera hacia adentro.</p>
+<p>Archivo sugerido: <code>model/Receta.kt</code></p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">package</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.model</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.serialization.SerialName</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.serialization.Serializable</span>
+
+<span class="c1">// El objeto de afuera: { "meals": [ ... ] }</span>
+<span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RecetasResponse</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"meals"</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span>
+
+<span class="c1">// Cada elemento de la lista</span>
+<span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Receta</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"idMeal"</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"strMeal"</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"strCategory"</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">categoria</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"strArea"</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pais</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"strMealThumb"</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">fotoUrl</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span></code></pre></div>
+<p>Parte por parte:</p>
+<ul>
+<li><strong><code>RecetasResponse</code></strong>: el JSON empieza con <code>{ "meals": [...] }</code>, o sea, un objeto con una propiedad que es lista. Por eso necesitas esta clase "envoltorio", no puedes devolver <code>List&lt;Receta&gt;</code> directo.</li>
+<li><strong><code>@Serializable</code></strong>: le dice al plugin "genera el código para leer/escribir esta clase desde JSON". Va en <strong>cada</strong> clase que aparezca en el JSON, también en las de adentro (<code>Receta</code>). Si se te olvida en una, falla con <code>Serializer for class 'Receta' is not found</code>.</li>
+<li><strong><code>@SerialName("meals")</code></strong>: el nombre <strong>exacto</strong> de la clave en el JSON. Gracias a esto puedes llamar a tu propiedad como quieras (<code>recetas</code>). Sin la anotación, la propiedad tendría que llamarse igual que la clave (<code>meals</code>, <code>strMeal</code>…). (En Gson esta anotación se llamaba <code>@SerializedName</code>.)</li>
+<li><strong>Solo declaras los campos que te interesan.</strong> El JSON real trae ~50 campos por receta (<code>strInstructions</code>, <code>strIngredient1</code>…). Por defecto kotlinx.serialization <strong>falla</strong> si llega una clave que tu clase no tiene; por eso en el paso 5 configuramos <code>ignoreUnknownKeys = true</code>.</li>
+<li><strong><code>List&lt;Receta&gt;?</code> con <code>?</code></strong>: cuando la búsqueda no encuentra nada, TheMealDB responde <code>{"meals": null}</code>. Sin el <code>?</code>, la conversión falla con <code>SerializationException</code>.</li>
+<li><strong><code>= null</code> (valor por defecto)</strong>: si una clave <strong>no viene</strong> en el JSON y la propiedad no tiene valor por defecto, falla con <code>MissingFieldException</code>. Con <code>= null</code> (o <code>= ""</code>, <code>= 0</code>…) usa ese valor.</li>
+</ul>
+<blockquote>
+<p>✅ Diferencia clave con Gson: kotlinx.serialization <strong>sí respeta</strong> la nulabilidad de Kotlin. Si declaras <code>val nombre: String</code> y llega <code>null</code>, te avisa con un error claro en el momento de convertir, en vez de meter un <code>null</code> escondido que explota después. Regla práctica: <code>?</code> + <code>= null</code> en todo lo que no estés seguro de que siempre llega.</p>
+</blockquote>
+<hr />
+<h2 id="4-la-interfaz-describir-la-api">4. La interfaz: describir la API<a class="anchor" href="#4-la-interfaz-describir-la-api" aria-label="Enlace a esta sección">#</a></h2>
+<p>Archivo sugerido: <code>network/RecetasApi.kt</code></p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">package</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.network</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.model.RecetasResponse</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">retrofit2.http.GET</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">retrofit2.http.Query</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nc">RecetasApi</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// GET https://www.themealdb.com/api/json/v1/1/search.php?s={nombre}</span>
+<span class="w">    </span><span class="nd">@GET</span><span class="p">(</span><span class="s">"search.php"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">buscarRecetas</span><span class="p">(</span><span class="nd">@Query</span><span class="p">(</span><span class="s">"s"</span><span class="p">)</span><span class="w"> </span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">RecetasResponse</span>
+
+<span class="w">    </span><span class="c1">// GET https://www.themealdb.com/api/json/v1/1/random.php</span>
+<span class="w">    </span><span class="nd">@GET</span><span class="p">(</span><span class="s">"random.php"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">recetaAleatoria</span><span class="p">():</span><span class="w"> </span><span class="n">RecetasResponse</span>
+<span class="p">}</span></code></pre></div>
+<p>Parte por parte:</p>
+<ul>
+<li><strong><code>interface</code></strong>: tú <strong>no</strong> implementas estas funciones. Retrofit crea la implementación por ti en el paso 5.</li>
+<li><strong><code>@GET("search.php")</code></strong>: método HTTP + endpoint. Se pega a la URL base. Hay <code>@POST</code>, <code>@PUT</code>, <code>@PATCH</code>, <code>@DELETE</code> igual.</li>
+<li><strong><code>@Query("s") nombre: String</code></strong>: agrega <code>?s=valor</code> a la URL. Si llamas <code>buscarRecetas("arepa")</code>, la URL queda <code>.../search.php?s=arepa</code>. Varios <code>@Query</code> se unen con <code>&amp;</code>.</li>
+<li><strong><code>suspend</code></strong>: la llamada tarda (va a internet), así que es una función suspendida, como las que ya conoces. Retrofit hace la petición en un hilo de fondo él solo, <strong>no necesitas <code>withContext(Dispatchers.IO)</code></strong>. Solo tienes que llamarla desde una corrutina.</li>
+<li><strong>Tipo de retorno <code>RecetasResponse</code></strong>: le dice a Retrofit "convierte el JSON de respuesta a esta clase" (usando kotlinx.serialization).</li>
+</ul>
+<p>Otras anotaciones que verás en otras APIs (no las usa este ejemplo):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Parte de la ruta: GET .../platos/7</span>
+<span class="nd">@GET</span><span class="p">(</span><span class="s">"platos/{id}"</span><span class="p">)</span>
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">plato</span><span class="p">(</span><span class="nd">@Path</span><span class="p">(</span><span class="s">"id"</span><span class="p">)</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">Plato</span>
+
+<span class="c1">// Enviar un objeto como JSON en el cuerpo: POST .../pedidos</span>
+<span class="nd">@POST</span><span class="p">(</span><span class="s">"pedidos"</span><span class="p">)</span>
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">crearPedido</span><span class="p">(</span><span class="nd">@Body</span><span class="w"> </span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">Pedido</span><span class="p">):</span><span class="w"> </span><span class="n">Pedido</span>
+
+<span class="c1">// Cabecera, por ejemplo un token</span>
+<span class="nd">@GET</span><span class="p">(</span><span class="s">"perfil"</span><span class="p">)</span>
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">perfil</span><span class="p">(</span><span class="nd">@Header</span><span class="p">(</span><span class="s">"Authorization"</span><span class="p">)</span><span class="w"> </span><span class="n">token</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Usuario</span></code></pre></div>
+<hr />
+<h2 id="5-crear-el-objeto-retrofit">5. Crear el objeto Retrofit<a class="anchor" href="#5-crear-el-objeto-retrofit" aria-label="Enlace a esta sección">#</a></h2>
+<p>Archivo sugerido: <code>network/RetrofitClient.kt</code></p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">package</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.network</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.serialization.json.Json</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">okhttp3.MediaType.Companion.toMediaType</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">retrofit2.Retrofit</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">retrofit2.converter.kotlinx.serialization.asConverterFactory</span>
+
+<span class="kd">object</span><span class="w"> </span><span class="nc">RetrofitClient</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">BASE_URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://www.themealdb.com/api/json/v1/1/"</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">retrofit</span><span class="p">:</span><span class="w"> </span><span class="n">Retrofit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Retrofit</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">baseUrl</span><span class="p">(</span><span class="n">BASE_URL</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addConverterFactory</span><span class="p">(</span><span class="n">json</span><span class="p">.</span><span class="na">asConverterFactory</span><span class="p">(</span><span class="s">"application/json"</span><span class="p">.</span><span class="na">toMediaType</span><span class="p">()))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">recetasApi</span><span class="p">:</span><span class="w"> </span><span class="n">RecetasApi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">retrofit</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">RecetasApi</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Parte por parte:</p>
+<ul>
+<li><strong><code>object</code></strong>: una sola instancia en toda la app (como la regla de DataStore: una instancia por archivo). Crear Retrofit es costoso y OkHttp reutiliza conexiones, así que no se crea uno por llamada. Además un <code>object</code> se inicializa la primera vez que lo usas, no al abrir la app.</li>
+<li><strong><code>BASE_URL</code></strong>: <strong>tiene que terminar en <code>/</code></strong>. Si no, Retrofit lanza <code>IllegalArgumentException: baseUrl must end in /</code> al arrancar.</li>
+<li><strong><code>https</code></strong>: Android bloquea <code>http://</code> (sin la s) por defecto. Si una API solo tiene <code>http</code>, verás <code>CLEARTEXT communication not permitted</code>.</li>
+<li><strong><code>Retrofit.Builder()</code></strong>: patrón builder, vas configurando con <code>.algo()</code> y terminas con <code>.build()</code>.</li>
+<li><strong><code>Json { ignoreUnknownKeys = true }</code></strong>: crea el lector de JSON con tu configuración. <code>ignoreUnknownKeys</code> = "si llegan claves que mis clases no tienen, ignóralas". Casi siempre lo quieres, porque las APIs traen más campos de los que usas (y pueden agregar campos nuevos mañana sin avisarte). Otras opciones útiles: <code>coerceInputValues = true</code> (si llega <code>null</code> en un campo no nulo con valor por defecto, usa el valor por defecto) y <code>prettyPrint</code> (solo para depurar).</li>
+<li><strong><code>json.asConverterFactory(...)</code></strong>: convierte ese <code>Json</code> en un converter que Retrofit entiende. Es una función de extensión que viene en <code>converter-kotlinx-serialization</code>.</li>
+<li><strong><code>"application/json".toMediaType()</code></strong>: el tipo de contenido. Retrofit lo usa como cabecera <code>Content-Type</code> cuando <strong>envías</strong> un <code>@Body</code> (en un POST). <code>toMediaType()</code> es de OkHttp; el import es <code>okhttp3.MediaType.Companion.toMediaType</code>.</li>
+<li><strong><code>.addConverterFactory(...)</code></strong>: conecta el converter. Sin esto, Retrofit no sabe convertir a <code>RecetasResponse</code> y falla con <code>Unable to create converter</code>.</li>
+<li><strong><code>retrofit.create(RecetasApi::class.java)</code></strong>: aquí ocurre la "magia". Retrofit lee las anotaciones de tu interfaz y te devuelve un objeto que la implementa. <code>::class.java</code> es la forma de pasarle "la clase" como valor.</li>
+</ul>
+<hr />
+<h2 id="6-llamarlo-desde-la-pantalla">6. Llamarlo desde la pantalla<a class="anchor" href="#6-llamarlo-desde-la-pantalla" aria-label="Enlace a esta sección">#</a></h2>
+<p>Sin ViewModel todavía, lo llamamos directo desde Compose con <code>LaunchedEffect</code>, que ya conoces.</p>
+<p>Archivo sugerido: <code>Screen/RecetasScreen.kt</code></p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">package</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.Screen</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.lazy.LazyColumn</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.lazy.items</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Alignment</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.unit.dp</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.model.Receta</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.network.RetrofitClient</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.serialization.SerializationException</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">retrofit2.HttpException</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.io.IOException</span>
+
+<span class="c1">// Los 3 estados posibles de la pantalla (lo mismo que viste con sealed interface)</span>
+<span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">RecetasEstado</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Cargando</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RecetasEstado</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Exito</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Receta</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RecetasEstado</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Error</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">mensaje</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">RecetasEstado</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">RecetasScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="s">""</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// lo que escribe el usuario</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">busqueda</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="s">"chicken"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="c1">// lo que de verdad se busca</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">RecetasEstado</span><span class="o">&gt;</span><span class="p">(</span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Cargando</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Se ejecuta al entrar y cada vez que cambia "busqueda"</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">busqueda</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Cargando</span>
+<span class="w">        </span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RetrofitClient</span><span class="p">.</span><span class="na">recetasApi</span><span class="p">.</span><span class="na">buscarRecetas</span><span class="p">(</span><span class="n">busqueda</span><span class="p">)</span>
+<span class="w">            </span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Exito</span><span class="p">(</span><span class="n">respuesta</span><span class="p">.</span><span class="na">recetas</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"Sin conexión. Revisa tu internet."</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">HttpException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"El servidor respondió </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">code</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">SerializationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"La respuesta no tiene la forma esperada"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">                </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">,</span>
+<span class="w">                </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Buscar receta"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">busqueda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Buscar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CircularProgressIndicator</span><span class="p">()</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">mensaje</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span><span class="p">)</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">RecetasEstado</span><span class="p">.</span><span class="na">Exito</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">recetas</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"No encontré recetas con \"</span><span class="si">$</span><span class="n">busqueda</span><span class="s">\""</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">LazyColumn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">items</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">recetas</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">receta</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                            </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                                </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">receta</span><span class="p">.</span><span class="na">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                                </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="n">receta</span><span class="p">.</span><span class="na">categoria</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"</span><span class="o">-</span><span class="s">"</span><span class="si">}</span><span class="s"> · </span><span class="si">${</span><span class="n">receta</span><span class="p">.</span><span class="na">pais</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"</span><span class="o">-</span><span class="s">"</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                            </span><span class="p">)</span>
+<span class="w">                            </span><span class="n">HorizontalDivider</span><span class="p">()</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Parte por parte:</p>
+<ul>
+<li><strong><code>texto</code> vs <code>busqueda</code></strong>: <code>texto</code> cambia con cada letra; <code>busqueda</code> solo cuando pulsas el botón. Si usaras <code>texto</code> como clave del <code>LaunchedEffect</code>, harías una petición por cada letra.</li>
+<li><strong><code>LaunchedEffect(busqueda)</code></strong>: lanza una corrutina. Cuando <code>busqueda</code> cambia, <strong>cancela</strong> la anterior y lanza otra. Si pulsas "Buscar" dos veces rápido, la primera petición se cancela sola (Retrofit cancela también la llamada de red).</li>
+<li><strong><code>estado = RecetasEstado.Cargando</code></strong>: primero muestras el spinner.</li>
+<li><strong><code>RetrofitClient.recetasApi.buscarRecetas(busqueda)</code></strong>: aquí la corrutina se <strong>suspende</strong> mientras viaja la petición. El hilo principal queda libre (la UI no se congela). Cuando llega la respuesta, la corrutina continúa en el hilo principal con el resultado ya convertido.</li>
+<li><strong><code>estado = try { ... } catch ...</code></strong>: en Kotlin <code>try</code> es una expresión: devuelve el valor de la última línea del bloque que se ejecutó.</li>
+<li><strong><code>respuesta.recetas ?: emptyList()</code></strong>: si el servidor mandó <code>"meals": null</code>, usamos lista vacía.</li>
+<li><strong><code>catch (e: IOException)</code></strong>: fallos de <strong>red</strong>: sin internet, servidor caído, se cortó la conexión, timeout.</li>
+<li><strong><code>catch (e: HttpException)</code></strong>: el servidor <strong>sí respondió</strong>, pero con un código de error (404, 500…). Con una función <code>suspend</code> que devuelve el modelo directo, Retrofit lanza esta excepción para cualquier código que no sea 2xx.</li>
+<li><strong><code>catch (e: SerializationException)</code></strong>: el servidor respondió 200, pero el JSON no encaja con tus <code>data class</code> (falta un campo obligatorio, llegó <code>null</code> donde no lo aceptas, objeto donde esperabas lista…).</li>
+<li><strong>No atrapamos <code>Exception</code> en general</strong>: así no nos tragamos la <code>CancellationException</code> (la regla que ya aprendiste con corrutinas).</li>
+<li><strong><code>when (val e = estado)</code></strong>: guardamos el estado en una variable local para que el smart cast funcione (<code>e.recetas</code>, <code>e.mensaje</code>).</li>
+<li><strong><code>key = { it.id }</code></strong>: ayuda a <code>LazyColumn</code> a saber qué elemento es cuál.</li>
+</ul>
+<h3 id="para-probarlo">Para probarlo<a class="anchor" href="#para-probarlo" aria-label="Enlace a esta sección">#</a></h3>
+<p>Llama <code>RecetasScreen()</code> donde te quede cómodo: dentro del <code>setContent { TatisNelaExcerciseTheme { ... } }</code> de <code>MainActivity</code> de forma temporal, o como una ruta nueva en <code>AppNavigation</code>. El emulador usa el internet del computador.</p>
+<hr />
+<h2 id="7-el-recorrido-completo-de-una-llamada">7. El recorrido completo de una llamada<a class="anchor" href="#7-el-recorrido-completo-de-una-llamada" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li>Pulsas <strong>Buscar</strong> → <code>busqueda = "arepa"</code>.</li>
+<li><code>LaunchedEffect</code> ve la clave nueva → cancela lo anterior → lanza una corrutina.</li>
+<li>Llamas <code>buscarRecetas("arepa")</code> en el objeto que creó <code>retrofit.create(...)</code>.</li>
+<li>Retrofit lee <code>@GET("search.php")</code> + <code>@Query("s")</code> y arma <code>https://www.themealdb.com/api/json/v1/1/search.php?s=arepa</code>.</li>
+<li>OkHttp envía la petición en un hilo de fondo; tu corrutina queda suspendida.</li>
+<li>Llega la respuesta: código <code>200</code> y un JSON.</li>
+<li>kotlinx.serialization convierte el JSON en <code>RecetasResponse</code> usando las <code>@SerialName</code> (con el código que generó el plugin al compilar).</li>
+<li>La corrutina se reanuda en el hilo principal con el objeto → <code>estado = Exito(...)</code>.</li>
+<li>Compose ve que <code>estado</code> cambió y redibuja la lista.</li>
+</ol>
+<hr />
+<h2 id="8-errores-tipicos-y-que-significan">8. Errores típicos y qué significan<a class="anchor" href="#8-errores-tipicos-y-que-significan" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>missing INTERNET permission?</code></td>
+<td>Falta <code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code></td>
+</tr>
+<tr>
+<td><code>baseUrl must end in /</code></td>
+<td>A <code>BASE_URL</code> le falta la <code>/</code> final</td>
+</tr>
+<tr>
+<td><code>Unable to create converter for class ...</code></td>
+<td>No agregaste <code>.addConverterFactory(json.asConverterFactory(...))</code></td>
+</tr>
+<tr>
+<td><code>Serializer for class 'X' is not found</code></td>
+<td>Le falta <code>@Serializable</code> a la clase <code>X</code>, o el plugin de serialización no está aplicado en <code>app/build.gradle.kts</code></td>
+</tr>
+<tr>
+<td><code>Unresolved reference: Json</code></td>
+<td>Te falta la dependencia <code>kotlinx-serialization-json</code> (con solo <code>core</code> no está)</td>
+</tr>
+<tr>
+<td><code>Encountered an unknown key 'strInstructions'</code></td>
+<td>Falta <code>ignoreUnknownKeys = true</code> en tu <code>Json { }</code></td>
+</tr>
+<tr>
+<td><code>MissingFieldException: Field 'strArea' is required</code></td>
+<td>La clave no vino en el JSON y la propiedad no tiene valor por defecto: ponle <code>= null</code></td>
+</tr>
+<tr>
+<td><code>CLEARTEXT communication ... not permitted</code></td>
+<td>La URL es <code>http://</code>, usa <code>https://</code></td>
+</tr>
+<tr>
+<td><code>UnknownHostException</code> (es una <code>IOException</code>)</td>
+<td>Sin internet o la URL está mal escrita</td>
+</tr>
+<tr>
+<td><code>HTTP 404</code> (<code>HttpException</code>)</td>
+<td>El endpoint no existe: revisa el texto de <code>@GET</code></td>
+</tr>
+<tr>
+<td><code>SerializationException: Expected JsonObject, but had JsonArray</code></td>
+<td>Tu <code>data class</code> no coincide con la forma del JSON (pusiste objeto donde hay lista, o al revés)</td>
+</tr>
+<tr>
+<td><code>Unexpected JSON token ... Expected string literal but 'null' literal was found</code></td>
+<td>El JSON trajo <code>null</code> y declaraste el campo no nulo: ponle <code>?</code></td>
+</tr>
+<tr>
+<td><code>NetworkOnMainThreadException</code></td>
+<td>Llamaste algo de red sin <code>suspend</code> desde el hilo principal (con funciones <code>suspend</code> de Retrofit no pasa)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-extra-opcional-ver-las-peticiones-en-logcat">9. Extra opcional: ver las peticiones en Logcat<a class="anchor" href="#9-extra-opcional-ver-las-peticiones-en-logcat" aria-label="Enlace a esta sección">#</a></h2>
+<p>Muy útil para aprender. Agrega el interceptor de logs de OkHttp:</p>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># libs.versions.toml</span>
+<span class="k">[versions]</span>
+<span class="n">okhttp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"4.12.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">okhttp-logging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.squareup.okhttp3"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"logging-interceptor"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"okhttp"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// app/build.gradle.kts</span>
+<span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">okhttp</span><span class="p">.</span><span class="na">logging</span><span class="p">)</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// RetrofitClient.kt</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">logging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpLoggingInterceptor</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpLoggingInterceptor</span><span class="p">.</span><span class="na">Level</span><span class="p">.</span><span class="na">BODY</span><span class="w">   </span><span class="c1">// URL, código y JSON completo</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">okHttp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OkHttpClient</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">addInterceptor</span><span class="p">(</span><span class="n">logging</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">retrofit</span><span class="p">:</span><span class="w"> </span><span class="n">Retrofit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Retrofit</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">baseUrl</span><span class="p">(</span><span class="n">BASE_URL</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">client</span><span class="p">(</span><span class="n">okHttp</span><span class="p">)</span><span class="w">                              </span><span class="c1">// ← usa nuestro OkHttp</span>
+<span class="w">    </span><span class="p">.</span><span class="na">addConverterFactory</span><span class="p">(</span><span class="n">json</span><span class="p">.</span><span class="na">asConverterFactory</span><span class="p">(</span><span class="s">"application/json"</span><span class="p">.</span><span class="na">toMediaType</span><span class="p">()))</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span></code></pre></div>
+<p>Filtra Logcat por <code>okhttp</code> y verás <code>--&gt; GET https://...</code> y <code>&lt;-- 200 OK</code> con el JSON. (Si Gradle se queja de la versión de OkHttp, usa la que traiga tu versión de Retrofit.)</p>
+<hr />
+<h2 id="10-resumen-de-una-linea-por-pieza">10. Resumen de una línea por pieza<a class="anchor" href="#10-resumen-de-una-linea-por-pieza" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Dependencias</strong> (<code>retrofit</code> + <code>converter-kotlinx-serialization</code> + <code>kotlinx-serialization-json</code>) + <strong>plugin</strong> de serialización → traen la librería y generan el código de cada <code>@Serializable</code>.</li>
+<li><strong>Permiso INTERNET</strong> → Android deja salir a la red.</li>
+<li><strong><code>@Serializable data class</code> + <code>@SerialName</code></strong> → la forma del JSON en Kotlin.</li>
+<li><strong><code>Json { ignoreUnknownKeys = true }</code> + <code>asConverterFactory</code></strong> → conecta kotlinx.serialization con Retrofit.</li>
+<li><strong>Interfaz con <code>@GET</code>/<code>@Query</code> y <code>suspend</code></strong> → describe cada endpoint.</li>
+<li><strong><code>Retrofit.Builder().baseUrl().addConverterFactory().build().create()</code></strong> → crea el objeto que hace las llamadas.</li>
+<li><strong><code>LaunchedEffect</code> + <code>try/catch</code></strong> → lo llama en una corrutina y maneja Cargando / Éxito / Error.</li>
+</ul>
+<hr />
+<h2 id="11-ejercicios">11. Ejercicios<a class="anchor" href="#11-ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<p><strong>Ejercicio 1: Sorpréndeme.</strong> Agrega un botón "Sorpréndeme" que use <code>recetaAleatoria()</code> (ya está en la interfaz). Pista: el endpoint devuelve la misma forma <code>{"meals": [ ... ]}</code> con una sola receta. ¿Cómo disparas un <code>LaunchedEffect</code> cada vez que pulsas el botón aunque nada más cambie? (piensa en un contador como clave).</p>
+<p><strong>Ejercicio 2: Categorías.</strong> El endpoint <code>categories.php</code> responde así:</p>
+<div class="code"><div class="code-head"><span>json</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"categories"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"idCategory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strCategory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Beef"</span><span class="p">,</span><span class="w"> </span><span class="nt">"strCategoryThumb"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"strCategoryDescription"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Beef is the culinary name..."</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span></code></pre></div>
+<ol>
+<li>Escribe las dos <code>data class</code> (envoltorio + categoría) con <code>@Serializable</code> y <code>@SerialName</code>.</li>
+<li>Agrega la función a <code>RecetasApi</code>.</li>
+<li>Muestra los nombres en una <code>LazyColumn</code>.</li>
+</ol>
+<p><strong>Ejercicio 3: Predice antes de probar.</strong> Escribe qué crees que pasa y luego compruébalo:</p>
+<ol>
+<li>Quitas la <code>/</code> final de <code>BASE_URL</code>.</li>
+<li>Buscas <code>xyz123</code> (una receta que no existe).</li>
+<li>Activas el modo avión del emulador y pulsas Buscar.</li>
+<li>Cambias <code>@GET("search.php")</code> por <code>@GET("buscar.php")</code>.</li>
+<li>Quitas <code>ignoreUnknownKeys = true</code> del <code>Json { }</code>.</li>
+<li>Quitas el <code>= null</code> de <code>pais</code> y la API un día deja de mandar <code>strArea</code>.</li>
+</ol>
+<p>Cuando los tengas, mándame tus respuestas y el código, y seguimos con el <strong>módulo 2: mover Retrofit a un repositorio + ViewModel</strong> con estados en <code>StateFlow</code>, como hiciste con DataStore.</p>
+<hr />
+<h1>Retrofit con ViewModel (módulo 2)</h1>
+<blockquote>
+<p>En el módulo 1 la corrutina vivía en la pantalla (<code>LaunchedEffect</code>). Aquí la movemos al <strong>ViewModel</strong>, que es como se hace en una app real.
+Uso tu propio código de Pokémon (<code>http/</code> + <code>state/PokemonViewModel.kt</code> + <code>Screen/HttpScreen.kt</code>) como base. Lo leí sin cambiar nada.</p>
+</blockquote>
+<hr />
+<h2 id="0-por-que-mover-la-corrutina-al-viewmodel">0. ¿Por qué mover la corrutina al ViewModel?<a class="anchor" href="#0-por-que-mover-la-corrutina-al-viewmodel" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Con <code>LaunchedEffect</code> en la UI</th>
+<th>Con <code>viewModelScope</code> en el ViewModel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Si giras el teléfono, la pantalla se recrea y <strong>la petición se repite</strong></td>
+<td>El ViewModel sobrevive a la rotación: la petición se hace <strong>una vez</strong> y el resultado se conserva</td>
+</tr>
+<tr>
+<td>La pantalla decide cuándo y cómo llamar a la API</td>
+<td>La pantalla solo <strong>muestra</strong> el estado y <strong>avisa</strong> eventos (clic en "Reintentar")</td>
+</tr>
+<tr>
+<td>El estado vive en <code>remember</code></td>
+<td>El estado vive en un <code>StateFlow</code> (lo que ya usas en <code>CocinaViewModel</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El reparto queda así:</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>HttpScreen  ──(evento: reintentar)──►  PokemonViewModel  ──►  RetrofitClient.pokemonesApi  ──►  PokeAPI
+    ▲                                        │
+    └──────── StateFlow&lt;UiPokemonState&gt; ◄────┘</code></pre></div>
+<hr />
+<h2 id="1-lo-que-encontre-en-tu-codigo-antes-de-seguir">1. Lo que encontré en tu código (antes de seguir)<a class="anchor" href="#1-lo-que-encontre-en-tu-codigo-antes-de-seguir" aria-label="Enlace a esta sección">#</a></h2>
+<p>Tu estructura ya está muy bien: <code>object RetrofitClient</code>, <code>Json { ignoreUnknownKeys = true }</code>, <code>sealed interface</code> para el estado, <code>StateFlow</code> + <code>collectAsStateWithLifecycle</code>. Pero hay <strong>3 cosas que hacen que la app se cierre</strong> al abrir la pantalla:</p>
+<ol>
+<li><strong>Falta el permiso de Internet.</strong> Tu <code>AndroidManifest.xml</code> no tiene <code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code>. La llamada lanza <code>SecurityException</code>.</li>
+<li><strong><code>@SerialName("counts")</code></strong>: PokeAPI responde <code>"count"</code> (sin s). Como <code>counts: Int</code> no tiene valor por defecto, kotlinx.serialization lanza <code>MissingFieldException: Field 'counts' is required</code>.</li>
+<li><strong>No hay <code>try/catch</code> en el ViewModel.</strong> Una excepción no atrapada dentro de <code>viewModelScope.launch</code> <strong>cierra la app</strong>. Por eso tu estado <code>Error</code> nunca se usa: nadie lo asigna.</li>
+</ol>
+<p>Y unos detalles de estilo (no rompen nada):</p>
+<ul>
+<li><code>private var _UiState</code> → <code>private val _uiState</code> (la referencia nunca cambia; lo que cambia es el valor de adentro). Y en Kotlin las propiedades van en <code>camelCase</code>: <code>uiState</code>.</li>
+<li><code>retrofit.create&lt;PokemonApi&gt;(PokemonApi::class.java)</code> dice el tipo dos veces. Usa una de las dos: <code>retrofit.create&lt;PokemonApi&gt;()</code> (extensión de Kotlin, el import <code>retrofit2.create</code> que ya tienes) o <code>retrofit.create(PokemonApi::class.java)</code>.</li>
+<li>Los <code>;</code> al final de línea sobran en Kotlin.</li>
+<li><code>ResposneResultPokemon</code> → <code>ResponseResultPokemon</code> (typo). Si lo renombras, usa <strong>Refactor → Rename</strong> (Shift+F6) para que cambie en todos lados.</li>
+<li>En la pantalla, <code>state.value as UiPokemonState.Error</code> se puede evitar con <code>when (val s = state)</code> (smart cast, abajo).</li>
+</ul>
+<hr />
+<h2 id="2-el-codigo-archivo-por-archivo">2. El código, archivo por archivo<a class="anchor" href="#2-el-codigo-archivo-por-archivo" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-androidmanifestxml">2.1 <code>AndroidManifest.xml</code><a class="anchor" href="#21-androidmanifestxml" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span>
+<span class="w">    </span><span class="na">xmlns:tools=</span><span class="s">"http://schemas.android.com/tools"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.INTERNET"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span></code></pre></div>
+<h3 id="22-httpmodelpokemonkt">2.2 <code>http/ModelPokemon.kt</code><a class="anchor" href="#22-httpmodelpokemonkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ResponsePokemon</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"count"</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">results</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ResponseResultPokemon</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="nd">@Serializable</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ResponseResultPokemon</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@SerialName</span><span class="p">(</span><span class="s">"url"</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span>
+<span class="p">)</span></code></pre></div>
+<ul>
+<li><code>@SerialName("count")</code>: el nombre exacto de la clave. Tu propiedad se puede llamar como quieras (<code>total</code>).</li>
+<li><code>= 0</code> y <code>= emptyList()</code>: si algún día la clave no viene, usa ese valor en vez de fallar. Con <code>emptyList()</code> ya no necesitas <code>?</code> ni <code>?: emptyList()</code> después.</li>
+<li>Las llaves vacías <code>{ }</code> al final de las clases sobran.</li>
+</ul>
+<h3 id="23-httpretrofitclientkt">2.3 <code>http/RetrofitClient.kt</code><a class="anchor" href="#23-httpretrofitclientkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">RetrofitClient</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">BASE_URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://pokeapi.co/api/v2/"</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">retrofit</span><span class="p">:</span><span class="w"> </span><span class="n">Retrofit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Retrofit</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">baseUrl</span><span class="p">(</span><span class="n">BASE_URL</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addConverterFactory</span><span class="p">(</span><span class="n">json</span><span class="p">.</span><span class="na">asConverterFactory</span><span class="p">(</span><span class="s">"application/json"</span><span class="p">.</span><span class="na">toMediaType</span><span class="p">()))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pokemonesApi</span><span class="p">:</span><span class="w"> </span><span class="n">PokemonApi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">retrofit</span><span class="p">.</span><span class="na">create</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>json</code> y <code>retrofit</code> pasan a <code>private</code>: el resto de la app solo necesita <code>pokemonesApi</code>. Menos cosas públicas = menos formas de usarlo mal.</li>
+<li><code>retrofit.create()</code>: el tipo lo saca de <code>val pokemonesApi: PokemonApi</code>.</li>
+</ul>
+<h3 id="24-httppokemonapikt-opcional-elegir-cuantos-traer">2.4 <code>http/PokemonApi.kt</code> (opcional: elegir cuántos traer)<a class="anchor" href="#24-httppokemonapikt-opcional-elegir-cuantos-traer" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">interface</span><span class="w"> </span><span class="nc">PokemonApi</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// GET https://pokeapi.co/api/v2/pokemon?limit=20&amp;offset=0</span>
+<span class="w">    </span><span class="nd">@GET</span><span class="p">(</span><span class="s">"pokemon"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">getPokemons</span><span class="p">(</span>
+<span class="w">        </span><span class="nd">@Query</span><span class="p">(</span><span class="s">"limit"</span><span class="p">)</span><span class="w"> </span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="p">,</span>
+<span class="w">        </span><span class="nd">@Query</span><span class="p">(</span><span class="s">"offset"</span><span class="p">)</span><span class="w"> </span><span class="n">offset</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">ResponsePokemon</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>Con valores por defecto, <code>getPokemons()</code> sigue funcionando igual, y <code>getPokemons(limit = 151)</code> te trae la primera generación.</li>
+</ul>
+<h3 id="25-statepokemonviewmodelkt-la-parte-importante">2.5 <code>state/PokemonViewModel.kt</code> ← la parte importante<a class="anchor" href="#25-statepokemonviewmodelkt-la-parte-importante" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">package</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.state</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.ViewModel</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.viewModelScope</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.http.RetrofitClient</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.http.UiPokemonState</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.coroutines.flow.MutableStateFlow</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.coroutines.flow.StateFlow</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.coroutines.flow.asStateFlow</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.coroutines.launch</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlinx.serialization.SerializationException</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">retrofit2.HttpException</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.io.IOException</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">PokemonViewModel</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_uiState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">UiPokemonState</span><span class="o">&gt;</span><span class="p">(</span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">Loading</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uiState</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">UiPokemonState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_uiState</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cargarPokemones</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cargarPokemones</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">Loading</span>
+<span class="w">            </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RetrofitClient</span><span class="p">.</span><span class="na">pokemonesApi</span><span class="p">.</span><span class="na">getPokemons</span><span class="p">()</span>
+<span class="w">                </span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">SuccessFully</span><span class="p">(</span><span class="n">respuesta</span><span class="p">.</span><span class="na">results</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"Sin conexión. Revisa tu internet."</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">HttpException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"El servidor respondió </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">code</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">SerializationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">Error</span><span class="p">(</span><span class="s">"La respuesta no tiene la forma esperada"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Parte por parte:</p>
+<ul>
+<li><strong><code>private val _uiState</code> / <code>val uiState</code></strong>: el patrón que ya conoces. Solo el ViewModel escribe (<code>_uiState</code>); la pantalla solo lee (<code>uiState</code>, de tipo <code>StateFlow</code>, sin <code>.value =</code>).</li>
+<li><strong><code>MutableStateFlow&lt;UiPokemonState&gt;(UiPokemonState.Loading)</code></strong>: el tipo va entre <code>&lt; &gt;</code> para que el flow acepte cualquier estado de la <code>sealed interface</code>, no solo <code>Loading</code>.</li>
+<li><strong><code>init { cargarPokemones() }</code></strong>: el <code>init</code> corre <strong>una vez</strong> cuando se crea el ViewModel. Al girar la pantalla, Compose te devuelve el <strong>mismo</strong> ViewModel, así que no se vuelve a llamar a la API.</li>
+<li><strong><code>fun cargarPokemones()</code> pública</strong>: la sacamos del <code>init</code> para poder llamarla otra vez desde un botón "Reintentar".</li>
+<li><strong><code>viewModelScope.launch</code></strong>: corrutina atada a la vida del ViewModel. Si el usuario sale de la pantalla y el ViewModel se destruye, la petición <strong>se cancela sola</strong> (y Retrofit cancela la llamada de red).</li>
+<li><strong><code>_uiState.value = UiPokemonState.Loading</code></strong> al inicio: para que al reintentar se vea el spinner otra vez.</li>
+<li><strong><code>_uiState.value = try { ... } catch ...</code></strong>: <code>try</code> como expresión, igual que en el módulo 1. Aquí uso <code>.value =</code> porque reemplazo el estado completo. <code>update { }</code> es para cuando el nuevo estado depende del anterior (<code>update { it.copy(...) }</code>); aquí no hace falta, aunque también funciona.</li>
+<li><strong>Los tres <code>catch</code></strong>: red (<code>IOException</code>), código de error del servidor (<code>HttpException</code>), JSON que no encaja (<code>SerializationException</code>). No atrapamos <code>Exception</code> para no tragarnos la <code>CancellationException</code>.</li>
+<li><strong>No hace falta <code>withContext(Dispatchers.IO)</code></strong>: las funciones <code>suspend</code> de Retrofit ya hacen la red en otro hilo.</li>
+</ul>
+<h3 id="26-screenhttpscreenkt">2.6 <code>Screen/HttpScreen.kt</code><a class="anchor" href="#26-screenhttpscreenkt" aria-label="Enlace a esta sección">#</a></h3>
+<p>Solo cambia la lectura del estado y el <code>when</code> (el <code>Scaffold</code> y la <code>TopAppBar</code> quedan igual):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalMaterial3Api</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">HttpScreen</span><span class="p">(</span>
+<span class="w">    </span><span class="n">pokemonVM</span><span class="p">:</span><span class="w"> </span><span class="n">PokemonViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">onBack</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">pokemonVM</span><span class="p">.</span><span class="na">uiState</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span><span class="n">topBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* tu TopAppBar igual */</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Surface</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">            </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">Loading</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+<span class="w">                    </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">CircularProgressIndicator</span><span class="p">()</span>
+<span class="w">                </span><span class="p">}</span>
+
+<span class="w">                </span><span class="k">is</span><span class="w"> </span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span>
+<span class="w">                    </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">message</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pokemonVM</span><span class="p">.</span><span class="na">cargarPokemones</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Reintentar"</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+
+<span class="w">                </span><span class="k">is</span><span class="w"> </span><span class="n">UiPokemonState</span><span class="p">.</span><span class="na">SuccessFully</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">LazyColumn</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">                </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">items</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">pokemones</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pokemon</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                        </span><span class="n">Card</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Text</span><span class="p">(</span><span class="n">pokemon</span><span class="p">.</span><span class="na">name</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Parte por parte:</p>
+<ul>
+<li><strong><code>val state by ...collectAsStateWithLifecycle()</code></strong>: con <code>by</code> lees <code>state</code> directo, sin <code>.value</code>. Necesita los imports <code>androidx.compose.runtime.getValue</code>.</li>
+<li><strong><code>when (val s = state)</code></strong>: guarda el estado en <code>s</code>; dentro de cada rama Kotlin ya sabe el tipo (smart cast), así que <code>s.message</code> y <code>s.pokemones</code> funcionan sin <code>as</code>.</li>
+<li><strong><code>UiPokemonState.Loading</code> sin <code>is</code></strong>: es un <code>data object</code>, una sola instancia, así que se compara directo. Con <code>is</code> también funciona.</li>
+<li><strong><code>pokemonVM.cargarPokemones()</code></strong>: la pantalla <strong>avisa</strong> el evento; no lanza corrutinas ni toca Retrofit. Esa es toda la diferencia con el módulo 1.</li>
+<li><strong><code>contentPadding</code> + <code>spacedBy(8.dp)</code></strong>: separación entre tarjetas. Tu <code>Spacer</code> estaba dentro de la <code>Card</code>, por eso agrandaba la tarjeta en vez de separarlas.</li>
+<li>Imports nuevos: <code>Button</code>, <code>PaddingValues</code>, <code>fillMaxWidth</code>, <code>getValue</code>.</li>
+</ul>
+<hr />
+<h2 id="3-que-pasa-cuando-abres-la-pantalla">3. Qué pasa cuando abres la pantalla<a class="anchor" href="#3-que-pasa-cuando-abres-la-pantalla" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li>Navegas a <code>Http</code> → <code>HttpScreen</code> llama <code>viewModel()</code> → como no existe, se crea <code>PokemonViewModel</code>.</li>
+<li>Su <code>init</code> llama <code>cargarPokemones()</code> → <code>viewModelScope.launch</code> → estado <code>Loading</code>.</li>
+<li>La pantalla, que está recolectando <code>uiState</code>, muestra el spinner.</li>
+<li>Retrofit hace <code>GET https://pokeapi.co/api/v2/pokemon</code> en segundo plano; la corrutina se suspende.</li>
+<li>Llega el JSON → kotlinx.serialization lo convierte a <code>ResponsePokemon</code>.</li>
+<li><code>_uiState.value = SuccessFully(...)</code> → el <code>StateFlow</code> emite → Compose redibuja la lista.</li>
+<li>Giras el teléfono → la pantalla se recrea, pero <code>viewModel()</code> devuelve el <strong>mismo</strong> ViewModel con el estado ya cargado. No hay petición nueva.</li>
+<li>Vuelves atrás → el ViewModel se destruye → <code>viewModelScope</code> se cancela.</li>
+</ol>
+<hr />
+<h2 id="4-ejercicios">4. Ejercicios<a class="anchor" href="#4-ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<p><strong>Ejercicio 1: Predice.</strong> Con tu código actual (antes de arreglarlo), ¿qué pasa primero al abrir la pantalla: el error del permiso o el de <code>counts</code>? ¿Por qué nunca llegas a ver el texto de <code>UiPokemonState.Error</code>?</p>
+<p><strong>Ejercicio 2: Rotación.</strong> Pon un <code>Log.d("Pokemon", "llamando API")</code> dentro de <code>cargarPokemones()</code>. Abre la pantalla y gira el emulador varias veces. ¿Cuántas veces aparece el log? Ahora haz la misma prueba con el <code>LaunchedEffect</code> del módulo 1 y compara.</p>
+<p><strong>Ejercicio 3: Cargar más.</strong> Usando <code>@Query("offset")</code>, agrega un botón "Cargar más" al final de la lista que traiga los siguientes 20 y los <strong>sume</strong> a los que ya tienes. Pista: aquí sí conviene <code>_uiState.update { ... }</code>, porque el nuevo estado depende del anterior (<code>lista + nuevos</code>, como aprendiste con listas inmutables).</p>
+<p>Siguiente módulo: <strong>repositorio</strong> (<code>PokemonRepository</code> entre el ViewModel y Retrofit) para que el ViewModel no conozca <code>RetrofitClient</code> directamente, igual que hiciste con DataStore.</p><nav class="pager"><a class="prev" href="07-navegacion.html"><small>← Anterior</small><span>Navegación (Navigation 3)</span></a><a class="next" href="12-retrofit-parametros.html"><small>Siguiente →</small><span>Parámetros y URLs</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#0-teoria-minima-que-es-una-peticion-http">0. Teoría mínima: ¿qué es una petición HTTP?</a><a class="lvl-2" href="#1-que-es-retrofit-y-por-que-no-hacerlo-a-mano">1. ¿Qué es Retrofit y por qué no hacerlo &quot;a mano&quot;?</a><a class="lvl-2" href="#2-importarlo">2. Importarlo</a><a class="lvl-3" href="#21-gradlelibsversionstoml">2.1 gradle/libs.versions.toml</a><a class="lvl-3" href="#22-appbuildgradlekts-el-del-modulo-app-no-el-de-la-raiz">2.2 app/build.gradle.kts (el del módulo app, no el de la raíz)</a><a class="lvl-3" href="#23-permiso-de-internet-appsrcmainandroidmanifestxml">2.3 Permiso de Internet: app/src/main/AndroidManifest.xml</a><a class="lvl-2" href="#3-los-modelos-de-json-a-data-class">3. Los modelos: de JSON a data class</a><a class="lvl-2" href="#4-la-interfaz-describir-la-api">4. La interfaz: describir la API</a><a class="lvl-2" href="#5-crear-el-objeto-retrofit">5. Crear el objeto Retrofit</a><a class="lvl-2" href="#6-llamarlo-desde-la-pantalla">6. Llamarlo desde la pantalla</a><a class="lvl-3" href="#para-probarlo">Para probarlo</a><a class="lvl-2" href="#7-el-recorrido-completo-de-una-llamada">7. El recorrido completo de una llamada</a><a class="lvl-2" href="#8-errores-tipicos-y-que-significan">8. Errores típicos y qué significan</a><a class="lvl-2" href="#9-extra-opcional-ver-las-peticiones-en-logcat">9. Extra opcional: ver las peticiones en Logcat</a><a class="lvl-2" href="#10-resumen-de-una-linea-por-pieza">10. Resumen de una línea por pieza</a><a class="lvl-2" href="#11-ejercicios">11. Ejercicios</a><a class="lvl-2" href="#0-por-que-mover-la-corrutina-al-viewmodel">0. ¿Por qué mover la corrutina al ViewModel?</a><a class="lvl-2" href="#1-lo-que-encontre-en-tu-codigo-antes-de-seguir">1. Lo que encontré en tu código (antes de seguir)</a><a class="lvl-2" href="#2-el-codigo-archivo-por-archivo">2. El código, archivo por archivo</a><a class="lvl-3" href="#21-androidmanifestxml">2.1 AndroidManifest.xml</a><a class="lvl-3" href="#22-httpmodelpokemonkt">2.2 http/ModelPokemon.kt</a><a class="lvl-3" href="#23-httpretrofitclientkt">2.3 http/RetrofitClient.kt</a><a class="lvl-3" href="#24-httppokemonapikt-opcional-elegir-cuantos-traer">2.4 http/PokemonApi.kt (opcional: elegir cuántos traer)</a><a class="lvl-3" href="#25-statepokemonviewmodelkt-la-parte-importante">2.5 state/PokemonViewModel.kt ← la parte importante</a><a class="lvl-3" href="#26-screenhttpscreenkt">2.6 Screen/HttpScreen.kt</a><a class="lvl-2" href="#3-que-pasa-cuando-abres-la-pantalla">3. Qué pasa cuando abres la pantalla</a><a class="lvl-2" href="#4-ejercicios">4. Ejercicios</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android TV 5: integración con la tele y publicación · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link active" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 13 · Android TV <span>/</span> TV: integración y publicación</p><h1>Android TV 5: integración con la tele y publicación</h1>
+<blockquote>
+<p>Una buena app de TV no vive solo dentro de sí misma: su contenido aparece en el <strong>inicio del televisor</strong> ("Seguir viendo"), se abre desde allí en el punto exacto, se controla con la <strong>voz</strong>, deja <strong>iniciar sesión</strong> sin teclear contraseñas con el mando y cumple las <strong>normas de calidad</strong> que Google revisa antes de aceptarla en Play.
+Vemos el <strong>Engage SDK</strong> para la fila "Seguir viendo" de Google TV, los <strong>canales</strong> del Android TV clásico, abrir la app desde el inicio con un <strong>deep link</strong>, <strong>iniciar sesión con el móvil</strong> (código QR), un uso especial: la <strong>pantalla de cocina</strong> del restaurante, la <strong>lista de calidad de TV</strong> y cómo <strong>publicar</strong> la app de TV en Play.
+Al final, <strong>TatisNela TV lista para publicar</strong>: publica su "Seguir viendo", abre la receta exacta desde el inicio y cumple la lista de calidad.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Dependencia</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Seguir viendo" en Google TV</td>
+<td><code>com.google.android.engage:engage-tv</code></td>
+<td>1.1.0</td>
+</tr>
+<tr>
+<td>Publicar en segundo plano</td>
+<td><code>androidx.work:work-runtime-ktx</code></td>
+<td>2.12.0</td>
+</tr>
+<tr>
+<td>Código QR (opcional)</td>
+<td><code>com.google.zxing:core</code></td>
+<td>3.5.x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes, los temas <a href="49-tv-fundamentos.html">1</a> a <a href="52-tv-reproduccion.html">4</a> de TV.</p>
+<hr />
+<h2 id="1-el-inicio-del-televisor">1. El inicio del televisor<a class="anchor" href="#1-el-inicio-del-televisor" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Qué muestra de tu app</th>
+<th>Cómo se integra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google TV</strong></td>
+<td>Fila <strong>"Seguir viendo"</strong> (con todas las apps mezcladas) y recomendaciones</td>
+<td><strong>Engage SDK</strong></td>
+</tr>
+<tr>
+<td><strong>Android TV</strong> clásico</td>
+<td><strong>Canales</strong>: una fila propia de tu app, y la fila "Play Next"</td>
+<td><code>androidx.tvprovider</code> (API <code>TvContractCompat</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>La mayoría de teles nuevas usan Google TV. Si solo vas a hacer uno, empieza por el <strong>Engage SDK</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="2-seguir-viendo-con-el-engage-sdk">2. "Seguir viendo" con el Engage SDK<a class="anchor" href="#2-seguir-viendo-con-el-engage-sdk" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-la-idea">2.1 La idea<a class="anchor" href="#21-la-idea" aria-label="Enlace a esta sección">#</a></h3>
+<p>Tu app le dice al sistema <strong>qué está viendo el usuario a medias</strong>. Google TV lo muestra en su fila "Seguir viendo", junto a Netflix o YouTube. Al pulsarlo, abre <strong>tu app</strong> en ese vídeo y en ese minuto.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Tu app ──[publica lista de &quot;a medias&quot;]──► Engage ──► Fila &quot;Seguir viendo&quot; de Google TV
+                                                     │ el usuario pulsa
+Tu app ◄──────────[deep link tatisnela://reproducir/1]┘</code></pre></div>
+<h3 id="22-preparar">2.2 Preparar<a class="anchor" href="#22-preparar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// tv/build.gradle.kts</span>
+<span class="n">implementation</span><span class="p">(</span><span class="s">"com.google.android.engage:engage-tv:1.1.0"</span><span class="p">)</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- tv/src/main/AndroidManifest.xml --&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"com.android.providers.tv.permission.WRITE_EPG_DATA"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- Solo en la versión que publicas (no en pruebas con la app de verificación) --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;meta-data</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">"com.google.android.engage.service.ENV"</span>
+<span class="w">        </span><span class="na">android:value=</span><span class="s">"PRODUCTION"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/application&gt;</span></code></pre></div>
+<blockquote>
+<p>Para que tu contenido aparezca de verdad en Google TV, tu app tiene que estar <strong>aprobada</strong> en el programa de integración de Google TV. Mientras tanto, Google ofrece una <strong>app de verificación</strong> para comprobar que publicas bien. Mira la guía oficial del Engage SDK.</p>
+</blockquote>
+<h3 id="23-comprobar-que-el-servicio-existe">2.3 Comprobar que el servicio existe<a class="anchor" href="#23-comprobar-que-el-servicio-existe" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AppEngagePublishClient</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">engageDisponible</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServiceAvailabilityRequest</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addIntendedClusterType</span><span class="p">(</span><span class="n">ClusterType</span><span class="p">.</span><span class="na">TYPE_CONTINUATION</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cliente</span><span class="p">.</span><span class="na">isServiceAvailable</span><span class="p">(</span><span class="n">req</span><span class="p">).</span><span class="na">await</span><span class="p">()</span><span class="o">[</span><span class="n">ClusterType</span><span class="p">.</span><span class="na">TYPE_CONTINUATION</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">getOrDefault</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="24-crear-los-elementos">2.4 Crear los elementos<a class="anchor" href="#24-crear-los-elementos" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cada receta a medias es un <code>VideoClipEntity</code> (para clips) o <code>MovieEntity</code> (para películas). Para TatisNela, clips:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Progreso</span><span class="p">.</span><span class="nf">aEntidad</span><span class="p">(</span><span class="n">receta</span><span class="p">:</span><span class="w"> </span><span class="n">Receta</span><span class="p">):</span><span class="w"> </span><span class="n">VideoClipEntity</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"tatisnela://reproducir/</span><span class="si">${</span><span class="n">receta</span><span class="p">.</span><span class="na">id</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">VideoClipEntity</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setWatchNextType</span><span class="p">(</span><span class="n">WatchNextType</span><span class="p">.</span><span class="na">TYPE_CONTINUE</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setName</span><span class="p">(</span><span class="n">receta</span><span class="p">.</span><span class="na">titulo</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addPlatformSpecificPlaybackUri</span><span class="p">(</span><span class="n">PlatformSpecificUri</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">PlatformType</span><span class="p">.</span><span class="na">TYPE_ANDROID_TV</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addPlatformSpecificPlaybackUri</span><span class="p">(</span><span class="n">PlatformSpecificUri</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span><span class="w"> </span><span class="n">PlatformType</span><span class="p">.</span><span class="na">TYPE_ANDROID_MOBILE</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addPosterImage</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Image</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setImageUri</span><span class="p">(</span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="n">receta</span><span class="p">.</span><span class="na">fondoUrl</span><span class="p">))</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setImageWidthInPixel</span><span class="p">(</span><span class="m">1280</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setImageHeightInPixel</span><span class="p">(</span><span class="m">720</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setLastEngagementTimeMillis</span><span class="p">(</span><span class="n">actualizado</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setDurationMillis</span><span class="p">(</span><span class="n">duracionMs</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setLastPlayBackPositionTimeMillis</span><span class="p">(</span><span class="n">posicionMs</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setCallToActionText</span><span class="p">(</span><span class="s">"Continuar"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WatchNextType.TYPE_CONTINUE</code></td>
+<td>Es algo <strong>a medias</strong></td>
+</tr>
+<tr>
+<td>URIs de TV <strong>y</strong> de móvil</td>
+<td>Las dos son obligatorias (aunque sean iguales)</td>
+</tr>
+<tr>
+<td>Imagen</td>
+<td><strong>16:9</strong>, al menos <strong>200 px</strong> de alto</td>
+</tr>
+<tr>
+<td>Posición y duración</td>
+<td>En milisegundos</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Los nombres de los métodos para clips (<code>addPlatformSpecificPlaybackUri</code>, <code>addPosterImage</code>) siguen el mismo patrón que <code>MovieEntity</code> en la guía oficial. Si tu versión del SDK los nombra distinto, el autocompletado te lo dirá.</p>
+</blockquote>
+<h3 id="25-publicar-la-lista-completa">2.5 Publicar la lista completa<a class="anchor" href="#25-publicar-la-lista-completa" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">publicarSeguirViendo</span><span class="p">(</span><span class="n">cuenta</span><span class="p">:</span><span class="w"> </span><span class="n">AccountProfile</span><span class="p">,</span><span class="w"> </span><span class="n">elementos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">VideoClipEntity</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContinuationCluster</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setAccountProfile</span><span class="p">(</span><span class="n">cuenta</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">elementos</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="m">10</span><span class="p">).</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">addEntity</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setSyncAcrossDevices</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">cliente</span><span class="p">.</span><span class="na">publishContinuationCluster</span><span class="p">(</span>
+<span class="w">        </span><span class="n">PublishContinuationClusterRequest</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContinuationCluster</span><span class="p">(</span><span class="n">cluster</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">).</span><span class="na">await</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regla del Engage SDK</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cada publicación <strong>sustituye</strong> la lista entera</td>
+<td>Manda siempre todos los elementos (hasta 10)</td>
+</tr>
+<tr>
+<td>Es atómica</td>
+<td>Si falla, se queda la lista anterior</td>
+</tr>
+<tr>
+<td>No hagas "borrar y luego publicar"</td>
+<td>Publicar ya reemplaza</td>
+</tr>
+<tr>
+<td>Solo perfiles <strong>adultos</strong></td>
+<td>No publiques el historial de perfiles infantiles</td>
+</tr>
+<tr>
+<td>Al <strong>cerrar sesión</strong>, borra</td>
+<td><code>deleteClusters</code> con <code>DELETE_REASON_USER_LOG_OUT</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cuenta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AccountProfile</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setAccountId</span><span class="p">(</span><span class="n">usuarioId</span><span class="p">)</span><span class="w">                </span><span class="c1">// necesario para sincronizar entre dispositivos</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setLocale</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">getDefault</span><span class="p">().</span><span class="na">toLanguageTag</span><span class="p">())</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span></code></pre></div>
+<h3 id="26-cuando-publicar">2.6 Cuándo publicar<a class="anchor" href="#26-cuando-publicar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Momento</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al <strong>pausar</strong> o <strong>salir</strong> del reproductor</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Al <strong>iniciar sesión</strong> o <strong>cambiar de perfil</strong></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Al volver al inicio de tu app</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Cada pocos segundos mientras reproduce</td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hazlo con <a href="29-alarmas-segundo-plano.html">WorkManager</a> para que se publique aunque la app se cierre:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltWorker</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PublicarEngageWorker</span><span class="w"> </span><span class="nd">@AssistedInject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="n">ctx</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">WorkerParameters</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">progreso</span><span class="p">:</span><span class="w"> </span><span class="n">ProgresoRepository</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">recetas</span><span class="p">:</span><span class="w"> </span><span class="n">RecetasRepository</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">sesion</span><span class="p">:</span><span class="w"> </span><span class="n">SesionTv</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineWorker</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">doWork</span><span class="p">():</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">cliente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AppEngagePublishClient</span><span class="p">(</span><span class="n">applicationContext</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sesion</span><span class="p">.</span><span class="na">usuarioId</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">success</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">enCurso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">progreso</span><span class="p">.</span><span class="na">observarEnCurso</span><span class="p">().</span><span class="na">first</span><span class="p">().</span><span class="na">filterNot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">terminado</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">entidades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">enCurso</span><span class="p">.</span><span class="na">mapNotNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">recetas</span><span class="p">.</span><span class="na">porId</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">recetaId</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">aEntidad</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">publicarSeguirViendo</span><span class="p">(</span><span class="n">cuentaDe</span><span class="p">(</span><span class="n">usuario</span><span class="p">),</span><span class="w"> </span><span class="n">entidades</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">fold</span><span class="p">({</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">success</span><span class="p">()</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">retry</span><span class="p">()</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">programarPublicacion</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">WorkManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">enqueueUniqueWork</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"engage-seguir-viendo"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">ExistingWorkPolicy</span><span class="p">.</span><span class="na">REPLACE</span><span class="p">,</span>
+<span class="w">        </span><span class="n">OneTimeWorkRequestBuilder</span><span class="o">&lt;</span><span class="n">PublicarEngageWorker</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setConstraints</span><span class="p">(</span><span class="n">Constraints</span><span class="p">(</span><span class="n">requiredNetworkType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NetworkType</span><span class="p">.</span><span class="na">CONNECTED</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Llama a <code>programarPublicacion(context)</code> en el <code>ON_STOP</code> del reproductor del <a href="52-tv-reproduccion.html">tema 4</a>.</p>
+<hr />
+<h2 id="3-android-tv-clasico-canales-y-play-next">3. Android TV clásico: canales y "Play Next"<a class="anchor" href="#3-android-tv-clasico-canales-y-play-next" aria-label="Enlace a esta sección">#</a></h2>
+<p>En teles sin Google TV, cada app puede tener <strong>su propia fila</strong> (canal) en el inicio, y añadir elementos a la fila del sistema <strong>"Play Next"</strong>. Se hace con la librería <code>androidx.tvprovider:tvprovider</code> y las clases <code>PreviewChannelHelper</code>, <code>PreviewProgram</code> y <code>WatchNextProgram</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PreviewChannel</code></td>
+<td>Tu fila en el inicio (logo, nombre, deep link)</td>
+</tr>
+<tr>
+<td><code>PreviewProgram</code></td>
+<td>Un elemento de tu fila</td>
+</tr>
+<tr>
+<td><code>WatchNextProgram</code></td>
+<td>Un elemento en la fila "Play Next" del sistema</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Es la API "antigua" y Google TV la ignora. Inclúyela solo si tus usuarios usan teles con el Android TV clásico (hoteles, operadores, algunas marcas). Para la mayoría, el Engage SDK basta.</p>
+</blockquote>
+<hr />
+<h2 id="4-abrir-la-app-desde-el-inicio">4. Abrir la app desde el inicio<a class="anchor" href="#4-abrir-la-app-desde-el-inicio" aria-label="Enlace a esta sección">#</a></h2>
+<p>El elemento de "Seguir viendo" abre <code>tatisnela://reproducir/1</code>. Es un <a href="42-deep-links.html">deep link</a> normal:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;activity</span><span class="w"> </span><span class="na">android:name=</span><span class="s">".TvActivity"</span><span class="w"> </span><span class="na">android:launchMode=</span><span class="s">"singleTask"</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.MAIN"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.LEANBACK_LAUNCHER"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.VIEW"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.DEFAULT"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.BROWSABLE"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;data</span><span class="w"> </span><span class="na">android:scheme=</span><span class="s">"tatisnela"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="nt">&lt;/activity&gt;</span></code></pre></div>
+<p>Y un traductor de enlaces de TV, como el del móvil:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">DeepLinksTv</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">aRutas</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri?</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">RutaTv</span><span class="o">&gt;?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uri</span><span class="o">?.</span><span class="na">scheme</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">"tatisnela"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uri</span><span class="p">.</span><span class="na">pathSegments</span><span class="p">.</span><span class="na">firstOrNull</span><span class="p">()</span><span class="o">?.</span><span class="na">toIntOrNull</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">uri</span><span class="p">.</span><span class="na">host</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"receta"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">id</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">InicioTv</span><span class="p">,</span><span class="w"> </span><span class="n">DetalleTv</span><span class="p">(</span><span class="nb">it</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="s">"reproducir"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">id</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">InicioTv</span><span class="p">,</span><span class="w"> </span><span class="n">DetalleTv</span><span class="p">(</span><span class="nb">it</span><span class="p">),</span><span class="w"> </span><span class="n">ReproductorTv</span><span class="p">(</span><span class="nb">it</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">InicioTv</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Así, al pulsar <strong>Atrás</strong> desde el reproductor abierto desde el inicio, el usuario llega al <strong>detalle</strong> y luego al <strong>inicio</strong> de tu app: la navegación tiene sentido aunque no haya entrado por la puerta principal.</p>
+</blockquote>
+<hr />
+<h2 id="5-voz-y-asistente-de-google">5. Voz y Asistente de Google<a class="anchor" href="#5-voz-y-asistente-de-google" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Cómo</th>
+<th>Esfuerzo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Ok Google, <strong>pausa</strong>", "<strong>adelanta</strong> 30 segundos"</td>
+<td>Ya funciona con la <code>MediaSession</code> del <a href="52-tv-reproduccion.html">tema 4</a></td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>Buscar <strong>dentro</strong> de tu app con el micrófono</td>
+<td><code>RecognizerIntent</code> del <a href="51-tv-pantallas.html">tema 3</a></td>
+<td>Bajo</td>
+</tr>
+<tr>
+<td>"Ok Google, pon <strong>la receta de ajiaco</strong> en TatisNela" (desde fuera de la app)</td>
+<td>Integración de catálogo con Google TV (programa de socios)</td>
+<td>Alto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para la tercera, tu contenido debe estar en el catálogo de Google TV (un <em>feed</em> de contenido). Es un proceso con Google, pensado para servicios de streaming grandes.</p>
+<hr />
+<h2 id="6-iniciar-sesion-en-la-tele">6. Iniciar sesión en la tele<a class="anchor" href="#6-iniciar-sesion-en-la-tele" aria-label="Enlace a esta sección">#</a></h2>
+<p>Escribir un correo y una contraseña con el mando es una tortura. Las opciones, de mejor a peor:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Cómo se ve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Iniciar sesión con el móvil</strong> (código QR o código corto)</td>
+<td>La tele muestra un QR y un código <code>ABCD-1234</code>; el usuario los abre en su móvil, donde ya tiene sesión, y aprueba</td>
+</tr>
+<tr>
+<td><strong>Credenciales compartidas</strong></td>
+<td>Si el usuario tiene la misma cuenta de Google en la tele, Credential Manager (ver <a href="44-inicio-sesion.html">Inicio de sesión</a>) puede ofrecer sus credenciales guardadas</td>
+</tr>
+<tr>
+<td>Teclado en pantalla</td>
+<td>Último recurso</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="61-el-flujo-del-codigo-oauth-device-flow">6.1 El flujo del código (OAuth "device flow")<a class="anchor" href="#61-el-flujo-del-codigo-oauth-device-flow" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Tele                         Tu servidor                    Móvil del usuario
+ │ pedir código ───────────────►│                                │
+ │◄──── código ABCD-1234 + URL ─│                                │
+ │ muestra QR y código          │                                │
+ │                              │◄──── abre tatisnela.com/tv ────│ (ya tiene sesión)
+ │                              │◄──── escribe ABCD-1234, aprueba│
+ │ pregunta cada 5 s ──────────►│                                │
+ │◄──────────────── token ──────│                                │</code></pre></div>
+<p>En la tele, el ViewModel pregunta periódicamente hasta que el usuario aprueba o caduca:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">LoginTvViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">api</span><span class="p">:</span><span class="w"> </span><span class="n">AuthTvApi</span><span class="p">,</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">sesion</span><span class="p">:</span><span class="w"> </span><span class="n">SesionTv</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Estado</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">codigo</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">url</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">caducado</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">Estado</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">empezar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">empezar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">pedirCodigo</span><span class="p">()</span><span class="w">                         </span><span class="c1">// { codigo, url, intervalo, expiraEn }</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Estado</span><span class="p">(</span><span class="n">codigo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">url</span><span class="si">}</span><span class="s">?code=</span><span class="si">${</span><span class="n">r</span><span class="p">.</span><span class="na">codigo</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">limite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SystemClock</span><span class="p">.</span><span class="na">elapsedRealtime</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">expiraEn</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1000</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">SystemClock</span><span class="p">.</span><span class="na">elapsedRealtime</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">limite</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">delay</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">intervalo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1000L</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">consultar</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">codigoDispositivo</span><span class="p">).</span><span class="na">token</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">token</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sesion</span><span class="p">.</span><span class="na">guardar</span><span class="p">(</span><span class="n">token</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="nd">@launch</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">caducado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Y el QR, con ZXing, dibujado en un <code>Canvas</code> o convertido en <code>ImageBitmap</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">qr</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">tamano</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">512</span><span class="p">):</span><span class="w"> </span><span class="n">ImageBitmap</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">matriz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QRCodeWriter</span><span class="p">().</span><span class="na">encode</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">BarcodeFormat</span><span class="p">.</span><span class="na">QR_CODE</span><span class="p">,</span><span class="w"> </span><span class="n">tamano</span><span class="p">,</span><span class="w"> </span><span class="n">tamano</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Bitmap</span><span class="p">.</span><span class="na">createBitmap</span><span class="p">(</span><span class="n">tamano</span><span class="p">,</span><span class="w"> </span><span class="n">tamano</span><span class="p">,</span><span class="w"> </span><span class="n">Bitmap</span><span class="p">.</span><span class="na">Config</span><span class="p">.</span><span class="na">RGB_565</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="n">tamano</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="n">tamano</span><span class="p">)</span>
+<span class="w">        </span><span class="n">bmp</span><span class="p">.</span><span class="na">setPixel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">matriz</span><span class="o">[</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="n">android</span><span class="p">.</span><span class="na">graphics</span><span class="p">.</span><span class="na">Color</span><span class="p">.</span><span class="na">BLACK</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">android</span><span class="p">.</span><span class="na">graphics</span><span class="p">.</span><span class="na">Color</span><span class="p">.</span><span class="na">WHITE</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">bmp</span><span class="p">.</span><span class="na">asImageBitmap</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Si usas <a href="46-firebase.html">Firebase Auth</a>, no trae el "device flow" hecho: necesitas una pequeña Cloud Function que genere códigos y entregue un <em>custom token</em> cuando el móvil apruebe.</p>
+</blockquote>
+<hr />
+<h2 id="7-un-uso-distinto-la-pantalla-de-cocina">7. Un uso distinto: la pantalla de cocina<a class="anchor" href="#7-un-uso-distinto-la-pantalla-de-cocina" aria-label="Enlace a esta sección">#</a></h2>
+<p>La tele no es solo para vídeos. En el restaurante, una tele en la cocina puede mostrar los <strong>pedidos en tiempo real</strong> (el <code>CocinaViewModel</code> de <a href="46-firebase.html">Firebase</a> sirve tal cual):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Diferencia con una app de vídeo</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Siempre encendida</td>
+<td><code>keepScreenOn = true</code> mientras la pantalla está visible</td>
+</tr>
+<tr>
+<td>Nadie la toca</td>
+<td>No hace falta foco salvo para un botón "Marcar listo"</td>
+</tr>
+<tr>
+<td>Arranca sola al encender la tele</td>
+<td>Un <code>BroadcastReceiver</code> de <code>BOOT_COMPLETED</code> que abra la app (algunas teles lo limitan)</td>
+</tr>
+<tr>
+<td>Letra muy grande</td>
+<td>Títulos de 40-60 sp; legible desde los fogones</td>
+</tr>
+<tr>
+<td>Sonido al llegar un pedido</td>
+<td><code>ToneGenerator</code> o un <code>MediaPlayer</code> corto</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Para pantallas "de kiosco" de verdad (que no se pueda salir de la app), Android tiene el <strong>modo de tareas bloqueadas</strong> (<code>startLockTask</code>) para dispositivos gestionados.</p>
+</blockquote>
+<hr />
+<h2 id="8-calidad-la-lista-de-google-para-tv">8. Calidad: la lista de Google para TV<a class="anchor" href="#8-calidad-la-lista-de-google-para-tv" aria-label="Enlace a esta sección">#</a></h2>
+<p>Google revisa <strong>a mano</strong> las apps de TV antes de aceptarlas en la tele. Si no cumples estos puntos, la rechaza (aunque esté publicada para móviles):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TV-LM</td>
+<td>Tiene una Activity con <code>LEANBACK_LAUNCHER</code></td>
+</tr>
+<tr>
+<td>TV-LB</td>
+<td>Tiene <strong>banner</strong> de 320 × 180 px con el nombre de la app</td>
+</tr>
+<tr>
+<td>TV-LG</td>
+<td>Si es un juego, <code>android:isGame="true"</code></td>
+</tr>
+<tr>
+<td>TV-TS</td>
+<td><strong>No</strong> exige pantalla táctil (<code>touchscreen required="false"</code>)</td>
+</tr>
+<tr>
+<td>TV-DP</td>
+<td>Toda la app se puede usar <strong>solo con la cruceta</strong> (sin ratón ni táctil)</td>
+</tr>
+<tr>
+<td>TV-DB</td>
+<td>El botón <strong>Atrás</strong> vuelve a la pantalla anterior y sale desde la principal</td>
+</tr>
+<tr>
+<td>TV-LO</td>
+<td>Funciona en <strong>horizontal</strong></td>
+</tr>
+<tr>
+<td>TV-TC</td>
+<td>Los textos y controles son <strong>legibles</strong> desde lejos y caben en pantalla</td>
+</tr>
+<tr>
+<td>TV-OV</td>
+<td>Respeta los <strong>márgenes seguros</strong> (overscan)</td>
+</tr>
+<tr>
+<td>TV-PP</td>
+<td>Si reproduce vídeo, <strong>pausa</strong> al salir y al pulsar Inicio</td>
+</tr>
+<tr>
+<td>TV-AU</td>
+<td>Sin sonido inesperado al volver al inicio</td>
+</tr>
+<tr>
+<td>TV-AD</td>
+<td>Los anuncios se pueden cerrar con la cruceta</td>
+</tr>
+<tr>
+<td>TV-WB</td>
+<td>No abre un <strong>navegador web</strong> (las teles no suelen tenerlo)</td>
+</tr>
+<tr>
+<td>TV-IA</td>
+<td>Las compras dentro de la app usan <strong>Google Play Billing</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>TV-WB es una trampa común</strong>: un enlace a "Política de privacidad" o "Ayuda" que abre el navegador. En la tele, muestra el texto dentro de la app o un <strong>QR</strong> que el usuario abra en el móvil.</p>
+</blockquote>
+<hr />
+<h2 id="9-publicar-la-app-de-tv-en-play">9. Publicar la app de TV en Play<a class="anchor" href="#9-publicar-la-app-de-tv-en-play" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="91-un-solo-applicationid-o-dos">9.1 Un solo <code>applicationId</code> o dos<a class="anchor" href="#91-un-solo-applicationid-o-dos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Mismo id que el móvil</th>
+<th>Id distinto (<code>...tv</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ficha de Play</td>
+<td><strong>Una</strong> ficha con móvil y TV</td>
+<td>Dos fichas</td>
+</tr>
+<tr>
+<td>Valoraciones y compras</td>
+<td>Compartidas</td>
+<td>Separadas</td>
+</tr>
+<tr>
+<td>Cómo se sube</td>
+<td><strong>Dos AAB</strong> con <code>versionCode</code> distintos en la misma app de Play Console</td>
+<td>Cada app por separado</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con el mismo id, usa rangos de <code>versionCode</code> para no chocar:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// app (móvil)</span>
+<span class="n">versionCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="n">_000_000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">7</span><span class="w">     </span><span class="c1">// 1000007</span>
+<span class="c1">// tv</span>
+<span class="n">versionCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="n">_000_000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">7</span><span class="w">     </span><span class="c1">// 2000007</span></code></pre></div>
+<p>Play entrega a cada dispositivo el AAB <strong>compatible</strong> según el manifest (la tele recibe el que tiene <code>leanback</code> y no exige táctil).</p>
+<h3 id="92-activar-android-tv-en-play-console">9.2 Activar Android TV en Play Console<a class="anchor" href="#92-activar-android-tv-en-play-console" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li><strong>Prueba y lanzamiento → Configuración avanzada → Formatos</strong> → <strong>Añadir formato → Android TV</strong>.</li>
+<li>Opcional: crea un <strong>canal exclusivo de TV</strong> ("Android TV only") para lanzar la versión de TV por separado.</li>
+<li>Acepta que la app pase la <strong>revisión de calidad de TV</strong>.</li>
+</ol>
+<h3 id="93-ficha-para-tv">9.3 Ficha para TV<a class="anchor" href="#93-ficha-para-tv" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Tamaño</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Banner de TV</strong> (para la tienda)</td>
+<td>1280 × 720 px, JPG o PNG sin transparencia</td>
+</tr>
+<tr>
+<td><strong>Capturas de TV</strong></td>
+<td>Al menos 1, en 1920 × 1080 (o 3840 × 2160)</td>
+</tr>
+<tr>
+<td>Vídeo</td>
+<td>Opcional, YouTube</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Haz las capturas en el emulador de TV 1080p: <strong>Extended controls → Snapshot</strong> o <code>adb exec-out screencap -p &gt; captura.png</code>.</p>
+</blockquote>
+<h3 id="94-la-revision-de-tv">9.4 La revisión de TV<a class="anchor" href="#94-la-revision-de-tv" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li>Tarda más que la de móvil (días).</li>
+<li>Si falla, Play Console muestra los <strong>códigos</strong> de la sección 8 que incumples, normalmente con una captura.</li>
+<li>Mientras tanto, la versión de móvil sigue publicada sin problemas.</li>
+</ul>
+<p>Todo lo demás (firma, R8, seguridad de los datos, canales de prueba) es igual que en <a href="48-publicar-play.html">Publicar en Google Play</a>.</p>
+<hr />
+<h2 id="10-proyecto-tatisnela-tv-lista-para-publicar">10. Proyecto: TatisNela TV lista para publicar<a class="anchor" href="#10-proyecto-tatisnela-tv-lista-para-publicar" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="101-tareas">10.1 Tareas<a class="anchor" href="#101-tareas" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li><strong>Progreso en Room</strong> (<code>ProgresoEntity</code>, DAO y <code>ProgresoRepository</code> del <a href="52-tv-reproduccion.html">tema 4</a>).</li>
+<li><strong><code>PublicarEngageWorker</code></strong> que publica las recetas a medias; se programa al salir del reproductor y al iniciar sesión.</li>
+<li><strong>Deep links</strong> <code>tatisnela://receta/{id}</code> y <code>tatisnela://reproducir/{id}</code> con <code>DeepLinksTv</code>, leídos en <code>onCreate</code> y <code>onNewIntent</code>.</li>
+<li><strong>Fila "Seguir viendo"</strong> también <strong>dentro</strong> de tu app: primera fila del inicio, con una barra de progreso bajo cada tarjeta.</li>
+<li><strong>Login con el móvil</strong>: pantalla con QR y código (puedes simular el servidor con un fake que apruebe a los 15 s).</li>
+<li><strong>Política de privacidad</strong> dentro de la app (texto) en vez de un enlace web.</li>
+<li>Revisar la <strong>lista de calidad</strong> de la sección 8 con el mando en el emulador.</li>
+<li>Capturas 1920 × 1080 y banner de tienda 1280 × 720.</li>
+<li><code>versionCode</code> en el rango de TV y <code>./gradlew :tv:bundleRelease</code>.</li>
+</ol>
+<h3 id="102-fila-seguir-viendo-dentro-de-la-app">10.2 Fila "Seguir viendo" dentro de la app<a class="anchor" href="#102-fila-seguir-viendo-dentro-de-la-app" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">TarjetaContinuar</span><span class="p">(</span><span class="n">receta</span><span class="p">:</span><span class="w"> </span><span class="n">Receta</span><span class="p">,</span><span class="w"> </span><span class="n">progreso</span><span class="p">:</span><span class="w"> </span><span class="n">Progreso</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">240.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">RecetaCard</span><span class="p">(</span><span class="n">receta</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onClick</span><span class="p">,</span><span class="w"> </span><span class="n">onEnfocada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="n">LinearProgressIndicator</span><span class="p">(</span>
+<span class="w">            </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">progreso</span><span class="p">.</span><span class="na">porcentaje</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.</span><span class="n">dp</span><span class="p">).</span><span class="na">height</span><span class="p">(</span><span class="m">4.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>LinearProgressIndicator</code> es de <code>androidx.compose.material3</code> (tv-material no lo tiene) y no recibe foco, así que no molesta.</p>
+<h3 id="103-probar-seguir-viendo">10.3 Probar "Seguir viendo"<a class="anchor" href="#103-probar-seguir-viendo" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>Reproduce una receta 1 minuto y sal.</li>
+<li><code>adb logcat | grep -i engage</code> para ver que el worker publicó.</li>
+<li>Con la <strong>app de verificación</strong> del Engage SDK, comprueba que el elemento aparece con su imagen y su progreso.</li>
+<li>Desde el inicio (o con <code>adb shell am start -a android.intent.action.VIEW -d "tatisnela://reproducir/1"</code>), la app abre el reproductor en ese minuto.</li>
+</ol>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aparecer en "Seguir viendo" de Google TV</td>
+<td>Engage SDK: <code>ContinuationCluster</code> + <code>publishContinuationCluster</code></td>
+</tr>
+<tr>
+<td>Publicar aunque se cierre la app</td>
+<td>WorkManager (<code>OneTimeWorkRequest</code> único)</td>
+</tr>
+<tr>
+<td>Borrar al cerrar sesión</td>
+<td><code>deleteClusters(DELETE_REASON_USER_LOG_OUT)</code></td>
+</tr>
+<tr>
+<td>Fila propia en Android TV clásico</td>
+<td><code>androidx.tvprovider</code> (canales y Play Next)</td>
+</tr>
+<tr>
+<td>Abrir en el vídeo exacto</td>
+<td>Deep link <code>tatisnela://reproducir/{id}</code> + pila completa</td>
+</tr>
+<tr>
+<td>"Ok Google, pausa"</td>
+<td><code>MediaSession</code></td>
+</tr>
+<tr>
+<td>Iniciar sesión sin teclear</td>
+<td>Código QR + "device flow"</td>
+</tr>
+<tr>
+<td>Pasar la revisión de TV</td>
+<td>Lista de calidad: cruceta, Atrás, banner, sin táctil, sin navegador</td>
+</tr>
+<tr>
+<td>Publicar en la tele</td>
+<td>Play Console → Formatos → Android TV</td>
+</tr>
+<tr>
+<td>Mismo id que el móvil</td>
+<td>Dos AAB con rangos de <code>versionCode</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>"Seguir viendo" no muestra nada</strong>: la app no está aprobada en la integración de Google TV (usa la app de verificación), falta <code>WRITE_EPG_DATA</code>, la imagen mide menos de 200 px de alto, o no hay <code>AccountProfile</code>.</li>
+<li><strong>Se publica cada segundo</strong>: el worker se lanza en cada actualización de posición. Publica solo al pausar o salir.</li>
+<li><strong>El deep link abre el inicio de la app y no la receta</strong>: no lees <code>intent.data</code> en <code>onNewIntent</code> (la app ya estaba abierta).</li>
+<li><strong>Rechazo TV-DP</strong>: alguna pantalla (un diálogo, un <code>WebView</code>, un formulario) no se puede usar con la cruceta.</li>
+<li><strong>Rechazo TV-WB</strong>: un enlace abre el navegador.</li>
+<li><strong>Rechazo TV-TS</strong>: una librería pide un permiso que implica una función obligatoria. Revisa el manifest final (<strong>Merged Manifest</strong> en Android Studio).</li>
+<li><strong>"El código de versión ya se ha usado"</strong> al subir el AAB de TV: el mismo <code>versionCode</code> que el de móvil. Usa rangos.</li>
+<li><strong>La tele no recibe la actualización</strong>: el AAB de TV tiene un <code>versionCode</code> menor que el de móvil y Play entrega el mayor compatible; revisa los rangos.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Recomendaciones.</strong> Además de "Seguir viendo", publica un <code>RecommendationCluster</code> con las 5 recetas más vistas.</li>
+<li><strong>Pantalla de cocina.</strong> Crea una variante del módulo de TV (o una sección) que muestre los pedidos de Firestore en tres columnas gigantes, con sonido al llegar uno nuevo.</li>
+<li><strong>Login con QR.</strong> Implementa el flujo completo con un servidor falso en el repositorio que apruebe el código a los 15 segundos.</li>
+<li><strong>Política en QR.</strong> En Ajustes, sustituye el enlace de privacidad por un QR a la página web y el texto completo en un <code>LazyColumn</code> enfocable.</li>
+<li><strong>Auditoría.</strong> Recorre toda la app solo con <code>adb shell input keyevent</code> (sin tocar el ratón) y anota cualquier pantalla donde te quedes "atrapado".</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/guide/playcore/engage/tv/getting-started" target="_blank" rel="noopener">Engage SDK para TV: primeros pasos</a></li>
+<li><a href="https://developer.android.com/guide/playcore/engage/tv/continue-watching/client" target="_blank" rel="noopener">Integrar "Seguir viendo" en Android TV</a></li>
+<li><a href="https://developer.android.com/guide/playcore/engage/faq" target="_blank" rel="noopener">Preguntas frecuentes del Engage SDK</a></li>
+<li><a href="https://developer.android.com/training/tv/discovery/recommendations-channel" target="_blank" rel="noopener">Canales en la pantalla de inicio (Android TV)</a></li>
+<li><a href="https://developer.android.com/training/tv/discovery/in-app-search" target="_blank" rel="noopener">Deep links en TV</a></li>
+<li><a href="https://developer.android.com/training/tv/accessibility/sign-in" target="_blank" rel="noopener">Autenticación en TV</a></li>
+<li><a href="https://developer.android.com/docs/quality-guidelines/tv-app-quality" target="_blank" rel="noopener">Calidad de las apps de TV</a></li>
+<li><a href="https://developer.android.com/training/tv/publishing/distribute" target="_blank" rel="noopener">Distribuir apps para Android TV</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9866151" target="_blank" rel="noopener">Recursos gráficos para TV en Play</a></li>
+<li><a href="https://developers.google.com/identity/protocols/oauth2/limited-input-device" target="_blank" rel="noopener">OAuth 2.0 para dispositivos de entrada limitada</a></li>
+</ul><nav class="pager"><a class="prev" href="52-tv-reproduccion.html"><small>← Anterior</small><span>TV: reproducir vídeo</span></a><a class="next" href="54-wear-fundamentos.html"><small>Siguiente →</small><span>Wear OS: fundamentos</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-el-inicio-del-televisor">1. El inicio del televisor</a><a class="lvl-2" href="#2-seguir-viendo-con-el-engage-sdk">2. &quot;Seguir viendo&quot; con el Engage SDK</a><a class="lvl-3" href="#21-la-idea">2.1 La idea</a><a class="lvl-3" href="#22-preparar">2.2 Preparar</a><a class="lvl-3" href="#23-comprobar-que-el-servicio-existe">2.3 Comprobar que el servicio existe</a><a class="lvl-3" href="#24-crear-los-elementos">2.4 Crear los elementos</a><a class="lvl-3" href="#25-publicar-la-lista-completa">2.5 Publicar la lista completa</a><a class="lvl-3" href="#26-cuando-publicar">2.6 Cuándo publicar</a><a class="lvl-2" href="#3-android-tv-clasico-canales-y-play-next">3. Android TV clásico: canales y &quot;Play Next&quot;</a><a class="lvl-2" href="#4-abrir-la-app-desde-el-inicio">4. Abrir la app desde el inicio</a><a class="lvl-2" href="#5-voz-y-asistente-de-google">5. Voz y Asistente de Google</a><a class="lvl-2" href="#6-iniciar-sesion-en-la-tele">6. Iniciar sesión en la tele</a><a class="lvl-3" href="#61-el-flujo-del-codigo-oauth-device-flow">6.1 El flujo del código (OAuth &quot;device flow&quot;)</a><a class="lvl-2" href="#7-un-uso-distinto-la-pantalla-de-cocina">7. Un uso distinto: la pantalla de cocina</a><a class="lvl-2" href="#8-calidad-la-lista-de-google-para-tv">8. Calidad: la lista de Google para TV</a><a class="lvl-2" href="#9-publicar-la-app-de-tv-en-play">9. Publicar la app de TV en Play</a><a class="lvl-3" href="#91-un-solo-applicationid-o-dos">9.1 Un solo applicationId o dos</a><a class="lvl-3" href="#92-activar-android-tv-en-play-console">9.2 Activar Android TV en Play Console</a><a class="lvl-3" href="#93-ficha-para-tv">9.3 Ficha para TV</a><a class="lvl-3" href="#94-la-revision-de-tv">9.4 La revisión de TV</a><a class="lvl-2" href="#10-proyecto-tatisnela-tv-lista-para-publicar">10. Proyecto: TatisNela TV lista para publicar</a><a class="lvl-3" href="#101-tareas">10.1 Tareas</a><a class="lvl-3" href="#102-fila-seguir-viendo-dentro-de-la-app">10.2 Fila &quot;Seguir viendo&quot; dentro de la app</a><a class="lvl-3" href="#103-probar-seguir-viendo">10.3 Probar &quot;Seguir viendo&quot;</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

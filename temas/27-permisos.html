@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permisos en tiempo de ejecución · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link active" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 6 · El dispositivo: permisos, archivos y sensores <span>/</span> Permisos en tiempo de ejecución</p><h1>Permisos en tiempo de ejecución</h1>
+<blockquote>
+<p>Cómo pide permiso una app Android para usar la cámara, el micrófono, la ubicación, el Bluetooth, las notificaciones o los sensores del cuerpo.
+Empezamos por la idea (qué es un permiso y por qué hay que pedirlo), seguimos con el código en Compose y terminamos con un <strong>gestor de permisos reutilizable</strong> con MVVM que usaremos en los temas de cámara, mapas, Bluetooth y notificaciones.
+No hace falta añadir dependencias: todo viene en <code>androidx.activity:activity-compose</code>, que ya tienes en cualquier proyecto Compose.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-el-manifest-declara-el-usuario-decide">1. La idea: el manifest declara, el usuario decide<a class="anchor" href="#1-la-idea-el-manifest-declara-el-usuario-decide" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un permiso tiene <strong>dos partes</strong>:</p>
+<ol>
+<li><strong>Declararlo</strong> en <code>AndroidManifest.xml</code>. Sin esa línea, Android ni siquiera te deja pedirlo.</li>
+<li><strong>Pedirlo</strong> mientras la app está abierta (en <em>tiempo de ejecución</em>). Aparece el diálogo del sistema y el usuario dice que sí o que no.</li>
+</ol>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;manifest</span><span class="w"> </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.CAMERA"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.INTERNET"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span></code></pre></div>
+<p>No todos los permisos se piden con diálogo. Android los clasifica por lo peligrosos que son:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ejemplos</th>
+<th>¿Diálogo?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Normales</strong> (install-time)</td>
+<td><code>INTERNET</code>, <code>VIBRATE</code>, <code>ACCESS_NETWORK_STATE</code>, <code>FOREGROUND_SERVICE</code></td>
+<td>No. Basta con el manifest.</td>
+</tr>
+<tr>
+<td><strong>Peligrosos</strong> (runtime)</td>
+<td><code>CAMERA</code>, <code>RECORD_AUDIO</code>, <code>ACCESS_FINE_LOCATION</code>, <code>POST_NOTIFICATIONS</code>, <code>BLUETOOTH_SCAN</code>, <code>READ_MEDIA_IMAGES</code></td>
+<td><strong>Sí</strong>. Hay que pedirlos con código.</td>
+</tr>
+<tr>
+<td><strong>Especiales</strong></td>
+<td><code>SCHEDULE_EXACT_ALARM</code>, <code>SYSTEM_ALERT_WINDOW</code>, <code>MANAGE_EXTERNAL_STORAGE</code></td>
+<td>No hay diálogo: se manda al usuario a una pantalla de <strong>Ajustes</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Desde Android 6 (API 23)</strong> los permisos peligrosos se piden en tiempo de ejecución. Antes se aceptaban todos al instalar. Como tu <code>minSdk</code> seguro es 24 o más, <strong>siempre</strong> tendrás que pedirlos.</p>
+</blockquote>
+<hr />
+<h2 id="2-los-permisos-peligrosos-vienen-en-grupos">2. Los permisos peligrosos vienen en grupos<a class="anchor" href="#2-los-permisos-peligrosos-vienen-en-grupos" aria-label="Enlace a esta sección">#</a></h2>
+<p>Android agrupa los permisos para mostrar un solo diálogo. Esta tabla es la que más vas a consultar:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Para…</th>
+<th>Permiso(s)</th>
+<th>Desde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tomar fotos o video</td>
+<td><code>CAMERA</code></td>
+<td>API 23</td>
+</tr>
+<tr>
+<td>Grabar audio</td>
+<td><code>RECORD_AUDIO</code></td>
+<td>API 23</td>
+</tr>
+<tr>
+<td>Ubicación aproximada</td>
+<td><code>ACCESS_COARSE_LOCATION</code></td>
+<td>API 23</td>
+</tr>
+<tr>
+<td>Ubicación exacta</td>
+<td><code>ACCESS_FINE_LOCATION</code> (siempre junto con <code>COARSE</code>)</td>
+<td>API 23</td>
+</tr>
+<tr>
+<td>Ubicación con la app cerrada</td>
+<td><code>ACCESS_BACKGROUND_LOCATION</code></td>
+<td>API 29</td>
+</tr>
+<tr>
+<td>Mostrar notificaciones</td>
+<td><code>POST_NOTIFICATIONS</code></td>
+<td>API 33 (Android 13)</td>
+</tr>
+<tr>
+<td>Buscar dispositivos Bluetooth</td>
+<td><code>BLUETOOTH_SCAN</code></td>
+<td>API 31 (Android 12)</td>
+</tr>
+<tr>
+<td>Conectarse a un Bluetooth</td>
+<td><code>BLUETOOTH_CONNECT</code></td>
+<td>API 31</td>
+</tr>
+<tr>
+<td>Leer fotos y videos del usuario</td>
+<td><code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code></td>
+<td>API 33</td>
+</tr>
+<tr>
+<td>Leer audio del usuario</td>
+<td><code>READ_MEDIA_AUDIO</code></td>
+<td>API 33</td>
+</tr>
+<tr>
+<td>Contar pasos</td>
+<td><code>ACTIVITY_RECOGNITION</code></td>
+<td>API 29</td>
+</tr>
+<tr>
+<td>Sensores del cuerpo (ritmo cardiaco)</td>
+<td><code>BODY_SENSORS</code> (en Android 16: <code>health.READ_HEART_RATE</code>)</td>
+<td>API 20</td>
+</tr>
+<tr>
+<td>Contactos, calendario, llamadas, SMS</td>
+<td><code>READ_CONTACTS</code>, <code>READ_CALENDAR</code>, <code>CALL_PHONE</code>, <code>SEND_SMS</code>...</td>
+<td>API 23</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>En el tema de <a href="24-almacenamiento.html">Almacenamiento</a> ves con detalle los permisos de fotos y archivos, que cambiaron mucho entre Android 10 y 14.</p>
+</blockquote>
+<hr />
+<h2 id="3-comprobar-si-ya-lo-tienes">3. Comprobar si ya lo tienes<a class="anchor" href="#3-comprobar-si-ya-lo-tienes" aria-label="Enlace a esta sección">#</a></h2>
+<p>Antes de pedir, <strong>mira si ya está concedido</strong>. Así no molestas al usuario:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">android.Manifest</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">android.content.Context</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">android.content.pm.PackageManager</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.core.content.ContextCompat</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">tienePermiso</span><span class="p">(</span><span class="n">permiso</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">checkSelfPermission</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">permiso</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PackageManager</span><span class="p">.</span><span class="na">PERMISSION_GRANTED</span>
+
+<span class="c1">// Uso</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">tienePermiso</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">CAMERA</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">abrirCamara</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<p>Un permiso que no existía en una versión vieja <strong>no se puede pedir</strong> en esa versión. Por ejemplo, <code>POST_NOTIFICATIONS</code> no existe antes de Android 13: allí las notificaciones están permitidas por defecto.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">android.os.Build</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">puedeNotificar</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">tienePermiso</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">POST_NOTIFICATIONS</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">true</span><span class="w">   </span><span class="c1">// antes de Android 13 no hacía falta</span>
+<span class="w">    </span><span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="4-pedir-un-permiso-desde-compose">4. Pedir un permiso desde Compose<a class="anchor" href="#4-pedir-un-permiso-desde-compose" aria-label="Enlace a esta sección">#</a></h2>
+<p>En Compose se usa <code>rememberLauncherForActivityResult</code> con un <strong>contrato</strong>. Un contrato dice qué pides y qué tipo de respuesta recibes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Contrato</th>
+<th>Pides</th>
+<th>Recibes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RequestPermission()</code></td>
+<td>Un <code>String</code></td>
+<td><code>Boolean</code></td>
+</tr>
+<tr>
+<td><code>RequestMultiplePermissions()</code></td>
+<td>Un <code>Array&lt;String&gt;</code></td>
+<td><code>Map&lt;String, Boolean&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="un-solo-permiso">Un solo permiso<a class="anchor" href="#un-solo-permiso" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonCamara</span><span class="p">(</span><span class="n">onConcedido</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedirCamara</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span>
+<span class="w">        </span><span class="n">contract</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">RequestPermission</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">concedido</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">concedido</span><span class="p">)</span><span class="w"> </span><span class="n">onConcedido</span><span class="p">()</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">Toast</span><span class="p">.</span><span class="na">makeText</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="s">"Sin cámara no podemos tomar la foto"</span><span class="p">,</span><span class="w"> </span><span class="n">Toast</span><span class="p">.</span><span class="na">LENGTH_SHORT</span><span class="p">).</span><span class="na">show</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">tienePermiso</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">CAMERA</span><span class="p">))</span><span class="w"> </span><span class="n">onConcedido</span><span class="p">()</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">pedirCamara</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">CAMERA</span><span class="p">)</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Tomar foto"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Lo que pasa paso a paso:</p>
+<ol>
+<li>El usuario pulsa <strong>Tomar foto</strong>.</li>
+<li>Si ya hay permiso, abrimos la cámara directamente.</li>
+<li>Si no, <code>launch</code> muestra el diálogo del sistema.</li>
+<li>Cuando el usuario responde, se ejecuta la lambda con <code>true</code> o <code>false</code>.</li>
+</ol>
+<h3 id="varios-permisos-a-la-vez">Varios permisos a la vez<a class="anchor" href="#varios-permisos-a-la-vez" aria-label="Enlace a esta sección">#</a></h3>
+<p>La ubicación exacta <strong>siempre</strong> se pide junto con la aproximada. El usuario puede elegir "aproximada" aunque pidas las dos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">pedirUbicacion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">RequestMultiplePermissions</span><span class="p">()</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">respuesta</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">respuesta</span><span class="o">[</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACCESS_FINE_LOCATION</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* exacta */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">respuesta</span><span class="o">[</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACCESS_COARSE_LOCATION</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* solo aproximada */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ninguna */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pedirUbicacion</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span>
+<span class="w">        </span><span class="n">arrayOf</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACCESS_FINE_LOCATION</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACCESS_COARSE_LOCATION</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Usar mi ubicación"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>Regla:</strong> <code>launch</code> solo se llama desde un evento (un <code>onClick</code>) o desde un efecto (<code>LaunchedEffect</code>). <strong>Nunca</strong> directamente en el cuerpo de un composable, porque se llamaría en cada recomposición.</p>
+</blockquote>
+<hr />
+<h2 id="5-pedirlo-al-abrir-la-pantalla">5. Pedirlo al abrir la pantalla<a class="anchor" href="#5-pedirlo-al-abrir-la-pantalla" aria-label="Enlace a esta sección">#</a></h2>
+<p>A veces la pantalla entera no sirve sin el permiso (por ejemplo, la cámara). Entonces lo pides en cuanto aparece:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CamaraScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">concedido</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">tienePermiso</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">CAMERA</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">RequestPermission</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">concedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">concedido</span><span class="p">)</span><span class="w"> </span><span class="n">pedir</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">CAMERA</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">concedido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">VistaPreviaCamara</span><span class="p">()</span><span class="w">          </span><span class="c1">// ver el tema de CameraX</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Necesitamos la cámara para continuar"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Google recomienda <strong>pedir en contexto</strong>: justo cuando el usuario va a usar la función, no todos al arrancar la app. Un diálogo de "¿permites la ubicación?" nada más abrir la app suele terminar en "No".</p>
+</blockquote>
+<hr />
+<h2 id="6-cuando-el-usuario-dice-que-no">6. Cuando el usuario dice que no<a class="anchor" href="#6-cuando-el-usuario-dice-que-no" aria-label="Enlace a esta sección">#</a></h2>
+<p>Android solo muestra el diálogo <strong>dos veces</strong>. Si el usuario rechaza dos veces, el sistema deja de mostrarlo y la respuesta llega como <code>false</code> al instante, sin diálogo.</p>
+<p>Para saber en qué situación estás, usa <code>shouldShowRequestPermissionRationale</code> (necesita la <code>Activity</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th><code>concedido</code></th>
+<th><code>shouldShowRationale</code></th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nunca lo pediste</td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td>Pedirlo</td>
+</tr>
+<tr>
+<td>Lo rechazó una vez</td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td>Explicar <strong>por qué</strong> y volver a pedir</td>
+</tr>
+<tr>
+<td>Lo rechazó dos veces</td>
+<td><code>false</code></td>
+<td><code>false</code> (después de pedirlo)</td>
+<td>Mandar a <strong>Ajustes</strong></td>
+</tr>
+<tr>
+<td>Lo aceptó</td>
+<td><code>true</code></td>
+<td>—</td>
+<td>Usarlo</td>
+</tr>
+</tbody>
+</table></div>
+<p>El truco: "nunca lo pediste" y "bloqueado" dan lo mismo (<code>false</code>, <code>false</code>). Para distinguirlos, guarda si ya lo pediste alguna vez (en un <code>rememberSaveable</code>, o en <a href="06-datastore.html">DataStore</a> si quieres que dure entre sesiones).</p>
+<h3 id="abrir-los-ajustes-de-tu-app">Abrir los ajustes de tu app<a class="anchor" href="#abrir-los-ajustes-de-tu-app" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">abrirAjustesDeLaApp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_APPLICATION_DETAILS_SETTINGS</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Uri</span><span class="p">.</span><span class="na">fromParts</span><span class="p">(</span><span class="s">"package"</span><span class="p">,</span><span class="w"> </span><span class="n">packageName</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span>
+<span class="w">    </span><span class="p">).</span><span class="na">addFlags</span><span class="p">(</span><span class="n">Intent</span><span class="p">.</span><span class="na">FLAG_ACTIVITY_NEW_TASK</span><span class="p">)</span>
+<span class="w">    </span><span class="n">startActivity</span><span class="p">(</span><span class="n">intent</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="el-estado-de-un-permiso-como-enum">El estado de un permiso como <code>enum</code><a class="anchor" href="#el-estado-de-un-permiso-como-enum" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">EstadoPermiso</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">CONCEDIDO</span><span class="p">,</span><span class="w">          </span><span class="c1">// se puede usar</span>
+<span class="w">    </span><span class="n">EXPLICAR</span><span class="p">,</span><span class="w">           </span><span class="c1">// lo rechazó una vez: mostrar por qué</span>
+<span class="w">    </span><span class="n">BLOQUEADO</span><span class="p">,</span><span class="w">          </span><span class="c1">// rechazó dos veces: ir a Ajustes</span>
+<span class="w">    </span><span class="n">SIN_PEDIR</span><span class="w">           </span><span class="c1">// todavía no se ha pedido</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">Activity</span><span class="p">.</span><span class="nf">estadoDe</span><span class="p">(</span><span class="n">permisos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">yaPedido</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">):</span><span class="w"> </span><span class="n">EstadoPermiso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">permisos</span><span class="p">.</span><span class="na">all</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">checkSelfPermission</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PackageManager</span><span class="p">.</span><span class="na">PERMISSION_GRANTED</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">CONCEDIDO</span>
+<span class="w">    </span><span class="n">permisos</span><span class="p">.</span><span class="na">any</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ActivityCompat</span><span class="p">.</span><span class="na">shouldShowRequestPermissionRationale</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">EXPLICAR</span>
+<span class="w">    </span><span class="n">yaPedido</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">BLOQUEADO</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">SIN_PEDIR</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="7-volver-a-comprobar-al-regresar-a-la-app">7. Volver a comprobar al regresar a la app<a class="anchor" href="#7-volver-a-comprobar-al-regresar-a-la-app" aria-label="Enlace a esta sección">#</a></h2>
+<p>El usuario puede ir a Ajustes, quitarte (o darte) el permiso y volver. También existen los <strong>permisos de una sola vez</strong> ("Solo esta vez"): duran mientras la app está abierta y Android los revoca poco después de que la cierras.</p>
+<p>Por eso conviene <strong>recalcular cada vez que la pantalla vuelve</strong> a primer plano. <code>LifecycleResumeEffect</code> viene en <code>androidx.lifecycle:lifecycle-runtime-compose</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">var</span><span class="w"> </span><span class="nv">concedido</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">LifecycleResumeEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">concedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">tienePermiso</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">CAMERA</span><span class="p">)</span>
+<span class="w">    </span><span class="n">onPauseOrDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Android también <strong>revoca solo</strong> los permisos de las apps que no se usan en meses (<em>auto-reset</em>, desde Android 11). Otra razón para no dar por hecho que el permiso sigue ahí.</p>
+</blockquote>
+<hr />
+<h2 id="8-permisos-que-dependen-de-la-version">8. Permisos que dependen de la versión<a class="anchor" href="#8-permisos-que-dependen-de-la-version" aria-label="Enlace a esta sección">#</a></h2>
+<p>Este es el punto donde más se equivoca la gente. Cada tema tiene su tabla:</p>
+<h3 id="bluetooth">Bluetooth<a class="anchor" href="#bluetooth" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- Android 11 y anteriores --&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BLUETOOTH"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"30"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BLUETOOTH_ADMIN"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"30"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.ACCESS_FINE_LOCATION"</span><span class="w"> </span><span class="na">android:maxSdkVersion=</span><span class="s">"30"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="cm">&lt;!-- Android 12 y posteriores --&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BLUETOOTH_SCAN"</span>
+<span class="w">    </span><span class="na">android:usesPermissionFlags=</span><span class="s">"neverForLocation"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.BLUETOOTH_CONNECT"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">permisosBluetooth</span><span class="p">():</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">arrayOf</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">BLUETOOTH_SCAN</span><span class="p">,</span><span class="w"> </span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">BLUETOOTH_CONNECT</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">arrayOf</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACCESS_FINE_LOCATION</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span></code></pre></div>
+<p><code>android:maxSdkVersion="30"</code> significa "este permiso solo existe hasta Android 11". En teléfonos más nuevos se ignora.</p>
+<h3 id="notificaciones">Notificaciones<a class="anchor" href="#notificaciones" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.POST_NOTIFICATIONS"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">permisosNotificaciones</span><span class="p">():</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">TIRAMISU</span><span class="p">)</span>
+<span class="w">        </span><span class="n">arrayOf</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">POST_NOTIFICATIONS</span><span class="p">)</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="n">emptyArray</span><span class="p">()</span><span class="w">   </span><span class="c1">// nada que pedir</span></code></pre></div>
+<h3 id="ubicacion-en-segundo-plano">Ubicación en segundo plano<a class="anchor" href="#ubicacion-en-segundo-plano" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>ACCESS_BACKGROUND_LOCATION</code> es especial: <strong>desde Android 11 no se puede pedir junto con los demás</strong>. Primero pides la ubicación normal; cuando la tengas, pides la de segundo plano, y Android manda al usuario a Ajustes para elegir "Permitir todo el tiempo". Lo ves completo en <a href="34-mapas-ubicacion.html">Mapas y ubicación</a>.</p>
+<h3 id="pasos-y-actividad-fisica">Pasos y actividad física<a class="anchor" href="#pasos-y-actividad-fisica" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">permisoPasos</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">Q</span><span class="p">)</span><span class="w"> </span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACTIVITY_RECOGNITION</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="kc">null</span><span class="w">   </span><span class="c1">// antes de Android 10 no hacía falta</span></code></pre></div>
+<hr />
+<h2 id="9-permisos-especiales-ir-a-ajustes">9. Permisos especiales: ir a Ajustes<a class="anchor" href="#9-permisos-especiales-ir-a-ajustes" aria-label="Enlace a esta sección">#</a></h2>
+<p>Algunos permisos no tienen diálogo. Se comprueban con su propia API y se pide al usuario que los active en una pantalla de Ajustes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Permiso</th>
+<th>Comprobar</th>
+<th>Pantalla de Ajustes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alarmas exactas</td>
+<td><code>alarmManager.canScheduleExactAlarms()</code></td>
+<td><code>Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM</code></td>
+</tr>
+<tr>
+<td>Mostrar sobre otras apps</td>
+<td><code>Settings.canDrawOverlays(context)</code></td>
+<td><code>Settings.ACTION_MANAGE_OVERLAY_PERMISSION</code></td>
+</tr>
+<tr>
+<td>Todos los archivos</td>
+<td><code>Environment.isExternalStorageManager()</code></td>
+<td><code>Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION</code></td>
+</tr>
+<tr>
+<td>Ignorar optimización de batería</td>
+<td><code>powerManager.isIgnoringBatteryOptimizations(pkg)</code></td>
+<td><code>Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Ejemplo: alarmas exactas (lo usas en el tema de Alarmas)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">alarmManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">AlarmManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">alarmManager</span><span class="p">.</span><span class="na">canScheduleExactAlarms</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_REQUEST_SCHEDULE_EXACT_ALARM</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"package:</span><span class="si">${</span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="si">}</span><span class="s">"</span><span class="p">))</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="10-hardware-opcional-uses-feature">10. Hardware opcional: <code>&lt;uses-feature&gt;</code><a class="anchor" href="#10-hardware-opcional-uses-feature" aria-label="Enlace a esta sección">#</a></h2>
+<p>Si pides <code>CAMERA</code>, Google Play da por hecho que <strong>tu app necesita cámara</strong> y no la muestra en aparatos sin cámara (algunas tablets, TV). Si la cámara es opcional, dilo:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.camera"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.bluetooth_le"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.location.gps"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<p>Y en el código comprueba que existe antes de usarla:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">tieneCamara</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">packageManager</span><span class="p">.</span><span class="na">hasSystemFeature</span><span class="p">(</span><span class="n">PackageManager</span><span class="p">.</span><span class="na">FEATURE_CAMERA_ANY</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p>Más sobre <code>hasSystemFeature</code> en <a href="25-informacion-dispositivo.html">Información del dispositivo</a>.</p>
+</blockquote>
+<hr />
+<h2 id="11-proyecto-un-gestor-de-permisos-reutilizable-mvvm">11. Proyecto: un gestor de permisos reutilizable (MVVM)<a class="anchor" href="#11-proyecto-un-gestor-de-permisos-reutilizable-mvvm" aria-label="Enlace a esta sección">#</a></h2>
+<p>Vamos a hacer una pieza que puedas copiar en cualquier pantalla: un composable <code>PedirPermisos</code> que muestra el diálogo, la explicación o el botón de Ajustes según el caso, y un ViewModel que recuerda si ya lo pediste.</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>presentation/permisos/
+├── EstadoPermiso.kt
+├── PermisosViewModel.kt
+└── PedirPermisos.kt</code></pre></div>
+<h3 id="estadopermisokt"><code>EstadoPermiso.kt</code><a class="anchor" href="#estadopermisokt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">package</span><span class="w"> </span><span class="nn">com.example.tatisnelaexcercise.presentation.permisos</span>
+
+<span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">EstadoPermiso</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">CONCEDIDO</span><span class="p">,</span><span class="w"> </span><span class="n">EXPLICAR</span><span class="p">,</span><span class="w"> </span><span class="n">BLOQUEADO</span><span class="p">,</span><span class="w"> </span><span class="n">SIN_PEDIR</span><span class="w"> </span><span class="p">}</span>
+
+<span class="cm">/** Lo que necesita la pantalla para pedir un grupo de permisos. */</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">SolicitudPermiso</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">permisos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w">          </span><span class="c1">// "Cámara"</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">porQue</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w">           </span><span class="c1">// "La usamos para la foto de cada plato."</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="permisosviewmodelkt"><code>PermisosViewModel.kt</code><a class="anchor" href="#permisosviewmodelkt" aria-label="Enlace a esta sección">#</a></h3>
+<p>El ViewModel solo recuerda qué permisos ya se pidieron, con <code>SavedStateHandle</code> para que sobreviva a la rotación. Si quieres que dure aunque se cierre la app, cámbialo por <a href="06-datastore.html">DataStore</a>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PermisosViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">estadoGuardado</span><span class="p">:</span><span class="w"> </span><span class="n">SavedStateHandle</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estadoGuardado</span><span class="p">.</span><span class="na">getStateFlow</span><span class="p">(</span><span class="s">"pedidos"</span><span class="p">,</span><span class="w"> </span><span class="n">emptyList</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_pedidos</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">marcarPedidos</span><span class="p">(</span><span class="n">permisos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">estadoGuardado</span><span class="o">[</span><span class="s">"pedidos"</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">_pedidos</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">permisos</span><span class="p">).</span><span class="na">distinct</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="pedirpermisoskt"><code>PedirPermisos.kt</code><a class="anchor" href="#pedirpermisoskt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PedirPermisos</span><span class="p">(</span>
+<span class="w">    </span><span class="n">solicitud</span><span class="p">:</span><span class="w"> </span><span class="n">SolicitudPermiso</span><span class="p">,</span>
+<span class="w">    </span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">PermisosViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">contenido</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w">           </span><span class="c1">// lo que se ve cuando hay permiso</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalActivity</span><span class="p">.</span><span class="na">current</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">pedidos</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">calcular</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activity</span><span class="p">.</span><span class="na">estadoDe</span><span class="p">(</span>
+<span class="w">        </span><span class="n">permisos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">solicitud</span><span class="p">.</span><span class="na">permisos</span><span class="p">,</span>
+<span class="w">        </span><span class="n">yaPedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">solicitud</span><span class="p">.</span><span class="na">permisos</span><span class="p">.</span><span class="na">any</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">pedidos</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="n">calcular</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lanzador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">RequestMultiplePermissions</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">viewModel</span><span class="p">.</span><span class="na">marcarPedidos</span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">permisos</span><span class="p">)</span>
+<span class="w">        </span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activity</span><span class="p">.</span><span class="na">estadoDe</span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">permisos</span><span class="p">,</span><span class="w"> </span><span class="n">yaPedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Cada vez que vuelve a la pantalla (por si cambió en Ajustes)</span>
+<span class="w">    </span><span class="n">LifecycleResumeEffect</span><span class="p">(</span><span class="n">pedidos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">calcular</span><span class="p">()</span>
+<span class="w">        </span><span class="n">onPauseOrDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// La primera vez, lo pedimos solo</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">SIN_PEDIR</span><span class="p">)</span><span class="w"> </span><span class="n">lanzador</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">permisos</span><span class="p">.</span><span class="na">toTypedArray</span><span class="p">())</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">CONCEDIDO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">contenido</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">SIN_PEDIR</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">EXPLICAR</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TarjetaPermiso</span><span class="p">(</span>
+<span class="w">            </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Necesitamos: </span><span class="si">${</span><span class="n">solicitud</span><span class="p">.</span><span class="na">titulo</span><span class="si">}</span><span class="s">"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">solicitud</span><span class="p">.</span><span class="na">porQue</span><span class="p">,</span>
+<span class="w">            </span><span class="n">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Dar permiso"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lanzador</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">solicitud</span><span class="p">.</span><span class="na">permisos</span><span class="p">.</span><span class="na">toTypedArray</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">EstadoPermiso</span><span class="p">.</span><span class="na">BLOQUEADO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TarjetaPermiso</span><span class="p">(</span>
+<span class="w">            </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">solicitud</span><span class="p">.</span><span class="na">titulo</span><span class="si">}</span><span class="s"> bloqueado"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Lo rechazaste dos veces. Actívalo en Ajustes → Permisos."</span><span class="p">,</span>
+<span class="w">            </span><span class="n">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Abrir Ajustes"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">abrirAjustesDeLaApp</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">TarjetaPermiso</span><span class="p">(</span><span class="n">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">boton</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Card</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">20.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Outlined</span><span class="p">.</span><span class="na">Lock</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">tint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primary</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">titulo</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodyMedium</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onClick</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">boton</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="usarlo-en-cualquier-pantalla">Usarlo en cualquier pantalla<a class="anchor" href="#usarlo-en-cualquier-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">FotoDelPlatoScreen</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PedirPermisos</span><span class="p">(</span>
+<span class="w">        </span><span class="n">solicitud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SolicitudPermiso</span><span class="p">(</span>
+<span class="w">            </span><span class="n">permisos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">CAMERA</span><span class="p">),</span>
+<span class="w">            </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Cámara"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">porQue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"La usamos para tomar la foto de cada plato. Las fotos se quedan en tu teléfono."</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">VistaPreviaCamara</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Y para el mapa:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">PedirPermisos</span><span class="p">(</span>
+<span class="w">    </span><span class="n">solicitud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SolicitudPermiso</span><span class="p">(</span>
+<span class="w">        </span><span class="n">permisos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACCESS_FINE_LOCATION</span><span class="p">,</span><span class="w"> </span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">ACCESS_COARSE_LOCATION</span><span class="p">),</span>
+<span class="w">        </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ubicación"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">porQue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Para mostrar dónde va el domiciliario."</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MapaDomicilio</span><span class="p">()</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="por-que-esta-hecho-asi">Por qué está hecho así<a class="anchor" href="#por-que-esta-hecho-asi" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li><strong>El composable</strong> pide los permisos, porque el lanzador y la <code>Activity</code> son cosas de la interfaz.</li>
+<li><strong>El ViewModel</strong> solo guarda datos (qué se pidió). No recibe un <code>Context</code> ni una <code>Activity</code>.</li>
+<li><strong><code>LifecycleResumeEffect</code></strong> corrige el estado si el usuario lo cambió en Ajustes.</li>
+<li>La pantalla que lo usa no sabe nada de permisos: solo le pasa el contenido.</li>
+</ul>
+<hr />
+<h2 id="12-probar-los-permisos-con-adb">12. Probar los permisos con adb<a class="anchor" href="#12-probar-los-permisos-con-adb" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para repetir el flujo sin desinstalar la app:</p>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># Quitar un permiso</span>
+adb<span class="w"> </span>shell<span class="w"> </span>pm<span class="w"> </span>revoke<span class="w"> </span>com.example.tatisnelaexcercise<span class="w"> </span>android.permission.CAMERA
+
+<span class="c1"># Darlo</span>
+adb<span class="w"> </span>shell<span class="w"> </span>pm<span class="w"> </span>grant<span class="w"> </span>com.example.tatisnelaexcercise<span class="w"> </span>android.permission.CAMERA
+
+<span class="c1"># Borrar todo: vuelve a "nunca pedido" (también borra los datos de la app)</span>
+adb<span class="w"> </span>shell<span class="w"> </span>pm<span class="w"> </span>clear<span class="w"> </span>com.example.tatisnelaexcercise</code></pre></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declarar un permiso</td>
+<td><code>&lt;uses-permission&gt;</code> en el manifest</td>
+</tr>
+<tr>
+<td>Saber si lo tengo</td>
+<td><code>ContextCompat.checkSelfPermission(...) == PERMISSION_GRANTED</code></td>
+</tr>
+<tr>
+<td>Pedir uno</td>
+<td><code>rememberLauncherForActivityResult(RequestPermission())</code> + <code>launch(permiso)</code></td>
+</tr>
+<tr>
+<td>Pedir varios</td>
+<td><code>RequestMultiplePermissions()</code> + <code>launch(arrayOf(...))</code></td>
+</tr>
+<tr>
+<td>Saber si explicar</td>
+<td><code>ActivityCompat.shouldShowRequestPermissionRationale(activity, permiso)</code></td>
+</tr>
+<tr>
+<td>Mandar a Ajustes</td>
+<td><code>Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, ...)</code></td>
+</tr>
+<tr>
+<td>Comprobar al volver</td>
+<td><code>LifecycleResumeEffect</code></td>
+</tr>
+<tr>
+<td>Permiso solo en algunas versiones</td>
+<td><code>android:maxSdkVersion</code> + <code>if (Build.VERSION.SDK_INT &gt;= ...)</code></td>
+</tr>
+<tr>
+<td>Hardware opcional</td>
+<td><code>&lt;uses-feature android:required="false"&gt;</code> + <code>hasSystemFeature</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Olvidar el <code>&lt;uses-permission&gt;</code></strong>: <code>launch</code> responde <code>false</code> al instante sin mostrar nada. Revisa el manifest primero.</li>
+<li><strong>Llamar a <code>launch</code> en el cuerpo del composable</strong>: se ejecuta en cada recomposición. Hazlo en un <code>onClick</code> o en un <code>LaunchedEffect</code>.</li>
+<li><strong>Pedir <code>POST_NOTIFICATIONS</code> en Android 12 o menos</strong>: no existe y la respuesta es <code>false</code>. Comprueba <code>SDK_INT &gt;= 33</code>.</li>
+<li><strong>Pedir <code>ACCESS_BACKGROUND_LOCATION</code> junto con la ubicación normal</strong>: desde Android 11 el sistema lo ignora. Pídelo después, por separado.</li>
+<li><strong>Pedir solo <code>ACCESS_FINE_LOCATION</code></strong>: en Android 12+ hay que pedir también <code>COARSE</code>, o el diálogo no aparece.</li>
+<li><strong>Guardar "ya tengo permiso" para siempre</strong>: el usuario puede quitarlo, puede ser "solo esta vez" y Android lo revoca en apps sin uso. Compruébalo cada vez.</li>
+<li><strong>Pedir todos los permisos al abrir la app</strong>: el usuario no entiende para qué y dice que no. Pide justo antes de usar la función.</li>
+<li><strong>Pasar la <code>Activity</code> al ViewModel</strong> para pedir permisos: fuga de memoria. Los permisos se piden desde la interfaz.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Linterna.</strong> Haz un botón que pida <code>CAMERA</code> y, si se concede, encienda la linterna con <code>CameraManager.setTorchMode</code>.</li>
+<li><strong>Los cuatro casos.</strong> Con <code>adb shell pm revoke</code> y rechazando dos veces, haz que tu pantalla pase por <code>SIN_PEDIR</code>, <code>EXPLICAR</code>, <code>BLOQUEADO</code> y <code>CONCEDIDO</code>. Muestra el estado en un <code>Text</code>.</li>
+<li><strong>Que dure.</strong> Cambia <code>PermisosViewModel</code> para guardar la lista de permisos pedidos en DataStore (<code>stringSetPreferencesKey</code>).</li>
+<li><strong>Notificaciones.</strong> En TatisNelaExcercise, cuando un plato termine de cocinarse, pide <code>POST_NOTIFICATIONS</code> solo si es Android 13+ y aún no se ha concedido.</li>
+<li><strong>Pantalla de permisos.</strong> Haz una pantalla de ajustes que liste cámara, micrófono, ubicación y notificaciones con un icono verde o rojo según estén concedidos, y un botón para ir a Ajustes.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/guide/topics/permissions/overview" target="_blank" rel="noopener">Permisos en Android (visión general)</a></li>
+<li><a href="https://developer.android.com/training/permissions/requesting" target="_blank" rel="noopener">Solicitar permisos en tiempo de ejecución</a></li>
+<li><a href="https://developer.android.com/training/permissions/requesting-special" target="_blank" rel="noopener">Permisos especiales</a></li>
+<li><a href="https://developer.android.com/reference/android/Manifest.permission" target="_blank" rel="noopener">Lista de permisos (<code>Manifest.permission</code>)</a></li>
+<li><a href="https://developer.android.com/privacy-and-security/minimize-permission-requests" target="_blank" rel="noopener">Buenas prácticas de permisos</a></li>
+<li><a href="https://developer.android.com/develop/sensors-and-location/location/permissions" target="_blank" rel="noopener">Permisos de ubicación</a></li>
+<li><a href="https://developer.android.com/develop/connectivity/bluetooth/bt-permissions" target="_blank" rel="noopener">Permisos de Bluetooth</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/notifications/notification-permission" target="_blank" rel="noopener">Permiso de notificaciones</a></li>
+<li><a href="https://developer.android.com/guide/topics/manifest/uses-feature-element" target="_blank" rel="noopener"><code>&lt;uses-feature&gt;</code></a></li>
+</ul><nav class="pager"><a class="prev" href="25-informacion-dispositivo.html"><small>← Anterior</small><span>Información del dispositivo</span></a><a class="next" href="24-almacenamiento.html"><small>Siguiente →</small><span>Almacenamiento y archivos</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-el-manifest-declara-el-usuario-decide">1. La idea: el manifest declara, el usuario decide</a><a class="lvl-2" href="#2-los-permisos-peligrosos-vienen-en-grupos">2. Los permisos peligrosos vienen en grupos</a><a class="lvl-2" href="#3-comprobar-si-ya-lo-tienes">3. Comprobar si ya lo tienes</a><a class="lvl-2" href="#4-pedir-un-permiso-desde-compose">4. Pedir un permiso desde Compose</a><a class="lvl-3" href="#un-solo-permiso">Un solo permiso</a><a class="lvl-3" href="#varios-permisos-a-la-vez">Varios permisos a la vez</a><a class="lvl-2" href="#5-pedirlo-al-abrir-la-pantalla">5. Pedirlo al abrir la pantalla</a><a class="lvl-2" href="#6-cuando-el-usuario-dice-que-no">6. Cuando el usuario dice que no</a><a class="lvl-3" href="#abrir-los-ajustes-de-tu-app">Abrir los ajustes de tu app</a><a class="lvl-3" href="#el-estado-de-un-permiso-como-enum">El estado de un permiso como enum</a><a class="lvl-2" href="#7-volver-a-comprobar-al-regresar-a-la-app">7. Volver a comprobar al regresar a la app</a><a class="lvl-2" href="#8-permisos-que-dependen-de-la-version">8. Permisos que dependen de la versión</a><a class="lvl-3" href="#bluetooth">Bluetooth</a><a class="lvl-3" href="#notificaciones">Notificaciones</a><a class="lvl-3" href="#ubicacion-en-segundo-plano">Ubicación en segundo plano</a><a class="lvl-3" href="#pasos-y-actividad-fisica">Pasos y actividad física</a><a class="lvl-2" href="#9-permisos-especiales-ir-a-ajustes">9. Permisos especiales: ir a Ajustes</a><a class="lvl-2" href="#10-hardware-opcional-uses-feature">10. Hardware opcional: &lt;uses-feature&gt;</a><a class="lvl-2" href="#11-proyecto-un-gestor-de-permisos-reutilizable-mvvm">11. Proyecto: un gestor de permisos reutilizable (MVVM)</a><a class="lvl-3" href="#estadopermisokt">EstadoPermiso.kt</a><a class="lvl-3" href="#permisosviewmodelkt">PermisosViewModel.kt</a><a class="lvl-3" href="#pedirpermisoskt">PedirPermisos.kt</a><a class="lvl-3" href="#usarlo-en-cualquier-pantalla">Usarlo en cualquier pantalla</a><a class="lvl-3" href="#por-que-esta-hecho-asi">Por qué está hecho así</a><a class="lvl-2" href="#12-probar-los-permisos-con-adb">12. Probar los permisos con adb</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+[
+  {
+    "grupo": "Fundamentos de Kotlin",
+    "icono": "code",
+    "nivel": "Básico",
+    "etapa": 1,
+    "resumen": "El lenguaje antes que Android: tipos, textos y formatos, control de flujo, funciones, errores, clases, corrutinas y flows.",
+    "temas": [
+      {
+        "archivo": "36-kotlin-tipos-datos",
+        "titulo": "Variables y tipos de datos",
+        "desc": "val y var, números, textos, conversiones, null safety, Any, Unit y Nothing."
+      },
+      {
+        "archivo": "67-kotlin-textos-formatos",
+        "titulo": "Textos y formatos a fondo",
+        "desc": "String, plantillas, el $ en precios, format completo, pesos colombianos y otras monedas, strings.xml, tildes y Regex."
+      },
+      {
+        "archivo": "37-kotlin-control-flujo",
+        "titulo": "Expresiones, control de flujo y bucles",
+        "desc": "if y when como expresión, rangos, for, while, repeat, break, continue y etiquetas."
+      },
+      {
+        "archivo": "38-kotlin-funciones",
+        "titulo": "Funciones, lambdas y colecciones",
+        "desc": "Parámetros, extensiones, orden superior, let/apply, List, Set, Map, map y filter."
+      },
+      {
+        "archivo": "39-kotlin-excepciones",
+        "titulo": "Excepciones",
+        "desc": "try/catch/finally, throw, require y check, excepciones propias, Result y corrutinas."
+      },
+      {
+        "archivo": "59-kotlin-clases",
+        "titulo": "Clases, herencia, data class y sealed",
+        "desc": "Visibilidad (private, internal…), open y override, abstractas, interfaces, data class, object, enum, sealed y value class."
+      },
+      {
+        "archivo": "26-poo-singleton",
+        "titulo": "POO y patrón Singleton",
+        "desc": "Clases, herencia, interfaces, object, companion object, lazy y @Singleton con Hilt."
+      },
+      {
+        "archivo": "20-corrutinas",
+        "titulo": "Corrutinas",
+        "desc": "suspend, scopes, Job, cancelar, async, Dispatchers y tests con la app de cocina."
+      },
+      {
+        "archivo": "40-kotlin-flows",
+        "titulo": "Flows",
+        "desc": "De cero a avanzado: operadores, StateFlow, SharedFlow, combine, stateIn, callbackFlow y Turbine."
+      }
+    ]
+  },
+  {
+    "grupo": "Interfaz con Compose",
+    "icono": "palette",
+    "nivel": "Básico",
+    "etapa": 2,
+    "resumen": "Tus primeras pantallas: tema, componentes, dibujo y animación.",
+    "temas": [
+      {
+        "archivo": "11-tema-y-colores",
+        "titulo": "Tema y colores",
+        "desc": "Paleta clara y oscura, colores on… y la barra de estado."
+      },
+      {
+        "archivo": "09-componentes-material3",
+        "titulo": "Componentes de Material 3",
+        "desc": "Campos de texto, checkbox, radios, dropdown, botones y switch."
+      },
+      {
+        "archivo": "23-canvas",
+        "titulo": "Canvas: dibujar",
+        "desc": "Formas, Path, degradados, texto, gestos y una pizarra con MVVM que se guarda como imagen."
+      },
+      {
+        "archivo": "19-animaciones-compose",
+        "titulo": "Animaciones",
+        "desc": "Entrar y salir, listas, cambios de contenido, valores y specs."
+      }
+    ]
+  },
+  {
+    "grupo": "Arquitectura MVVM",
+    "icono": "layers",
+    "nivel": "Básico",
+    "etapa": 3,
+    "resumen": "Ordenar la app: carpetas, ViewModel, estado, Hilt y navegación.",
+    "temas": [
+      {
+        "archivo": "01-estructura-mvvm",
+        "titulo": "Estructura de carpetas (MVVM)",
+        "desc": "Cómo repartir el código en data, domain y presentation."
+      },
+      {
+        "archivo": "02-viewmodel",
+        "titulo": "ViewModel",
+        "desc": "UiState, StateFlow, viewModelScope, stateIn y SavedStateHandle."
+      },
+      {
+        "archivo": "10-estado-en-compose",
+        "titulo": "Estado del ViewModel a la pantalla",
+        "desc": ".value vs .update y when (val s = state) para evitar el as."
+      },
+      {
+        "archivo": "04-hilt",
+        "titulo": "Hilt + KSP + Coil",
+        "desc": "Gradle con version catalog, inyección de dependencias e imágenes."
+      },
+      {
+        "archivo": "07-navegacion",
+        "titulo": "Navegación (Navigation 3)",
+        "desc": "Back stack, argumentos, ViewModel por pantalla y pestañas."
+      }
+    ]
+  },
+  {
+    "grupo": "Datos: red y almacenamiento local",
+    "icono": "database",
+    "nivel": "Intermedio",
+    "etapa": 4,
+    "resumen": "Traer datos de internet y guardarlos en el teléfono.",
+    "temas": [
+      {
+        "archivo": "03-retrofit",
+        "titulo": "Retrofit",
+        "desc": "HTTP desde cero y Retrofit conectado al ViewModel."
+      },
+      {
+        "archivo": "12-retrofit-parametros",
+        "titulo": "Parámetros y URLs",
+        "desc": "@Path, @Query, @Body, @Header y JSON desde GitHub (raw)."
+      },
+      {
+        "archivo": "22-infinity-scroll",
+        "titulo": "Infinity scroll",
+        "desc": "Cargar páginas al llegar al final: LazyListState, ViewModel y Paging 3."
+      },
+      {
+        "archivo": "06-datastore",
+        "titulo": "DataStore",
+        "desc": "Guardar preferencias y aplicar el tema a toda la app."
+      },
+      {
+        "archivo": "05-room",
+        "titulo": "Room",
+        "desc": "Tablas, DAO, relaciones, migraciones y MVVM."
+      },
+      {
+        "archivo": "21-room-usuarios-mascotas",
+        "titulo": "Ejemplo: usuarios y mascotas",
+        "desc": "Una relación uno a muchos con Room, creada con Hilt."
+      }
+    ]
+  },
+  {
+    "grupo": "Pantallas adaptables",
+    "icono": "devices",
+    "nivel": "Intermedio",
+    "etapa": 5,
+    "resumen": "Que la app se vea bien en teléfonos, tablets, plegables y escritorio.",
+    "temas": [
+      {
+        "archivo": "13-adaptables-fundamentos",
+        "titulo": "Fundamentos",
+        "desc": "Qué es una app adaptable, Android 16, multiventana y continuidad."
+      },
+      {
+        "archivo": "08-disenos-responsivos",
+        "titulo": "Diseños responsivos",
+        "desc": "Modifiers flexibles, grids, FlowRow y BoxWithConstraints."
+      },
+      {
+        "archivo": "14-clases-tamano-ventana",
+        "titulo": "Clases de tamaño de ventana",
+        "desc": "Compacta, mediana, expandida, grande: cómo leerlas y usarlas."
+      },
+      {
+        "archivo": "15-disenos-canonicos",
+        "titulo": "Diseños canónicos",
+        "desc": "Lista-detalle, panel de apoyo y feed, también con Navigation 3."
+      },
+      {
+        "archivo": "16-navegacion-adaptable",
+        "titulo": "Navegación adaptable",
+        "desc": "NavigationSuiteScaffold: barra, riel o cajón según el espacio."
+      },
+      {
+        "archivo": "17-plegables",
+        "titulo": "Plegables",
+        "desc": "Posturas mesa y libro, el pliegue y los modos de pantalla."
+      },
+      {
+        "archivo": "18-otros-dispositivos-y-calidad",
+        "titulo": "Otros dispositivos y calidad",
+        "desc": "Monitores, ventanas de escritorio, cámara, Play y cómo probar."
+      }
+    ]
+  },
+  {
+    "grupo": "El dispositivo: permisos, archivos y sensores",
+    "icono": "phone",
+    "nivel": "Intermedio",
+    "etapa": 6,
+    "resumen": "Hablar con el teléfono: qué es, qué permite y qué siente.",
+    "temas": [
+      {
+        "archivo": "25-informacion-dispositivo",
+        "titulo": "Información del dispositivo",
+        "desc": "Versión de Android, marca, modelo y si es teléfono, tablet, TV, reloj o coche."
+      },
+      {
+        "archivo": "27-permisos",
+        "titulo": "Permisos en tiempo de ejecución",
+        "desc": "Pedir, explicar, bloqueados, Ajustes, permisos especiales y un gestor reutilizable."
+      },
+      {
+        "archivo": "24-almacenamiento",
+        "titulo": "Almacenamiento y archivos",
+        "desc": "Carpeta privada, MediaStore, Photo Picker, Descargas, SAF y permisos por versión."
+      },
+      {
+        "archivo": "35-sensores",
+        "titulo": "Sensores",
+        "desc": "Acelerómetro, giroscopio, brújula, luz, pasos y un panel con nivel de burbuja."
+      },
+      {
+        "archivo": "65-vibracion",
+        "titulo": "Vibración y respuesta háptica",
+        "desc": "Háptica en Compose, Vibrator, patrones, efectos predefinidos, primitivas, atributos y envolventes."
+      }
+    ]
+  },
+  {
+    "grupo": "Multimedia",
+    "icono": "camera",
+    "nivel": "Avanzado",
+    "etapa": 7,
+    "resumen": "Cámara, video y audio guardados donde deben, y un escáner propio de códigos y documentos.",
+    "temas": [
+      {
+        "archivo": "32-camarax-fotos",
+        "titulo": "CameraX: fotos",
+        "desc": "Vista previa en Compose, tomar fotos, flash, zoom, enfocar, analizar y QR."
+      },
+      {
+        "archivo": "33-video-y-audio",
+        "titulo": "Grabar video y audio",
+        "desc": "VideoCapture, MediaRecorder, reproducir con Media3 y guardar en la Galería."
+      },
+      {
+        "archivo": "66-escaner-codigos-documentos",
+        "titulo": "Escáner de códigos y documentos",
+        "desc": "QR, códigos de barras, cédula, tarjeta de identidad y registro civil con CameraX y ML Kit, personalizado desde cero."
+      }
+    ]
+  },
+  {
+    "grupo": "Ubicación y conectividad",
+    "icono": "map",
+    "nivel": "Avanzado",
+    "etapa": 8,
+    "resumen": "Mapas, seguimiento en vivo y aparatos Bluetooth.",
+    "temas": [
+      {
+        "archivo": "34-mapas-ubicacion",
+        "titulo": "Mapas y ubicación",
+        "desc": "Ubicación en vivo, Google Maps en Compose, rutas y seguimiento en segundo plano."
+      },
+      {
+        "archivo": "28-bluetooth",
+        "titulo": "Bluetooth clásico y BLE",
+        "desc": "Buscar, emparejar, sockets, GATT, notificaciones y un monitor de pulso BLE."
+      }
+    ]
+  },
+  {
+    "grupo": "Fuera de la app",
+    "icono": "bell",
+    "nivel": "Avanzado",
+    "etapa": 9,
+    "resumen": "Lo que pasa cuando la app está cerrada: avisos, trabajos y widgets.",
+    "temas": [
+      {
+        "archivo": "31-notificaciones-push-fcm",
+        "titulo": "Notificaciones y push (FCM)",
+        "desc": "Canales, estilos, abrir una pantalla, Firebase Cloud Messaging y API HTTP v1, sonidos y vibración personalizados."
+      },
+      {
+        "archivo": "29-alarmas-segundo-plano",
+        "titulo": "Alarmas y segundo plano",
+        "desc": "AlarmManager, WorkManager, servicios en primer plano y recordatorios de cocina."
+      },
+      {
+        "archivo": "30-widgets-glance",
+        "titulo": "Widgets con Glance",
+        "desc": "Widgets de pantalla de inicio: acciones, estado, tamaños, tema y datos de Room."
+      }
+    ]
+  },
+  {
+    "grupo": "Conectar con otras apps",
+    "icono": "link",
+    "nivel": "Intermedio",
+    "etapa": 10,
+    "resumen": "Hablar con el sistema y con otras apps: Intents, enlaces que abren tu app y etiquetas NFC.",
+    "temas": [
+      {
+        "archivo": "41-intents",
+        "titulo": "Intents",
+        "desc": "Qué son, explícitos e implícitos, catálogo de acciones útiles, intent filters y PendingIntent."
+      },
+      {
+        "archivo": "42-deep-links",
+        "titulo": "Deep links y App Links",
+        "desc": "Enlaces que abren una pantalla concreta, assetlinks.json, Navigation 3 y pruebas con adb."
+      },
+      {
+        "archivo": "43-nfc",
+        "titulo": "NFC",
+        "desc": "Leer y escribir etiquetas NDEF, reader mode, abrir la app con una etiqueta y mesas con NFC."
+      }
+    ]
+  },
+  {
+    "grupo": "Identidad, seguridad y nube",
+    "icono": "lock",
+    "nivel": "Avanzado",
+    "etapa": 11,
+    "resumen": "Saber quién usa la app, protegerla con huella o cara y guardar los datos en la nube.",
+    "temas": [
+      {
+        "archivo": "44-inicio-sesion",
+        "titulo": "Inicio de sesión",
+        "desc": "Credential Manager: contraseñas, Iniciar sesión con Google, passkeys y sesión en DataStore."
+      },
+      {
+        "archivo": "45-biometria",
+        "titulo": "Biometría",
+        "desc": "Huella y cara (el “Face ID” de Android), BiometricPrompt, Keystore y bloqueo de la app."
+      },
+      {
+        "archivo": "46-firebase",
+        "titulo": "Firebase",
+        "desc": "Authentication, Firestore en tiempo real, Storage, Crashlytics, Remote Config y emuladores."
+      }
+    ]
+  },
+  {
+    "grupo": "Calidad y publicación",
+    "icono": "rocket",
+    "nivel": "Avanzado",
+    "etapa": 12,
+    "resumen": "Probar que todo funciona y llevar la app a Google Play.",
+    "temas": [
+      {
+        "archivo": "47-pruebas",
+        "titulo": "Pruebas",
+        "desc": "JUnit, fakes y MockK, corrutinas y Turbine, Robolectric, Room, Compose y Hilt."
+      },
+      {
+        "archivo": "48-publicar-play",
+        "titulo": "Publicar en Google Play",
+        "desc": "Firma, AAB, R8, ficha, seguridad de los datos, canales de prueba, reseñas y actualizaciones."
+      }
+    ]
+  },
+  {
+    "grupo": "Android TV",
+    "icono": "tv",
+    "nivel": "Avanzado",
+    "etapa": 13,
+    "resumen": "Apps para la tele: interfaz a 3 metros, todo con el mando, vídeo a pantalla completa y publicación para TV.",
+    "temas": [
+      {
+        "archivo": "49-tv-fundamentos",
+        "titulo": "TV: fundamentos",
+        "desc": "Android TV y Google TV, manifest, banner, Compose para TV, diseño a 3 metros y emulador."
+      },
+      {
+        "archivo": "50-tv-foco-componentes",
+        "titulo": "TV: foco y componentes",
+        "desc": "Cómo se mueve el foco con el mando, focusRestorer, teclas y componentes de tv-material."
+      },
+      {
+        "archivo": "51-tv-pantallas",
+        "titulo": "TV: pantallas de catálogo",
+        "desc": "Menú lateral, carrusel, filas, detalle, búsqueda con voz y ajustes con Navigation 3."
+      },
+      {
+        "archivo": "52-tv-reproduccion",
+        "titulo": "TV: reproducir vídeo",
+        "desc": "Media3 en la tele, controles con el mando, MediaSession, subtítulos, progreso y PiP."
+      },
+      {
+        "archivo": "53-tv-integracion-publicar",
+        "titulo": "TV: integración y publicación",
+        "desc": "Seguir viendo con Engage SDK, deep links, login con QR, calidad de TV y publicar en Play."
+      }
+    ]
+  },
+  {
+    "grupo": "Wear OS",
+    "icono": "watch",
+    "nivel": "Avanzado",
+    "etapa": 14,
+    "resumen": "Apps para el reloj: pantallas redondas, corona, widgets y tiles, móvil conectado, salud y esferas.",
+    "temas": [
+      {
+        "archivo": "54-wear-fundamentos",
+        "titulo": "Wear OS: fundamentos",
+        "desc": "Versiones, app independiente, manifest, AppScaffold, TransformingLazyColumn, corona y emulador."
+      },
+      {
+        "archivo": "55-wear-interfaz-navegacion",
+        "titulo": "Wear OS: interfaz y navegación",
+        "desc": "Botones, tarjetas, Picker, diálogos, entrada por voz, Navigation 3 y modo ambiente."
+      },
+      {
+        "archivo": "56-wear-widgets-tiles-complicaciones",
+        "titulo": "Wear OS: widgets, tiles y complicaciones",
+        "desc": "Tiles con Material 3, widgets de Wear OS 7 y proveedores de complicaciones."
+      },
+      {
+        "archivo": "57-wear-datos-salud",
+        "titulo": "Wear OS: datos, teléfono y salud",
+        "desc": "Data Layer, notificaciones, Live Updates, actividades en curso y Health Services."
+      },
+      {
+        "archivo": "58-wear-esferas-publicar",
+        "titulo": "Wear OS: esferas y publicación",
+        "desc": "Watch Face Format, batería, pruebas, calidad de Wear OS y publicar en Play."
+      }
+    ]
+  },
+  {
+    "grupo": "IA y tiempo real",
+    "icono": "sparkle",
+    "nivel": "Avanzado",
+    "etapa": 15,
+    "resumen": "Gemini en la nube, ML Kit y Gemini Nano en el teléfono, y WebSockets para ver cambios al instante.",
+    "temas": [
+      {
+        "archivo": "60-ia-gemini",
+        "titulo": "IA en la nube con Gemini",
+        "desc": "Firebase AI Logic: chat, streaming, fotos, JSON con esquema, function calling y App Check."
+      },
+      {
+        "archivo": "61-ia-en-dispositivo",
+        "titulo": "IA en el teléfono: ML Kit y Gemini Nano",
+        "desc": "OCR, QR, traducción sin internet, escáner de documentos, Prompt API y modo híbrido."
+      },
+      {
+        "archivo": "62-websockets",
+        "titulo": "WebSockets y tiempo real",
+        "desc": "Ktor Client, mensajes tipados, Flow, reconexión, autenticación y un servidor de prueba."
+      }
+    ]
+  },
+  {
+    "grupo": "Audio y Android Auto",
+    "icono": "car",
+    "nivel": "Avanzado",
+    "etapa": 16,
+    "resumen": "Un reproductor que sigue sonando con la app cerrada y la app en la pantalla del carro.",
+    "temas": [
+      {
+        "archivo": "63-media3-segundo-plano",
+        "titulo": "Música en segundo plano con Media3",
+        "desc": "MediaSessionService, notificación, pantalla de bloqueo, MediaController y botones propios."
+      },
+      {
+        "archivo": "64-android-auto",
+        "titulo": "Android Auto",
+        "desc": "MediaLibraryService, voz, mensajes con respuesta, Car App Library y Desktop Head Unit."
+      }
+    ]
+  }
+]

@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cámara con CameraX: fotos · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 7 · Multimedia <span>/</span> CameraX: fotos</p><h1>Cámara con CameraX: fotos</h1>
+<blockquote>
+<p>Cómo usar la cámara desde tu app. Empezamos por lo más fácil (pedirle una foto a la app de cámara del teléfono) y pasamos a <strong>CameraX</strong>, la librería de Jetpack para tener la cámara <strong>dentro</strong> de tu pantalla de Compose: vista previa, cambiar de cámara, flash, zoom, enfocar tocando y analizar cada fotograma.
+Al final hacemos la <strong>cámara de los platos</strong> de TatisNelaExcercise con MVVM y Hilt: tomar la foto, guardarla en la Galería (carpeta <em>Pictures/TatisNela</em>) y verla en una cuadrícula.
+El video y el audio están en el siguiente tema: <a href="33-video-y-audio.html">Grabar video y audio</a>.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>De dónde viene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ActivityResultContracts.TakePicture</code></td>
+<td><code>androidx.activity:activity-compose</code> (ya la tienes)</td>
+</tr>
+<tr>
+<td><code>FileProvider</code></td>
+<td><code>androidx.core</code> (ya la tienes)</td>
+</tr>
+<tr>
+<td><code>ProcessCameraProvider</code>, <code>Preview</code>, <code>ImageCapture</code>, <code>ImageAnalysis</code></td>
+<td><code>androidx.camera:camera-core</code>, <code>camera-camera2</code>, <code>camera-lifecycle</code> 1.7.0</td>
+</tr>
+<tr>
+<td><code>CameraXViewfinder</code> (vista previa en Compose)</td>
+<td><code>androidx.camera:camera-compose</code> 1.7.0</td>
+</tr>
+<tr>
+<td>Guardar en la Galería</td>
+<td><code>MediaStore</code> (ver <a href="24-almacenamiento.html">Almacenamiento</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-la-idea-dos-caminos">1. La idea: dos caminos<a class="anchor" href="#1-la-idea-dos-caminos" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pedírsela a la app de cámara</th>
+<th>CameraX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cómo se ve</td>
+<td>Se abre la cámara del teléfono; al terminar vuelves a tu app</td>
+<td>La cámara está <strong>dentro</strong> de tu pantalla</td>
+</tr>
+<tr>
+<td>Código</td>
+<td>15 líneas</td>
+<td>Bastante más</td>
+</tr>
+<tr>
+<td>Permiso <code>CAMERA</code></td>
+<td><strong>No hace falta</strong> (si no lo declaras)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Ninguno: lo que haga esa app</td>
+<td>Total: botones, filtros, zoom, analizar fotogramas</td>
+</tr>
+<tr>
+<td>Cuándo</td>
+<td>"Adjuntar una foto" y listo</td>
+<td>Escanear códigos, cámara con tu diseño, varias fotos seguidas</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Ojo: si <strong>declaras</strong> <code>CAMERA</code> en el manifest (porque usas CameraX en otra pantalla), entonces también tienes que <strong>concederlo</strong> para usar <code>TakePicture</code>. Si no, <code>SecurityException</code>.</p>
+</blockquote>
+<hr />
+<h2 id="2-camino-facil-takepicture">2. Camino fácil: <code>TakePicture</code><a class="anchor" href="#2-camino-facil-takepicture" aria-label="Enlace a esta sección">#</a></h2>
+<p>La app de cámara necesita <strong>dónde guardar</strong> la foto. Le damos un <code>Uri</code> de un archivo de nuestra app, compartido con un <code>FileProvider</code>.</p>
+<h3 id="21-el-fileprovider">2.1 El <code>FileProvider</code><a class="anchor" href="#21-el-fileprovider" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- AndroidManifest.xml, dentro de &lt;application&gt; --&gt;</span>
+<span class="nt">&lt;provider</span>
+<span class="w">    </span><span class="na">android:name=</span><span class="s">"androidx.core.content.FileProvider"</span>
+<span class="w">    </span><span class="na">android:authorities=</span><span class="s">"${applicationId}.fileprovider"</span>
+<span class="w">    </span><span class="na">android:exported=</span><span class="s">"false"</span>
+<span class="w">    </span><span class="na">android:grantUriPermissions=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;meta-data</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">"android.support.FILE_PROVIDER_PATHS"</span>
+<span class="w">        </span><span class="na">android:resource=</span><span class="s">"@xml/rutas_archivos"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/provider&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- res/xml/rutas_archivos.xml --&gt;</span>
+<span class="nt">&lt;paths&gt;</span>
+<span class="w">    </span><span class="nt">&lt;files-path</span><span class="w"> </span><span class="na">name=</span><span class="s">"fotos"</span><span class="w"> </span><span class="na">path=</span><span class="s">"fotos/"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;cache-path</span><span class="w"> </span><span class="na">name=</span><span class="s">"temporales"</span><span class="w"> </span><span class="na">path=</span><span class="s">"."</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/paths&gt;</span></code></pre></div>
+<h3 id="22-tomar-la-foto">2.2 Tomar la foto<a class="anchor" href="#22-tomar-la-foto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Context</span><span class="p">.</span><span class="nf">nuevoUriFoto</span><span class="p">():</span><span class="w"> </span><span class="n">Uri</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">carpeta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">filesDir</span><span class="p">,</span><span class="w"> </span><span class="s">"fotos"</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mkdirs</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">archivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">carpeta</span><span class="p">,</span><span class="w"> </span><span class="s">"plato_</span><span class="si">${</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="si">}</span><span class="s">.jpg"</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">FileProvider</span><span class="p">.</span><span class="na">getUriForFile</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">packageName</span><span class="s">.fileprovider"</span><span class="p">,</span><span class="w"> </span><span class="n">archivo</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">FotoRapida</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">uriPendiente</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">Uri?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">foto</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="o">&lt;</span><span class="n">Uri?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tomarFoto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">TakePicture</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ok</span><span class="p">)</span><span class="w"> </span><span class="n">foto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uriPendiente</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">nuevoUriFoto</span><span class="p">()</span>
+<span class="w">            </span><span class="n">uriPendiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uri</span>
+<span class="w">            </span><span class="n">tomarFoto</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">uri</span><span class="p">)</span>
+<span class="w">        </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Tomar foto"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">foto</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">AsyncImage</span><span class="p">(</span><span class="w">                       </span><span class="c1">// Coil</span>
+<span class="w">                </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Foto del plato"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">240.</span><span class="n">dp</span><span class="p">).</span><span class="na">clip</span><span class="p">(</span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)),</span>
+<span class="w">                </span><span class="n">contentScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentScale</span><span class="p">.</span><span class="na">Crop</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>rememberSaveable</code> es importante: mientras está abierta la cámara, Android puede <strong>destruir tu Activity</strong> para liberar memoria. Al volver, el <code>Uri</code> pendiente sigue ahí.</p>
+</blockquote>
+<p>Para <strong>video</strong> existe <code>ActivityResultContracts.CaptureVideo()</code>, que funciona igual.</p>
+<hr />
+<h2 id="3-camerax-las-piezas">3. CameraX: las piezas<a class="anchor" href="#3-camerax-las-piezas" aria-label="Enlace a esta sección">#</a></h2>
+<p>CameraX funciona con <strong>casos de uso</strong> (<em>use cases</em>). Eliges los que necesitas y los "enganchas" a la cámara:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Caso de uso</th>
+<th>Para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Preview</code></td>
+<td>Ver lo que ve la cámara</td>
+</tr>
+<tr>
+<td><code>ImageCapture</code></td>
+<td>Tomar fotos</td>
+</tr>
+<tr>
+<td><code>ImageAnalysis</code></td>
+<td>Recibir cada fotograma para analizarlo (códigos QR, colores, caras)</td>
+</tr>
+<tr>
+<td><code>VideoCapture</code></td>
+<td>Grabar video (siguiente tema)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y estas clases:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ProcessCameraProvider</code></td>
+<td>El acceso a las cámaras del teléfono. Uno por app.</td>
+</tr>
+<tr>
+<td><code>CameraSelector</code></td>
+<td>Qué cámara: <code>DEFAULT_BACK_CAMERA</code> o <code>DEFAULT_FRONT_CAMERA</code></td>
+</tr>
+<tr>
+<td><code>bindToLifecycle(...)</code></td>
+<td>Engancha los casos de uso a la cámara <strong>y al ciclo de vida</strong>: la cámara se apaga sola cuando sales de la pantalla</td>
+</tr>
+<tr>
+<td><code>Camera</code></td>
+<td>Lo que devuelve <code>bindToLifecycle</code>: con él controlas zoom, flash, enfoque</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="31-dependencias">3.1 Dependencias<a class="anchor" href="#31-dependencias" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">camerax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.7.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-camera-core</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.camera"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"camera-core"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"camerax"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-camera-camera2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.camera"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"camera-camera2"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"camerax"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-camera-lifecycle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.camera"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"camera-lifecycle"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"camerax"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-camera-compose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.camera"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"camera-compose"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"camerax"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">camera</span><span class="p">.</span><span class="na">core</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">camera</span><span class="p">.</span><span class="na">camera2</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">camera</span><span class="p">.</span><span class="na">lifecycle</span><span class="p">)</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">camera</span><span class="p">.</span><span class="na">compose</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.CAMERA"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-feature</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.hardware.camera.any"</span><span class="w"> </span><span class="na">android:required=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<blockquote>
+<p><strong>El emulador sí tiene cámara</strong>: una escena virtual en 3D (te mueves con Alt + WASD) para la trasera y la webcam del ordenador para la frontal. Se configura en <em>Device Manager → Edit → Advanced → Camera</em>.</p>
+</blockquote>
+<hr />
+<h2 id="4-la-vista-previa-en-compose">4. La vista previa en Compose<a class="anchor" href="#4-la-vista-previa-en-compose" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>camera-compose</code> trae <code>CameraXViewfinder</code>, un composable que muestra la imagen de la cámara. Funciona así:</p>
+<ol>
+<li>Creas un caso de uso <code>Preview</code>.</li>
+<li>Cuando la cámara está lista, <code>Preview</code> te entrega un <strong><code>SurfaceRequest</code></strong> ("dame dónde pintar").</li>
+<li>Guardas ese <code>SurfaceRequest</code> en un <code>StateFlow</code>.</li>
+<li><code>CameraXViewfinder(surfaceRequest)</code> lo pinta.</li>
+</ol>
+<h3 id="41-lo-minimo">4.1 Lo mínimo<a class="anchor" href="#41-lo-minimo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CamaraSencillaViewModel</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_surfaceRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="o">&lt;</span><span class="n">SurfaceRequest?</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">surfaceRequest</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">SurfaceRequest?</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_surfaceRequest</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Preview</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">build</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">setSurfaceProvider</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_surfaceRequest</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Se queda suspendida mientras la cámara esté en uso. Al cancelarla, la libera. */</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">usarCamara</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">lifecycleOwner</span><span class="p">:</span><span class="w"> </span><span class="n">LifecycleOwner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ProcessCameraProvider</span><span class="p">.</span><span class="na">awaitInstance</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">        </span><span class="n">provider</span><span class="p">.</span><span class="na">unbindAll</span><span class="p">()</span>
+<span class="w">        </span><span class="n">provider</span><span class="p">.</span><span class="na">bindToLifecycle</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">,</span><span class="w"> </span><span class="n">CameraSelector</span><span class="p">.</span><span class="na">DEFAULT_BACK_CAMERA</span><span class="p">,</span><span class="w"> </span><span class="n">preview</span><span class="p">)</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">awaitCancellation</span><span class="p">()</span><span class="w">                 </span><span class="c1">// esperar para siempre...</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">provider</span><span class="p">.</span><span class="na">unbindAll</span><span class="p">()</span><span class="w">                </span><span class="c1">// ...hasta que se cancela</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CamaraSencilla</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">CamaraSencillaViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lifecycleOwner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalLifecycleOwner</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">surfaceRequest</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">viewModel</span><span class="p">.</span><span class="na">usarCamara</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">applicationContext</span><span class="p">,</span><span class="w"> </span><span class="n">lifecycleOwner</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">request</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">CameraXViewfinder</span><span class="p">(</span><span class="n">surfaceRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">())</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>LaunchedEffect</code> lanza la corrutina al entrar en pantalla y la <strong>cancela</strong> al salir, así que <code>finally { unbindAll() }</code> apaga la cámara. No hay que recordar nada más.</p>
+<blockquote>
+<p>Recuerda envolver la pantalla en el gestor de <a href="27-permisos.html">Permisos</a> para pedir <code>CAMERA</code> antes.</p>
+</blockquote>
+<h3 id="42-cambiar-de-camara">4.2 Cambiar de cámara<a class="anchor" href="#42-cambiar-de-camara" aria-label="Enlace a esta sección">#</a></h3>
+<p>Vuelves a enganchar con otro <code>CameraSelector</code>. Comprueba antes que existe:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">tieneFrontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">provider</span><span class="p">.</span><span class="na">hasCamera</span><span class="p">(</span><span class="n">CameraSelector</span><span class="p">.</span><span class="na">DEFAULT_FRONT_CAMERA</span><span class="p">)</span></code></pre></div>
+<p>En el proyecto (sección 8) lo hacemos con un <code>StateFlow&lt;Boolean&gt;</code> de "frontal" y <code>collectLatest</code>, que <strong>cancela</strong> el enganche anterior y crea uno nuevo cada vez que cambia.</p>
+<hr />
+<h2 id="5-tomar-la-foto-imagecapture">5. Tomar la foto: <code>ImageCapture</code><a class="anchor" href="#5-tomar-la-foto-imagecapture" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">imageCapture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setCaptureMode</span><span class="p">(</span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">CAPTURE_MODE_MINIMIZE_LATENCY</span><span class="p">)</span><span class="w">   </span><span class="c1">// rápida (o MAXIMIZE_QUALITY)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setFlashMode</span><span class="p">(</span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">FLASH_MODE_AUTO</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="n">provider</span><span class="p">.</span><span class="na">bindToLifecycle</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">,</span><span class="w"> </span><span class="n">selector</span><span class="p">,</span><span class="w"> </span><span class="n">preview</span><span class="p">,</span><span class="w"> </span><span class="n">imageCapture</span><span class="p">)</span></code></pre></div>
+<h3 id="51-guardar-directamente-en-la-galeria">5.1 Guardar directamente en la Galería<a class="anchor" href="#51-guardar-directamente-en-la-galeria" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>OutputFileOptions</code> con <code>MediaStore</code> guarda la foto en <em>Pictures/TatisNela</em>. Desde Android 10 <strong>no necesitas permiso</strong> para guardar tus propias fotos en la Galería:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">opcionesGaleria</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">OutputFileOptions</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"plato_"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SimpleDateFormat</span><span class="p">(</span><span class="s">"yyyyMMdd_HHmmss"</span><span class="p">,</span><span class="w"> </span><span class="n">Locale</span><span class="p">.</span><span class="na">US</span><span class="p">).</span><span class="na">format</span><span class="p">(</span><span class="n">Date</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentValues</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">DISPLAY_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">nombre</span><span class="p">)</span>
+<span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">MIME_TYPE</span><span class="p">,</span><span class="w"> </span><span class="s">"image/jpeg"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">Q</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">RELATIVE_PATH</span><span class="p">,</span><span class="w"> </span><span class="s">"Pictures/TatisNela"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">OutputFileOptions</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">contentResolver</span><span class="p">,</span>
+<span class="w">        </span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">EXTERNAL_CONTENT_URI</span><span class="p">,</span>
+<span class="w">        </span><span class="n">datos</span>
+<span class="w">    </span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>En Android 9 o menos sí hace falta <code>WRITE_EXTERNAL_STORAGE</code> con <code>android:maxSdkVersion="28"</code>. Lo tienes explicado en <a href="24-almacenamiento.html">Almacenamiento</a>.</p>
+</blockquote>
+<h3 id="52-o-en-la-carpeta-privada-de-la-app">5.2 O en la carpeta privada de la app<a class="anchor" href="#52-o-en-la-carpeta-privada-de-la-app" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si las fotos son <strong>solo de tu app</strong> (no deben aparecer en la Galería):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">archivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">filesDir</span><span class="p">,</span><span class="w"> </span><span class="s">"fotos/plato_</span><span class="si">${</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="si">}</span><span class="s">.jpg"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">parentFile</span><span class="o">?.</span><span class="na">mkdirs</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">opciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">OutputFileOptions</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">archivo</span><span class="p">).</span><span class="na">build</span><span class="p">()</span></code></pre></div>
+<h3 id="53-de-callback-a-suspend">5.3 De callback a <code>suspend</code><a class="anchor" href="#53-de-callback-a-suspend" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>takePicture</code> avisa con un callback. Lo convertimos en una función <code>suspend</code> para usarla cómodamente en el ViewModel:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="nf">tomarFoto</span><span class="p">(</span>
+<span class="w">    </span><span class="n">opciones</span><span class="p">:</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">OutputFileOptions</span><span class="p">,</span>
+<span class="w">    </span><span class="n">executor</span><span class="p">:</span><span class="w"> </span><span class="n">Executor</span>
+<span class="p">):</span><span class="w"> </span><span class="n">Uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">suspendCancellableCoroutine</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cont</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">takePicture</span><span class="p">(</span><span class="n">opciones</span><span class="p">,</span><span class="w"> </span><span class="n">executor</span><span class="p">,</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">ImageCapture</span><span class="p">.</span><span class="na">OnImageSavedCallback</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onImageSaved</span><span class="p">(</span><span class="n">resultado</span><span class="p">:</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">OutputFileResults</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">cont</span><span class="p">.</span><span class="na">resume</span><span class="p">(</span><span class="n">resultado</span><span class="p">.</span><span class="na">savedUri</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">EMPTY</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onError</span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">ImageCaptureException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">cont</span><span class="p">.</span><span class="na">resumeWithException</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="p">}</span>
+
+<span class="c1">// Uso</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imageCapture</span><span class="p">.</span><span class="na">tomarFoto</span><span class="p">(</span><span class="n">opcionesGaleria</span><span class="p">(</span><span class="n">context</span><span class="p">),</span><span class="w"> </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">getMainExecutor</span><span class="p">(</span><span class="n">context</span><span class="p">))</span></code></pre></div>
+<h3 id="54-la-foto-en-memoria-sin-guardarla">5.4 La foto en memoria (sin guardarla)<a class="anchor" href="#54-la-foto-en-memoria-sin-guardarla" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si solo quieres el <code>Bitmap</code> (para subirlo o procesarlo):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">imageCapture</span><span class="p">.</span><span class="na">takePicture</span><span class="p">(</span><span class="n">executor</span><span class="p">,</span><span class="w"> </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">ImageCapture</span><span class="p">.</span><span class="na">OnImageCapturedCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCaptureSuccess</span><span class="p">(</span><span class="n">imagen</span><span class="p">:</span><span class="w"> </span><span class="n">ImageProxy</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">bitmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imagen</span><span class="p">.</span><span class="na">toBitmap</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">giro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imagen</span><span class="p">.</span><span class="na">imageInfo</span><span class="p">.</span><span class="na">rotationDegrees</span><span class="w">       </span><span class="c1">// gírala esto para verla derecha</span>
+<span class="w">        </span><span class="n">imagen</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w">                                    </span><span class="c1">// ¡obligatorio!</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">})</span></code></pre></div>
+<hr />
+<h2 id="6-flash-zoom-y-enfocar-tocando">6. Flash, zoom y enfocar tocando<a class="anchor" href="#6-flash-zoom-y-enfocar-tocando" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>bindToLifecycle</code> devuelve un <code>Camera</code>. Con él:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">camara</span><span class="p">:</span><span class="w"> </span><span class="n">Camera</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">provider</span><span class="p">.</span><span class="na">bindToLifecycle</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">,</span><span class="w"> </span><span class="n">selector</span><span class="p">,</span><span class="w"> </span><span class="n">preview</span><span class="p">,</span><span class="w"> </span><span class="n">imageCapture</span><span class="p">)</span>
+
+<span class="c1">// ¿Tiene flash?</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tieneFlash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">camara</span><span class="p">.</span><span class="na">cameraInfo</span><span class="p">.</span><span class="na">hasFlashUnit</span><span class="p">()</span>
+
+<span class="c1">// Linterna encendida (no solo al disparar)</span>
+<span class="n">camara</span><span class="p">.</span><span class="na">cameraControl</span><span class="p">.</span><span class="na">enableTorch</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+
+<span class="c1">// Zoom: 0f (sin zoom) a 1f (el máximo)</span>
+<span class="n">camara</span><span class="p">.</span><span class="na">cameraControl</span><span class="p">.</span><span class="na">setLinearZoom</span><span class="p">(</span><span class="m">0.5f</span><span class="p">)</span>
+
+<span class="c1">// O por factor: 1x, 2x...</span>
+<span class="n">camara</span><span class="p">.</span><span class="na">cameraControl</span><span class="p">.</span><span class="na">setZoomRatio</span><span class="p">(</span><span class="m">2f</span><span class="p">)</span>
+
+<span class="c1">// Leer el zoom actual (LiveData -&gt; Flow)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">zoom</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="kt">Float</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">camara</span><span class="p">.</span><span class="na">cameraInfo</span><span class="p">.</span><span class="na">zoomState</span><span class="p">.</span><span class="na">asFlow</span><span class="p">().</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">zoomRatio</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="61-pellizcar-para-hacer-zoom">6.1 Pellizcar para hacer zoom<a class="anchor" href="#61-pellizcar-para-hacer-zoom" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Modifier</span><span class="p">.</span><span class="na">pointerInput</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">detectTransformGestures</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">factor</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">onZoom</span><span class="p">(</span><span class="n">factor</span><span class="p">)</span><span class="w">        </span><span class="c1">// el ViewModel multiplica el zoom actual por el factor</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="62-tocar-para-enfocar">6.2 Tocar para enfocar<a class="anchor" href="#62-tocar-para-enfocar" aria-label="Enlace a esta sección">#</a></h3>
+<p>La pantalla y el sensor de la cámara tienen <strong>coordenadas distintas</strong>. <code>CameraXViewfinder</code> te da un traductor (<code>MutableCoordinateTransformer</code>) para pasar de una a otra:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">traductor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MutableCoordinateTransformer</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">CameraXViewfinder</span><span class="p">(</span>
+<span class="w">    </span><span class="n">surfaceRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">request</span><span class="p">,</span>
+<span class="w">    </span><span class="n">coordinateTransformer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">traductor</span><span class="p">,</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="w">        </span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">pointerInput</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">detectTapGestures</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">toque</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">enSensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">with</span><span class="p">(</span><span class="n">traductor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">toque</span><span class="p">.</span><span class="na">transform</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">onEnfocar</span><span class="p">(</span><span class="n">enSensor</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="p">)</span></code></pre></div>
+<p>Y en el ViewModel:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">enfocar</span><span class="p">(</span><span class="n">punto</span><span class="p">:</span><span class="w"> </span><span class="n">Offset</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_surfaceRequest</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fabrica</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceOrientedMeteringPointFactory</span><span class="p">(</span>
+<span class="w">        </span><span class="n">req</span><span class="p">.</span><span class="na">resolution</span><span class="p">.</span><span class="na">width</span><span class="p">.</span><span class="na">toFloat</span><span class="p">(),</span><span class="w"> </span><span class="n">req</span><span class="p">.</span><span class="na">resolution</span><span class="p">.</span><span class="na">height</span><span class="p">.</span><span class="na">toFloat</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">accion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FocusMeteringAction</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">fabrica</span><span class="p">.</span><span class="na">createPoint</span><span class="p">(</span><span class="n">punto</span><span class="p">.</span><span class="na">x</span><span class="p">,</span><span class="w"> </span><span class="n">punto</span><span class="p">.</span><span class="na">y</span><span class="p">)).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="n">camara</span><span class="o">?.</span><span class="na">cameraControl</span><span class="o">?.</span><span class="na">startFocusAndMetering</span><span class="p">(</span><span class="n">accion</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="7-analizar-cada-fotograma-imageanalysis">7. Analizar cada fotograma: <code>ImageAnalysis</code><a class="anchor" href="#7-analizar-cada-fotograma-imageanalysis" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>ImageAnalysis</code> te pasa cada imagen que ve la cámara. Sirve para escanear códigos QR, detectar caras, leer texto o medir colores.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">analisis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageAnalysis</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setBackpressureStrategy</span><span class="p">(</span><span class="n">ImageAnalysis</span><span class="p">.</span><span class="na">STRATEGY_KEEP_ONLY_LATEST</span><span class="p">)</span><span class="w">   </span><span class="c1">// si vas lento, salta fotogramas</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="n">analisis</span><span class="p">.</span><span class="na">setAnalyzer</span><span class="p">(</span><span class="n">Executors</span><span class="p">.</span><span class="na">newSingleThreadExecutor</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">imagen</span><span class="p">:</span><span class="w"> </span><span class="n">ImageProxy</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="c1">// Ejemplo: brillo medio con el plano Y (luminancia)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imagen</span><span class="p">.</span><span class="na">planes</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="p">.</span><span class="na">buffer</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ByteArray</span><span class="p">(</span><span class="n">buffer</span><span class="p">.</span><span class="na">remaining</span><span class="p">()).</span><span class="na">also</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">buffer</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">brillo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bytes</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="m">0</span><span class="n">xFF</span><span class="w"> </span><span class="p">}.</span><span class="na">average</span><span class="p">()</span>
+<span class="w">    </span><span class="n">Log</span><span class="p">.</span><span class="na">d</span><span class="p">(</span><span class="s">"Analisis"</span><span class="p">,</span><span class="w"> </span><span class="s">"Brillo: </span><span class="si">$</span><span class="n">brillo</span><span class="s">"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">imagen</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w">        </span><span class="c1">// si no lo cierras, no llega el siguiente fotograma</span>
+<span class="p">}</span>
+
+<span class="n">provider</span><span class="p">.</span><span class="na">bindToLifecycle</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">,</span><span class="w"> </span><span class="n">selector</span><span class="p">,</span><span class="w"> </span><span class="n">preview</span><span class="p">,</span><span class="w"> </span><span class="n">analisis</span><span class="p">)</span></code></pre></div>
+<h3 id="escanear-codigos-qr-con-ml-kit">Escanear códigos QR con ML Kit<a class="anchor" href="#escanear-codigos-qr-con-ml-kit" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// build.gradle.kts</span>
+<span class="n">implementation</span><span class="p">(</span><span class="s">"com.google.mlkit:barcode-scanning:17.3.0"</span><span class="p">)</span><span class="w">   </span><span class="c1">// usa la que sugiera Android Studio</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BarcodeScanning</span><span class="p">.</span><span class="na">getClient</span><span class="p">(</span>
+<span class="w">    </span><span class="n">BarcodeScannerOptions</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setBarcodeFormats</span><span class="p">(</span><span class="n">Barcode</span><span class="p">.</span><span class="na">FORMAT_QR_CODE</span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="n">analisis</span><span class="p">.</span><span class="na">setAnalyzer</span><span class="p">(</span><span class="n">executor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">imagen</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">media</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imagen</span><span class="p">.</span><span class="na">image</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">imagen</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="w"> </span><span class="k">return</span><span class="nd">@setAnalyzer</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">entrada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InputImage</span><span class="p">.</span><span class="na">fromMediaImage</span><span class="p">(</span><span class="n">media</span><span class="p">,</span><span class="w"> </span><span class="n">imagen</span><span class="p">.</span><span class="na">imageInfo</span><span class="p">.</span><span class="na">rotationDegrees</span><span class="p">)</span>
+<span class="w">    </span><span class="n">lector</span><span class="p">.</span><span class="na">process</span><span class="p">(</span><span class="n">entrada</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addOnSuccessListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">codigos</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">codigos</span><span class="p">.</span><span class="na">firstOrNull</span><span class="p">()</span><span class="o">?.</span><span class="na">rawValue</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">onCodigo</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">addOnCompleteListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">imagen</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">       </span><span class="c1">// cerrar cuando ML Kit termina</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Un escáner completo (marco, modos, cédula, tarjeta de identidad y registro civil) está en <a href="66-escaner-codigos-documentos.html">Escáner de códigos y documentos</a>.</p>
+<p>Si solo quieres escanear y no necesitas tu propia pantalla, existe el <strong>Google code scanner</strong> (<code>play-services-code-scanner</code>): abre un escáner del sistema y <strong>no necesita permiso de cámara</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="8-proyecto-la-camara-de-los-platos-mvvm-hilt">8. Proyecto: la cámara de los platos (MVVM + Hilt)<a class="anchor" href="#8-proyecto-la-camara-de-los-platos-mvvm-hilt" aria-label="Enlace a esta sección">#</a></h2>
+<p>Lo que hace:</p>
+<ul>
+<li>Vista previa a pantalla completa con <strong>enfocar tocando</strong> y <strong>pellizcar para zoom</strong>.</li>
+<li>Botones: <strong>disparar</strong>, <strong>cambiar de cámara</strong>, <strong>flash</strong> (apagado / automático / siempre).</li>
+<li>Cada foto se guarda en <strong>Pictures/TatisNela</strong> y aparece una miniatura abajo.</li>
+<li>Una segunda pantalla con la <strong>cuadrícula</strong> de todas las fotos de la carpeta.</li>
+</ul>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>data/camara/
+├── FotosRepository.kt
+presentation/camara/
+├── CamaraUiState.kt
+├── CamaraViewModel.kt
+├── CamaraScreen.kt
+└── GaleriaScreen.kt</code></pre></div>
+<h3 id="datacamarafotosrepositorykt"><code>data/camara/FotosRepository.kt</code><a class="anchor" href="#datacamarafotosrepositorykt" aria-label="Enlace a esta sección">#</a></h3>
+<p>Guarda y lee de la Galería con <code>MediaStore</code>. Leer <strong>nuestras propias</strong> fotos no necesita permiso en Android 10+.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Foto</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="p">:</span><span class="w"> </span><span class="n">Uri</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">fecha</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span>
+
+<span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">FotosRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_cambios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w">        </span><span class="c1">// se incrementa al guardar una foto</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">opcionesNuevaFoto</span><span class="p">():</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">OutputFileOptions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opcionesGaleria</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">fotoGuardada</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_cambios</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Las fotos de Pictures/TatisNela, la más nueva primero. Se recarga al guardar. */</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fotos</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Foto</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_cambios</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">leerFotos</span><span class="p">()</span><span class="w"> </span><span class="p">}.</span><span class="na">flowOn</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">leerFotos</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Foto</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">columnas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arrayOf</span><span class="p">(</span>
+<span class="w">            </span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">_ID</span><span class="p">,</span>
+<span class="w">            </span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">DISPLAY_NAME</span><span class="p">,</span>
+<span class="w">            </span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">DATE_ADDED</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="p">(</span><span class="nv">seleccion</span><span class="p">,</span><span class="w"> </span><span class="nv">args</span><span class="p">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">Q</span><span class="p">)</span>
+<span class="w">                </span><span class="s">"</span><span class="si">${</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">RELATIVE_PATH</span><span class="si">}</span><span class="s"> LIKE ?"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">arrayOf</span><span class="p">(</span><span class="s">"Pictures/TatisNela%"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">                </span><span class="s">"</span><span class="si">${</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">DISPLAY_NAME</span><span class="si">}</span><span class="s"> LIKE ?"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">arrayOf</span><span class="p">(</span><span class="s">"plato_%"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="n">Foto</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">contentResolver</span><span class="p">.</span><span class="na">query</span><span class="p">(</span>
+<span class="w">            </span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">EXTERNAL_CONTENT_URI</span><span class="p">,</span><span class="w"> </span><span class="n">columnas</span><span class="p">,</span><span class="w"> </span><span class="n">seleccion</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">,</span>
+<span class="w">            </span><span class="s">"</span><span class="si">${</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">DATE_ADDED</span><span class="si">}</span><span class="s"> DESC"</span>
+<span class="w">        </span><span class="p">)</span><span class="o">?.</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">colId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">getColumnIndexOrThrow</span><span class="p">(</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">_ID</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">colNombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">getColumnIndexOrThrow</span><span class="p">(</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">DISPLAY_NAME</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">colFecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">getColumnIndexOrThrow</span><span class="p">(</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">DATE_ADDED</span><span class="p">)</span>
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">moveToNext</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">getLong</span><span class="p">(</span><span class="n">colId</span><span class="p">)</span>
+<span class="w">                </span><span class="n">lista</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Foto</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentUris</span><span class="p">.</span><span class="na">withAppendedId</span><span class="p">(</span><span class="n">MediaStore</span><span class="p">.</span><span class="na">Images</span><span class="p">.</span><span class="na">Media</span><span class="p">.</span><span class="na">EXTERNAL_CONTENT_URI</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="n">colNombre</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">getLong</span><span class="p">(</span><span class="n">colFecha</span><span class="p">)</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">lista</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">borrar</span><span class="p">(</span><span class="n">foto</span><span class="p">:</span><span class="w"> </span><span class="n">Foto</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withContext</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">contentResolver</span><span class="p">.</span><span class="na">delete</span><span class="p">(</span><span class="n">foto</span><span class="p">.</span><span class="na">uri</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w">     </span><span class="c1">// nuestras fotos: sin permiso</span>
+<span class="w">        </span><span class="n">fotoGuardada</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="presentationcamaracamarauistatekt"><code>presentation/camara/CamaraUiState.kt</code><a class="anchor" href="#presentationcamaracamarauistatekt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Flash</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">modo</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">icono</span><span class="p">:</span><span class="w"> </span><span class="n">ImageVector</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">APAGADO</span><span class="p">(</span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">FLASH_MODE_OFF</span><span class="p">,</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">FlashOff</span><span class="p">),</span>
+<span class="w">    </span><span class="n">AUTO</span><span class="p">(</span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">FLASH_MODE_AUTO</span><span class="p">,</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">FlashAuto</span><span class="p">),</span>
+<span class="w">    </span><span class="n">SIEMPRE</span><span class="p">(</span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">FLASH_MODE_ON</span><span class="p">,</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">FlashOn</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">siguiente</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entries</span><span class="o">[</span><span class="p">(</span><span class="n">ordinal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">entries</span><span class="p">.</span><span class="na">size</span><span class="o">]</span>
+<span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CamaraUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">surfaceRequest</span><span class="p">:</span><span class="w"> </span><span class="n">SurfaceRequest?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">frontal</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">hayFrontal</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">flash</span><span class="p">:</span><span class="w"> </span><span class="n">Flash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Flash</span><span class="p">.</span><span class="na">AUTO</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">tieneFlash</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">zoom</span><span class="p">:</span><span class="w"> </span><span class="kt">Float</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">disparando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ultimaFoto</span><span class="p">:</span><span class="w"> </span><span class="n">Uri?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">error</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="presentationcamaracamaraviewmodelkt"><code>presentation/camara/CamaraViewModel.kt</code><a class="anchor" href="#presentationcamaracamaraviewmodelkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">CamaraViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">fotos</span><span class="p">:</span><span class="w"> </span><span class="n">FotosRepository</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_ui</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">CamaraUiState</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">CamaraUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Preview</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">build</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">setSurfaceProvider</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">req</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">surfaceRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">req</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">captura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setCaptureMode</span><span class="p">(</span><span class="n">ImageCapture</span><span class="p">.</span><span class="na">CAPTURE_MODE_MINIMIZE_LATENCY</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">camara</span><span class="p">:</span><span class="w"> </span><span class="n">Camera?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="cm">/** Llamada desde un LaunchedEffect. Vuelve a enganchar cada vez que cambia la cámara elegida. */</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">usarCamara</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">:</span><span class="w"> </span><span class="n">LifecycleOwner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ProcessCameraProvider</span><span class="p">.</span><span class="na">awaitInstance</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">hayFrontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">provider</span><span class="p">.</span><span class="na">hasCamera</span><span class="p">(</span><span class="n">CameraSelector</span><span class="p">.</span><span class="na">DEFAULT_FRONT_CAMERA</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">frontal</span><span class="w"> </span><span class="p">}.</span><span class="na">distinctUntilChanged</span><span class="p">().</span><span class="na">collectLatest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">frontal</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">selector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">frontal</span><span class="p">)</span><span class="w"> </span><span class="n">CameraSelector</span><span class="p">.</span><span class="na">DEFAULT_FRONT_CAMERA</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">CameraSelector</span><span class="p">.</span><span class="na">DEFAULT_BACK_CAMERA</span>
+<span class="w">            </span><span class="n">provider</span><span class="p">.</span><span class="na">unbindAll</span><span class="p">()</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">cam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">provider</span><span class="p">.</span><span class="na">bindToLifecycle</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">,</span><span class="w"> </span><span class="n">selector</span><span class="p">,</span><span class="w"> </span><span class="n">preview</span><span class="p">,</span><span class="w"> </span><span class="n">captura</span><span class="p">)</span>
+<span class="w">                </span><span class="n">camara</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cam</span>
+<span class="w">                </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">tieneFlash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="na">cameraInfo</span><span class="p">.</span><span class="na">hasFlashUnit</span><span class="p">(),</span><span class="w"> </span><span class="n">zoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">awaitCancellation</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Esta cámara no está disponible"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">provider</span><span class="p">.</span><span class="na">unbindAll</span><span class="p">()</span>
+<span class="w">                </span><span class="n">camara</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cambiarCamara</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">frontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="nb">it</span><span class="p">.</span><span class="na">frontal</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cambiarFlash</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">flash</span><span class="p">.</span><span class="na">siguiente</span><span class="p">()</span>
+<span class="w">        </span><span class="n">captura</span><span class="p">.</span><span class="na">flashMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevo</span><span class="p">.</span><span class="na">modo</span>
+<span class="w">        </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">flash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevo</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">zoomPorFactor</span><span class="p">(</span><span class="n">factor</span><span class="p">:</span><span class="w"> </span><span class="kt">Float</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">cam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">camara</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="na">cameraInfo</span><span class="p">.</span><span class="na">zoomState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nuevo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">zoomRatio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">factor</span><span class="p">).</span><span class="na">coerceIn</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">minZoomRatio</span><span class="p">,</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">maxZoomRatio</span><span class="p">)</span>
+<span class="w">        </span><span class="n">cam</span><span class="p">.</span><span class="na">cameraControl</span><span class="p">.</span><span class="na">setZoomRatio</span><span class="p">(</span><span class="n">nuevo</span><span class="p">)</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">zoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevo</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">enfocar</span><span class="p">(</span><span class="n">punto</span><span class="p">:</span><span class="w"> </span><span class="n">Offset</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">surfaceRequest</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">fabrica</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SurfaceOrientedMeteringPointFactory</span><span class="p">(</span>
+<span class="w">            </span><span class="n">req</span><span class="p">.</span><span class="na">resolution</span><span class="p">.</span><span class="na">width</span><span class="p">.</span><span class="na">toFloat</span><span class="p">(),</span><span class="w"> </span><span class="n">req</span><span class="p">.</span><span class="na">resolution</span><span class="p">.</span><span class="na">height</span><span class="p">.</span><span class="na">toFloat</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="n">camara</span><span class="o">?.</span><span class="na">cameraControl</span><span class="o">?.</span><span class="na">startFocusAndMetering</span><span class="p">(</span>
+<span class="w">            </span><span class="n">FocusMeteringAction</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">fabrica</span><span class="p">.</span><span class="na">createPoint</span><span class="p">(</span><span class="n">punto</span><span class="p">.</span><span class="na">x</span><span class="p">,</span><span class="w"> </span><span class="n">punto</span><span class="p">.</span><span class="na">y</span><span class="p">)).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">disparar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_ui</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">disparando</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">disparando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">captura</span><span class="p">.</span><span class="na">tomarFoto</span><span class="p">(</span><span class="n">fotos</span><span class="p">.</span><span class="na">opcionesNuevaFoto</span><span class="p">(),</span><span class="w"> </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">getMainExecutor</span><span class="p">(</span><span class="n">context</span><span class="p">))</span>
+<span class="w">                </span><span class="n">fotos</span><span class="p">.</span><span class="na">fotoGuardada</span><span class="p">()</span>
+<span class="w">                </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">ultimaFoto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uri</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">ImageCaptureException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"No se pudo guardar: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">disparando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">errorMostrado</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ui</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Fíjate en <code>collectLatest</code>: cada vez que cambia <code>frontal</code>, <strong>cancela</strong> el bloque anterior (su <code>finally</code> hace <code>unbindAll</code>) y empieza uno nuevo con la otra cámara.</p>
+<h3 id="presentationcamaracamarascreenkt"><code>presentation/camara/CamaraScreen.kt</code><a class="anchor" href="#presentationcamaracamarascreenkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CamaraRoute</span><span class="p">(</span><span class="n">onVerGaleria</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PedirPermisos</span><span class="p">(</span>
+<span class="w">        </span><span class="n">SolicitudPermiso</span><span class="p">(</span>
+<span class="w">            </span><span class="n">permisos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">CAMERA</span><span class="p">),</span>
+<span class="w">            </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Cámara"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">porQue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Para tomar la foto de cada plato. Se guardan en tu Galería, en la carpeta TatisNela."</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">CamaraScreen</span><span class="p">(</span><span class="n">onVerGaleria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onVerGaleria</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CamaraScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">CamaraViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">(),</span><span class="w"> </span><span class="n">onVerGaleria</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lifecycleOwner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalLifecycleOwner</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">snackbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHostState</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">traductor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MutableCoordinateTransformer</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">destello</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">usarCamara</span><span class="p">(</span><span class="n">lifecycleOwner</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ui</span><span class="p">.</span><span class="na">error</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">snackbar</span><span class="p">.</span><span class="na">showSnackbar</span><span class="p">(</span><span class="nb">it</span><span class="p">);</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">errorMostrado</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Pequeño destello blanco al disparar</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">ultimaFoto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">ultimaFoto</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">destello</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="m">120</span><span class="p">);</span><span class="w"> </span><span class="n">destello</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span><span class="n">snackbarHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SnackbarHost</span><span class="p">(</span><span class="n">snackbar</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">containerColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Black</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">padding</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">            </span><span class="n">ui</span><span class="p">.</span><span class="na">surfaceRequest</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">req</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">CameraXViewfinder</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">surfaceRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">req</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">coordinateTransformer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">traductor</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">pointerInput</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">detectTapGestures</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">toque</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">enfocar</span><span class="p">(</span><span class="n">with</span><span class="p">(</span><span class="n">traductor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">toque</span><span class="p">.</span><span class="na">transform</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">pointerInput</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">detectTransformGestures</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">factor</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">zoomPorFactor</span><span class="p">(</span><span class="n">factor</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">destello</span><span class="p">)</span><span class="w"> </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.6f</span><span class="p">)))</span>
+
+<span class="w">            </span><span class="c1">// Barra superior: flash y zoom</span>
+<span class="w">            </span><span class="n">Row</span><span class="p">(</span>
+<span class="w">                </span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">Alignment</span><span class="p">.</span><span class="na">TopCenter</span><span class="p">).</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">                </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">SpaceBetween</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">tieneFlash</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">cambiarFlash</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Icon</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">flash</span><span class="p">.</span><span class="na">icono</span><span class="p">,</span><span class="w"> </span><span class="s">"Flash"</span><span class="p">,</span><span class="w"> </span><span class="n">tint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">48.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">"%.1fx"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">zoom</span><span class="p">),</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="c1">// Barra inferior: miniatura, disparar, girar</span>
+<span class="w">            </span><span class="n">Row</span><span class="p">(</span>
+<span class="w">                </span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">Alignment</span><span class="p">.</span><span class="na">BottomCenter</span><span class="p">).</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">                </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">SpaceBetween</span><span class="p">,</span>
+<span class="w">                </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">AsyncImage</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">.</span><span class="na">ultimaFoto</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ver fotos"</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">contentScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentScale</span><span class="p">.</span><span class="na">Crop</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">56.</span><span class="n">dp</span><span class="p">).</span><span class="na">clip</span><span class="p">(</span><span class="n">CircleShape</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">border</span><span class="p">(</span><span class="m">2.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">clickable</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onVerGaleria</span><span class="p">)</span>
+<span class="w">                </span><span class="p">)</span>
+
+<span class="w">                </span><span class="n">Box</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">76.</span><span class="n">dp</span><span class="p">).</span><span class="na">clip</span><span class="p">(</span><span class="n">CircleShape</span><span class="p">).</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">border</span><span class="p">(</span><span class="m">4.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">LightGray</span><span class="p">,</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">clickable</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">ui</span><span class="p">.</span><span class="na">disparando</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">disparar</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">semantics</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Tomar foto"</span><span class="p">;</span><span class="w"> </span><span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Role</span><span class="p">.</span><span class="na">Button</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">)</span>
+
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">hayFrontal</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="o">::</span><span class="n">cambiarCamara</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Cameraswitch</span><span class="p">,</span><span class="w"> </span><span class="s">"Cambiar cámara"</span><span class="p">,</span><span class="w"> </span><span class="n">tint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">32.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">48.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="presentationcamaragaleriascreenkt"><code>presentation/camara/GaleriaScreen.kt</code><a class="anchor" href="#presentationcamaragaleriascreenkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">GaleriaViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">FotosRepository</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fotos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">fotos</span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">borrar</span><span class="p">(</span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="n">Foto</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">borrar</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">GaleriaScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">GaleriaViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fotos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">fotos</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="n">LazyVerticalGrid</span><span class="p">(</span>
+<span class="w">        </span><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GridCells</span><span class="p">.</span><span class="na">Adaptive</span><span class="p">(</span><span class="m">110.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="m">4.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">4.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">4.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">items</span><span class="p">(</span><span class="n">fotos</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">uri</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">foto</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">AsyncImage</span><span class="p">(</span>
+<span class="w">                </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">foto</span><span class="p">.</span><span class="na">uri</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">foto</span><span class="p">.</span><span class="na">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">contentScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentScale</span><span class="p">.</span><span class="na">Crop</span><span class="p">,</span>
+<span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">aspectRatio</span><span class="p">(</span><span class="m">1f</span><span class="p">).</span><span class="na">clip</span><span class="p">(</span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">combinedClickable</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">onLongClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">borrar</span><span class="p">(</span><span class="n">foto</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>GridCells.Adaptive</code> hace que la cuadrícula tenga más columnas en tablets, como en <a href="08-disenos-responsivos.html">Diseños responsivos</a>.</p>
+</blockquote>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una foto rápida sin pantalla propia</td>
+<td><code>ActivityResultContracts.TakePicture()</code> + <code>FileProvider</code></td>
+</tr>
+<tr>
+<td>La cámara en mi pantalla</td>
+<td>CameraX: <code>Preview</code> + <code>CameraXViewfinder(surfaceRequest)</code></td>
+</tr>
+<tr>
+<td>Engancharla al ciclo de vida</td>
+<td><code>ProcessCameraProvider.awaitInstance</code> + <code>bindToLifecycle</code> + <code>awaitCancellation</code></td>
+</tr>
+<tr>
+<td>Tomar una foto</td>
+<td><code>ImageCapture.takePicture(opciones, executor, callback)</code></td>
+</tr>
+<tr>
+<td>Guardarla en la Galería</td>
+<td><code>OutputFileOptions</code> con <code>MediaStore</code> y <code>RELATIVE_PATH = "Pictures/MiApp"</code></td>
+</tr>
+<tr>
+<td>Guardarla solo para mi app</td>
+<td><code>OutputFileOptions.Builder(File(filesDir, ...))</code></td>
+</tr>
+<tr>
+<td>Cambiar de cámara</td>
+<td>Otro <code>CameraSelector</code> y volver a <code>bindToLifecycle</code></td>
+</tr>
+<tr>
+<td>Flash / linterna</td>
+<td><code>captura.flashMode</code> / <code>cameraControl.enableTorch(true)</code></td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td><code>cameraControl.setZoomRatio()</code> o <code>setLinearZoom()</code></td>
+</tr>
+<tr>
+<td>Enfocar tocando</td>
+<td><code>MutableCoordinateTransformer</code> + <code>FocusMeteringAction</code></td>
+</tr>
+<tr>
+<td>Analizar fotogramas</td>
+<td><code>ImageAnalysis.setAnalyzer</code> (y <strong>cerrar</strong> cada <code>ImageProxy</code>)</td>
+</tr>
+<tr>
+<td>Leer QR</td>
+<td>ML Kit <code>barcode-scanning</code> o Google code scanner</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Pantalla negra en la vista previa</strong>: falta el permiso <code>CAMERA</code>, o no llamaste a <code>bindToLifecycle</code> con el <code>Preview</code>.</li>
+<li><strong>"<code>SecurityException</code>" con <code>TakePicture</code></strong>: declaraste <code>CAMERA</code> en el manifest y no lo pediste.</li>
+<li><strong>Perder el <code>Uri</code> al volver de la cámara</strong>: guárdalo en <code>rememberSaveable</code> o en <code>SavedStateHandle</code>.</li>
+<li><strong>No cerrar el <code>ImageProxy</code></strong> en el análisis: la vista previa se congela tras unos fotogramas.</li>
+<li><strong>Enganchar con <code>LocalLifecycleOwner</code> de una pantalla de Navigation y no desenganchar</strong>: la cámara se queda ocupada. Usa <code>unbindAll</code> en el <code>finally</code>.</li>
+<li><strong>Usar las coordenadas del toque directamente</strong> para enfocar: enfoca en otro sitio. Tradúcelas con <code>CoordinateTransformer</code>.</li>
+<li><strong>Fotos giradas</strong> al procesar el <code>Bitmap</code>: aplica <code>imageInfo.rotationDegrees</code>. (Las fotos guardadas en archivo ya llevan la orientación en sus datos EXIF).</li>
+<li><strong>No comprobar si hay cámara frontal</strong>: en algunas tablets o TV no existe y <code>bindToLifecycle</code> lanza <code>IllegalArgumentException</code>.</li>
+<li><strong>Pedir <code>READ_MEDIA_IMAGES</code> para ver tus propias fotos</strong>: no hace falta en Android 10+. Solo para ver fotos de otras apps.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Foto del plato.</strong> En el formulario de un plato de TatisNelaExcercise, añade un botón que use <code>TakePicture</code> y guarde el <code>Uri</code> en el modelo (campo <code>foto: String?</code> en Room).</li>
+<li><strong>Temporizador.</strong> Añade a la cámara un botón de <strong>cuenta atrás de 3 segundos</strong> antes de disparar, mostrando el número grande en el centro.</li>
+<li><strong>Cuadrícula.</strong> Dibuja encima de la vista previa las líneas de la "regla de tercios" con un <code>Canvas</code> (ver <a href="23-canvas.html">Canvas</a>), activables con un botón.</li>
+<li><strong>Escáner de mesas.</strong> Con ML Kit, escanea un QR que contenga <code>mesa:5</code> y navega a la pantalla de pedidos de esa mesa.</li>
+<li><strong>Compartir.</strong> En la galería, al pulsar una foto ábrela a pantalla completa con un botón <strong>Compartir</strong> (<code>Intent.ACTION_SEND</code> con el <code>Uri</code>).</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/media/camera/camerax" target="_blank" rel="noopener">CameraX: visión general</a></li>
+<li><a href="https://developer.android.com/media/camera/camerax/architecture" target="_blank" rel="noopener">Arquitectura de CameraX (casos de uso)</a></li>
+<li><a href="https://developer.android.com/media/camera/camerax/preview" target="_blank" rel="noopener">Vista previa con Compose (<code>camera-compose</code>)</a></li>
+<li><a href="https://developer.android.com/media/camera/camerax/take-photo" target="_blank" rel="noopener">Tomar fotos (<code>ImageCapture</code>)</a></li>
+<li><a href="https://developer.android.com/media/camera/camerax/configuration" target="_blank" rel="noopener">Opciones de captura (flash, zoom, enfoque)</a></li>
+<li><a href="https://developer.android.com/media/camera/camerax/analyze" target="_blank" rel="noopener">Analizar imágenes</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/camerax" target="_blank" rel="noopener">Notas de versión de CameraX</a></li>
+<li><a href="https://developer.android.com/media/camera/camera-intents" target="_blank" rel="noopener">Tomar fotos con la app de cámara (<code>TakePicture</code>)</a></li>
+<li><a href="https://developer.android.com/reference/androidx/core/content/FileProvider" target="_blank" rel="noopener"><code>FileProvider</code></a></li>
+<li><a href="https://developers.google.com/ml-kit/vision/barcode-scanning/android" target="_blank" rel="noopener">ML Kit: escanear códigos de barras</a></li>
+<li><a href="https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner" target="_blank" rel="noopener">Google code scanner</a></li>
+</ul><nav class="pager"><a class="prev" href="65-vibracion.html"><small>← Anterior</small><span>Vibración y respuesta háptica</span></a><a class="next" href="33-video-y-audio.html"><small>Siguiente →</small><span>Grabar video y audio</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-dos-caminos">1. La idea: dos caminos</a><a class="lvl-2" href="#2-camino-facil-takepicture">2. Camino fácil: TakePicture</a><a class="lvl-3" href="#21-el-fileprovider">2.1 El FileProvider</a><a class="lvl-3" href="#22-tomar-la-foto">2.2 Tomar la foto</a><a class="lvl-2" href="#3-camerax-las-piezas">3. CameraX: las piezas</a><a class="lvl-3" href="#31-dependencias">3.1 Dependencias</a><a class="lvl-2" href="#4-la-vista-previa-en-compose">4. La vista previa en Compose</a><a class="lvl-3" href="#41-lo-minimo">4.1 Lo mínimo</a><a class="lvl-3" href="#42-cambiar-de-camara">4.2 Cambiar de cámara</a><a class="lvl-2" href="#5-tomar-la-foto-imagecapture">5. Tomar la foto: ImageCapture</a><a class="lvl-3" href="#51-guardar-directamente-en-la-galeria">5.1 Guardar directamente en la Galería</a><a class="lvl-3" href="#52-o-en-la-carpeta-privada-de-la-app">5.2 O en la carpeta privada de la app</a><a class="lvl-3" href="#53-de-callback-a-suspend">5.3 De callback a suspend</a><a class="lvl-3" href="#54-la-foto-en-memoria-sin-guardarla">5.4 La foto en memoria (sin guardarla)</a><a class="lvl-2" href="#6-flash-zoom-y-enfocar-tocando">6. Flash, zoom y enfocar tocando</a><a class="lvl-3" href="#61-pellizcar-para-hacer-zoom">6.1 Pellizcar para hacer zoom</a><a class="lvl-3" href="#62-tocar-para-enfocar">6.2 Tocar para enfocar</a><a class="lvl-2" href="#7-analizar-cada-fotograma-imageanalysis">7. Analizar cada fotograma: ImageAnalysis</a><a class="lvl-3" href="#escanear-codigos-qr-con-ml-kit">Escanear códigos QR con ML Kit</a><a class="lvl-2" href="#8-proyecto-la-camara-de-los-platos-mvvm-hilt">8. Proyecto: la cámara de los platos (MVVM + Hilt)</a><a class="lvl-3" href="#datacamarafotosrepositorykt">data/camara/FotosRepository.kt</a><a class="lvl-3" href="#presentationcamaracamarauistatekt">presentation/camara/CamaraUiState.kt</a><a class="lvl-3" href="#presentationcamaracamaraviewmodelkt">presentation/camara/CamaraViewModel.kt</a><a class="lvl-3" href="#presentationcamaracamarascreenkt">presentation/camara/CamaraScreen.kt</a><a class="lvl-3" href="#presentationcamaragaleriascreenkt">presentation/camara/GaleriaScreen.kt</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

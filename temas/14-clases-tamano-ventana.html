@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clases de tamaño de ventana · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link active" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 5 · Pantallas adaptables <span>/</span> Clases de tamaño de ventana</p><h1>Clases de tamaño de ventana</h1>
+<blockquote>
+<p>La herramienta principal para decidir <strong>qué diseño mostrar</strong>. Ejemplo: la lista de perros de DogApp.
+Antes lee <a href="13-adaptables-fundamentos.html">Fundamentos</a>. Lo básico (modifiers, grids, <code>BoxWithConstraints</code>) está en <a href="08-disenos-responsivos.html">Diseños responsivos</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-que-son">1. ¿Qué son?<a class="anchor" href="#1-que-son" aria-label="Enlace a esta sección">#</a></h2>
+<p>Son <strong>cortes de tamaño</strong> (en dp) que Android define para que no tengas que inventar números. En cada momento tu app tiene <strong>dos</strong> clases: una para el <strong>ancho</strong> y otra para el <strong>alto</strong>.</p>
+<h3 id="ancho-la-mas-importante">Ancho (la más importante)<a class="anchor" href="#ancho-la-mas-importante" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Ancho de la ventana</th>
+<th>Dónde la ves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compacta</strong></td>
+<td>menos de 600 dp</td>
+<td>Casi todos los teléfonos en vertical</td>
+</tr>
+<tr>
+<td><strong>Mediana</strong></td>
+<td>600 a 839 dp</td>
+<td>Tablets en vertical, plegables grandes abiertos en vertical</td>
+</tr>
+<tr>
+<td><strong>Expandida</strong></td>
+<td>840 a 1199 dp</td>
+<td>Tablets en horizontal, plegables abiertos en horizontal</td>
+</tr>
+<tr>
+<td><strong>Grande</strong></td>
+<td>1200 a 1599 dp</td>
+<td>Tablets grandes</td>
+</tr>
+<tr>
+<td><strong>Extra grande</strong></td>
+<td>1600 dp o más</td>
+<td>Monitores y modo escritorio</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="alto">Alto<a class="anchor" href="#alto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Alto de la ventana</th>
+<th>Dónde la ves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compacta</strong></td>
+<td>menos de 480 dp</td>
+<td>Teléfonos en horizontal</td>
+</tr>
+<tr>
+<td><strong>Mediana</strong></td>
+<td>480 a 899 dp</td>
+<td>Teléfonos en vertical, tablets en horizontal</td>
+</tr>
+<tr>
+<td><strong>Expandida</strong></td>
+<td>900 dp o más</td>
+<td>Tablets en vertical</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El ancho importa más</strong> porque casi todo se desplaza hacia abajo (scroll vertical). El alto lo usas para casos concretos, como un teléfono girado, donde hay muy poca altura.</p>
+<blockquote>
+<p>Las clases dependen de la <strong>ventana</strong>, no del dispositivo. Una tablet en pantalla dividida puede ser "compacta". Un teléfono nunca será "expandido" en vertical, pero una ventana de escritorio puede ser cualquier cosa.</p>
+</blockquote>
+<hr />
+<h2 id="2-dependencia">2. Dependencia<a class="anchor" href="#2-dependencia" aria-label="Enlace a esta sección">#</a></h2>
+<p>Ya la tienes si hiciste el paso 5 de <a href="08-disenos-responsivos.html">Diseños responsivos</a>:</p>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">adaptive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.3.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-adaptive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.compose.material3.adaptive"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"adaptive"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"adaptive"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">adaptive</span><span class="p">)</span></code></pre></div>
+<hr />
+<h2 id="3-leer-la-clase-de-tamano">3. Leer la clase de tamaño<a class="anchor" href="#3-leer-la-clase-de-tamano" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.window.core.layout.WindowSizeClass</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogRoute</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">windowSizeClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">currentWindowAdaptiveInfoV2</span><span class="p">().</span><span class="na">windowSizeClass</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">esMediana</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">windowSizeClass</span><span class="p">.</span><span class="na">isWidthAtLeastBreakpoint</span><span class="p">(</span><span class="n">WindowSizeClass</span><span class="p">.</span><span class="na">WIDTH_DP_MEDIUM_LOWER_BOUND</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">esExpandida</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">windowSizeClass</span><span class="p">.</span><span class="na">isWidthAtLeastBreakpoint</span><span class="p">(</span><span class="n">WindowSizeClass</span><span class="p">.</span><span class="na">WIDTH_DP_EXPANDED_LOWER_BOUND</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>currentWindowAdaptiveInfoV2()</code> devuelve un <code>WindowAdaptiveInfo</code> con dos cosas: <code>windowSizeClass</code> (el tamaño) y <code>windowPosture</code> (la postura del plegable, que ves en <a href="17-plegables.html">Plegables</a>).</li>
+<li><strong>Se actualiza sola</strong>: al girar, dividir pantalla o abrir el plegable, Compose vuelve a dibujar con la clase nueva.</li>
+<li>La versión <code>V2</code> ya incluye las clases <strong>grande</strong> y <strong>extra grande</strong>. La versión vieja, <code>currentWindowAdaptiveInfo()</code>, está deprecada.</li>
+</ul>
+<h3 id="las-constantes">Las constantes<a class="anchor" href="#las-constantes" aria-label="Enlace a esta sección">#</a></h3>
+<p>No se pregunta "¿es mediana?", sino <strong>"¿es al menos mediana?"</strong>. Por eso la función se llama <code>isWidthAtLeastBreakpoint</code> ("¿el ancho llega al menos a este corte?").</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Constante</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND</code></td>
+<td>600</td>
+</tr>
+<tr>
+<td><code>WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND</code></td>
+<td>840</td>
+</tr>
+<tr>
+<td><code>WindowSizeClass.WIDTH_DP_LARGE_LOWER_BOUND</code></td>
+<td>1200</td>
+</tr>
+<tr>
+<td><code>WindowSizeClass.WIDTH_DP_EXTRA_LARGE_LOWER_BOUND</code></td>
+<td>1600</td>
+</tr>
+<tr>
+<td><code>WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND</code></td>
+<td>480</td>
+</tr>
+<tr>
+<td><code>WindowSizeClass.HEIGHT_DP_EXPANDED_LOWER_BOUND</code></td>
+<td>900</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para el alto existe <code>isHeightAtLeastBreakpoint(...)</code>.</p>
+<h3 id="elegir-entre-varias-opciones-con-when">Elegir entre varias opciones con <code>when</code><a class="anchor" href="#elegir-entre-varias-opciones-con-when" aria-label="Enlace a esta sección">#</a></h3>
+<p>Pregunta <strong>de la más grande a la más pequeña</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">columnas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">windowSizeClass</span><span class="p">.</span><span class="na">isWidthAtLeastBreakpoint</span><span class="p">(</span><span class="n">WindowSizeClass</span><span class="p">.</span><span class="na">WIDTH_DP_EXPANDED_LOWER_BOUND</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">3</span>
+<span class="w">    </span><span class="n">windowSizeClass</span><span class="p">.</span><span class="na">isWidthAtLeastBreakpoint</span><span class="p">(</span><span class="n">WindowSizeClass</span><span class="p">.</span><span class="na">WIDTH_DP_MEDIUM_LOWER_BOUND</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">2</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">1</span>
+<span class="p">}</span></code></pre></div>
+<p>Si preguntas primero por "mediana", una ventana expandida también cumple y nunca llegarías a la rama de 3 columnas.</p>
+<hr />
+<h2 id="4-donde-leerla-arriba-una-sola-vez">4. Dónde leerla: arriba, una sola vez<a class="anchor" href="#4-donde-leerla-arriba-una-sola-vez" aria-label="Enlace a esta sección">#</a></h2>
+<p>Android distingue tres niveles de composables:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué es</th>
+<th>¿Lee la clase de tamaño?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>App</strong></td>
+<td>El composable raíz (tu <code>AppNavigation</code>)</td>
+<td>Sí: decide barra o riel lateral</td>
+</tr>
+<tr>
+<td><strong>Contenido</strong></td>
+<td>Una pantalla (<code>DogRoute</code>)</td>
+<td>Sí: decide uno o dos paneles</td>
+</tr>
+<tr>
+<td><strong>Componente</strong></td>
+<td>Una tarjeta, un botón (<code>DogCard</code>)</td>
+<td><strong>No</strong>: recibe lo que necesita por parámetro</td>
+</tr>
+</tbody>
+</table></div>
+<p>La regla: <strong>lee la clase arriba y pasa hacia abajo un <code>Boolean</code> o un número</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogRoute</span><span class="p">(</span><span class="n">vm</span><span class="p">:</span><span class="w"> </span><span class="n">DogViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">uiState</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">windowSizeClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">currentWindowAdaptiveInfoV2</span><span class="p">().</span><span class="na">windowSizeClass</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">columnas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">windowSizeClass</span><span class="p">.</span><span class="na">isWidthAtLeastBreakpoint</span><span class="p">(</span><span class="n">WindowSizeClass</span><span class="p">.</span><span class="na">WIDTH_DP_EXPANDED_LOWER_BOUND</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">3</span>
+<span class="w">        </span><span class="n">windowSizeClass</span><span class="p">.</span><span class="na">isWidthAtLeastBreakpoint</span><span class="p">(</span><span class="n">WindowSizeClass</span><span class="p">.</span><span class="na">WIDTH_DP_MEDIUM_LOWER_BOUND</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">2</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">DogScreen</span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">columnas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">columnas</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogScreen</span><span class="p">(</span><span class="n">state</span><span class="p">:</span><span class="w"> </span><span class="n">UiStateDog</span><span class="p">,</span><span class="w"> </span><span class="n">columnas</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">UiStateDog</span><span class="p">.</span><span class="na">LoadingDog</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">DogLoading</span><span class="p">()</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">UiStateDog</span><span class="p">.</span><span class="na">ErrorDog</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">DogError</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">error</span><span class="p">)</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">UiStateDog</span><span class="p">.</span><span class="na">SuccessDog</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">LazyVerticalGrid</span><span class="p">(</span>
+<span class="w">            </span><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GridCells</span><span class="p">.</span><span class="na">Fixed</span><span class="p">(</span><span class="n">columnas</span><span class="p">),</span>
+<span class="w">            </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">items</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">listDogs</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">dog</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">DogCard</span><span class="p">(</span><span class="n">dog</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>¿Por qué así?</p>
+<ul>
+<li><code>DogScreen</code> no sabe nada de ventanas: recibe <code>columnas</code>. En una preview le pasas <code>1</code> o <code>3</code> y ves las dos versiones.</li>
+<li>Un componente que está dentro de un panel <strong>no tiene el ancho de la ventana</strong>: le quitaron espacio el riel lateral, los márgenes o el otro panel. Por eso los componentes no deben leer la ventana. Si un componente necesita saber cuánto espacio tiene <strong>él</strong>, usa <code>BoxWithConstraints</code> (punto 6).</li>
+</ul>
+<blockquote>
+<p>Para una lista simple, <code>GridCells.Adaptive(minSize = 180.dp)</code> de <a href="08-disenos-responsivos.html">Diseños responsivos</a> hace esto <strong>sin</strong> clases de tamaño. Úsalas cuando cambia la <strong>estructura</strong> (uno o dos paneles, barra o riel), no para todo.</p>
+</blockquote>
+<hr />
+<h2 id="5-ejemplo-con-el-alto-el-telefono-girado">5. Ejemplo con el alto: el teléfono girado<a class="anchor" href="#5-ejemplo-con-el-alto-el-telefono-girado" aria-label="Enlace a esta sección">#</a></h2>
+<p>En un teléfono en horizontal hay muy poca altura (compacta). Una <code>TopAppBar</code> grande se come media pantalla. Puedes esconderla:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogApp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">windowSizeClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">currentWindowAdaptiveInfoV2</span><span class="p">().</span><span class="na">windowSizeClass</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mostrarBarraSuperior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">windowSizeClass</span><span class="p">.</span><span class="na">isHeightAtLeastBreakpoint</span><span class="p">(</span><span class="n">WindowSizeClass</span><span class="p">.</span><span class="na">HEIGHT_DP_MEDIUM_LOWER_BOUND</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">DogAppScreen</span><span class="p">(</span><span class="n">mostrarBarraSuperior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mostrarBarraSuperior</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogAppScreen</span><span class="p">(</span><span class="n">mostrarBarraSuperior</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="n">topBar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mostrarBarraSuperior</span><span class="p">)</span><span class="w"> </span><span class="n">TopAppBar</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"DogApp"</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="c1">// contenido</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Es el mismo ejemplo que da Android en su documentación oficial.</p>
+<hr />
+<h2 id="6-componentes-que-se-adaptan-a-su-espacio">6. Componentes que se adaptan a <strong>su</strong> espacio<a class="anchor" href="#6-componentes-que-se-adaptan-a-su-espacio" aria-label="Enlace a esta sección">#</a></h2>
+<p>Recordatorio de <a href="08-disenos-responsivos.html">Diseños responsivos</a>, con dos reglas que añade la documentación oficial:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogCard</span><span class="p">(</span>
+<span class="w">    </span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">raza</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">descripcion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">imagenUrl</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">verMas</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">BoxWithConstraints</span><span class="p">(</span><span class="n">modifier</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">maxWidth</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">400.</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Estrecha: foto arriba, nombre abajo</span>
+<span class="w">            </span><span class="n">Column</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">AsyncImage</span><span class="p">(</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imagenUrl</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">().</span><span class="na">aspectRatio</span><span class="p">(</span><span class="m">4f</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">3f</span><span class="p">))</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Ancha: texto a la izquierda, foto a la derecha, con descripción</span>
+<span class="w">            </span><span class="n">Row</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">raza</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">descripcion</span><span class="p">,</span><span class="w"> </span><span class="n">maxLines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">verMas</span><span class="p">)</span><span class="w"> </span><span class="kt">Int</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">verMas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">verMas</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">verMas</span><span class="p">)</span><span class="w"> </span><span class="s">"Ver menos"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Ver más"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">AsyncImage</span><span class="p">(</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imagenUrl</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">120.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ol>
+<li><strong>Pásale todos los datos siempre</strong>, aunque en la versión estrecha no use la <code>descripcion</code>. No cargues datos "solo si es ancha": eso rompe el flujo de datos de MVVM.</li>
+<li><strong>El estado va fuera del <code>if</code></strong> (<code>verMas</code>). Así, si la tarjeta pasa de ancha a estrecha y vuelve, no pierde lo que el usuario abrió.</li>
+</ol>
+<p><code>BoxWithConstraints</code> cuesta un poco más (espera a medir antes de decidir). Úsalo para cambiar <strong>qué</strong> se muestra. Para cambiar solo <strong>dónde</strong> va algo, basta con modifiers.</p>
+<hr />
+<h2 id="7-optimiza-primero-la-ventana-grande">7. Optimiza primero la ventana grande<a class="anchor" href="#7-optimiza-primero-la-ventana-grande" aria-label="Enlace a esta sección">#</a></h2>
+<p>Si tu app ya funciona en el teléfono (compacta), la recomendación oficial es:</p>
+<ol>
+<li>Diseña primero la <strong>expandida</strong>, que es la que tiene más espacio (por ejemplo, lista + detalle).</li>
+<li>Después decide la <strong>mediana</strong>: ¿se parece más a la compacta o a la expandida? A veces necesita su propio diseño (por ejemplo, 2 columnas).</li>
+<li>Prueba en los tres cortes: 600, 840 y 1200 dp.</li>
+</ol>
+<hr />
+<h2 id="8-lo-que-no-debes-usar">8. Lo que <strong>no</strong> debes usar<a class="anchor" href="#8-lo-que-no-debes-usar" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>❌ No uses</th>
+<th>Por qué</th>
+<th>✅ Usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LocalConfiguration.current.screenWidthDp</code></td>
+<td>Puede no coincidir con tu ventana en pantalla dividida</td>
+<td><code>currentWindowAdaptiveInfoV2()</code></td>
+</tr>
+<tr>
+<td><code>Display.getSize()</code>, <code>getMetrics()</code></td>
+<td>Deprecados (API 30)</td>
+<td><code>WindowManager.getCurrentWindowMetrics()</code></td>
+</tr>
+<tr>
+<td><code>getRealSize()</code>, <code>getRealMetrics()</code></td>
+<td>Deprecados (API 31)</td>
+<td>Lo mismo</td>
+</tr>
+<tr>
+<td><code>if (esTablet)</code></td>
+<td>Una tablet dividida es compacta</td>
+<td>La clase de tamaño</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-nuevo-y-experimental-mediaquery">9. Nuevo y experimental: <code>mediaQuery</code><a class="anchor" href="#9-nuevo-y-experimental-mediaquery" aria-label="Enlace a esta sección">#</a></h2>
+<p>Compose está probando una forma de preguntar por la ventana inspirada en las <em>media queries</em> de CSS. Es <strong>experimental</strong>: la API puede cambiar. Te la muestro para que la reconozcas.</p>
+<p>Hay que activarla en tu clase <code>Application</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltAndroidApp</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DogApplication</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Application</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ComposeUiFlags</span><span class="p">.</span><span class="na">isMediaQueryIntegrationEnabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Y se usa así:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Para el ancho o el alto usa derivedMediaQuery (cambian muy seguido)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">masEstrechaQueMediana</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">derivedMediaQuery</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">windowWidth</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">WindowSizeClass</span><span class="p">.</span><span class="na">WIDTH_DP_MEDIUM_LOWER_BOUND</span><span class="p">.</span><span class="na">dp</span>
+<span class="p">}</span>
+
+<span class="c1">// Para lo demás, mediaQuery</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mediaQuery</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pointerPrecision</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UiMediaScope</span><span class="p">.</span><span class="na">PointerPrecision</span><span class="p">.</span><span class="na">Blunt</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">BotonGrande</span><span class="p">()</span><span class="w">   </span><span class="c1">// se usa con el dedo: botones más grandes</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">BotonNormal</span><span class="p">()</span><span class="w">   </span><span class="c1">// hay mouse: botones normales</span>
+<span class="p">}</span></code></pre></div>
+<p>Qué puedes preguntar dentro de las llaves:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Ejemplo de valores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>windowWidth</code>, <code>windowHeight</code></td>
+<td>en dp</td>
+</tr>
+<tr>
+<td><code>windowPosture</code></td>
+<td><code>Tabletop</code>, <code>Book</code>, <code>Flat</code></td>
+</tr>
+<tr>
+<td><code>pointerPrecision</code></td>
+<td><code>Fine</code> (mouse), <code>Coarse</code>, <code>Blunt</code> (dedo), <code>None</code></td>
+</tr>
+<tr>
+<td><code>keyboardKind</code></td>
+<td><code>Physical</code>, <code>Virtual</code>, <code>None</code></td>
+</tr>
+<tr>
+<td><code>hasCamera</code>, <code>hasMicrophone</code></td>
+<td><code>true</code> / <code>false</code></td>
+</tr>
+<tr>
+<td><code>viewingDistance</code></td>
+<td><code>Near</code>, <code>Medium</code>, <code>Far</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Mientras sea experimental, <strong>para tus apps usa <code>currentWindowAdaptiveInfoV2()</code></strong>.</p>
+<hr />
+<h2 id="10-probar-todos-los-tamanos">10. Probar todos los tamaños<a class="anchor" href="#10-probar-todos-los-tamanos" aria-label="Enlace a esta sección">#</a></h2>
+<p><strong>Previews</strong> (Android Studio):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@PreviewScreenSizes</span><span class="w">          </span><span class="c1">// teléfono, plegable, tablet y escritorio</span>
+<span class="nd">@PreviewFontScale</span><span class="w">            </span><span class="c1">// letra pequeña, normal y grande</span>
+<span class="nd">@PreviewLightDark</span><span class="w">            </span><span class="c1">// tema claro y oscuro</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">DogScreenPreview</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DogAppTheme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DogScreen</span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UiStateDog</span><span class="p">.</span><span class="na">SuccessDog</span><span class="p">(</span><span class="n">perrosDePrueba</span><span class="p">),</span><span class="w"> </span><span class="n">columnas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><strong>Emuladores</strong>: <em>Resizable (Experimental)</em>, <em>Pixel Fold</em>, <em>Pixel Tablet</em> y <em>Desktop</em>. Con el Resizable cambias de teléfono a tablet con la app abierta.</p>
+<p><strong>Tests</strong>: <code>DeviceConfigurationOverride</code> (Compose 1.7+) simula un tamaño, tamaño de letra, idioma o tema dentro de un test, sin cambiar de emulador.</p>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Preguntar de pequeño a grande en el <code>when</code></strong>: la rama de la clase grande nunca se ejecuta.</li>
+<li><strong>Leer la clase de tamaño en cada componente</strong>: léela en la pantalla y pasa un parámetro.</li>
+<li><strong>Usar las clases para todo</strong>: si solo quieres más columnas, <code>GridCells.Adaptive</code> es más simple.</li>
+<li><strong>Olvidar el alto</strong>: un teléfono girado tiene ancho "mediano" pero alto "compacto". Dos paneles ahí pueden quedar apretados.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li>En DogApp, crea <code>DogRoute</code> como en el punto 4 y muestra 1, 2 o 3 columnas. Pruébalo con <code>@PreviewScreenSizes</code>.</li>
+<li>Esconde la <code>TopAppBar</code> cuando el alto sea compacto (punto 5). Gira el teléfono para comprobarlo.</li>
+<li>Pregunta: un teléfono en horizontal mide 850 × 390 dp. ¿Qué clase de ancho tiene? ¿Y de alto? ¿Mostrarías dos paneles?</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes" target="_blank" rel="noopener">Usar clases de tamaño de ventana</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes" target="_blank" rel="noopener">Admitir distintos tamaños de pantalla</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/mediaquery" target="_blank" rel="noopener">Consultar información para diseños adaptables (mediaQuery)</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive" target="_blank" rel="noopener">Notas de versión de Material 3 Adaptive</a></li>
+</ul><nav class="pager"><a class="prev" href="08-disenos-responsivos.html"><small>← Anterior</small><span>Diseños responsivos</span></a><a class="next" href="15-disenos-canonicos.html"><small>Siguiente →</small><span>Diseños canónicos</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-que-son">1. ¿Qué son?</a><a class="lvl-3" href="#ancho-la-mas-importante">Ancho (la más importante)</a><a class="lvl-3" href="#alto">Alto</a><a class="lvl-2" href="#2-dependencia">2. Dependencia</a><a class="lvl-2" href="#3-leer-la-clase-de-tamano">3. Leer la clase de tamaño</a><a class="lvl-3" href="#las-constantes">Las constantes</a><a class="lvl-3" href="#elegir-entre-varias-opciones-con-when">Elegir entre varias opciones con when</a><a class="lvl-2" href="#4-donde-leerla-arriba-una-sola-vez">4. Dónde leerla: arriba, una sola vez</a><a class="lvl-2" href="#5-ejemplo-con-el-alto-el-telefono-girado">5. Ejemplo con el alto: el teléfono girado</a><a class="lvl-2" href="#6-componentes-que-se-adaptan-a-su-espacio">6. Componentes que se adaptan a su espacio</a><a class="lvl-2" href="#7-optimiza-primero-la-ventana-grande">7. Optimiza primero la ventana grande</a><a class="lvl-2" href="#8-lo-que-no-debes-usar">8. Lo que no debes usar</a><a class="lvl-2" href="#9-nuevo-y-experimental-mediaquery">9. Nuevo y experimental: mediaQuery</a><a class="lvl-2" href="#10-probar-todos-los-tamanos">10. Probar todos los tamaños</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

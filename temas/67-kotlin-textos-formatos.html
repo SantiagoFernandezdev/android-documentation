@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin: textos y formatos a fondo · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link active" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 1 · Fundamentos de Kotlin <span>/</span> Textos y formatos a fondo</p><h1>Kotlin: textos y formatos a fondo</h1>
+<blockquote>
+<p>Todo sobre los textos (<code>String</code>): cómo se escriben, las plantillas con <code>$</code>, cómo <strong>escribir un <code>$</code> de verdad</strong> (para los precios), las funciones que más se usan, <code>buildString</code>, y sobre todo <strong>formatear</strong>: <code>format</code> con su sintaxis completa (<code>%d</code>, <code>%,d</code>, <code>%-20s</code>, <code>%1$s</code>…), separador de miles, decimales, <strong>dinero en pesos colombianos</strong> y otras monedas, <code>NumberFormat</code>, <code>BigDecimal</code> para no perder centavos, y fechas. En Android: <code>strings.xml</code> con argumentos y plurales, <code>AnnotatedString</code> y un <strong>campo de precio</strong> que pone los puntos de miles mientras escribes. Cerramos con tildes, emojis y expresiones regulares.
+Proyecto: la <strong>factura de TatisNela</strong> en consola, con columnas alineadas, <code>$</code> y puntos de miles, impoconsumo y propina.
+Tema anterior: <a href="36-kotlin-tipos-datos.html">Variables y tipos de datos</a>. Siguiente: <a href="37-kotlin-control-flujo.html">Expresiones, control de flujo y bucles</a>.</p>
+</blockquote>
+<hr />
+<h2 id="1-la-idea-un-texto-es-una-fila-de-caracteres-que-no-cambia">1. La idea: un texto es una fila de caracteres que no cambia<a class="anchor" href="#1-la-idea-un-texto-es-una-fila-de-caracteres-que-no-cambia" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span>
+<span class="c1">//           A j i a c o</span>
+<span class="c1">// índice:   0 1 2 3 4 5</span>
+
+<span class="n">plato</span><span class="p">.</span><span class="na">length</span><span class="w">     </span><span class="c1">// 6</span>
+<span class="n">plato</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">         </span><span class="c1">// 'A'  (un Char)</span>
+<span class="n">plato</span><span class="p">.</span><span class="na">last</span><span class="p">()</span><span class="w">     </span><span class="c1">// 'o'</span></code></pre></div>
+<p>Dos cosas que debes tener claras desde el principio:</p>
+<ol>
+<li><strong>Un <code>String</code> no cambia nunca</strong> (es inmutable). <code>plato.uppercase()</code> no toca <code>plato</code>: devuelve un texto <strong>nuevo</strong>.</li>
+<li><strong>Un <code>Char</code> es un solo carácter</strong> (comillas simples <code>'A'</code>) y un <code>String</code> es una fila de ellos (comillas dobles <code>"A"</code>). <code>'A' == "A"[0]</code> es <code>true</code>, pero <code>'A'</code> y <code>"A"</code> son tipos distintos.</li>
+</ol>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">var</span><span class="w"> </span><span class="nv">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ajiaco"</span>
+<span class="n">nombre</span><span class="p">.</span><span class="na">uppercase</span><span class="p">()</span><span class="w">             </span><span class="c1">// devuelve "AJIACO"... y se pierde</span>
+<span class="n">println</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span><span class="w">                </span><span class="c1">// "ajiaco": no cambió</span>
+
+<span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="na">uppercase</span><span class="p">()</span><span class="w">    </span><span class="c1">// ahora sí: guardas el nuevo</span></code></pre></div>
+<hr />
+<h2 id="2-escribir-textos">2. Escribir textos<a class="anchor" href="#2-escribir-textos" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="21-caracteres-especiales-escapes">2.1 Caracteres especiales (escapes)<a class="anchor" href="#21-caracteres-especiales-escapes" aria-label="Enlace a esta sección">#</a></h3>
+<p>Dentro de <code>"..."</code> algunos caracteres se escriben con <code>\</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Escribes</th>
+<th>Sale</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\n</code></td>
+<td>salto de línea</td>
+<td>Varias líneas</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>tabulación</td>
+<td>Columnas simples</td>
+</tr>
+<tr>
+<td><code>\"</code></td>
+<td><code>"</code></td>
+<td>Comillas dentro del texto</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td><code>\</code></td>
+<td>Una barra invertida</td>
+</tr>
+<tr>
+<td><code>\$</code></td>
+<td><code>$</code></td>
+<td><strong>Un signo de pesos de verdad</strong></td>
+</tr>
+<tr>
+<td><code>\'</code></td>
+<td><code>'</code></td>
+<td>Comilla simple (en un <code>Char</code>: <code>'\''</code>)</td>
+</tr>
+<tr>
+<td><code>\u00F1</code></td>
+<td><code>ñ</code></td>
+<td>Cualquier carácter Unicode por su código</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">println</span><span class="p">(</span><span class="s">"Plato:\tAjiaco\nPrecio:\t\</span><span class="si">$</span><span class="n">18</span><span class="s">.000"</span><span class="p">)</span>
+<span class="c1">// Plato:   Ajiaco</span>
+<span class="c1">// Precio:  $18.000</span>
+
+<span class="n">println</span><span class="p">(</span><span class="s">"El cliente dijo: \"¡Delicioso!\""</span><span class="p">)</span></code></pre></div>
+<h3 id="22-textos-de-varias-lineas-raw-strings">2.2 Textos de varias líneas (raw strings)<a class="anchor" href="#22-textos-de-varias-lineas-raw-strings" aria-label="Enlace a esta sección">#</a></h3>
+<p>Con triple comilla <code>"""</code> el texto va <strong>tal cual</strong>: los saltos de línea cuentan y los <code>\</code> no escapan nada.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">receta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+<span class="s">    Ajiaco:</span>
+<span class="s">      1. Cocinar el pollo</span>
+<span class="s">      2. Añadir las tres papas</span>
+<span class="s">"""</span><span class="p">.</span><span class="na">trimIndent</span><span class="p">()</span><span class="w">                </span><span class="c1">// quita la sangría común a todas las líneas</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">menu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+<span class="s">    |Sopa del día: Ajiaco</span>
+<span class="s">    |Bebida: Limonada de coco</span>
+<span class="s">"""</span><span class="p">.</span><span class="na">trimMargin</span><span class="p">()</span><span class="w">                </span><span class="c1">// quita todo hasta el | (por defecto)</span></code></pre></div>
+<p><code>trimIndent()</code> es lo normal. <code>trimMargin()</code> sirve cuando quieres controlar exactamente dónde empieza cada línea.</p>
+<hr />
+<h2 id="3-plantillas-y-el-signo">3. Plantillas y el signo <code>$</code><a class="anchor" href="#3-plantillas-y-el-signo" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="31-meter-valores-dentro-del-texto">3.1 Meter valores dentro del texto<a class="anchor" href="#31-meter-valores-dentro-del-texto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">18000</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span>
+
+<span class="s">"El </span><span class="si">$</span><span class="n">plato</span><span class="s"> cuesta </span><span class="si">$</span><span class="n">precio</span><span class="s">"</span><span class="w">                  </span><span class="c1">// variable: $nombre</span>
+<span class="s">"Total: </span><span class="si">${</span><span class="n">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cantidad</span><span class="si">}</span><span class="s">"</span><span class="w">               </span><span class="c1">// expresión: ${ ... }</span>
+<span class="s">"Tiene </span><span class="si">${</span><span class="n">plato</span><span class="p">.</span><span class="na">length</span><span class="si">}</span><span class="s"> letras"</span><span class="w">              </span><span class="c1">// propiedad: siempre con llaves</span>
+<span class="s">"</span><span class="si">${</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cantidad</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="s">"</span><span class="n">Platos</span><span class="s">"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"</span><span class="n">Plato</span><span class="s">"</span><span class="si">}</span><span class="s">: </span><span class="si">$</span><span class="n">cantidad</span><span class="s">"</span></code></pre></div>
+<blockquote>
+<p><strong>Trampa clásica:</strong> <code>"$pedido.total"</code> no muestra el total. Kotlin toma <code>$pedido</code> (llama a su <code>toString()</code>) y luego pega el texto <code>.total</code>. Para una propiedad, usa <strong>llaves</strong>: <code>"${pedido.total}"</code>.</p>
+</blockquote>
+<h3 id="32-escribir-un-de-verdad-precios">3.2 Escribir un <code>$</code> de verdad (precios)<a class="anchor" href="#32-escribir-un-de-verdad-precios" aria-label="Enlace a esta sección">#</a></h3>
+<p>En Colombia el precio se escribe <code>$18.000</code>, y <code>$</code> es justo el carácter de las plantillas. Tienes tres maneras de escribirlo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">18000</span>
+
+<span class="s">"\</span><span class="err">$</span><span class="si">$</span><span class="n">precio</span><span class="s">"</span><span class="w">             </span><span class="c1">// "$18000"   ← \$ es un $ literal, y $precio es la plantilla</span>
+<span class="s">"\</span><span class="err">$</span><span class="s"> </span><span class="si">$</span><span class="n">precio</span><span class="s">"</span><span class="w">            </span><span class="c1">// "$ 18000"</span>
+<span class="s">"</span><span class="si">${</span><span class="sc">'$'</span><span class="si">}$</span><span class="n">precio</span><span class="s">"</span><span class="w">         </span><span class="c1">// "$18000"   ← un Char '$' metido con plantilla (sirve también en raw strings)</span>
+<span class="s">"</span><span class="err">$</span><span class="s"> </span><span class="si">$</span><span class="n">precio</span><span class="s">"</span><span class="w">             </span><span class="c1">// "$ 18000"  ← compila: un $ seguido de espacio no es plantilla</span></code></pre></div>
+<p>Usa siempre <code>\$</code>: se lee claro y nunca falla. El último funciona, pero confunde al que lee.</p>
+<p>En un <strong>raw string</strong> (<code>"""</code>) no hay escapes, así que <code>\$</code> no sirve. Ahí usas <code>${'$'}</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+<span class="s">    Total: </span><span class="si">${</span><span class="sc">'$'</span><span class="si">}$</span><span class="n">precio</span>
+<span class="s">"""</span><span class="p">.</span><span class="na">trimIndent</span><span class="p">()</span><span class="w">                     </span><span class="c1">// "Total: $18000"</span></code></pre></div>
+<h3 id="33-interpolacion-con-varios-kotlin-22">3.3 Interpolación con varios <code>$</code> (Kotlin 2.2+)<a class="anchor" href="#33-interpolacion-con-varios-kotlin-22" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cuando un texto tiene <strong>muchos</strong> <code>$</code> literales (una plantilla JSON, una consulta GraphQL), puedes cambiar cuántos <code>$</code> hacen falta para una plantilla. Con <code>$$"""</code>, un <code>$</code> suelto es texto normal y solo <code>$$nombre</code> mete el valor:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">esquema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$$</span><span class="s">"""</span>
+<span class="s">    {</span>
+<span class="s">      "</span><span class="si">$</span><span class="n">schema</span><span class="s">": "https://json-schema.org/draft/2020-12/schema",</span>
+<span class="s">      "title": "</span><span class="err">$</span><span class="si">$</span><span class="n">plato</span><span class="s">",</span>
+<span class="s">      "precio": "</span><span class="si">$</span><span class="n">18</span><span class="s">.000"</span>
+<span class="s">    }</span>
+<span class="s">"""</span><span class="p">.</span><span class="na">trimIndent</span><span class="p">()</span>
+<span class="c1">// "$schema" y "$18.000" salen tal cual; "$$plato" se convierte en "Ajiaco"</span></code></pre></div>
+<hr />
+<h2 id="4-las-funciones-que-mas-vas-a-usar">4. Las funciones que más vas a usar<a class="anchor" href="#4-las-funciones-que-mas-vas-a-usar" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-comparar">4.1 Comparar<a class="anchor" href="#41-comparar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"Ajiaco"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="w">                                </span><span class="c1">// true: compara el contenido</span>
+<span class="s">"ajiaco"</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"AJIACO"</span><span class="p">,</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">        </span><span class="c1">// true</span>
+<span class="s">"Arepa"</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="s">"Bandeja"</span><span class="w">                                 </span><span class="c1">// true: orden alfabético (por código Unicode)</span>
+<span class="s">"Arepa"</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="s">"Bandeja"</span><span class="p">)</span><span class="w">                        </span><span class="c1">// negativo: va antes</span></code></pre></div>
+<blockquote>
+<p><code>===</code> compara si son <strong>el mismo objeto</strong> en memoria, no si dicen lo mismo. Para textos, siempre <code>==</code>.</p>
+</blockquote>
+<h3 id="42-buscar">4.2 Buscar<a class="anchor" href="#42-buscar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">correo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pedidos@tatisnela.co"</span>
+
+<span class="n">correo</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"@"</span><span class="p">)</span><span class="w">                 </span><span class="c1">// true</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"pedidos"</span><span class="p">)</span><span class="w">         </span><span class="c1">// true</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">endsWith</span><span class="p">(</span><span class="s">".co"</span><span class="p">)</span><span class="w">               </span><span class="c1">// true</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">indexOf</span><span class="p">(</span><span class="sc">'@'</span><span class="p">)</span><span class="w">                  </span><span class="c1">// 7   (-1 si no está)</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">count</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'a'</span><span class="w"> </span><span class="p">}</span><span class="w">           </span><span class="c1">// 2</span></code></pre></div>
+<h3 id="43-sacar-un-pedazo">4.3 Sacar un pedazo<a class="anchor" href="#43-sacar-un-pedazo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">correo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pedidos@tatisnela.co"</span>
+
+<span class="n">correo</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">)</span><span class="w">               </span><span class="c1">// "pedidos"   (del 0 al 7 sin incluir el 7)</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">substringBefore</span><span class="p">(</span><span class="s">"@"</span><span class="p">)</span><span class="w">          </span><span class="c1">// "pedidos"</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">substringAfter</span><span class="p">(</span><span class="s">"@"</span><span class="p">)</span><span class="w">           </span><span class="c1">// "tatisnela.co"</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">substringAfterLast</span><span class="p">(</span><span class="s">"."</span><span class="p">)</span><span class="w">       </span><span class="c1">// "co"</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w">                       </span><span class="c1">// "ped"</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">takeLast</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="w">                   </span><span class="c1">// "co"</span>
+<span class="n">correo</span><span class="p">.</span><span class="na">drop</span><span class="p">(</span><span class="m">8</span><span class="p">)</span><span class="w">                       </span><span class="c1">// "tatisnela.co"</span>
+<span class="s">"mesa-04"</span><span class="p">.</span><span class="na">removePrefix</span><span class="p">(</span><span class="s">"mesa-"</span><span class="p">)</span><span class="w">      </span><span class="c1">// "04"</span>
+<span class="s">"\"Ajiaco\""</span><span class="p">.</span><span class="na">removeSurrounding</span><span class="p">(</span><span class="s">"\""</span><span class="p">)</span><span class="w"> </span><span class="c1">// "Ajiaco"</span></code></pre></div>
+<blockquote>
+<p><code>substring</code> se cae (<code>StringIndexOutOfBoundsException</code>) si el índice no existe. <code>take</code>, <code>drop</code>, <code>substringBefore</code>… nunca se caen: son más seguras para datos que vienen del usuario.</p>
+</blockquote>
+<h3 id="44-transformar">4.4 Transformar<a class="anchor" href="#44-transformar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"  ajiaco santafereño  "</span>
+
+<span class="n">s</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span><span class="w">                                  </span><span class="c1">// "ajiaco santafereño"</span>
+<span class="n">s</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">uppercase</span><span class="p">()</span><span class="w">                      </span><span class="c1">// "AJIACO SANTAFEREÑO"</span>
+<span class="n">s</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">replaceFirstChar</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">titlecase</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// "Ajiaco santafereño"</span>
+<span class="n">s</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="s">"santafereño"</span><span class="p">,</span><span class="w"> </span><span class="s">"bogotano"</span><span class="p">)</span>
+<span class="s">"7"</span><span class="p">.</span><span class="na">padStart</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="sc">'0'</span><span class="p">)</span><span class="w">                      </span><span class="c1">// "007"</span>
+<span class="s">"Ajiaco"</span><span class="p">.</span><span class="na">padEnd</span><span class="p">(</span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="sc">'.'</span><span class="p">)</span><span class="w">                  </span><span class="c1">// "Ajiaco...."</span>
+<span class="s">"-"</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="m">10</span><span class="p">)</span><span class="w">                            </span><span class="c1">// "----------"</span>
+<span class="s">"Ajiaco"</span><span class="p">.</span><span class="na">reversed</span><span class="p">()</span><span class="w">                       </span><span class="c1">// "ocaijA"</span></code></pre></div>
+<p>Para poner en mayúscula la primera letra de <strong>cada</strong> palabra:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"bandeja paisa especial"</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">" "</span><span class="p">).</span><span class="na">joinToString</span><span class="p">(</span><span class="s">" "</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">replaceFirstChar</span><span class="p">(</span><span class="kt">Char</span><span class="o">::</span><span class="n">titlecase</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="c1">// "Bandeja Paisa Especial"</span></code></pre></div>
+<blockquote>
+<p><code>uppercase()</code> y <code>lowercase()</code> de Kotlin no dependen del idioma del teléfono (usan reglas neutras), así que dan lo mismo en todos lados. En Java, <code>toUpperCase()</code> sin <code>Locale</code> sí depende, y en turco convierte <code>i</code> en <code>İ</code>.</p>
+</blockquote>
+<h3 id="45-dividir-y-unir">4.5 Dividir y unir<a class="anchor" href="#45-dividir-y-unir" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"Ajiaco,Arepa,Bandeja"</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">","</span><span class="p">)</span><span class="w">                 </span><span class="c1">// [Ajiaco, Arepa, Bandeja]</span>
+<span class="s">"Ajiaco   con   pollo"</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="n">Regex</span><span class="p">(</span><span class="s">"\\s+"</span><span class="p">))</span><span class="w">       </span><span class="c1">// [Ajiaco, con, pollo]: uno o más espacios</span>
+<span class="s">"línea 1\nlínea 2"</span><span class="p">.</span><span class="na">lines</span><span class="p">()</span><span class="w">                        </span><span class="c1">// [línea 1, línea 2]</span>
+<span class="s">"3001234567"</span><span class="p">.</span><span class="na">chunked</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w">                           </span><span class="c1">// [300, 123, 456, 7]</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja"</span><span class="p">,</span><span class="w"> </span><span class="s">"Sancocho"</span><span class="p">)</span>
+<span class="n">platos</span><span class="p">.</span><span class="na">joinToString</span><span class="p">()</span><span class="w">                             </span><span class="c1">// "Ajiaco, Arepa, Bandeja, Sancocho"</span>
+<span class="n">platos</span><span class="p">.</span><span class="na">joinToString</span><span class="p">(</span><span class="s">" · "</span><span class="p">)</span><span class="w">                        </span><span class="c1">// "Ajiaco · Arepa · Bandeja · Sancocho"</span>
+<span class="n">platos</span><span class="p">.</span><span class="na">joinToString</span><span class="p">(</span><span class="n">prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"["</span><span class="p">,</span><span class="w"> </span><span class="n">postfix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"]"</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">truncated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"…"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">uppercase</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="c1">// "[AJIACO, AREPA, …]"</span></code></pre></div>
+<h3 id="46-validar">4.6 Validar<a class="anchor" href="#46-validar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">""</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">()</span><span class="w">                    </span><span class="c1">// true: no tiene nada</span>
+<span class="s">"   "</span><span class="p">.</span><span class="na">isBlank</span><span class="p">()</span><span class="w">                 </span><span class="c1">// true: solo espacios</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">nota</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="n">nota</span><span class="p">.</span><span class="na">isNullOrBlank</span><span class="p">()</span><span class="w">            </span><span class="c1">// true: sirve con String?</span>
+<span class="n">nota</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">()</span><span class="w">                  </span><span class="c1">// "": nunca null</span>
+<span class="s">""</span><span class="p">.</span><span class="na">ifBlank</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Sin nota"</span><span class="w"> </span><span class="p">}</span><span class="w">       </span><span class="c1">// "Sin nota"</span>
+<span class="s">"3001234567"</span><span class="p">.</span><span class="na">all</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">isDigit</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">       </span><span class="c1">// true: solo números</span>
+<span class="s">"Ajiaco"</span><span class="p">.</span><span class="na">any</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">isUpperCase</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">       </span><span class="c1">// true</span>
+<span class="sc">'7'</span><span class="p">.</span><span class="na">digitToInt</span><span class="p">()</span><span class="w">                        </span><span class="c1">// 7</span>
+<span class="sc">'A'</span><span class="p">.</span><span class="na">code</span><span class="w">                                </span><span class="c1">// 65: su código Unicode</span></code></pre></div>
+<hr />
+<h2 id="5-construir-textos-largos-buildstring">5. Construir textos largos: <code>buildString</code><a class="anchor" href="#5-construir-textos-largos-buildstring" aria-label="Enlace a esta sección">#</a></h2>
+<p>Sumar textos con <code>+</code> dentro de un bucle crea un <code>String</code> nuevo en cada vuelta. Para textos largos usa <code>buildString</code> (por dentro es un <code>StringBuilder</code>):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">comanda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"COMANDA MESA 4"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"-"</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="m">20</span><span class="p">))</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">((</span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"Arepa"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">1</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">append</span><span class="p">(</span><span class="n">cantidad</span><span class="p">).</span><span class="na">append</span><span class="p">(</span><span class="s">" x "</span><span class="p">).</span><span class="na">appendLine</span><span class="p">(</span><span class="n">plato</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">append</span><span class="p">(</span><span class="s">"Sin cebolla"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plantilla <code>"..."</code></td>
+<td>Un texto corto con algunos valores</td>
+</tr>
+<tr>
+<td><code>buildString { }</code></td>
+<td>Textos largos, bucles, condiciones</td>
+</tr>
+<tr>
+<td><code>joinToString</code></td>
+<td>Unir los elementos de una lista</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>Cuando importa el <strong>ancho</strong>, los <strong>decimales</strong> o el <strong>separador de miles</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-format-la-herramienta-para-dar-formato">6. <code>format</code>: la herramienta para dar formato<a class="anchor" href="#6-format-la-herramienta-para-dar-formato" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>"plantilla".format(valores…)</code> reemplaza cada <code>%algo</code> por un valor, con el formato que le digas.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"Mesa %d: %s"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="s">"Laura"</span><span class="p">)</span><span class="w">                  </span><span class="c1">// "Mesa 4: Laura"</span>
+<span class="s">"Total: %,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">128030</span><span class="p">)</span><span class="w">                       </span><span class="c1">// "Total: 128,030" (depende del idioma, ver 6.5)</span>
+<span class="s">"Pi: %.2f"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">3.14159</span><span class="p">)</span><span class="w">                        </span><span class="c1">// "Pi: 3.14"</span>
+<span class="kt">String</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Hora %02d:%02d"</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span><span class="w">             </span><span class="c1">// "Hora 07:05"   (forma de Java, igual resultado)</span></code></pre></div>
+<h3 id="61-la-forma-completa-de-un">6.1 La forma completa de un <code>%</code><a class="anchor" href="#61-la-forma-completa-de-un" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>%[posición$][banderas][ancho][.precisión]tipo</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Ejemplo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>posición<code>$</code></td>
+<td><code>%2$s</code></td>
+<td>Usa el <strong>segundo</strong> valor (para repetir o reordenar)</td>
+</tr>
+<tr>
+<td>banderas</td>
+<td><code>-</code>, <code>0</code>, <code>+</code>, <code>,</code>, espacio, <code>(</code></td>
+<td>Alinear, rellenar con ceros, signo, miles…</td>
+</tr>
+<tr>
+<td>ancho</td>
+<td><code>%10d</code></td>
+<td>Ocupa <strong>al menos</strong> 10 caracteres</td>
+</tr>
+<tr>
+<td><code>.</code>precisión</td>
+<td><code>%.2f</code>, <code>%.5s</code></td>
+<td>Decimales en números; máximo de letras en textos</td>
+</tr>
+<tr>
+<td>tipo</td>
+<td><code>d</code>, <code>s</code>, <code>f</code>…</td>
+<td>Qué clase de valor es</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="62-los-tipos">6.2 Los tipos<a class="anchor" href="#62-los-tipos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Para</th>
+<th>Ejemplo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%d</code></td>
+<td>Enteros (<code>Int</code>, <code>Long</code>)</td>
+<td><code>"%d".format(42)</code></td>
+<td><code>42</code></td>
+</tr>
+<tr>
+<td><code>%s</code></td>
+<td>Cualquier cosa (usa <code>toString()</code>)</td>
+<td><code>"%s".format("Ajiaco")</code></td>
+<td><code>Ajiaco</code></td>
+</tr>
+<tr>
+<td><code>%S</code></td>
+<td>Lo mismo, en mayúsculas</td>
+<td><code>"%S".format("ajiaco")</code></td>
+<td><code>AJIACO</code></td>
+</tr>
+<tr>
+<td><code>%f</code></td>
+<td>Decimales (<code>Double</code>, <code>Float</code>)</td>
+<td><code>"%f".format(2.5)</code></td>
+<td><code>2.500000</code></td>
+</tr>
+<tr>
+<td><code>%e</code></td>
+<td>Notación científica</td>
+<td><code>"%.2e".format(123456.0)</code></td>
+<td><code>1.23e+05</code></td>
+</tr>
+<tr>
+<td><code>%x</code> / <code>%X</code></td>
+<td>Hexadecimal</td>
+<td><code>"%X".format(255)</code></td>
+<td><code>FF</code></td>
+</tr>
+<tr>
+<td><code>%c</code></td>
+<td>Un carácter</td>
+<td><code>"%c".format('A')</code></td>
+<td><code>A</code></td>
+</tr>
+<tr>
+<td><code>%b</code></td>
+<td>Booleano</td>
+<td><code>"%b".format(true)</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>%n</code></td>
+<td>Salto de línea</td>
+<td><code>"a%nb".format()</code></td>
+<td><code>a</code> y <code>b</code> en dos líneas</td>
+</tr>
+<tr>
+<td><code>%%</code></td>
+<td>Un <code>%</code> de verdad</td>
+<td><code>"IVA %d%%".format(19)</code></td>
+<td><code>IVA 19%</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-ancho-alineacion-y-banderas">6.3 Ancho, alineación y banderas<a class="anchor" href="#63-ancho-alineacion-y-banderas" aria-label="Enlace a esta sección">#</a></h3>
+<p>Los ejemplos con <code>,</code> y <code>.</code> muestran lo que sale en un equipo en inglés. En la sección 6.5 ves cómo fijar el formato colombiano.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"[%8s]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Arepa"</span><span class="p">)</span><span class="w">          </span><span class="c1">// "[   Arepa]"   ancho 8, a la derecha (por defecto)</span>
+<span class="s">"[%-8s]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Arepa"</span><span class="p">)</span><span class="w">         </span><span class="c1">// "[Arepa   ]"   - : a la izquierda</span>
+<span class="s">"[%.3s]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Arepa"</span><span class="p">)</span><span class="w">         </span><span class="c1">// "[Are]"        precisión en texto: corta</span>
+<span class="s">"[%05d]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">37</span><span class="p">)</span><span class="w">              </span><span class="c1">// "[00037]"      0 : rellena con ceros</span>
+<span class="s">"[%+d]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">5</span><span class="p">)</span><span class="w">                </span><span class="c1">// "[+5]"         + : siempre el signo</span>
+<span class="s">"[% d]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">5</span><span class="p">)</span><span class="w">                </span><span class="c1">// "[ 5]"         espacio: deja sitio para el signo</span>
+<span class="s">"[%(d]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="o">-</span><span class="m">5</span><span class="p">)</span><span class="w">               </span><span class="c1">// "[(5)]"        ( : negativos entre paréntesis (contabilidad)</span>
+<span class="s">"[%,d]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">1800000</span><span class="p">)</span><span class="w">          </span><span class="c1">// "[1,800,000]"  , : separador de miles</span>
+<span class="s">"[%10.2f]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">3.14159</span><span class="p">)</span><span class="w">       </span><span class="c1">// "[      3.14]" ancho 10 con 2 decimales</span>
+<span class="s">"[%,.2f]"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">1234.5</span><span class="p">)</span><span class="w">         </span><span class="c1">// "[1,234.50]"</span></code></pre></div>
+<p>Con ancho y <code>-</code> alineas columnas, como en una factura:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">println</span><span class="p">(</span><span class="s">"%-12s %4s %10s"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Plato"</span><span class="p">,</span><span class="w"> </span><span class="s">"Cant"</span><span class="p">,</span><span class="w"> </span><span class="s">"Total"</span><span class="p">))</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"%-12s %4d %10s"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">36</span><span class="s">.000"</span><span class="p">))</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"%-12s %4d %10s"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Arepa"</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">60</span><span class="s">.000"</span><span class="p">))</span>
+<span class="c1">// Plato        Cant      Total</span>
+<span class="c1">// Ajiaco          2    $36.000</span>
+<span class="c1">// Arepa          10    $60.000</span></code></pre></div>
+<blockquote>
+<p>Las columnas solo se ven alineadas con una <strong>fuente de ancho fijo</strong> (la consola, <code>FontFamily.Monospace</code> en Compose). Con una fuente normal, la "i" es más angosta que la "m".</p>
+</blockquote>
+<h3 id="64-el-dentro-de-format-posicion-del-argumento">6.4 El <code>$</code> dentro de <code>format</code>: posición del argumento<a class="anchor" href="#64-el-dentro-de-format-posicion-del-argumento" aria-label="Enlace a esta sección">#</a></h3>
+<p>En <code>format</code>, <code>%1$s</code> significa "el primer valor". Como en Kotlin <code>$</code> abre una plantilla, <strong>dentro de un texto normal tienes que escaparlo</strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"%1\</span><span class="si">$</span><span class="n">s</span><span class="s"> pidió %2\</span><span class="si">$</span><span class="n">d</span><span class="s"> platos. ¡Gracias, %1\</span><span class="si">$</span><span class="n">s</span><span class="s">!"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Laura"</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="c1">// "Laura pidió 3 platos. ¡Gracias, Laura!"</span></code></pre></div>
+<p>Sin <code>\</code>, Kotlin intenta leer <code>$s</code> como una variable llamada <code>s</code>. Esto pasa mucho al copiar un formato desde <code>strings.xml</code>, donde se escribe <code>%1$s</code> sin escape (sección 9).</p>
+<h3 id="65-el-idioma-locale-cambia-los-separadores">6.5 El idioma (<code>Locale</code>) cambia los separadores<a class="anchor" href="#65-el-idioma-locale-cambia-los-separadores" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>format</code> sin <code>Locale</code> usa el idioma del teléfono o del computador. Por eso <code>"%,d"</code> da <code>128,030</code> en un equipo en inglés y <code>128.030</code> en uno en español. Para que siempre salga igual, <strong>pásale el <code>Locale</code></strong>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">java.util.Locale</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">COLOMBIA</span><span class="p">:</span><span class="w"> </span><span class="n">Locale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Locale</span><span class="p">.</span><span class="na">forLanguageTag</span><span class="p">(</span><span class="s">"es-CO"</span><span class="p">)</span>
+
+<span class="s">"%,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">,</span><span class="w"> </span><span class="m">128030</span><span class="p">)</span><span class="w">            </span><span class="c1">// "128.030"</span>
+<span class="s">"%,.2f"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">,</span><span class="w"> </span><span class="m">1234.5</span><span class="p">)</span><span class="w">          </span><span class="c1">// "1.234,50"</span>
+<span class="s">"%,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">US</span><span class="p">,</span><span class="w"> </span><span class="m">128030</span><span class="p">)</span><span class="w">           </span><span class="c1">// "128,030"</span>
+<span class="s">"%.2f"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">ROOT</span><span class="p">,</span><span class="w"> </span><span class="m">3.5</span><span class="p">)</span><span class="w">           </span><span class="c1">// "3.50": para guardar o enviar a un servidor</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>País</th>
+<th>Miles</th>
+<th>Decimales</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colombia (<code>es-CO</code>)</td>
+<td><code>.</code></td>
+<td><code>,</code></td>
+<td><code>1.234.567,89</code></td>
+</tr>
+<tr>
+<td>Estados Unidos (<code>en-US</code>)</td>
+<td><code>,</code></td>
+<td><code>.</code></td>
+<td><code>1,234,567.89</code></td>
+</tr>
+<tr>
+<td>España (<code>es-ES</code>)</td>
+<td><code>.</code></td>
+<td><code>,</code></td>
+<td><code>1.234.567,89</code></td>
+</tr>
+<tr>
+<td>México (<code>es-MX</code>)</td>
+<td><code>,</code></td>
+<td><code>.</code></td>
+<td><code>1,234,567.89</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><code>Locale("es", "CO")</code> también funciona, pero ese constructor está marcado como obsoleto en Java moderno. <code>Locale.forLanguageTag("es-CO")</code> sirve en todas las versiones.</p>
+<p><strong>Regla:</strong> lo que <strong>ve</strong> la persona, con su <code>Locale</code>. Lo que <strong>guardas</strong> o <strong>envías</strong> a un servidor, con <code>Locale.ROOT</code> o, mejor, como número sin formato.</p>
+</blockquote>
+<h3 id="66-errores-tipicos-de-format">6.6 Errores típicos de <code>format</code><a class="anchor" href="#66-errores-tipicos-de-format" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Qué pasa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"%d".format(2.5)</code></td>
+<td>Se cae: <code>IllegalFormatConversionException</code> (<code>%d</code> es para enteros)</td>
+</tr>
+<tr>
+<td><code>"%s y %s".format("Ajiaco")</code></td>
+<td>Se cae: <code>MissingFormatArgumentException</code> (falta un valor)</td>
+</tr>
+<tr>
+<td><code>"Descuento 10%".format()</code></td>
+<td>Se cae: un <code>%</code> suelto. Escribe <code>10%%</code></td>
+</tr>
+<tr>
+<td><code>"%.2f".format(18000)</code></td>
+<td>Se cae: <code>18000</code> es <code>Int</code>. Usa <code>18000.0</code> o <code>.toDouble()</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-dinero-pesos-colombianos-y-otras-monedas">7. Dinero: pesos colombianos y otras monedas<a class="anchor" href="#7-dinero-pesos-colombianos-y-otras-monedas" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-como-guardar-el-dinero">7.1 Cómo guardar el dinero<a class="anchor" href="#71-como-guardar-el-dinero" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">println</span><span class="p">(</span><span class="m">0.1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.2</span><span class="p">)</span><span class="w">          </span><span class="c1">// 0.30000000000000004</span></code></pre></div>
+<p>Los <code>Double</code> no guardan exactos muchos decimales. Para el dinero:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Tipo</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pesos colombianos</strong> (sin centavos en la práctica)</td>
+<td><code>Long</code></td>
+<td>Exacto y rápido. <code>Int</code> llega solo hasta 2.147.483.647, poco para una facturación anual</td>
+</tr>
+<tr>
+<td>Monedas con centavos (dólares, euros)</td>
+<td><code>Long</code> <strong>en centavos</strong> (<code>1999</code> = 19,99) o <code>BigDecimal</code></td>
+<td>Exacto</td>
+</tr>
+<tr>
+<td>Porcentajes, impuestos, conversiones</td>
+<td><code>BigDecimal</code> con redondeo explícito</td>
+<td>Decides tú cómo redondear</td>
+</tr>
+<tr>
+<td><strong>Nunca</strong></td>
+<td><code>Double</code> o <code>Float</code></td>
+<td>Errores de redondeo que se acumulan</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">java.math.BigDecimal</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.math.RoundingMode</span>
+
+<span class="cm">/** El 8 % de un valor en pesos, redondeado al peso más cercano. */</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">porcentaje</span><span class="p">(</span><span class="n">valor</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">porciento</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">BigDecimal</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">multiply</span><span class="p">(</span><span class="n">BigDecimal</span><span class="p">(</span><span class="n">porciento</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">divide</span><span class="p">(</span><span class="n">BigDecimal</span><span class="p">(</span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">RoundingMode</span><span class="p">.</span><span class="na">HALF_UP</span><span class="p">)</span><span class="w">     </span><span class="c1">// 0 decimales, ,5 sube</span>
+<span class="w">        </span><span class="p">.</span><span class="na">toLong</span><span class="p">()</span>
+
+<span class="n">porcentaje</span><span class="p">(</span><span class="m">108500</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">)</span><span class="w">       </span><span class="c1">// 8680</span></code></pre></div>
+<blockquote>
+<p>Crea los <code>BigDecimal</code> desde <strong>texto</strong> o <strong>enteros</strong>: <code>BigDecimal("0.1")</code>. <code>BigDecimal(0.1)</code> copia el error del <code>Double</code> (<code>0.1000000000000000055511…</code>).</p>
+</blockquote>
+<h3 id="72-poner-el-y-los-puntos-a-mano">7.2 Poner el <code>$</code> y los puntos: a mano<a class="anchor" href="#72-poner-el-y-los-puntos-a-mano" aria-label="Enlace a esta sección">#</a></h3>
+<p>Lo más simple y predecible para pesos colombianos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">COLOMBIA</span><span class="p">:</span><span class="w"> </span><span class="n">Locale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Locale</span><span class="p">.</span><span class="na">forLanguageTag</span><span class="p">(</span><span class="s">"es-CO"</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="nf">pesos</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\</span><span class="err">$</span><span class="s">"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"%,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">)</span>
+<span class="kd">fun</span><span class="w"> </span><span class="n">Int</span><span class="p">.</span><span class="nf">pesos</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">toLong</span><span class="p">().</span><span class="na">pesos</span><span class="p">()</span>
+
+<span class="m">18000.</span><span class="n">pesos</span><span class="p">()</span><span class="w">             </span><span class="c1">// "$18.000"</span>
+<span class="m">1250000L</span><span class="p">.</span><span class="na">pesos</span><span class="p">()</span><span class="w">          </span><span class="c1">// "$1.250.000"</span>
+<span class="p">(</span><span class="o">-</span><span class="m">5000</span><span class="p">).</span><span class="na">pesos</span><span class="p">()</span><span class="w">           </span><span class="c1">// "$-5.000"</span></code></pre></div>
+<p>Para los negativos, mejor poner el signo antes del <code>$</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="nf">pesos</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"%,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">,</span><span class="w"> </span><span class="n">kotlin</span><span class="p">.</span><span class="na">math</span><span class="p">.</span><span class="na">abs</span><span class="p">(</span><span class="k">this</span><span class="p">))</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="s">"-\</span><span class="err">$</span><span class="si">$</span><span class="n">numero</span><span class="s">"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"\</span><span class="err">$</span><span class="si">$</span><span class="n">numero</span><span class="s">"</span>
+<span class="p">}</span>
+
+<span class="p">(</span><span class="o">-</span><span class="m">5000L</span><span class="p">).</span><span class="na">pesos</span><span class="p">()</span><span class="w">          </span><span class="c1">// "-$5.000"</span></code></pre></div>
+<p>Y para entender qué hace <code>%,d</code> por dentro, el separador "a mano":</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"128030"</span><span class="p">.</span><span class="na">reversed</span><span class="p">().</span><span class="na">chunked</span><span class="p">(</span><span class="m">3</span><span class="p">).</span><span class="na">joinToString</span><span class="p">(</span><span class="s">"."</span><span class="p">).</span><span class="na">reversed</span><span class="p">()</span><span class="w">     </span><span class="c1">// "128.030"</span></code></pre></div>
+<h3 id="73-numberformat-el-formato-oficial-de-cada-pais">7.3 <code>NumberFormat</code>: el formato oficial de cada país<a class="anchor" href="#73-numberformat-el-formato-oficial-de-cada-pais" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>NumberFormat</code> sabe dónde va el símbolo, el espacio y los decimales en cada país:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">java.text.NumberFormat</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.util.Currency</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">formatoCop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NumberFormat</span><span class="p">.</span><span class="na">getCurrencyInstance</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">maximumFractionDigits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w">          </span><span class="c1">// pesos sin ",00"</span>
+<span class="p">}</span>
+<span class="n">formatoCop</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">18000</span><span class="p">)</span><span class="w">               </span><span class="c1">// "$ 18.000"</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">formatoUsd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NumberFormat</span><span class="p">.</span><span class="na">getCurrencyInstance</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">US</span><span class="p">)</span>
+<span class="n">formatoUsd</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">19.99</span><span class="p">)</span><span class="w">               </span><span class="c1">// "$19.99"</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">formatoEur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NumberFormat</span><span class="p">.</span><span class="na">getCurrencyInstance</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">forLanguageTag</span><span class="p">(</span><span class="s">"es-ES"</span><span class="p">))</span>
+<span class="n">formatoEur</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">19.99</span><span class="p">)</span><span class="w">               </span><span class="c1">// "19,99 €"</span>
+
+<span class="c1">// Pesos colombianos mostrados a alguien con el teléfono en inglés</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">copEnIngles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NumberFormat</span><span class="p">.</span><span class="na">getCurrencyInstance</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">US</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">currency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Currency</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="s">"COP"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">maximumFractionDigits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="p">}</span>
+<span class="n">copEnIngles</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">18000</span><span class="p">)</span><span class="w">              </span><span class="c1">// "COP 18,000" en Android (en la JVM puede salir "COP18,000")</span></code></pre></div>
+<p>Tres cosas a saber:</p>
+<ol>
+<li><strong>El espacio</strong> entre <code>$</code> y el número suele ser un <strong>espacio duro</strong> (<code>\u00A0</code>, no se parte en dos líneas). Si comparas en una prueba <code>"$ 18.000"</code> con un espacio normal, falla. Compara con <code>.replace('\u00A0', ' ')</code> o usa tu función de 7.2.</li>
+<li><strong>El resultado exacto puede cambiar</strong> entre versiones de Android y de Java (vienen de los datos de idiomas CLDR). Para una pantalla está bien. Para un ticket impreso que debe verse siempre igual, usa la versión a mano.</li>
+<li><code>NumberFormat</code> <strong>no es seguro entre hilos</strong>. Crea uno por uso o guárdalo en un <code>ThreadLocal</code>. No lo compartas entre corrutinas en <code>Dispatchers.Default</code>.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>¿Qué uso?</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Long.pesos()</code> a mano</td>
+<td>La app es solo para Colombia, tickets, pruebas predecibles</td>
+</tr>
+<tr>
+<td><code>NumberFormat.getCurrencyInstance(locale)</code></td>
+<td>La app muestra varias monedas o se usa en varios países</td>
+</tr>
+<tr>
+<td><code>android.icu.number.NumberFormatter</code> (Android 11+)</td>
+<td>Control fino: notación compacta ("18 mil"), unidades, redondeos</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Android 11+ (API 30)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NumberFormatter</span><span class="p">.</span><span class="na">withLocale</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">unit</span><span class="p">(</span><span class="n">android</span><span class="p">.</span><span class="na">icu</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">Currency</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="s">"COP"</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="na">precision</span><span class="p">(</span><span class="n">Precision</span><span class="p">.</span><span class="na">integer</span><span class="p">())</span>
+<span class="w">    </span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">18000</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">toString</span><span class="p">()</span><span class="w">                            </span><span class="c1">// "$ 18.000"</span></code></pre></div>
+<h3 id="74-leer-un-precio-que-escribe-la-persona">7.4 Leer un precio que escribe la persona<a class="anchor" href="#74-leer-un-precio-que-escribe-la-persona" aria-label="Enlace a esta sección">#</a></h3>
+<p>La persona puede escribir <code>18000</code>, <code>18.000</code>, <code>$ 18.000</code> o <code>18 000</code>. Para pesos, quédate solo con los dígitos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="nf">aPesos</span><span class="p">():</span><span class="w"> </span><span class="kt">Long?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filter</span><span class="p">(</span><span class="kt">Char</span><span class="o">::</span><span class="n">isDigit</span><span class="p">).</span><span class="na">toLongOrNull</span><span class="p">()</span>
+
+<span class="s">"\</span><span class="err">$</span><span class="s"> 18.000"</span><span class="p">.</span><span class="na">aPesos</span><span class="p">()</span><span class="w">       </span><span class="c1">// 18000</span>
+<span class="s">"18 000"</span><span class="p">.</span><span class="na">aPesos</span><span class="p">()</span><span class="w">          </span><span class="c1">// 18000</span>
+<span class="s">"dieciocho"</span><span class="p">.</span><span class="na">aPesos</span><span class="p">()</span><span class="w">       </span><span class="c1">// null</span></code></pre></div>
+<p>Para monedas con decimales, usa <code>NumberFormat.parse</code> con el <code>Locale</code> de la persona, porque <code>1.234</code> puede ser "mil doscientos treinta y cuatro" (Colombia) o "uno coma dos" (Estados Unidos):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">NumberFormat</span><span class="p">.</span><span class="na">getNumberInstance</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">).</span><span class="na">parse</span><span class="p">(</span><span class="s">"1.234,5"</span><span class="p">)</span><span class="o">?.</span><span class="na">toDouble</span><span class="p">()</span><span class="w">    </span><span class="c1">// 1234.5</span>
+<span class="n">NumberFormat</span><span class="p">.</span><span class="na">getNumberInstance</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">US</span><span class="p">).</span><span class="na">parse</span><span class="p">(</span><span class="s">"1,234.5"</span><span class="p">)</span><span class="o">?.</span><span class="na">toDouble</span><span class="p">()</span><span class="w">   </span><span class="c1">// 1234.5</span></code></pre></div>
+<h3 id="75-una-clase-para-el-dinero">7.5 Una clase para el dinero<a class="anchor" href="#75-una-clase-para-el-dinero" aria-label="Enlace a esta sección">#</a></h3>
+<p>Con lo que viste en <a href="59-kotlin-clases.html">Clases</a>, una <code>value class</code> hace imposible confundir pesos con cantidades:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@JvmInline</span>
+<span class="kd">value</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pesos</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">valor</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">plus</span><span class="p">(</span><span class="n">otro</span><span class="p">:</span><span class="w"> </span><span class="n">Pesos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">otro</span><span class="p">.</span><span class="na">valor</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">times</span><span class="p">(</span><span class="n">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cantidad</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">porcentaje</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="n">porcentaje</span><span class="p">(</span><span class="n">valor</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">))</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valor</span><span class="p">.</span><span class="na">pesos</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="m">18000</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">2</span><span class="w">              </span><span class="c1">// Pesos(36000)</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"Total: </span><span class="si">$</span><span class="n">total</span><span class="s">"</span><span class="p">)</span><span class="w">            </span><span class="c1">// "Total: $36.000" (usa toString)</span>
+<span class="c1">// precio + 2                       // ❌ no compila: 2 no es Pesos</span></code></pre></div>
+<hr />
+<h2 id="8-numeros-y-fechas-para-personas">8. Números y fechas para personas<a class="anchor" href="#8-numeros-y-fechas-para-personas" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="81-decimales-y-porcentajes">8.1 Decimales y porcentajes<a class="anchor" href="#81-decimales-y-porcentajes" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"%.1f"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">,</span><span class="w"> </span><span class="m">4.75</span><span class="p">)</span><span class="w">                               </span><span class="c1">// "4,8"  (calificación del plato)</span>
+<span class="n">NumberFormat</span><span class="p">.</span><span class="na">getPercentInstance</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">).</span><span class="na">format</span><span class="p">(</span><span class="m">0.19</span><span class="p">)</span><span class="w">      </span><span class="c1">// "19 %" (el espacio cambia según el país)</span>
+<span class="n">NumberFormat</span><span class="p">.</span><span class="na">getIntegerInstance</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">).</span><span class="na">format</span><span class="p">(</span><span class="m">1500000</span><span class="p">)</span><span class="w">   </span><span class="c1">// "1.500.000"</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">patron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DecimalFormat</span><span class="p">(</span><span class="s">"#,##0.##"</span><span class="p">,</span><span class="w"> </span><span class="n">DecimalFormatSymbols</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">))</span>
+<span class="n">patron</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">1234.5</span><span class="p">)</span><span class="w">        </span><span class="c1">// "1.234,5"</span>
+<span class="n">patron</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="m">1234.0</span><span class="p">)</span><span class="w">        </span><span class="c1">// "1.234"</span></code></pre></div>
+<p>En el patrón de <code>DecimalFormat</code>: <code>0</code> = dígito obligatorio, <code>#</code> = dígito si hay, <code>,</code> = agrupar miles, <code>.</code> = decimales. Los símbolos reales los pone el <code>Locale</code>.</p>
+<h3 id="82-fechas-y-horas">8.2 Fechas y horas<a class="anchor" href="#82-fechas-y-horas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">java.time.LocalDateTime</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.time.format.DateTimeFormatter</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">ahora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="m">2026</span><span class="p">,</span><span class="w"> </span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">19</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+
+<span class="n">ahora</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">DateTimeFormatter</span><span class="p">.</span><span class="na">ofPattern</span><span class="p">(</span><span class="s">"dd/MM/yyyy HH:mm"</span><span class="p">))</span><span class="w">                     </span><span class="c1">// "03/12/2026 19:05"</span>
+<span class="n">ahora</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">DateTimeFormatter</span><span class="p">.</span><span class="na">ofPattern</span><span class="p">(</span><span class="s">"EEEE d 'de' MMMM"</span><span class="p">,</span><span class="w"> </span><span class="n">COLOMBIA</span><span class="p">))</span><span class="w">           </span><span class="c1">// "jueves 3 de diciembre"</span>
+<span class="n">ahora</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">DateTimeFormatter</span><span class="p">.</span><span class="na">ofPattern</span><span class="p">(</span><span class="s">"h:mm a"</span><span class="p">,</span><span class="w"> </span><span class="n">COLOMBIA</span><span class="p">))</span><span class="w">                     </span><span class="c1">// "7:05 p. m."</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Qué es</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d</code> / <code>dd</code></td>
+<td>Día</td>
+<td><code>3</code> / <code>03</code></td>
+</tr>
+<tr>
+<td><code>M</code> / <code>MM</code> / <code>MMM</code> / <code>MMMM</code></td>
+<td>Mes</td>
+<td><code>12</code> / <code>12</code> / <code>dic</code> / <code>diciembre</code></td>
+</tr>
+<tr>
+<td><code>yyyy</code></td>
+<td>Año</td>
+<td><code>2026</code></td>
+</tr>
+<tr>
+<td><code>EEEE</code></td>
+<td>Día de la semana</td>
+<td><code>jueves</code></td>
+</tr>
+<tr>
+<td><code>H</code> / <code>HH</code></td>
+<td>Hora de 0 a 23</td>
+<td><code>19</code></td>
+</tr>
+<tr>
+<td><code>h</code> + <code>a</code></td>
+<td>Hora de 1 a 12 + a. m./p. m.</td>
+<td><code>7 p. m.</code></td>
+</tr>
+<tr>
+<td><code>mm</code></td>
+<td>Minutos (¡minúscula!)</td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td><code>'texto'</code></td>
+<td>Texto literal</td>
+<td><code>'de'</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><code>MM</code> es mes y <code>mm</code> es minutos. Confundirlos da fechas como <code>03/05/2026</code> a las 7:12 cuando era diciembre.</p>
+</blockquote>
+<hr />
+<h2 id="9-textos-en-android-stringsxml">9. Textos en Android: <code>strings.xml</code><a class="anchor" href="#9-textos-en-android-stringsxml" aria-label="Enlace a esta sección">#</a></h2>
+<p>En una app, los textos que ve la persona van en <code>res/values/strings.xml</code>, no escritos en el código. Así puedes traducir la app (<code>values-en/strings.xml</code>) sin tocar Kotlin.</p>
+<h3 id="91-textos-con-valores">9.1 Textos con valores<a class="anchor" href="#91-textos-con-valores" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;resources&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string</span><span class="w"> </span><span class="na">name=</span><span class="s">"saludo"</span><span class="nt">&gt;</span>Hola,<span class="w"> </span>%1$s<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string</span><span class="w"> </span><span class="na">name=</span><span class="s">"resumen_pedido"</span><span class="nt">&gt;</span>%1$s<span class="w"> </span>pidió<span class="w"> </span>%2$d<span class="w"> </span>platos<span class="w"> </span>por<span class="w"> </span>%3$s<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string</span><span class="w"> </span><span class="na">name=</span><span class="s">"impuesto"</span><span class="nt">&gt;</span>Impoconsumo<span class="w"> </span>%1$d%%<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string</span><span class="w"> </span><span class="na">name=</span><span class="s">"cita"</span><span class="nt">&gt;</span>El<span class="w"> </span>chef<span class="w"> </span>dijo:<span class="w"> </span>\"¡Está<span class="w"> </span>en<span class="w"> </span>su<span class="w"> </span>punto!\"<span class="w"> </span>y<span class="w"> </span>no<span class="w"> </span>hay<span class="w"> </span>\'peros\'<span class="nt">&lt;/string&gt;</span>
+<span class="nt">&lt;/resources&gt;</span></code></pre></div>
+<ul>
+<li>En el XML el <code>$</code> <strong>no</strong> se escapa: <code>%1$s</code> va tal cual.</li>
+<li>Numera siempre los argumentos (<code>%1$s</code>, <code>%2$d</code>): al traducir, el orden de las palabras cambia y así no se rompe.</li>
+<li><code>%%</code> para un <code>%</code>. <code>\'</code> y <code>\"</code> para comillas.</li>
+<li>El precio llega como <strong>texto ya formateado</strong> (<code>%3$s</code>), no como número. Así el formato de moneda lo decide tu función, no el XML.</li>
+</ul>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En Compose</span>
+<span class="n">Text</span><span class="p">(</span><span class="n">stringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">resumen_pedido</span><span class="p">,</span><span class="w"> </span><span class="s">"Laura"</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">128030L</span><span class="p">.</span><span class="na">pesos</span><span class="p">()))</span>
+<span class="c1">// "Laura pidió 3 platos por $128.030"</span>
+
+<span class="c1">// Fuera de Compose (ViewModel no: ahí no hay Context; hazlo en la pantalla)</span>
+<span class="n">context</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">saludo</span><span class="p">,</span><span class="w"> </span><span class="s">"Laura"</span><span class="p">)</span></code></pre></div>
+<h3 id="92-plurales">9.2 Plurales<a class="anchor" href="#92-plurales" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;plurals</span><span class="w"> </span><span class="na">name=</span><span class="s">"platos"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">quantity=</span><span class="s">"one"</span><span class="nt">&gt;</span>%d<span class="w"> </span>plato<span class="nt">&lt;/item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">quantity=</span><span class="s">"other"</span><span class="nt">&gt;</span>%d<span class="w"> </span>platos<span class="nt">&lt;/item&gt;</span>
+<span class="nt">&lt;/plurals&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Text</span><span class="p">(</span><span class="n">pluralStringResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">plurals</span><span class="p">.</span><span class="na">platos</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">cantidad</span><span class="p">))</span>
+<span class="c1">// 1 → "1 plato", 3 → "3 platos"</span></code></pre></div>
+<p>El primer <code>cantidad</code> elige la forma (<code>one</code>, <code>other</code>…) y el segundo es el valor que reemplaza a <code>%d</code>.</p>
+<h3 id="93-un-texto-con-partes-en-negrita-annotatedstring">9.3 Un texto con partes en negrita: <code>AnnotatedString</code><a class="anchor" href="#93-un-texto-con-partes-en-negrita-annotatedstring" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildAnnotatedString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">append</span><span class="p">(</span><span class="s">"Total a pagar: "</span><span class="p">)</span>
+<span class="w">    </span><span class="n">withStyle</span><span class="p">(</span><span class="n">SpanStyle</span><span class="p">(</span><span class="n">fontWeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FontWeight</span><span class="p">.</span><span class="na">Bold</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primary</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">append</span><span class="p">(</span><span class="m">128030L</span><span class="p">.</span><span class="na">pesos</span><span class="p">())</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">Text</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span></code></pre></div>
+<h3 id="94-un-campo-de-precio-con-puntos-de-miles-mientras-escribes">9.4 Un campo de precio con puntos de miles mientras escribes<a class="anchor" href="#94-un-campo-de-precio-con-puntos-de-miles-mientras-escribes" aria-label="Enlace a esta sección">#</a></h3>
+<p>Con el <code>TextField</code> basado en estado (<code>TextFieldState</code>), guardas <strong>solo los dígitos</strong> y le pides a Compose que <strong>muestre</strong> los puntos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">/** Solo deja escribir números. */</span>
+<span class="kd">object</span><span class="w"> </span><span class="nc">SoloDigitos</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">InputTransformation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">TextFieldBuffer</span><span class="p">.</span><span class="nf">transformInput</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">asCharSequence</span><span class="p">().</span><span class="na">all</span><span class="p">(</span><span class="kt">Char</span><span class="o">::</span><span class="n">isDigit</span><span class="p">))</span><span class="w"> </span><span class="n">revertAllChanges</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/** Muestra 1250000 como 1.250.000 (el texto guardado sigue siendo 1250000). */</span>
+<span class="kd">object</span><span class="w"> </span><span class="nc">PuntosDeMiles</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">OutputTransformation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">TextFieldBuffer</span><span class="p">.</span><span class="nf">transformOutput</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="n">downTo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="n">insert</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="s">"."</span><span class="p">)</span><span class="w">      </span><span class="c1">// de derecha a izquierda</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">CampoPrecio</span><span class="p">(</span><span class="n">estado</span><span class="p">:</span><span class="w"> </span><span class="n">TextFieldState</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">        </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">,</span>
+<span class="w">        </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Precio"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"\</span><span class="err">$</span><span class="s"> "</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">inputTransformation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SoloDigitos</span><span class="p">.</span><span class="na">maxLength</span><span class="p">(</span><span class="m">10</span><span class="p">),</span>
+<span class="w">        </span><span class="n">outputTransformation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PuntosDeMiles</span><span class="p">,</span>
+<span class="w">        </span><span class="n">keyboardOptions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyboardOptions</span><span class="p">(</span><span class="n">keyboardType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyboardType</span><span class="p">.</span><span class="na">Number</span><span class="p">),</span>
+<span class="w">        </span><span class="n">lineLimits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextFieldLineLimits</span><span class="p">.</span><span class="na">SingleLine</span><span class="p">,</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modifier</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// En la pantalla (en un ViewModel sería: val estadoPrecio = TextFieldState())</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">estadoPrecio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberTextFieldState</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="kt">Long?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estadoPrecio</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">toString</span><span class="p">().</span><span class="na">toLongOrNull</span><span class="p">()</span><span class="w">       </span><span class="c1">// 1250000, sin puntos</span></code></pre></div>
+<p>Insertamos de derecha a izquierda para que cada punto no mueva la posición de los siguientes. Y como el punto se añade solo <strong>al mostrar</strong>, el cursor y el borrado funcionan solos: Compose sabe qué caracteres son "de mentiras".</p>
+<blockquote>
+<p><code>OutlinedTextField(state = …)</code> llegó a Material 3 en la versión 1.4. Con la versión de <code>value</code> + <code>onValueChange</code> lo mismo se hace con una <code>VisualTransformation</code> y un <code>OffsetMapping</code> (más código, y hay que calcular a mano dónde queda el cursor).</p>
+</blockquote>
+<hr />
+<h2 id="10-tildes-n-y-emojis">10. Tildes, ñ y emojis<a class="anchor" href="#10-tildes-n-y-emojis" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="101-buscar-sin-importar-las-tildes">10.1 Buscar sin importar las tildes<a class="anchor" href="#101-buscar-sin-importar-las-tildes" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si la persona escribe "ajiaco" y el plato se llama "Ajíaco", <code>contains</code> no lo encuentra. Quita las tildes a los dos antes de comparar:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">java.text.Normalizer</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="nf">sinTildes</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">Normalizer</span><span class="p">.</span><span class="na">normalize</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">Normalizer</span><span class="p">.</span><span class="na">Form</span><span class="p">.</span><span class="na">NFD</span><span class="p">)</span><span class="w">          </span><span class="c1">// "í" → "i" + tilde suelta</span>
+<span class="w">        </span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="n">Regex</span><span class="p">(</span><span class="s">"\\p{Mn}+"</span><span class="p">),</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w">                       </span><span class="c1">// quita las tildes sueltas</span>
+
+<span class="s">"Ajíaco Santafereño"</span><span class="p">.</span><span class="na">sinTildes</span><span class="p">()</span><span class="w">                            </span><span class="c1">// "Ajiaco Santafereno"</span>
+<span class="s">"Ajíaco"</span><span class="p">.</span><span class="na">sinTildes</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="s">"ajiaco"</span><span class="p">.</span><span class="na">sinTildes</span><span class="p">(),</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">   </span><span class="c1">// true</span></code></pre></div>
+<blockquote>
+<p>Ojo: también convierte <code>ñ</code> en <code>n</code>. Para <strong>buscar</strong> está bien. Para <strong>mostrar</strong>, usa siempre el texto original.</p>
+</blockquote>
+<h3 id="102-ordenar-en-espanol">10.2 Ordenar en español<a class="anchor" href="#102-ordenar-en-espanol" aria-label="Enlace a esta sección">#</a></h3>
+<p>El orden normal compara códigos Unicode: las mayúsculas van antes que las minúsculas y las letras con tilde se van al final. <code>Collator</code> ordena como un diccionario:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">platos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"Papas"</span><span class="p">,</span><span class="w"> </span><span class="s">"banano"</span><span class="p">,</span><span class="w"> </span><span class="s">"Óbleas"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ñame"</span><span class="p">,</span><span class="w"> </span><span class="s">"natilla"</span><span class="p">)</span>
+
+<span class="n">platos</span><span class="p">.</span><span class="na">sorted</span><span class="p">()</span>
+<span class="c1">// [Bandeja, Papas, banano, natilla, Ñame, Óbleas]  ← mayúsculas primero y las tildes al final</span>
+
+<span class="n">platos</span><span class="p">.</span><span class="na">sortedWith</span><span class="p">(</span><span class="n">java</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">Collator</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">))</span>
+<span class="c1">// [banano, Bandeja, natilla, Ñame, Óbleas, Papas]  ← como en el diccionario</span></code></pre></div>
+<h3 id="103-length-no-es-cuantas-letras-ves">10.3 <code>length</code> no es "cuántas letras ves"<a class="anchor" href="#103-length-no-es-cuantas-letras-ves" aria-label="Enlace a esta sección">#</a></h3>
+<p>Kotlin guarda el texto en UTF-16. Algunos caracteres (emojis, símbolos raros) ocupan <strong>dos o más</strong> posiciones:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="s">"Ajiaco"</span><span class="p">.</span><span class="na">length</span><span class="w">            </span><span class="c1">// 6</span>
+<span class="s">"🌶️"</span><span class="p">.</span><span class="na">length</span><span class="w">                </span><span class="c1">// 3: el chile ocupa 2 y hay un selector invisible</span>
+<span class="s">"🌶️"</span><span class="p">.</span><span class="na">codePointCount</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="s">"🌶️"</span><span class="p">.</span><span class="na">length</span><span class="p">)</span><span class="w">   </span><span class="c1">// 2 puntos de código</span></code></pre></div>
+<p>Para limitar un nombre a "20 letras" con emojis, <code>take(20)</code> puede <strong>partir un emoji por la mitad</strong>. En la mayoría de apps basta con contar <code>length</code>; si los emojis importan, usa <code>BreakIterator.getCharacterInstance()</code> para contar lo que la persona ve.</p>
+<hr />
+<h2 id="11-expresiones-regulares-regex">11. Expresiones regulares (<code>Regex</code>)<a class="anchor" href="#11-expresiones-regulares-regex" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una <code>Regex</code> describe un <strong>patrón</strong> de texto. Sirve para validar, buscar y extraer.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">celular</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Regex</span><span class="p">(</span><span class="s">"""^3\d{9}</span><span class="err">$</span><span class="s">"""</span><span class="p">)</span><span class="w">                 </span><span class="c1">// empieza por 3 y tiene 10 dígitos</span>
+<span class="n">celular</span><span class="p">.</span><span class="na">matches</span><span class="p">(</span><span class="s">"3001234567"</span><span class="p">)</span><span class="w">                       </span><span class="c1">// true</span>
+<span class="n">celular</span><span class="p">.</span><span class="na">matches</span><span class="p">(</span><span class="s">"300 123 4567"</span><span class="p">)</span><span class="w">                     </span><span class="c1">// false</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">precioEnTexto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Regex</span><span class="p">(</span><span class="s">"""\</span><span class="err">$</span><span class="s">\s?([\d.]+)"""</span><span class="p">)</span><span class="w">      </span><span class="c1">// "$ 18.000" o "$18.000"</span>
+<span class="n">precioEnTexto</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="s">"Ajiaco \</span><span class="err">$</span><span class="s"> 18.000 y Arepa \</span><span class="si">$</span><span class="n">6</span><span class="s">.000"</span><span class="p">)</span><span class="o">?.</span><span class="na">groupValues</span><span class="o">?.</span><span class="na">get</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w">    </span><span class="c1">// "18.000"</span>
+<span class="n">precioEnTexto</span><span class="p">.</span><span class="na">findAll</span><span class="p">(</span><span class="s">"Ajiaco \</span><span class="err">$</span><span class="s"> 18.000 y Arepa \</span><span class="si">$</span><span class="n">6</span><span class="s">.000"</span><span class="p">).</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">groupValues</span><span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w"> </span><span class="p">}.</span><span class="na">toList</span><span class="p">()</span>
+<span class="c1">// [18.000, 6.000]</span>
+
+<span class="s">"Mesa   4"</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="n">Regex</span><span class="p">(</span><span class="s">"""\s+"""</span><span class="p">),</span><span class="w"> </span><span class="s">" "</span><span class="p">)</span><span class="w">           </span><span class="c1">// "Mesa 4"</span>
+<span class="s">"3001234567"</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="n">Regex</span><span class="p">(</span><span class="s">"""(\d{3})(\d{3})(\d{4})"""</span><span class="p">),</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">1</span><span class="s"> </span><span class="si">$</span><span class="n">2</span><span class="s"> </span><span class="si">$</span><span class="n">3</span><span class="s">"</span><span class="p">)</span><span class="w">    </span><span class="c1">// "300 123 4567"</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\d</code></td>
+<td>Un dígito</td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>Un espacio (o tabulación, salto…)</td>
+</tr>
+<tr>
+<td><code>\w</code></td>
+<td>Letra, dígito o <code>_</code></td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Cualquier carácter (<code>\.</code> para un punto de verdad)</td>
+</tr>
+<tr>
+<td><code>?</code> / <code>*</code> / <code>+</code></td>
+<td>0 o 1 / 0 o más / 1 o más</td>
+</tr>
+<tr>
+<td><code>{3}</code> / <code>{2,4}</code></td>
+<td>Exactamente 3 / entre 2 y 4</td>
+</tr>
+<tr>
+<td><code>[abc]</code> / <code>[^abc]</code></td>
+<td>Uno de esos / ninguno de esos</td>
+</tr>
+<tr>
+<td><code>^</code> / <code>$</code></td>
+<td>Inicio / fin del texto</td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>Grupo para extraer (<code>groupValues[1]</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Escribe las regex en <strong>raw strings</strong> (<code>"""\d+"""</code>): así no tienes que duplicar cada <code>\</code>. En un texto normal sería <code>"\\d+"</code>.</p>
+<p>En el texto de reemplazo, <code>$1</code> es "el grupo 1". No hace falta escaparlo: un nombre de variable no puede empezar por un número, así que Kotlin deja <code>$1</code> como texto.</p>
+</blockquote>
+<hr />
+<h2 id="12-proyecto-la-factura-de-tatisnela-consola">12. Proyecto: la factura de TatisNela (consola)<a class="anchor" href="#12-proyecto-la-factura-de-tatisnela-consola" aria-label="Enlace a esta sección">#</a></h2>
+<p>Pega esto en <a href="https://play.kotlinlang.org" target="_blank" rel="noopener">play.kotlinlang.org</a> y ejecútalo.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">import</span><span class="w"> </span><span class="nn">java.math.BigDecimal</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.math.RoundingMode</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.text.Normalizer</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">java.util.Locale</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">COLOMBIA</span><span class="p">:</span><span class="w"> </span><span class="n">Locale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Locale</span><span class="p">.</span><span class="na">forLanguageTag</span><span class="p">(</span><span class="s">"es-CO"</span><span class="p">)</span>
+<span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ANCHO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40</span>
+
+<span class="c1">// ---------- Dinero ----------</span>
+
+<span class="nd">@JvmInline</span>
+<span class="kd">value</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Pesos</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">valor</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">plus</span><span class="p">(</span><span class="n">otro</span><span class="p">:</span><span class="w"> </span><span class="n">Pesos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">otro</span><span class="p">.</span><span class="na">valor</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">times</span><span class="p">(</span><span class="n">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cantidad</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">porcentaje</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span>
+<span class="w">        </span><span class="n">BigDecimal</span><span class="p">(</span><span class="n">valor</span><span class="p">).</span><span class="na">multiply</span><span class="p">(</span><span class="n">BigDecimal</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">divide</span><span class="p">(</span><span class="n">BigDecimal</span><span class="p">(</span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">RoundingMode</span><span class="p">.</span><span class="na">HALF_UP</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">toLong</span><span class="p">()</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">toString</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"%,d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">COLOMBIA</span><span class="p">,</span><span class="w"> </span><span class="n">kotlin</span><span class="p">.</span><span class="na">math</span><span class="p">.</span><span class="na">abs</span><span class="p">(</span><span class="n">valor</span><span class="p">))</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">valor</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="s">"-\</span><span class="err">$</span><span class="si">$</span><span class="n">numero</span><span class="s">"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"\</span><span class="err">$</span><span class="si">$</span><span class="n">numero</span><span class="s">"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ---------- Textos ----------</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="nf">centrar</span><span class="p">(</span><span class="n">ancho</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ANCHO</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" "</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">maxOf</span><span class="p">((</span><span class="n">ancho</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">this</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="nf">sinTildes</span><span class="p">()</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">Normalizer</span><span class="p">.</span><span class="na">normalize</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">Normalizer</span><span class="p">.</span><span class="na">Form</span><span class="p">.</span><span class="na">NFD</span><span class="p">).</span><span class="na">replace</span><span class="p">(</span><span class="n">Regex</span><span class="p">(</span><span class="s">"\\p{Mn}+"</span><span class="p">),</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="nf">aPesos</span><span class="p">():</span><span class="w"> </span><span class="n">Pesos?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">filter</span><span class="p">(</span><span class="kt">Char</span><span class="o">::</span><span class="n">isDigit</span><span class="p">).</span><span class="na">toLongOrNull</span><span class="p">()</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="o">::</span><span class="n">Pesos</span><span class="p">)</span>
+
+<span class="c1">// ---------- Factura ----------</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Linea</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">precio</span><span class="p">:</span><span class="w"> </span><span class="n">Pesos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cantidad</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">factura</span><span class="p">(</span><span class="n">numero</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">cliente</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">lineas</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Linea</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">subtotal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lineas</span><span class="p">.</span><span class="na">fold</span><span class="p">(</span><span class="n">Pesos</span><span class="p">(</span><span class="m">0</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">suma</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">suma</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="na">total</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">impoconsumo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subtotal</span><span class="p">.</span><span class="na">porcentaje</span><span class="p">(</span><span class="m">8</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">propina</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subtotal</span><span class="p">.</span><span class="na">porcentaje</span><span class="p">(</span><span class="m">10</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subtotal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">impoconsumo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">propina</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">fila</span><span class="p">(</span><span class="n">concepto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">valor</span><span class="p">:</span><span class="w"> </span><span class="n">Pesos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"%-25s %14s"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">concepto</span><span class="p">,</span><span class="w"> </span><span class="n">valor</span><span class="p">)</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">buildString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"="</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">ANCHO</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"TATISNELA"</span><span class="p">.</span><span class="na">centrar</span><span class="p">())</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"Factura N.º %05d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">numero</span><span class="p">).</span><span class="na">centrar</span><span class="p">())</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"Mesa %d · %s"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">mesa</span><span class="p">,</span><span class="w"> </span><span class="n">cliente</span><span class="p">).</span><span class="na">centrar</span><span class="p">())</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"-"</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">ANCHO</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"%-20s %4s %14s"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Plato"</span><span class="p">,</span><span class="w"> </span><span class="s">"Cant"</span><span class="p">,</span><span class="w"> </span><span class="s">"Total"</span><span class="p">))</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">lineas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"%-20s %4d %14s"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">l</span><span class="p">.</span><span class="na">plato</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="m">20</span><span class="p">),</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="na">cantidad</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="na">total</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"-"</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">ANCHO</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="n">fila</span><span class="p">(</span><span class="s">"Subtotal"</span><span class="p">,</span><span class="w"> </span><span class="n">subtotal</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="n">fila</span><span class="p">(</span><span class="s">"Impoconsumo 8%"</span><span class="p">,</span><span class="w"> </span><span class="n">impoconsumo</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="n">fila</span><span class="p">(</span><span class="s">"Propina sugerida 10%"</span><span class="p">,</span><span class="w"> </span><span class="n">propina</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="s">"="</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">ANCHO</span><span class="p">))</span>
+<span class="w">        </span><span class="n">appendLine</span><span class="p">(</span><span class="n">fila</span><span class="p">(</span><span class="s">"TOTAL"</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">))</span>
+<span class="w">        </span><span class="n">append</span><span class="p">(</span><span class="s">"="</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">ANCHO</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lineas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Linea</span><span class="p">(</span><span class="s">"Ajiaco santafereño"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="m">18000</span><span class="p">)),</span>
+<span class="w">        </span><span class="n">Linea</span><span class="p">(</span><span class="s">"Bandeja paisa"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="m">32000</span><span class="p">)),</span>
+<span class="w">        </span><span class="n">Linea</span><span class="p">(</span><span class="s">"Limonada de coco"</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="m">9500</span><span class="p">)),</span>
+<span class="w">        </span><span class="n">Linea</span><span class="p">(</span><span class="s">"Arepa con queso"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">Pesos</span><span class="p">(</span><span class="m">6000</span><span class="p">)),</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">factura</span><span class="p">(</span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">37</span><span class="p">,</span><span class="w"> </span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">cliente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Laura Pérez"</span><span class="p">,</span><span class="w"> </span><span class="n">lineas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lineas</span><span class="p">))</span>
+
+<span class="w">    </span><span class="c1">// Lo que escribe la persona</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">escrito</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\</span><span class="err">$</span><span class="s"> 18.000"</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Escribió \"</span><span class="si">$</span><span class="n">escrito</span><span class="s">\" → </span><span class="si">${</span><span class="n">escrito</span><span class="p">.</span><span class="na">aPesos</span><span class="p">()</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// Buscar sin tildes</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">busqueda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AJIACO"</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">encontrado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lineas</span><span class="p">.</span><span class="na">firstOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">plato</span><span class="p">.</span><span class="na">sinTildes</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">busqueda</span><span class="p">.</span><span class="na">sinTildes</span><span class="p">(),</span><span class="w"> </span><span class="n">ignoreCase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Busqué \"</span><span class="si">$</span><span class="n">busqueda</span><span class="s">\" → </span><span class="si">${</span><span class="n">encontrado</span><span class="o">?.</span><span class="na">plato</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"</span><span class="n">nada</span><span class="s">"</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// Plantilla con posiciones</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"%1\</span><span class="si">$</span><span class="n">s</span><span class="s">, gracias por venir. ¡Vuelve pronto, %1\</span><span class="si">$</span><span class="n">s</span><span class="s">!"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"Laura"</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<p>Salida:</p>
+<div class="code"><div class="code-head"><span>text</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>========================================
+               TATISNELA
+           Factura N.º 00037
+          Mesa 4 · Laura Pérez
+----------------------------------------
+Plato                Cant          Total
+Ajiaco santafereño      2        $36.000
+Bandeja paisa           1        $32.000
+Limonada de coco        3        $28.500
+Arepa con queso         2        $12.000
+----------------------------------------
+Subtotal                        $108.500
+Impoconsumo 8%                    $8.680
+Propina sugerida 10%             $10.850
+========================================
+TOTAL                           $128.030
+========================================
+Escribió "$ 18.000" → $18.000
+Busqué "AJIACO" → Ajiaco santafereño
+Laura, gracias por venir. ¡Vuelve pronto, Laura!</code></pre></div>
+<p>Qué usa de este tema:</p>
+<ul>
+<li><code>\$</code> para el signo de pesos y <code>%,d</code> con <code>Locale</code> para los puntos de miles.</li>
+<li><code>%-20s</code> y <code>%14s</code> para las columnas, <code>%05d</code> para el número de factura y <code>%1$s</code> para repetir el nombre.</li>
+<li><code>"Impoconsumo 8%"</code> va como <strong>valor</strong> de <code>%s</code>, no dentro de la plantilla, así que su <code>%</code> no molesta. Si lo pusieras en la plantilla, tendrías que escribir <code>8%%</code>.</li>
+<li><code>BigDecimal</code> con <code>HALF_UP</code> para que los porcentajes no pierdan pesos.</li>
+<li><code>buildString</code>, <code>take</code>, <code>repeat</code>, <code>filter</code>, <code>Normalizer</code>.</li>
+</ul>
+<blockquote>
+<p>En Colombia los restaurantes cobran el <strong>impuesto al consumo</strong> (8 %) en lugar del IVA, y la propina es <strong>voluntaria</strong>: por eso dice "sugerida". Los valores del ejemplo son para practicar; confirma con un contador antes de facturar de verdad.</p>
+</blockquote>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meter un valor en un texto</td>
+<td><code>"Hola $nombre"</code>, <code>"Total ${a * b}"</code></td>
+</tr>
+<tr>
+<td>Una propiedad dentro del texto</td>
+<td><code>"${pedido.total}"</code> (con llaves)</td>
+</tr>
+<tr>
+<td>Un <code>$</code> literal</td>
+<td><code>"\$"</code> (o <code>"${'$'}"</code> en raw strings)</td>
+</tr>
+<tr>
+<td>Muchos <code>$</code> literales</td>
+<td><code>$$"""…$$variable…"""</code> (Kotlin 2.2+)</td>
+</tr>
+<tr>
+<td>Texto de varias líneas</td>
+<td><code>"""…""".trimIndent()</code></td>
+</tr>
+<tr>
+<td>Comparar sin mayúsculas</td>
+<td><code>a.equals(b, ignoreCase = true)</code></td>
+</tr>
+<tr>
+<td>Sacar un pedazo sin riesgo</td>
+<td><code>substringBefore</code>, <code>substringAfter</code>, <code>take</code>, <code>drop</code></td>
+</tr>
+<tr>
+<td>Unir una lista</td>
+<td><code>joinToString(", ")</code></td>
+</tr>
+<tr>
+<td>Texto largo en un bucle</td>
+<td><code>buildString { append… }</code></td>
+</tr>
+<tr>
+<td>Decimales</td>
+<td><code>"%.2f".format(x)</code></td>
+</tr>
+<tr>
+<td>Ancho y alineación</td>
+<td><code>"%-20s"</code> (izquierda), <code>"%10s"</code> (derecha), <code>"%05d"</code> (ceros)</td>
+</tr>
+<tr>
+<td>Separador de miles colombiano</td>
+<td><code>"%,d".format(Locale.forLanguageTag("es-CO"), n)</code></td>
+</tr>
+<tr>
+<td>Reordenar argumentos</td>
+<td><code>"%2\$s %1\$s"</code> en Kotlin, <code>%2$s %1$s</code> en <code>strings.xml</code></td>
+</tr>
+<tr>
+<td>Un <code>%</code> literal en <code>format</code></td>
+<td><code>%%</code></td>
+</tr>
+<tr>
+<td>Pesos colombianos</td>
+<td><code>Long</code> + <code>"\$" + "%,d".format(COLOMBIA, n)</code></td>
+</tr>
+<tr>
+<td>Formato oficial de moneda</td>
+<td><code>NumberFormat.getCurrencyInstance(locale)</code></td>
+</tr>
+<tr>
+<td>Porcentajes de dinero</td>
+<td><code>BigDecimal</code> + <code>RoundingMode.HALF_UP</code></td>
+</tr>
+<tr>
+<td>Leer lo que escribió la persona</td>
+<td><code>filter(Char::isDigit).toLongOrNull()</code></td>
+</tr>
+<tr>
+<td>Fechas legibles</td>
+<td><code>DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", COLOMBIA)</code></td>
+</tr>
+<tr>
+<td>Textos traducibles con valores</td>
+<td><code>strings.xml</code> + <code>stringResource(R.string.x, a, b)</code></td>
+</tr>
+<tr>
+<td>Plurales</td>
+<td><code>&lt;plurals&gt;</code> + <code>pluralStringResource</code></td>
+</tr>
+<tr>
+<td>Campo de precio con puntos</td>
+<td><code>TextFieldState</code> + <code>OutputTransformation</code></td>
+</tr>
+<tr>
+<td>Buscar sin tildes</td>
+<td><code>Normalizer.normalize(…, NFD)</code> + quitar <code>\p{Mn}</code></td>
+</tr>
+<tr>
+<td>Ordenar en español</td>
+<td><code>sortedWith(Collator.getInstance(COLOMBIA))</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Qué pasa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"$pedido.total"</code></td>
+<td>Muestra <code>Pedido(...).total</code></td>
+<td><code>"${pedido.total}"</code></td>
+</tr>
+<tr>
+<td><code>"Precio: $$precio"</code> pensando que da <code>$$18000</code></td>
+<td>Da <code>$18000</code> (un <code>$</code> suelto es texto) y confunde al que lee</td>
+<td><code>"\$$precio"</code>, claro y explícito</td>
+</tr>
+<tr>
+<td><code>"%1$s".format(x)</code> en Kotlin</td>
+<td>No compila: busca la variable <code>s</code></td>
+<td><code>"%1\$s"</code></td>
+</tr>
+<tr>
+<td><code>"Descuento 10%".format()</code></td>
+<td>Se cae por el <code>%</code> suelto</td>
+<td><code>10%%</code></td>
+</tr>
+<tr>
+<td><code>"%d".format(2.5)</code></td>
+<td><code>IllegalFormatConversionException</code></td>
+<td><code>%f</code> para decimales, <code>%d</code> para enteros</td>
+</tr>
+<tr>
+<td><code>"%,d".format(n)</code> sin <code>Locale</code></td>
+<td>En un teléfono en inglés sale <code>18,000</code></td>
+<td>Pasa <code>Locale.forLanguageTag("es-CO")</code></td>
+</tr>
+<tr>
+<td>Dinero en <code>Double</code></td>
+<td><code>0.1 + 0.2 = 0.30000000000000004</code></td>
+<td><code>Long</code> (pesos o centavos) o <code>BigDecimal</code></td>
+</tr>
+<tr>
+<td><code>BigDecimal(0.1)</code></td>
+<td>Copia el error del <code>Double</code></td>
+<td><code>BigDecimal("0.1")</code></td>
+</tr>
+<tr>
+<td>Comparar el texto de <code>NumberFormat</code> con un espacio normal</td>
+<td>La prueba falla por el espacio duro <code>\u00A0</code></td>
+<td>Normaliza el espacio o usa tu función propia</td>
+</tr>
+<tr>
+<td><code>"18.000".toLong()</code></td>
+<td><code>NumberFormatException</code></td>
+<td>Quita los puntos: <code>filter(Char::isDigit)</code></td>
+</tr>
+<tr>
+<td><code>mm</code> en lugar de <code>MM</code> en fechas</td>
+<td>Sale el minuto donde iba el mes</td>
+<td><code>MM</code> = mes, <code>mm</code> = minutos</td>
+</tr>
+<tr>
+<td>Textos de la interfaz escritos en el código</td>
+<td>No se pueden traducir</td>
+<td><code>strings.xml</code></td>
+</tr>
+<tr>
+<td><code>substring(0, 20)</code> con un nombre corto</td>
+<td><code>StringIndexOutOfBoundsException</code></td>
+<td><code>take(20)</code></td>
+</tr>
+<tr>
+<td>Columnas alineadas con fuente normal</td>
+<td>Se ven torcidas</td>
+<td><code>FontFamily.Monospace</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>El <code>$</code>.</strong> Escribe de tres formas distintas un texto que imprima <code>Total: $36.000</code> a partir de <code>val total = 36000</code>. ¿Cuál es la más clara?</li>
+<li><strong>Columnas.</strong> Imprime el menú del día con el nombre alineado a la izquierda (25 caracteres) y el precio a la derecha (12), usando <code>Long.pesos()</code>.</li>
+<li><strong>Dólares.</strong> Convierte el total de la factura a dólares con una tasa de <code>4100</code> pesos por dólar usando <code>BigDecimal</code> con 2 decimales, y muéstralo con <code>NumberFormat.getCurrencyInstance(Locale.US)</code>.</li>
+<li><strong>Placa y celular.</strong> Escribe una <code>Regex</code> para placas de carro colombianas (<code>ABC123</code>) y otra para celulares (<code>3XX XXX XXXX</code>, con o sin espacios). Pruébalas con 5 casos cada una.</li>
+<li><strong>Propina elegida.</strong> Cambia <code>factura()</code> para recibir el porcentaje de propina (0, 10 o 15). Si es 0, la línea de propina no debe aparecer.</li>
+<li><strong><code>strings.xml</code>.</strong> Crea el recurso <code>resumen_pedido</code> con tres argumentos numerados y su traducción en <code>values-en</code>, donde el orden de las palabras cambia.</li>
+<li><strong>Campo de precio.</strong> Usa <code>CampoPrecio</code> en una pantalla de Compose y muestra debajo, en vivo, el valor con impoconsumo usando <code>Pesos.porcentaje(8)</code>.</li>
+<li><strong>Total en letras (reto).</strong> Escribe <code>Long.enLetras()</code> que convierta <code>128030</code> en <code>"ciento veintiocho mil treinta pesos"</code>, como en los cheques.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://kotlinlang.org/docs/strings.html" target="_blank" rel="noopener">Strings (kotlinlang.org)</a></li>
+<li><a href="https://kotlinlang.org/docs/strings.html#multi-dollar-string-interpolation" target="_blank" rel="noopener">Interpolación con varios <code>$</code> (Kotlin 2.2)</a></li>
+<li><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/format.html" target="_blank" rel="noopener"><code>String.format</code> en Kotlin</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Formatter.html" target="_blank" rel="noopener"><code>java.util.Formatter</code>: la sintaxis completa de <code>%</code></a></li>
+<li><a href="https://developer.android.com/reference/java/text/NumberFormat" target="_blank" rel="noopener"><code>NumberFormat</code></a></li>
+<li><a href="https://developer.android.com/reference/android/icu/number/NumberFormatter" target="_blank" rel="noopener"><code>NumberFormatter</code> de ICU en Android</a></li>
+<li><a href="https://developer.android.com/reference/java/math/BigDecimal" target="_blank" rel="noopener"><code>BigDecimal</code></a></li>
+<li><a href="https://developer.android.com/reference/java/time/format/DateTimeFormatter" target="_blank" rel="noopener"><code>DateTimeFormatter</code></a></li>
+<li><a href="https://developer.android.com/guide/topics/resources/string-resource" target="_blank" rel="noopener">Recursos de texto en Android (strings, plurales, formato)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/text/user-input" target="_blank" rel="noopener">Campos de texto en Compose: transformaciones de entrada y salida</a></li>
+<li><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-regex/" target="_blank" rel="noopener">Expresiones regulares en Kotlin (<code>Regex</code>)</a></li>
+<li><a href="https://play.kotlinlang.org" target="_blank" rel="noopener">Kotlin Playground</a></li>
+</ul><nav class="pager"><a class="prev" href="36-kotlin-tipos-datos.html"><small>← Anterior</small><span>Variables y tipos de datos</span></a><a class="next" href="37-kotlin-control-flujo.html"><small>Siguiente →</small><span>Expresiones, control de flujo y bucles</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-un-texto-es-una-fila-de-caracteres-que-no-cambia">1. La idea: un texto es una fila de caracteres que no cambia</a><a class="lvl-2" href="#2-escribir-textos">2. Escribir textos</a><a class="lvl-3" href="#21-caracteres-especiales-escapes">2.1 Caracteres especiales (escapes)</a><a class="lvl-3" href="#22-textos-de-varias-lineas-raw-strings">2.2 Textos de varias líneas (raw strings)</a><a class="lvl-2" href="#3-plantillas-y-el-signo">3. Plantillas y el signo $</a><a class="lvl-3" href="#31-meter-valores-dentro-del-texto">3.1 Meter valores dentro del texto</a><a class="lvl-3" href="#32-escribir-un-de-verdad-precios">3.2 Escribir un $ de verdad (precios)</a><a class="lvl-3" href="#33-interpolacion-con-varios-kotlin-22">3.3 Interpolación con varios $ (Kotlin 2.2+)</a><a class="lvl-2" href="#4-las-funciones-que-mas-vas-a-usar">4. Las funciones que más vas a usar</a><a class="lvl-3" href="#41-comparar">4.1 Comparar</a><a class="lvl-3" href="#42-buscar">4.2 Buscar</a><a class="lvl-3" href="#43-sacar-un-pedazo">4.3 Sacar un pedazo</a><a class="lvl-3" href="#44-transformar">4.4 Transformar</a><a class="lvl-3" href="#45-dividir-y-unir">4.5 Dividir y unir</a><a class="lvl-3" href="#46-validar">4.6 Validar</a><a class="lvl-2" href="#5-construir-textos-largos-buildstring">5. Construir textos largos: buildString</a><a class="lvl-2" href="#6-format-la-herramienta-para-dar-formato">6. format: la herramienta para dar formato</a><a class="lvl-3" href="#61-la-forma-completa-de-un">6.1 La forma completa de un %</a><a class="lvl-3" href="#62-los-tipos">6.2 Los tipos</a><a class="lvl-3" href="#63-ancho-alineacion-y-banderas">6.3 Ancho, alineación y banderas</a><a class="lvl-3" href="#64-el-dentro-de-format-posicion-del-argumento">6.4 El $ dentro de format: posición del argumento</a><a class="lvl-3" href="#65-el-idioma-locale-cambia-los-separadores">6.5 El idioma (Locale) cambia los separadores</a><a class="lvl-3" href="#66-errores-tipicos-de-format">6.6 Errores típicos de format</a><a class="lvl-2" href="#7-dinero-pesos-colombianos-y-otras-monedas">7. Dinero: pesos colombianos y otras monedas</a><a class="lvl-3" href="#71-como-guardar-el-dinero">7.1 Cómo guardar el dinero</a><a class="lvl-3" href="#72-poner-el-y-los-puntos-a-mano">7.2 Poner el $ y los puntos: a mano</a><a class="lvl-3" href="#73-numberformat-el-formato-oficial-de-cada-pais">7.3 NumberFormat: el formato oficial de cada país</a><a class="lvl-3" href="#74-leer-un-precio-que-escribe-la-persona">7.4 Leer un precio que escribe la persona</a><a class="lvl-3" href="#75-una-clase-para-el-dinero">7.5 Una clase para el dinero</a><a class="lvl-2" href="#8-numeros-y-fechas-para-personas">8. Números y fechas para personas</a><a class="lvl-3" href="#81-decimales-y-porcentajes">8.1 Decimales y porcentajes</a><a class="lvl-3" href="#82-fechas-y-horas">8.2 Fechas y horas</a><a class="lvl-2" href="#9-textos-en-android-stringsxml">9. Textos en Android: strings.xml</a><a class="lvl-3" href="#91-textos-con-valores">9.1 Textos con valores</a><a class="lvl-3" href="#92-plurales">9.2 Plurales</a><a class="lvl-3" href="#93-un-texto-con-partes-en-negrita-annotatedstring">9.3 Un texto con partes en negrita: AnnotatedString</a><a class="lvl-3" href="#94-un-campo-de-precio-con-puntos-de-miles-mientras-escribes">9.4 Un campo de precio con puntos de miles mientras escribes</a><a class="lvl-2" href="#10-tildes-n-y-emojis">10. Tildes, ñ y emojis</a><a class="lvl-3" href="#101-buscar-sin-importar-las-tildes">10.1 Buscar sin importar las tildes</a><a class="lvl-3" href="#102-ordenar-en-espanol">10.2 Ordenar en español</a><a class="lvl-3" href="#103-length-no-es-cuantas-letras-ves">10.3 length no es &quot;cuántas letras ves&quot;</a><a class="lvl-2" href="#11-expresiones-regulares-regex">11. Expresiones regulares (Regex)</a><a class="lvl-2" href="#12-proyecto-la-factura-de-tatisnela-consola">12. Proyecto: la factura de TatisNela (consola)</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

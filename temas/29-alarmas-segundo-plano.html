@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarmas y trabajo en segundo plano · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link active" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 9 · Fuera de la app <span>/</span> Alarmas y segundo plano</p><h1>Alarmas y trabajo en segundo plano</h1>
+<blockquote>
+<p>Cómo hace tu app cosas <strong>cuando no está en pantalla</strong>: avisar a una hora exacta, sincronizar datos cada cierto tiempo, subir un archivo aunque el usuario cierre la app, o llevar un cronómetro que se ve en la barra de notificaciones.
+Vemos las tres herramientas: <strong>AlarmManager</strong> (a una hora), <strong>WorkManager</strong> (trabajo que tiene que terminar sí o sí) y los <strong>servicios en primer plano</strong> (algo que el usuario está viendo ahora mismo).
+Al final montamos los <strong>recordatorios de cocina</strong> de TatisNelaExcercise con las tres piezas, MVVM y Hilt.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>De dónde viene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AlarmManager</code>, <code>BroadcastReceiver</code>, <code>Service</code></td>
+<td>Android (sin dependencias)</td>
+</tr>
+<tr>
+<td><code>WorkManager</code>, <code>CoroutineWorker</code></td>
+<td><code>androidx.work:work-runtime</code> 2.12.0</td>
+</tr>
+<tr>
+<td><code>@HiltWorker</code></td>
+<td><code>androidx.hilt:hilt-work</code> (misma versión que <code>hiltAndroidx</code>)</td>
+</tr>
+<tr>
+<td><code>NotificationCompat</code>, <code>ServiceCompat</code></td>
+<td><code>androidx.core</code> (ya la tienes)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-la-idea-que-herramienta-uso">1. La idea: ¿qué herramienta uso?<a class="anchor" href="#1-la-idea-que-herramienta-uso" aria-label="Enlace a esta sección">#</a></h2>
+<p>Cuando tu app sale de la pantalla, Android la puede <strong>dormir o matar</strong> en cualquier momento para ahorrar batería. Por eso no basta con un <code>viewModelScope.launch</code>: esa corrutina muere con la app. Hay que pedirle a Android que haga el trabajo por ti.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Necesito…</th>
+<th>Herramienta</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hacer algo <strong>mientras la app está abierta</strong></td>
+<td>Corrutinas (<code>viewModelScope</code>)</td>
+<td>Cargar la lista de platos</td>
+</tr>
+<tr>
+<td>Que suene algo <strong>a una hora concreta</strong></td>
+<td><code>AlarmManager</code></td>
+<td>"Saca el pan del horno a las 7:30"</td>
+</tr>
+<tr>
+<td>Un trabajo que <strong>tiene que terminar</strong>, aunque cierren la app o reinicien el teléfono</td>
+<td><code>WorkManager</code></td>
+<td>Subir las fotos, copia de seguridad, sincronizar</td>
+</tr>
+<tr>
+<td>Un trabajo <strong>repetido</strong> (cada hora, cada día)</td>
+<td><code>WorkManager</code> periódico</td>
+<td>Borrar pedidos viejos cada noche</td>
+</tr>
+<tr>
+<td>Algo <strong>largo que el usuario está viendo</strong></td>
+<td>Servicio en primer plano</td>
+<td>Cronómetro, música, navegación GPS, grabar audio</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Regla de Google:</strong> si puedes usar WorkManager, úsalo. AlarmManager solo para horas exactas que ve el usuario, y servicios en primer plano solo para lo que el usuario nota que está pasando.</p>
+</blockquote>
+<hr />
+<h2 id="2-antes-de-empezar-una-notificacion-minima">2. Antes de empezar: una notificación mínima<a class="anchor" href="#2-antes-de-empezar-una-notificacion-minima" aria-label="Enlace a esta sección">#</a></h2>
+<p>Las tres herramientas suelen terminar mostrando una <strong>notificación</strong>. Lo justo para este tema (el tema de <a href="31-notificaciones-push-fcm.html">Notificaciones push</a> lo explica a fondo):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">object</span><span class="w"> </span><span class="nc">Avisos</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">CANAL_RECORDATORIOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"recordatorios"</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">CANAL_SERVICIO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"servicio"</span>
+
+<span class="w">    </span><span class="cm">/** Se llama una vez, en Application.onCreate. Crear un canal que ya existe no hace nada. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">crearCanales</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">NotificationManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">        </span><span class="n">nm</span><span class="p">.</span><span class="na">createNotificationChannels</span><span class="p">(</span>
+<span class="w">            </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">                </span><span class="n">NotificationChannel</span><span class="p">(</span><span class="n">CANAL_RECORDATORIOS</span><span class="p">,</span><span class="w"> </span><span class="s">"Recordatorios"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_HIGH</span><span class="p">),</span>
+<span class="w">                </span><span class="n">NotificationChannel</span><span class="p">(</span><span class="n">CANAL_SERVICIO</span><span class="p">,</span><span class="w"> </span><span class="s">"Cronómetro"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationManager</span><span class="p">.</span><span class="na">IMPORTANCE_LOW</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mostrar</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">areNotificationsEnabled</span><span class="p">())</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">CANAL_RECORDATORIOS</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_cocina</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">notify</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>En Android 13+ necesitas el permiso <code>POST_NOTIFICATIONS</code> (ver <a href="27-permisos.html">Permisos</a>).</p>
+<hr />
+<h2 id="3-alarmmanager-a-una-hora-concreta">3. AlarmManager: a una hora concreta<a class="anchor" href="#3-alarmmanager-a-una-hora-concreta" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="31-las-piezas">3.1 Las piezas<a class="anchor" href="#31-las-piezas" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>Un <strong><code>BroadcastReceiver</code></strong>: la clase que Android despierta cuando llega la hora.</li>
+<li>Un <strong><code>PendingIntent</code></strong>: un "sobre" con la dirección del receptor que le das a Android para que lo abra después.</li>
+<li>El <strong><code>AlarmManager</code></strong>: le dices "a esta hora, abre este sobre".</li>
+</ol>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">AlarmaReceiver</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">BroadcastReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onReceive</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getStringExtra</span><span class="p">(</span><span class="s">"plato"</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"tu plato"</span>
+<span class="w">        </span><span class="n">Avisos</span><span class="p">.</span><span class="na">mostrar</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">hashCode</span><span class="p">(),</span><span class="w"> </span><span class="s">"¡Listo!"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ya puedes sacar </span><span class="si">$</span><span class="n">plato</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;receiver</span><span class="w"> </span><span class="na">android:name=</span><span class="s">".alarmas.AlarmaReceiver"</span><span class="w"> </span><span class="na">android:exported=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/application&gt;</span></code></pre></div>
+<blockquote>
+<p><code>onReceive</code> tiene unos <strong>10 segundos</strong> y corre en el hilo principal. Si necesitas más (leer Room, llamar a internet), usa <code>goAsync()</code> o, mejor, lanza un trabajo de WorkManager desde ahí.</p>
+</blockquote>
+<h3 id="32-programar-la-alarma">3.2 Programar la alarma<a class="anchor" href="#32-programar-la-alarma" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">programarAlarma</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">cuando</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="cm">/* millis */</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">alarmManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">AlarmManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">AlarmaReceiver</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">putExtra</span><span class="p">(</span><span class="s">"plato"</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sobre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getBroadcast</span><span class="p">(</span>
+<span class="w">        </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="n">plato</span><span class="p">.</span><span class="na">hashCode</span><span class="p">(),</span><span class="w">                                    </span><span class="c1">// requestCode: distinto por alarma</span>
+<span class="w">        </span><span class="n">intent</span><span class="p">,</span>
+<span class="w">        </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">alarmManager</span><span class="p">.</span><span class="na">set</span><span class="p">(</span><span class="n">AlarmManager</span><span class="p">.</span><span class="na">RTC_WAKEUP</span><span class="p">,</span><span class="w"> </span><span class="n">cuando</span><span class="p">,</span><span class="w"> </span><span class="n">sobre</span><span class="p">)</span><span class="w">   </span><span class="c1">// aproximada</span>
+<span class="p">}</span>
+
+<span class="c1">// Dentro de 20 minutos</span>
+<span class="n">programarAlarma</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="n">_000</span><span class="p">)</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RTC_WAKEUP</code></td>
+<td>Hora del reloj, y despierta el teléfono si está dormido.</td>
+</tr>
+<tr>
+<td><code>ELAPSED_REALTIME_WAKEUP</code></td>
+<td>Tiempo desde que se encendió el teléfono. Mejor para "dentro de X minutos" (no le afecta cambiar la hora).</td>
+</tr>
+<tr>
+<td><code>requestCode</code></td>
+<td>Identifica la alarma. Mismo <code>requestCode</code> + mismo <code>Intent</code> = <strong>misma alarma</strong> (se reemplaza).</td>
+</tr>
+<tr>
+<td><code>FLAG_IMMUTABLE</code></td>
+<td>Obligatorio desde Android 12: nadie puede cambiar tu sobre.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-exacta-o-aproximada">3.3 Exacta o aproximada<a class="anchor" href="#33-exacta-o-aproximada" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para ahorrar batería, Android <strong>agrupa</strong> las alarmas normales y pueden llegar minutos tarde. Si la hora importa al segundo:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Precisión</th>
+<th>Necesita permiso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set()</code></td>
+<td>Aproximada (puede retrasarse)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>setWindow(tipo, inicio, ventana, pi)</code></td>
+<td>Dentro de una ventana que tú eliges</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>setAndAllowWhileIdle()</code></td>
+<td>Aproximada, también en modo reposo (<em>Doze</em>)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>setExactAndAllowWhileIdle()</code></td>
+<td><strong>Exacta</strong>, también en reposo</td>
+<td><code>SCHEDULE_EXACT_ALARM</code> o <code>USE_EXACT_ALARM</code></td>
+</tr>
+<tr>
+<td><code>setAlarmClock(info, pi)</code></td>
+<td><strong>Exacta</strong>, y sale el icono de despertador en la barra</td>
+<td><code>SCHEDULE_EXACT_ALARM</code> o <code>USE_EXACT_ALARM</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los dos permisos de alarma exacta:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="cm">&lt;!-- Para apps de despertador, temporizador o calendario: concedido al instalar --&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.USE_EXACT_ALARM"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="cm">&lt;!-- Para el resto: el usuario lo activa en Ajustes (desde Android 14 viene desactivado) --&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.SCHEDULE_EXACT_ALARM"</span><span class="w"> </span><span class="nt">/&gt;</span></code></pre></div>
+<blockquote>
+<p>Google Play <strong>solo acepta <code>USE_EXACT_ALARM</code></strong> si tu app es de verdad un despertador, temporizador o calendario. Si no, usa <code>SCHEDULE_EXACT_ALARM</code> y comprueba antes:</p>
+</blockquote>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">programarExacta</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">cuando</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">sobre</span><span class="p">:</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">am</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">AlarmManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">am</span><span class="p">.</span><span class="na">canScheduleExactAlarms</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Sin permiso: caer a una aproximada (o mandar a Ajustes, ver el tema de Permisos)</span>
+<span class="w">        </span><span class="n">am</span><span class="p">.</span><span class="na">setAndAllowWhileIdle</span><span class="p">(</span><span class="n">AlarmManager</span><span class="p">.</span><span class="na">RTC_WAKEUP</span><span class="p">,</span><span class="w"> </span><span class="n">cuando</span><span class="p">,</span><span class="w"> </span><span class="n">sobre</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">am</span><span class="p">.</span><span class="na">setExactAndAllowWhileIdle</span><span class="p">(</span><span class="n">AlarmManager</span><span class="p">.</span><span class="na">RTC_WAKEUP</span><span class="p">,</span><span class="w"> </span><span class="n">cuando</span><span class="p">,</span><span class="w"> </span><span class="n">sobre</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="34-cancelar">3.4 Cancelar<a class="anchor" href="#34-cancelar" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para cancelar, creas <strong>el mismo sobre</strong> (mismo <code>requestCode</code>, mismo <code>Intent</code>) y se lo das a <code>cancel</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">fun</span><span class="w"> </span><span class="nf">cancelarAlarma</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sobre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getBroadcast</span><span class="p">(</span>
+<span class="w">        </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">hashCode</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">AlarmaReceiver</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">),</span>
+<span class="w">        </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_NO_CREATE</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w">                                       </span><span class="c1">// null = no había alarma</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">AlarmManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">cancel</span><span class="p">(</span><span class="n">sobre</span><span class="p">)</span>
+<span class="w">    </span><span class="n">sobre</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="35-las-alarmas-se-borran-al-reiniciar">3.5 Las alarmas se borran al reiniciar<a class="anchor" href="#35-las-alarmas-se-borran-al-reiniciar" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si el teléfono se apaga, <strong>todas tus alarmas desaparecen</strong>. Hay que guardarlas (en <a href="05-room.html">Room</a>) y volver a programarlas cuando el teléfono arranca:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.RECEIVE_BOOT_COMPLETED"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="nt">&lt;receiver</span><span class="w"> </span><span class="na">android:name=</span><span class="s">".alarmas.ArranqueReceiver"</span><span class="w"> </span><span class="na">android:exported=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.BOOT_COMPLETED"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="nt">&lt;/receiver&gt;</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ArranqueReceiver</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">BroadcastReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">RecordatoriosRepository</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onReceive</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="na">action</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Intent</span><span class="p">.</span><span class="na">ACTION_BOOT_COMPLETED</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pendiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">goAsync</span><span class="p">()</span><span class="w">                         </span><span class="c1">// pedimos más tiempo</span>
+<span class="w">        </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">).</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">reprogramarTodas</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pendiente</span><span class="p">.</span><span class="na">finish</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>También se borran si el usuario hace <strong>"Forzar detención"</strong> de la app. En ese caso no recibes <code>BOOT_COMPLETED</code>; se vuelven a programar la próxima vez que abra la app.</p>
+</blockquote>
+<hr />
+<h2 id="4-workmanager-trabajo-que-tiene-que-terminar">4. WorkManager: trabajo que tiene que terminar<a class="anchor" href="#4-workmanager-trabajo-que-tiene-que-terminar" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-anadirlo">4.1 Añadirlo<a class="anchor" href="#41-anadirlo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">work</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2.12.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-work-runtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.work"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"work-runtime"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"work"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">work</span><span class="p">.</span><span class="na">runtime</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Desde la versión 2.9, <code>work-runtime-ktx</code> está vacía: <code>CoroutineWorker</code> vive en <code>work-runtime</code>. WorkManager 2.12 pide <code>minSdk</code> 24.</p>
+</blockquote>
+<h3 id="42-un-worker">4.2 Un <code>Worker</code><a class="anchor" href="#42-un-worker" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un <em>worker</em> es una clase con una función <code>doWork</code> que devuelve cómo le fue:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">LimpiarPedidosWorker</span><span class="p">(</span>
+<span class="w">    </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">WorkerParameters</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineWorker</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">doWork</span><span class="p">():</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">dias</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inputData</span><span class="p">.</span><span class="na">getInt</span><span class="p">(</span><span class="s">"dias"</span><span class="p">,</span><span class="w"> </span><span class="m">30</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">borrados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">borrarPedidosDeHaceMasDe</span><span class="p">(</span><span class="n">dias</span><span class="p">)</span><span class="w">        </span><span class="c1">// función suspend (Room)</span>
+<span class="w">            </span><span class="n">Result</span><span class="p">.</span><span class="na">success</span><span class="p">(</span><span class="n">workDataOf</span><span class="p">(</span><span class="s">"borrados"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">borrados</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Result</span><span class="p">.</span><span class="na">retry</span><span class="p">()</span><span class="w">                                       </span><span class="c1">// volver a intentar más tarde</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Result</span><span class="p">.</span><span class="na">failure</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Qué hace WorkManager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Result.success()</code></td>
+<td>Terminado.</td>
+</tr>
+<tr>
+<td><code>Result.retry()</code></td>
+<td>Lo vuelve a intentar con espera creciente (<em>backoff</em>).</td>
+</tr>
+<tr>
+<td><code>Result.failure()</code></td>
+<td>No lo intenta más.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>CoroutineWorker</code> ya corre en <code>Dispatchers.Default</code>; puedes llamar a funciones <code>suspend</code> y usar <code>withContext(Dispatchers.IO)</code> como siempre.</p>
+<h3 id="43-ponerlo-en-la-cola">4.3 Ponerlo en la cola<a class="anchor" href="#43-ponerlo-en-la-cola" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Una sola vez</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">peticion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OneTimeWorkRequestBuilder</span><span class="o">&lt;</span><span class="n">LimpiarPedidosWorker</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setInputData</span><span class="p">(</span><span class="n">workDataOf</span><span class="p">(</span><span class="s">"dias"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">30</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="n">WorkManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">enqueue</span><span class="p">(</span><span class="n">peticion</span><span class="p">)</span></code></pre></div>
+<h3 id="44-condiciones-constraints">4.4 Condiciones (<em>constraints</em>)<a class="anchor" href="#44-condiciones-constraints" aria-label="Enlace a esta sección">#</a></h3>
+<p>Que solo corra cuando se cumplan:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">condiciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Constraints</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setRequiredNetworkType</span><span class="p">(</span><span class="n">NetworkType</span><span class="p">.</span><span class="na">UNMETERED</span><span class="p">)</span><span class="w">   </span><span class="c1">// con Wi-Fi</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setRequiresCharging</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">                       </span><span class="c1">// cargando</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setRequiresBatteryNotLow</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setRequiresStorageNotLow</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">subirFotos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OneTimeWorkRequestBuilder</span><span class="o">&lt;</span><span class="n">SubirFotosWorker</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setConstraints</span><span class="p">(</span><span class="n">condiciones</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setBackoffCriteria</span><span class="p">(</span><span class="n">BackoffPolicy</span><span class="p">.</span><span class="na">EXPONENTIAL</span><span class="p">,</span><span class="w"> </span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span></code></pre></div>
+<p>Si apagan el Wi-Fi a mitad de trabajo, WorkManager <strong>para</strong> el worker y lo vuelve a lanzar cuando vuelva.</p>
+<h3 id="45-trabajo-periodico">4.5 Trabajo periódico<a class="anchor" href="#45-trabajo-periodico" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cadaDia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PeriodicWorkRequestBuilder</span><span class="o">&lt;</span><span class="n">LimpiarPedidosWorker</span><span class="o">&gt;</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">DAYS</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setConstraints</span><span class="p">(</span><span class="n">Constraints</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setRequiresCharging</span><span class="p">(</span><span class="kc">true</span><span class="p">).</span><span class="na">build</span><span class="p">())</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="n">WorkManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">enqueueUniquePeriodicWork</span><span class="p">(</span>
+<span class="w">    </span><span class="s">"limpiar_pedidos"</span><span class="p">,</span><span class="w">                           </span><span class="c1">// nombre único</span>
+<span class="w">    </span><span class="n">ExistingPeriodicWorkPolicy</span><span class="p">.</span><span class="na">KEEP</span><span class="p">,</span><span class="w">             </span><span class="c1">// si ya existe, déjalo como está</span>
+<span class="w">    </span><span class="n">cadaDia</span>
+<span class="p">)</span></code></pre></div>
+<blockquote>
+<p><strong>El mínimo es 15 minutos.</strong> Si pides menos, WorkManager usa 15. Para "cada segundo" no sirve: eso es un servicio en primer plano.</p>
+</blockquote>
+<p>Usa <strong>siempre</strong> <code>enqueueUnique...</code> para trabajos que programas al abrir la app. Si no, cada vez que se abre la app se añade otro trabajo igual.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Política</th>
+<th>Si ya existe uno con ese nombre…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KEEP</code></td>
+<td>Deja el viejo, ignora el nuevo</td>
+</tr>
+<tr>
+<td><code>REPLACE</code> / <code>CANCEL_AND_REENQUEUE</code></td>
+<td>Cancela el viejo y pone el nuevo</td>
+</tr>
+<tr>
+<td><code>APPEND</code> (solo una vez)</td>
+<td>Pone el nuevo <strong>después</strong> del viejo</td>
+</tr>
+<tr>
+<td><code>UPDATE</code></td>
+<td>Cambia la configuración del viejo sin cancelarlo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="46-encadenar-trabajos">4.6 Encadenar trabajos<a class="anchor" href="#46-encadenar-trabajos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">WorkManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">beginUniqueWork</span><span class="p">(</span><span class="s">"respaldo"</span><span class="p">,</span><span class="w"> </span><span class="n">ExistingWorkPolicy</span><span class="p">.</span><span class="na">REPLACE</span><span class="p">,</span><span class="w"> </span><span class="n">comprimirFotos</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">then</span><span class="p">(</span><span class="n">subirZip</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">then</span><span class="p">(</span><span class="n">borrarTemporales</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">enqueue</span><span class="p">()</span></code></pre></div>
+<p>Si uno falla, los siguientes no se ejecutan. La salida (<code>outputData</code>) de uno llega como <code>inputData</code> al siguiente.</p>
+<h3 id="47-ver-el-progreso-desde-compose">4.7 Ver el progreso desde Compose<a class="anchor" href="#47-ver-el-progreso-desde-compose" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un worker puede informar su avance:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">doWork</span><span class="p">():</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fotos</span><span class="p">.</span><span class="na">forEachIndexed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">foto</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">subir</span><span class="p">(</span><span class="n">foto</span><span class="p">)</span>
+<span class="w">        </span><span class="n">setProgress</span><span class="p">(</span><span class="n">workDataOf</span><span class="p">(</span><span class="s">"hecho"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"total"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">fotos</span><span class="p">.</span><span class="na">size</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">success</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<p>Y el ViewModel lo escucha como un <code>Flow</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">progreso</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">workManager</span>
+<span class="w">    </span><span class="p">.</span><span class="na">getWorkInfosForUniqueWorkFlow</span><span class="p">(</span><span class="s">"respaldo"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lista</span><span class="p">.</span><span class="na">firstOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@map</span><span class="w"> </span><span class="s">"Sin respaldo"</span>
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="na">state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">WorkInfo</span><span class="p">.</span><span class="na">State</span><span class="p">.</span><span class="na">ENQUEUED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Esperando Wi-Fi…"</span>
+<span class="w">            </span><span class="n">WorkInfo</span><span class="p">.</span><span class="na">State</span><span class="p">.</span><span class="na">RUNNING</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">hecho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="na">progress</span><span class="p">.</span><span class="na">getInt</span><span class="p">(</span><span class="s">"hecho"</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="na">progress</span><span class="p">.</span><span class="na">getInt</span><span class="p">(</span><span class="s">"total"</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<span class="w">                </span><span class="s">"Subiendo </span><span class="si">$</span><span class="n">hecho</span><span class="s"> de </span><span class="si">$</span><span class="n">total</span><span class="s">"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">WorkInfo</span><span class="p">.</span><span class="na">State</span><span class="p">.</span><span class="na">SUCCEEDED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Respaldo terminado"</span>
+<span class="w">            </span><span class="n">WorkInfo</span><span class="p">.</span><span class="na">State</span><span class="p">.</span><span class="na">FAILED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Falló"</span>
+<span class="w">            </span><span class="n">WorkInfo</span><span class="p">.</span><span class="na">State</span><span class="p">.</span><span class="na">CANCELLED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Cancelado"</span>
+<span class="w">            </span><span class="n">WorkInfo</span><span class="p">.</span><span class="na">State</span><span class="p">.</span><span class="na">BLOCKED</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Esperando al paso anterior"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="s">""</span><span class="p">)</span></code></pre></div>
+<h3 id="48-cancelar">4.8 Cancelar<a class="anchor" href="#48-cancelar" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">workManager</span><span class="p">.</span><span class="na">cancelUniqueWork</span><span class="p">(</span><span class="s">"respaldo"</span><span class="p">)</span>
+<span class="n">workManager</span><span class="p">.</span><span class="na">cancelWorkById</span><span class="p">(</span><span class="n">peticion</span><span class="p">.</span><span class="na">id</span><span class="p">)</span>
+<span class="n">workManager</span><span class="p">.</span><span class="na">cancelAllWorkByTag</span><span class="p">(</span><span class="s">"fotos"</span><span class="p">)</span><span class="w">       </span><span class="c1">// si le pusiste .addTag("fotos")</span></code></pre></div>
+<h3 id="49-workmanager-con-hilt">4.9 WorkManager con Hilt<a class="anchor" href="#49-workmanager-con-hilt" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para inyectar un repositorio en el worker:</p>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[libraries]</span>
+<span class="n">androidx-hilt-work</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.hilt"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"hilt-work"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"hiltAndroidx"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-hilt-compiler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.hilt"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"hilt-compiler"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"hiltAndroidx"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">hilt</span><span class="p">.</span><span class="na">work</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ksp</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">hilt</span><span class="p">.</span><span class="na">compiler</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltWorker</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">LimpiarPedidosWorker</span><span class="w"> </span><span class="nd">@AssistedInject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">WorkerParameters</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">PedidosRepository</span><span class="w">           </span><span class="c1">// inyectado por Hilt</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineWorker</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">doWork</span><span class="p">():</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">pedidos</span><span class="p">.</span><span class="na">borrarAntiguos</span><span class="p">(</span><span class="n">dias</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">success</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>La <code>Application</code> le da a WorkManager la fábrica de Hilt:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltAndroidApp</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">CocinaApp</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Application</span><span class="p">(),</span><span class="w"> </span><span class="n">Configuration</span><span class="p">.</span><span class="na">Provider</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">workerFactory</span><span class="p">:</span><span class="w"> </span><span class="n">HiltWorkerFactory</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">workManagerConfiguration</span><span class="p">:</span><span class="w"> </span><span class="n">Configuration</span>
+<span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Configuration</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setWorkerFactory</span><span class="p">(</span><span class="n">workerFactory</span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">()</span>
+<span class="w">        </span><span class="n">Avisos</span><span class="p">.</span><span class="na">crearCanales</span><span class="p">(</span><span class="k">this</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Y se quita el arranque automático de WorkManager en el manifest (si no, usa la fábrica normal y falla con <em>"could not create instance of worker"</em>):</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;provider</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">"androidx.startup.InitializationProvider"</span>
+<span class="w">        </span><span class="na">android:authorities=</span><span class="s">"${applicationId}.androidx-startup"</span>
+<span class="w">        </span><span class="na">android:exported=</span><span class="s">"false"</span>
+<span class="w">        </span><span class="na">tools:node=</span><span class="s">"merge"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;meta-data</span>
+<span class="w">            </span><span class="na">android:name=</span><span class="s">"androidx.work.WorkManagerInitializer"</span>
+<span class="w">            </span><span class="na">android:value=</span><span class="s">"androidx.startup"</span>
+<span class="w">            </span><span class="na">tools:node=</span><span class="s">"remove"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/provider&gt;</span>
+<span class="nt">&lt;/application&gt;</span></code></pre></div>
+<p>Para inyectar el propio <code>WorkManager</code> en repositorios y ViewModels:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Module</span>
+<span class="nd">@InstallIn</span><span class="p">(</span><span class="n">SingletonComponent</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="kd">object</span><span class="w"> </span><span class="nc">WorkModule</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Provides</span><span class="w"> </span><span class="nd">@Singleton</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">workManager</span><span class="p">(</span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="n">WorkManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WorkManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="5-servicios-en-primer-plano">5. Servicios en primer plano<a class="anchor" href="#5-servicios-en-primer-plano" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="51-que-son">5.1 Qué son<a class="anchor" href="#51-que-son" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un <strong>servicio</strong> es un componente sin pantalla. Un servicio <strong>en primer plano</strong> (<em>foreground service</em>) es uno que el usuario <strong>sabe</strong> que está funcionando, porque lleva una notificación fija. Android casi nunca lo mata.</p>
+<p>Úsalo solo para cosas que el usuario nota: reproducir música, navegar con GPS, grabar audio, un cronómetro, mantener conectado un sensor Bluetooth.</p>
+<h3 id="52-el-tipo-es-obligatorio-android-14">5.2 El tipo es obligatorio (Android 14+)<a class="anchor" href="#52-el-tipo-es-obligatorio-android-14" aria-label="Enlace a esta sección">#</a></h3>
+<p>Desde Android 14 cada servicio en primer plano declara <strong>para qué es</strong>, y cada tipo tiene su permiso:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Para</th>
+<th>Permiso extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mediaPlayback</code></td>
+<td>Música, podcasts</td>
+<td><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>Navegación, seguir una ruta</td>
+<td><code>FOREGROUND_SERVICE_LOCATION</code> + permiso de ubicación</td>
+</tr>
+<tr>
+<td><code>microphone</code></td>
+<td>Grabar audio</td>
+<td><code>FOREGROUND_SERVICE_MICROPHONE</code> + <code>RECORD_AUDIO</code></td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>Videollamada, grabar</td>
+<td><code>FOREGROUND_SERVICE_CAMERA</code> + <code>CAMERA</code></td>
+</tr>
+<tr>
+<td><code>connectedDevice</code></td>
+<td>Bluetooth, USB, reloj</td>
+<td><code>FOREGROUND_SERVICE_CONNECTED_DEVICE</code> + permiso de Bluetooth</td>
+</tr>
+<tr>
+<td><code>health</code></td>
+<td>Entrenamiento, pasos</td>
+<td><code>FOREGROUND_SERVICE_HEALTH</code></td>
+</tr>
+<tr>
+<td><code>dataSync</code></td>
+<td>Subir/bajar datos</td>
+<td><code>FOREGROUND_SERVICE_DATA_SYNC</code> (mejor usa WorkManager)</td>
+</tr>
+<tr>
+<td><code>shortService</code></td>
+<td>Algo corto (máx. ~3 min)</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td><code>specialUse</code></td>
+<td>Lo que no encaja</td>
+<td><code>FOREGROUND_SERVICE_SPECIAL_USE</code> + explicación a Google Play</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.FOREGROUND_SERVICE"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;uses-permission</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.permission.FOREGROUND_SERVICE_SPECIAL_USE"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="nt">&lt;application</span><span class="w"> </span><span class="err">...</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;service</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">".cronometro.CronometroService"</span>
+<span class="w">        </span><span class="na">android:exported=</span><span class="s">"false"</span>
+<span class="w">        </span><span class="na">android:foregroundServiceType=</span><span class="s">"specialUse"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;property</span>
+<span class="w">            </span><span class="na">android:name=</span><span class="s">"android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"</span>
+<span class="w">            </span><span class="na">android:value=</span><span class="s">"Temporizador de cocina visible para el usuario"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/service&gt;</span>
+<span class="nt">&lt;/application&gt;</span></code></pre></div>
+<blockquote>
+<p>Un temporizador de cocina encaja mejor con <strong>una alarma exacta</strong> (sección 3) que con un servicio. Aquí usamos el servicio para <strong>mostrar la cuenta atrás en vivo</strong> en la notificación, que es lo que la alarma no puede hacer.</p>
+</blockquote>
+<h3 id="53-el-servicio">5.3 El servicio<a class="anchor" href="#53-el-servicio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CronometroService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Service</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">SupervisorJob</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">Main</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">cuenta</span><span class="p">:</span><span class="w"> </span><span class="n">Job?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onBind</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent?</span><span class="p">):</span><span class="w"> </span><span class="n">IBinder?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w">        </span><span class="c1">// no se enlaza, solo se arranca</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onStartCommand</span><span class="p">(</span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent?</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">startId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">intent</span><span class="o">?.</span><span class="na">action</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ACCION_PARAR</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">pararTodo</span><span class="p">()</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">START_NOT_STICKY</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">segundos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="o">?.</span><span class="na">getIntExtra</span><span class="p">(</span><span class="n">EXTRA_SEGUNDOS</span><span class="p">,</span><span class="w"> </span><span class="m">60</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">60</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="o">?.</span><span class="na">getStringExtra</span><span class="p">(</span><span class="n">EXTRA_PLATO</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"Plato"</span>
+
+<span class="w">        </span><span class="c1">// 1. Pasar a primer plano EN MENOS DE 5 SEGUNDOS o Android cierra la app</span>
+<span class="w">        </span><span class="n">ServiceCompat</span><span class="p">.</span><span class="na">startForeground</span><span class="p">(</span>
+<span class="w">            </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">ID_NOTIF</span><span class="p">,</span><span class="w"> </span><span class="n">notificacion</span><span class="p">(</span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">segundos</span><span class="p">),</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">UPSIDE_DOWN_CAKE</span><span class="p">)</span>
+<span class="w">                </span><span class="n">ServiceInfo</span><span class="p">.</span><span class="na">FOREGROUND_SERVICE_TYPE_SPECIAL_USE</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="p">)</span>
+
+<span class="w">        </span><span class="c1">// 2. Hacer el trabajo</span>
+<span class="w">        </span><span class="n">cuenta</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">cuenta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">quedan</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">segundos</span><span class="w"> </span><span class="n">downTo</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="k">this</span><span class="nd">@CronometroService</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">notifyIfAllowed</span><span class="p">(</span><span class="n">ID_NOTIF</span><span class="p">,</span><span class="w"> </span><span class="n">notificacion</span><span class="p">(</span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">quedan</span><span class="p">))</span>
+<span class="w">                </span><span class="n">delay</span><span class="p">(</span><span class="m">1</span><span class="n">_000</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">Avisos</span><span class="p">.</span><span class="na">mostrar</span><span class="p">(</span><span class="k">this</span><span class="nd">@CronometroService</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">hashCode</span><span class="p">(),</span><span class="w"> </span><span class="s">"¡Listo!"</span><span class="p">,</span><span class="w"> </span><span class="s">"</span><span class="si">$</span><span class="n">plato</span><span class="s"> está listo"</span><span class="p">)</span>
+<span class="w">            </span><span class="n">pararTodo</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">START_NOT_STICKY</span><span class="w">        </span><span class="c1">// si Android lo mata, no lo reinicies</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">notificacion</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">quedan</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">parar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getService</span><span class="p">(</span>
+<span class="w">            </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Intent</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">CronometroService</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">setAction</span><span class="p">(</span><span class="n">ACCION_PARAR</span><span class="p">),</span>
+<span class="w">            </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">Avisos</span><span class="p">.</span><span class="na">CANAL_SERVICIO</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_cocina</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="n">plato</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="s">"Quedan %d:%02d"</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">quedan</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">60</span><span class="p">,</span><span class="w"> </span><span class="n">quedan</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="m">60</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setOngoing</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">                          </span><span class="c1">// el usuario no la puede quitar deslizando</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setOnlyAlertOnce</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w">                    </span><span class="c1">// no suena en cada actualización</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="s">"Parar"</span><span class="p">,</span><span class="w"> </span><span class="n">parar</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pararTodo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cuenta</span><span class="o">?.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">        </span><span class="n">ServiceCompat</span><span class="p">.</span><span class="na">stopForeground</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">ServiceCompat</span><span class="p">.</span><span class="na">STOP_FOREGROUND_REMOVE</span><span class="p">)</span>
+<span class="w">        </span><span class="n">stopSelf</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDestroy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onDestroy</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ID_NOTIF</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ACCION_PARAR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"parar"</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">EXTRA_SEGUNDOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"segundos"</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">EXTRA_PLATO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"plato"</span>
+
+<span class="w">        </span><span class="kd">fun</span><span class="w"> </span><span class="nf">iniciar</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">segundos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">CronometroService</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">EXTRA_PLATO</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">EXTRA_SEGUNDOS</span><span class="p">,</span><span class="w"> </span><span class="n">segundos</span><span class="p">)</span>
+<span class="w">            </span><span class="n">ContextCompat</span><span class="p">.</span><span class="na">startForegroundService</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="nf">notifyIfAllowed</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="n">Notification</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">areNotificationsEnabled</span><span class="p">())</span><span class="w"> </span><span class="n">notify</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="54-reglas-que-te-vas-a-encontrar">5.4 Reglas que te vas a encontrar<a class="anchor" href="#54-reglas-que-te-vas-a-encontrar" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li><strong>Solo se arranca desde primer plano.</strong> Desde Android 12 no puedes iniciar un servicio en primer plano si tu app está en segundo plano (salvo excepciones, como al pulsar una notificación o desde una alarma exacta). Si lo intentas: <code>ForegroundServiceStartNotAllowedException</code>.</li>
+<li><strong>5 segundos</strong> para llamar a <code>startForeground</code> después de <code>startForegroundService</code>.</li>
+<li><strong>Límite de tiempo</strong> en algunos tipos: desde Android 15, <code>dataSync</code> y <code>mediaProcessing</code> tienen unas 6 horas al día.</li>
+<li><strong>El usuario puede pararlo</strong> desde el <em>Administrador de tareas</em> del panel de notificaciones (Android 13+).</li>
+<li>Si no tienes permiso de notificaciones, el servicio <strong>funciona igual</strong>, pero la notificación no se ve en el panel (sí en el Administrador de tareas).</li>
+</ul>
+<hr />
+<h2 id="6-proyecto-recordatorios-de-cocina-mvvm-hilt">6. Proyecto: recordatorios de cocina (MVVM + Hilt)<a class="anchor" href="#6-proyecto-recordatorios-de-cocina-mvvm-hilt" aria-label="Enlace a esta sección">#</a></h2>
+<p>Lo que vamos a hacer en TatisNelaExcercise:</p>
+<ol>
+<li>Elegir un plato y en cuántos minutos avisar → <strong>alarma exacta</strong> que muestra una notificación con botón <strong>"Posponer 5 min"</strong>.</li>
+<li>Ver una cuenta atrás en vivo en la barra → <strong>servicio en primer plano</strong>.</li>
+<li>Cada noche borrar recordatorios viejos → <strong>WorkManager periódico</strong>.</li>
+<li>Si se reinicia el teléfono, volver a programar → <strong><code>BOOT_COMPLETED</code></strong>.</li>
+</ol>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>alarmas/
+├── AlarmaReceiver.kt
+├── ArranqueReceiver.kt
+└── ProgramadorAlarmas.kt
+cronometro/
+└── CronometroService.kt         (el de la sección 5)
+data/recordatorios/
+├── Recordatorio.kt              (entidad Room)
+├── RecordatorioDao.kt
+├── RecordatoriosRepository.kt
+└── LimpiarRecordatoriosWorker.kt
+presentation/recordatorios/
+├── RecordatoriosViewModel.kt
+└── RecordatoriosScreen.kt</code></pre></div>
+<h3 id="datarecordatoriosrecordatoriokt-y-dao"><code>data/recordatorios/Recordatorio.kt</code> y DAO<a class="anchor" href="#datarecordatoriosrecordatoriokt-y-dao" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Entity</span><span class="p">(</span><span class="n">tableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"recordatorios"</span><span class="p">)</span>
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Recordatorio</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@PrimaryKey</span><span class="p">(</span><span class="n">autoGenerate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cuando</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w">                 </span><span class="c1">// millis</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">hecho</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">)</span>
+
+<span class="nd">@Dao</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nc">RecordatorioDao</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Query</span><span class="p">(</span><span class="s">"SELECT * FROM recordatorios WHERE hecho = 0 ORDER BY cuando"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pendientes</span><span class="p">():</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Recordatorio</span><span class="o">&gt;&gt;</span>
+
+<span class="w">    </span><span class="nd">@Query</span><span class="p">(</span><span class="s">"SELECT * FROM recordatorios WHERE hecho = 0 AND cuando &gt; :ahora"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">futuros</span><span class="p">(</span><span class="n">ahora</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Recordatorio</span><span class="o">&gt;</span>
+
+<span class="w">    </span><span class="nd">@Insert</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">insertar</span><span class="p">(</span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="n">Recordatorio</span><span class="p">):</span><span class="w"> </span><span class="kt">Long</span>
+<span class="w">    </span><span class="nd">@Query</span><span class="p">(</span><span class="s">"UPDATE recordatorios SET hecho = 1 WHERE id = :id"</span><span class="p">)</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">marcarHecho</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Query</span><span class="p">(</span><span class="s">"UPDATE recordatorios SET cuando = :cuando WHERE id = :id"</span><span class="p">)</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mover</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">cuando</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Query</span><span class="p">(</span><span class="s">"DELETE FROM recordatorios WHERE id = :id"</span><span class="p">)</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">borrar</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Query</span><span class="p">(</span><span class="s">"DELETE FROM recordatorios WHERE cuando &lt; :antes"</span><span class="p">)</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">borrarAnteriores</span><span class="p">(</span><span class="n">antes</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span>
+<span class="p">}</span></code></pre></div>
+<p>(Añade <code>Recordatorio</code> a tu <code>@Database</code> y sube la versión con una migración, como en <a href="05-room.html">Room</a>).</p>
+<h3 id="alarmasprogramadoralarmaskt"><code>alarmas/ProgramadorAlarmas.kt</code><a class="anchor" href="#alarmasprogramadoralarmaskt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ProgramadorAlarmas</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">am</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSystemService</span><span class="p">(</span><span class="n">AlarmManager</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">puedeExactas</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">S</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="na">canScheduleExactAlarms</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">sobre</span><span class="p">(</span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="n">Recordatorio</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="p">):</span><span class="w"> </span><span class="n">PendingIntent?</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getBroadcast</span><span class="p">(</span>
+<span class="w">            </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">id</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">AlarmaReceiver</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">AlarmaReceiver</span><span class="p">.</span><span class="na">EXTRA_ID</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">id</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">AlarmaReceiver</span><span class="p">.</span><span class="na">EXTRA_PLATO</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">plato</span><span class="p">),</span>
+<span class="w">            </span><span class="n">flags</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="w">        </span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">programar</span><span class="p">(</span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="n">Recordatorio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sobre</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">puedeExactas</span><span class="p">)</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="na">setExactAndAllowWhileIdle</span><span class="p">(</span><span class="n">AlarmManager</span><span class="p">.</span><span class="na">RTC_WAKEUP</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">cuando</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="na">setAndAllowWhileIdle</span><span class="p">(</span><span class="n">AlarmManager</span><span class="p">.</span><span class="na">RTC_WAKEUP</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">cuando</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cancelar</span><span class="p">(</span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="n">Recordatorio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sobre</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_NO_CREATE</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">am</span><span class="p">.</span><span class="na">cancel</span><span class="p">(</span><span class="nb">it</span><span class="p">);</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">cancel</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="datarecordatoriosrecordatoriosrepositorykt"><code>data/recordatorios/RecordatoriosRepository.kt</code><a class="anchor" href="#datarecordatoriosrecordatoriosrepositorykt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RecordatoriosRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">dao</span><span class="p">:</span><span class="w"> </span><span class="n">RecordatorioDao</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">alarmas</span><span class="p">:</span><span class="w"> </span><span class="n">ProgramadorAlarmas</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">workManager</span><span class="p">:</span><span class="w"> </span><span class="n">WorkManager</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pendientes</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Recordatorio</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dao</span><span class="p">.</span><span class="na">pendientes</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">minutos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recordatorio</span><span class="p">(</span><span class="n">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">cuando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">minutos</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="n">_000L</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dao</span><span class="p">.</span><span class="na">insertar</span><span class="p">(</span><span class="n">r</span><span class="p">).</span><span class="na">toInt</span><span class="p">()</span>
+<span class="w">        </span><span class="n">alarmas</span><span class="p">.</span><span class="na">programar</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">posponer</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">minutos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recordatorio</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">cuando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">minutos</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="n">_000L</span><span class="p">)</span>
+<span class="w">        </span><span class="n">dao</span><span class="p">.</span><span class="na">mover</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">cuando</span><span class="p">)</span>
+<span class="w">        </span><span class="n">alarmas</span><span class="p">.</span><span class="na">programar</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">completar</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dao</span><span class="p">.</span><span class="na">marcarHecho</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">borrar</span><span class="p">(</span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="n">Recordatorio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">alarmas</span><span class="p">.</span><span class="na">cancelar</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="w">        </span><span class="n">dao</span><span class="p">.</span><span class="na">borrar</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">reprogramarTodas</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dao</span><span class="p">.</span><span class="na">futuros</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()).</span><span class="na">forEach</span><span class="p">(</span><span class="n">alarmas</span><span class="o">::</span><span class="n">programar</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">programarLimpiezaNocturna</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">peticion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PeriodicWorkRequestBuilder</span><span class="o">&lt;</span><span class="n">LimpiarRecordatoriosWorker</span><span class="o">&gt;</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">DAYS</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setConstraints</span><span class="p">(</span><span class="n">Constraints</span><span class="p">.</span><span class="na">Builder</span><span class="p">().</span><span class="na">setRequiresBatteryNotLow</span><span class="p">(</span><span class="kc">true</span><span class="p">).</span><span class="na">build</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="n">workManager</span><span class="p">.</span><span class="na">enqueueUniquePeriodicWork</span><span class="p">(</span><span class="s">"limpiar_recordatorios"</span><span class="p">,</span><span class="w"> </span><span class="n">ExistingPeriodicWorkPolicy</span><span class="p">.</span><span class="na">KEEP</span><span class="p">,</span><span class="w"> </span><span class="n">peticion</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">limpiar</span><span class="p">():</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">dao</span><span class="p">.</span><span class="na">borrarAnteriores</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">DAYS</span><span class="p">.</span><span class="na">toMillis</span><span class="p">(</span><span class="m">7</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="datarecordatorioslimpiarrecordatoriosworkerkt"><code>data/recordatorios/LimpiarRecordatoriosWorker.kt</code><a class="anchor" href="#datarecordatorioslimpiarrecordatoriosworkerkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltWorker</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">LimpiarRecordatoriosWorker</span><span class="w"> </span><span class="nd">@AssistedInject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@Assisted</span><span class="w"> </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="n">WorkerParameters</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">RecordatoriosRepository</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CoroutineWorker</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">doWork</span><span class="p">():</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">borrados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">limpiar</span><span class="p">()</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">success</span><span class="p">(</span><span class="n">workDataOf</span><span class="p">(</span><span class="s">"borrados"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">borrados</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="alarmasalarmareceiverkt-con-boton-posponer"><code>alarmas/AlarmaReceiver.kt</code> con botón "Posponer"<a class="anchor" href="#alarmasalarmareceiverkt-con-boton-posponer" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">AlarmaReceiver</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">BroadcastReceiver</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Inject</span><span class="w"> </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">RecordatoriosRepository</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onReceive</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">intent</span><span class="p">:</span><span class="w"> </span><span class="n">Intent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getIntExtra</span><span class="p">(</span><span class="n">EXTRA_ID</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intent</span><span class="p">.</span><span class="na">getStringExtra</span><span class="p">(</span><span class="n">EXTRA_PLATO</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">pendiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">goAsync</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">CoroutineScope</span><span class="p">(</span><span class="n">Dispatchers</span><span class="p">.</span><span class="na">IO</span><span class="p">).</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">intent</span><span class="p">.</span><span class="na">action</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">ACCION_POSPONER</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">repo</span><span class="p">.</span><span class="na">posponer</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">cancel</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="n">ACCION_HECHO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">repo</span><span class="p">.</span><span class="na">completar</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">cancel</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">mostrar</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">)</span><span class="w">        </span><span class="c1">// la alarma sonó</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">pendiente</span><span class="p">.</span><span class="na">finish</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@SuppressLint</span><span class="p">(</span><span class="s">"MissingPermission"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mostrar</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">fun</span><span class="w"> </span><span class="nf">accion</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getBroadcast</span><span class="p">(</span>
+<span class="w">            </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="na">length</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">AlarmaReceiver</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">).</span><span class="na">setAction</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="n">EXTRA_ID</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">).</span><span class="na">putExtra</span><span class="p">(</span><span class="n">EXTRA_PLATO</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">),</span>
+<span class="w">            </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_UPDATE_CURRENT</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">abrirApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">getActivity</span><span class="p">(</span>
+<span class="w">            </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">MainActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">),</span>
+<span class="w">            </span><span class="n">PendingIntent</span><span class="p">.</span><span class="na">FLAG_IMMUTABLE</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Avisos</span><span class="p">.</span><span class="na">CANAL_RECORDATORIOS</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setSmallIcon</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_cocina</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentTitle</span><span class="p">(</span><span class="s">"¡</span><span class="si">$</span><span class="n">plato</span><span class="s"> está listo!"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="s">"Sácalo antes de que se pase"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setCategory</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">CATEGORY_ALARM</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setPriority</span><span class="p">(</span><span class="n">NotificationCompat</span><span class="p">.</span><span class="na">PRIORITY_HIGH</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setContentIntent</span><span class="p">(</span><span class="n">abrirApp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="s">"Posponer 5 min"</span><span class="p">,</span><span class="w"> </span><span class="n">accion</span><span class="p">(</span><span class="n">ACCION_POSPONER</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="s">"Hecho"</span><span class="p">,</span><span class="w"> </span><span class="n">accion</span><span class="p">(</span><span class="n">ACCION_HECHO</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">setAutoCancel</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">areNotificationsEnabled</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">NotificationManagerCompat</span><span class="p">.</span><span class="na">from</span><span class="p">(</span><span class="n">context</span><span class="p">).</span><span class="na">notify</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">companion</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">EXTRA_ID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"id"</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">EXTRA_PLATO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"plato"</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ACCION_POSPONER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"posponer"</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">ACCION_HECHO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hecho"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="presentationrecordatoriosrecordatoriosviewmodelkt"><code>presentation/recordatorios/RecordatoriosViewModel.kt</code><a class="anchor" href="#presentationrecordatoriosrecordatoriosviewmodelkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">RecordatoriosUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pendientes</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Recordatorio</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">puedeExactas</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">)</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">RecordatoriosViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repo</span><span class="p">:</span><span class="w"> </span><span class="n">RecordatoriosRepository</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">alarmas</span><span class="p">:</span><span class="w"> </span><span class="n">ProgramadorAlarmas</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">exactas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">alarmas</span><span class="p">.</span><span class="na">puedeExactas</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">RecordatoriosUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">combine</span><span class="p">(</span><span class="n">repo</span><span class="p">.</span><span class="na">pendientes</span><span class="p">,</span><span class="w"> </span><span class="n">exactas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">RecordatoriosUiState</span><span class="p">(</span><span class="n">lista</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">RecordatoriosUiState</span><span class="p">())</span>
+
+<span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">programarLimpiezaNocturna</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">minutos</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">crear</span><span class="p">(</span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">minutos</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">borrar</span><span class="p">(</span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="n">Recordatorio</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">repo</span><span class="p">.</span><span class="na">borrar</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Al volver de Ajustes, por si activó las alarmas exactas. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">refrescarPermiso</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">exactas</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">alarmas</span><span class="p">.</span><span class="na">puedeExactas</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="presentationrecordatoriosrecordatoriosscreenkt"><code>presentation/recordatorios/RecordatoriosScreen.kt</code><a class="anchor" href="#presentationrecordatoriosrecordatoriosscreenkt" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">RecordatoriosScreen</span><span class="p">(</span><span class="n">viewModel</span><span class="p">:</span><span class="w"> </span><span class="n">RecordatoriosViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ui</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">plato</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="s">""</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">minutos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableFloatStateOf</span><span class="p">(</span><span class="m">10f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">LifecycleResumeEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">viewModel</span><span class="p">.</span><span class="na">refrescarPermiso</span><span class="p">()</span>
+<span class="w">        </span><span class="n">onPauseOrDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedirNotif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberLauncherForActivityResult</span><span class="p">(</span><span class="n">ActivityResultContracts</span><span class="p">.</span><span class="na">RequestPermission</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ui</span><span class="p">.</span><span class="na">puedeExactas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Card</span><span class="p">(</span><span class="n">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CardDefaults</span><span class="p">.</span><span class="na">cardColors</span><span class="p">(</span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">errorContainer</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Las alarmas pueden llegar tarde. Activa \"Alarmas y recordatorios\"."</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">context</span><span class="p">.</span><span class="na">startActivity</span><span class="p">(</span>
+<span class="w">                            </span><span class="n">Intent</span><span class="p">(</span><span class="n">Settings</span><span class="p">.</span><span class="na">ACTION_REQUEST_SCHEDULE_EXACT_ALARM</span><span class="p">,</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"package:</span><span class="si">${</span><span class="n">context</span><span class="p">.</span><span class="na">packageName</span><span class="si">}</span><span class="s">"</span><span class="p">))</span>
+<span class="w">                        </span><span class="p">)</span>
+<span class="w">                    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Abrir Ajustes"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Plato"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Avisar en </span><span class="si">${</span><span class="n">minutos</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="si">}</span><span class="s"> min"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Slider</span><span class="p">(</span><span class="n">minutos</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">minutos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">valueRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">..</span><span class="m">120f</span><span class="p">,</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">isNotBlank</span><span class="p">(),</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">33</span><span class="p">)</span><span class="w"> </span><span class="n">pedirNotif</span><span class="p">.</span><span class="na">launch</span><span class="p">(</span><span class="n">Manifest</span><span class="p">.</span><span class="na">permission</span><span class="p">.</span><span class="na">POST_NOTIFICATIONS</span><span class="p">)</span>
+<span class="w">                </span><span class="n">viewModel</span><span class="p">.</span><span class="na">crear</span><span class="p">(</span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">minutos</span><span class="p">.</span><span class="na">toInt</span><span class="p">())</span>
+<span class="w">                </span><span class="n">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span>
+<span class="w">            </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Programar alarma"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">OutlinedButton</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">isNotBlank</span><span class="p">(),</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">CronometroService</span><span class="p">.</span><span class="na">iniciar</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="p">,</span><span class="w"> </span><span class="n">minutos</span><span class="p">.</span><span class="na">toInt</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">60</span><span class="p">)</span>
+<span class="w">            </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Cuenta atrás"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">HorizontalDivider</span><span class="p">()</span>
+<span class="w">        </span><span class="n">LazyColumn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">items</span><span class="p">(</span><span class="n">ui</span><span class="p">.</span><span class="na">pendientes</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">hora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">cuando</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">SimpleDateFormat</span><span class="p">(</span><span class="s">"HH:mm"</span><span class="p">,</span><span class="w"> </span><span class="n">Locale</span><span class="p">.</span><span class="na">getDefault</span><span class="p">()).</span><span class="na">format</span><span class="p">(</span><span class="n">Date</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">cuando</span><span class="p">))</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">ListItem</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">headlineContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">plato</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">supportingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"A las </span><span class="si">$</span><span class="n">hora</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">trailingContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">viewModel</span><span class="p">.</span><span class="na">borrar</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Delete</span><span class="p">,</span><span class="w"> </span><span class="s">"Borrar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="7-como-probar">7. Cómo probar<a class="anchor" href="#7-como-probar" aria-label="Enlace a esta sección">#</a></h2>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># Ver las alarmas programadas por tu app</span>
+adb<span class="w"> </span>shell<span class="w"> </span>dumpsys<span class="w"> </span>alarm<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>tatisnelaexcercise
+
+<span class="c1"># Simular un reinicio (solo en emulador o con root)</span>
+adb<span class="w"> </span>shell<span class="w"> </span>am<span class="w"> </span>broadcast<span class="w"> </span>-a<span class="w"> </span>android.intent.action.BOOT_COMPLETED<span class="w"> </span>-p<span class="w"> </span>com.example.tatisnelaexcercise
+
+<span class="c1"># Forzar modo reposo (Doze) para ver si tu alarma llega igual</span>
+adb<span class="w"> </span>shell<span class="w"> </span>dumpsys<span class="w"> </span>deviceidle<span class="w"> </span>force-idle
+adb<span class="w"> </span>shell<span class="w"> </span>dumpsys<span class="w"> </span>deviceidle<span class="w"> </span>unforce</code></pre></div>
+<p>En Android Studio, <strong>App Inspection → Background Task Inspector</strong> muestra los trabajos de WorkManager, su estado, sus condiciones y las cadenas.</p>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algo a una hora (aproximada)</td>
+<td><code>alarmManager.setAndAllowWhileIdle(RTC_WAKEUP, hora, pi)</code></td>
+</tr>
+<tr>
+<td>Algo a una hora exacta</td>
+<td><code>setExactAndAllowWhileIdle</code> + <code>SCHEDULE_EXACT_ALARM</code></td>
+</tr>
+<tr>
+<td>Saber si puedo exactas</td>
+<td><code>alarmManager.canScheduleExactAlarms()</code></td>
+</tr>
+<tr>
+<td>Cancelar una alarma</td>
+<td>El mismo <code>PendingIntent</code> + <code>alarmManager.cancel(pi)</code></td>
+</tr>
+<tr>
+<td>Sobrevivir al reinicio</td>
+<td><code>RECEIVE_BOOT_COMPLETED</code> + receptor que reprograma</td>
+</tr>
+<tr>
+<td>Trabajo que debe terminar</td>
+<td><code>OneTimeWorkRequestBuilder&lt;MiWorker&gt;()</code> + <code>enqueue</code></td>
+</tr>
+<tr>
+<td>Solo con Wi-Fi o cargando</td>
+<td><code>Constraints.Builder()</code></td>
+</tr>
+<tr>
+<td>Repetir cada X (≥ 15 min)</td>
+<td><code>PeriodicWorkRequestBuilder</code> + <code>enqueueUniquePeriodicWork</code></td>
+</tr>
+<tr>
+<td>Ver el progreso</td>
+<td><code>setProgress</code> + <code>getWorkInfosForUniqueWorkFlow</code></td>
+</tr>
+<tr>
+<td>Inyectar en el worker</td>
+<td><code>@HiltWorker</code> + <code>@AssistedInject</code> + <code>HiltWorkerFactory</code></td>
+</tr>
+<tr>
+<td>Algo visible y largo</td>
+<td>Servicio + <code>ServiceCompat.startForeground</code> + <code>foregroundServiceType</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Usar <code>viewModelScope</code> para algo que debe terminar</strong> (subir una foto): si el usuario cierra la app, se pierde. Usa WorkManager.</li>
+<li><strong>Olvidar <code>FLAG_IMMUTABLE</code></strong>: en Android 12+ la app se cae al crear el <code>PendingIntent</code>.</li>
+<li><strong>Mismo <code>requestCode</code> para dos alarmas</strong>: la segunda reemplaza a la primera. Usa el <code>id</code> del recordatorio.</li>
+<li><strong>No reprogramar al reiniciar</strong>: las alarmas desaparecen al apagar el teléfono.</li>
+<li><strong>Periodicidad menor de 15 minutos</strong> en WorkManager: se ignora y corre cada 15.</li>
+<li><strong><code>enqueue</code> en vez de <code>enqueueUnique...</code></strong> al abrir la app: se acumulan trabajos repetidos.</li>
+<li><strong>Worker con Hilt que no arranca</strong> (<code>NoSuchMethodException</code>): falta <code>Configuration.Provider</code> o quitar el inicializador del manifest.</li>
+<li><strong>No llamar a <code>startForeground</code> en 5 segundos</strong>: <code>ForegroundServiceDidNotStartInTimeException</code>.</li>
+<li><strong>Arrancar un servicio en primer plano desde segundo plano</strong>: <code>ForegroundServiceStartNotAllowedException</code>. Usa WorkManager o arráncalo mientras la app está visible.</li>
+<li><strong>Olvidar <code>foregroundServiceType</code></strong> en Android 14+: <code>MissingForegroundServiceTypeException</code>.</li>
+<li><strong>Pedir <code>USE_EXACT_ALARM</code> en una app que no es de despertador</strong>: Google Play la rechaza.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Alarma diaria.</strong> Programa un aviso todos los días a las 8:00 ("¿Qué cocinamos hoy?"). Pista: al sonar, programa la del día siguiente (las alarmas repetidas exactas no existen).</li>
+<li><strong>Respaldo con Wi-Fi.</strong> Crea un <code>RespaldoWorker</code> que copie la base de datos de Room a <code>filesDir/respaldo/</code> solo cuando haya Wi-Fi y esté cargando. Muestra su estado en ajustes.</li>
+<li><strong>Cadena.</strong> Encadena tres workers: <code>PrepararWorker</code> → <code>ComprimirWorker</code> → <code>AvisarWorker</code>, pasando el nombre del archivo con <code>outputData</code>.</li>
+<li><strong>Cronómetro con pausa.</strong> Añade a <code>CronometroService</code> una acción "Pausar/Reanudar" en la notificación.</li>
+<li><strong>Probar Doze.</strong> Programa una alarma con <code>set()</code> y otra con <code>setExactAndAllowWhileIdle()</code>, fuerza el reposo con adb y anota cuál llega a tiempo.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/background-work/background-tasks" target="_blank" rel="noopener">Elegir la API de segundo plano adecuada</a></li>
+<li><a href="https://developer.android.com/develop/background-work/services/alarms/schedule" target="_blank" rel="noopener">Programar alarmas</a></li>
+<li><a href="https://developer.android.com/about/versions/14/changes/schedule-exact-alarms" target="_blank" rel="noopener">Permiso de alarmas exactas</a></li>
+<li><a href="https://developer.android.com/develop/background-work/background-tasks/persistent" target="_blank" rel="noopener">WorkManager: guía</a></li>
+<li><a href="https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work" target="_blank" rel="noopener">Definir peticiones de trabajo</a></li>
+<li><a href="https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/observe" target="_blank" rel="noopener">Observar el progreso</a></li>
+<li><a href="https://developer.android.com/training/dependency-injection/hilt-jetpack#workmanager" target="_blank" rel="noopener">Hilt y WorkManager</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/work" target="_blank" rel="noopener">Notas de versión de WorkManager</a></li>
+<li><a href="https://developer.android.com/develop/background-work/services/fgs" target="_blank" rel="noopener">Servicios en primer plano</a></li>
+<li><a href="https://developer.android.com/develop/background-work/services/fgs/service-types" target="_blank" rel="noopener">Tipos de servicio en primer plano</a></li>
+<li><a href="https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start" target="_blank" rel="noopener">Restricciones para iniciar servicios</a></li>
+</ul><nav class="pager"><a class="prev" href="31-notificaciones-push-fcm.html"><small>← Anterior</small><span>Notificaciones y push (FCM)</span></a><a class="next" href="30-widgets-glance.html"><small>Siguiente →</small><span>Widgets con Glance</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-la-idea-que-herramienta-uso">1. La idea: ¿qué herramienta uso?</a><a class="lvl-2" href="#2-antes-de-empezar-una-notificacion-minima">2. Antes de empezar: una notificación mínima</a><a class="lvl-2" href="#3-alarmmanager-a-una-hora-concreta">3. AlarmManager: a una hora concreta</a><a class="lvl-3" href="#31-las-piezas">3.1 Las piezas</a><a class="lvl-3" href="#32-programar-la-alarma">3.2 Programar la alarma</a><a class="lvl-3" href="#33-exacta-o-aproximada">3.3 Exacta o aproximada</a><a class="lvl-3" href="#34-cancelar">3.4 Cancelar</a><a class="lvl-3" href="#35-las-alarmas-se-borran-al-reiniciar">3.5 Las alarmas se borran al reiniciar</a><a class="lvl-2" href="#4-workmanager-trabajo-que-tiene-que-terminar">4. WorkManager: trabajo que tiene que terminar</a><a class="lvl-3" href="#41-anadirlo">4.1 Añadirlo</a><a class="lvl-3" href="#42-un-worker">4.2 Un Worker</a><a class="lvl-3" href="#43-ponerlo-en-la-cola">4.3 Ponerlo en la cola</a><a class="lvl-3" href="#44-condiciones-constraints">4.4 Condiciones (constraints)</a><a class="lvl-3" href="#45-trabajo-periodico">4.5 Trabajo periódico</a><a class="lvl-3" href="#46-encadenar-trabajos">4.6 Encadenar trabajos</a><a class="lvl-3" href="#47-ver-el-progreso-desde-compose">4.7 Ver el progreso desde Compose</a><a class="lvl-3" href="#48-cancelar">4.8 Cancelar</a><a class="lvl-3" href="#49-workmanager-con-hilt">4.9 WorkManager con Hilt</a><a class="lvl-2" href="#5-servicios-en-primer-plano">5. Servicios en primer plano</a><a class="lvl-3" href="#51-que-son">5.1 Qué son</a><a class="lvl-3" href="#52-el-tipo-es-obligatorio-android-14">5.2 El tipo es obligatorio (Android 14+)</a><a class="lvl-3" href="#53-el-servicio">5.3 El servicio</a><a class="lvl-3" href="#54-reglas-que-te-vas-a-encontrar">5.4 Reglas que te vas a encontrar</a><a class="lvl-2" href="#6-proyecto-recordatorios-de-cocina-mvvm-hilt">6. Proyecto: recordatorios de cocina (MVVM + Hilt)</a><a class="lvl-3" href="#datarecordatoriosrecordatoriokt-y-dao">data/recordatorios/Recordatorio.kt y DAO</a><a class="lvl-3" href="#alarmasprogramadoralarmaskt">alarmas/ProgramadorAlarmas.kt</a><a class="lvl-3" href="#datarecordatoriosrecordatoriosrepositorykt">data/recordatorios/RecordatoriosRepository.kt</a><a class="lvl-3" href="#datarecordatorioslimpiarrecordatoriosworkerkt">data/recordatorios/LimpiarRecordatoriosWorker.kt</a><a class="lvl-3" href="#alarmasalarmareceiverkt-con-boton-posponer">alarmas/AlarmaReceiver.kt con botón &quot;Posponer&quot;</a><a class="lvl-3" href="#presentationrecordatoriosrecordatoriosviewmodelkt">presentation/recordatorios/RecordatoriosViewModel.kt</a><a class="lvl-3" href="#presentationrecordatoriosrecordatoriosscreenkt">presentation/recordatorios/RecordatoriosScreen.kt</a><a class="lvl-2" href="#7-como-probar">7. Cómo probar</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

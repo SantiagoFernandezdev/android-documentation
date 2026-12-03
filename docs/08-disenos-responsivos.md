@@ -173,12 +173,12 @@ implementation(libs.androidx.adaptive)
 ### Leer la clase de tamaño
 
 ```kotlin
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.window.core.layout.WindowSizeClass
 
 @Composable
 fun PedidosRoute() {
-    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+    val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val esAncha = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
 
     PedidosScreen(dosPaneles = esAncha)
@@ -189,7 +189,7 @@ fun PedidosRoute() {
 - Se recalcula sola al girar, dividir pantalla o desplegar.
 - **Léela una vez, arriba**, y pasa un `Boolean` (o la clase) hacia abajo. Así los composables de abajo son fáciles de previsualizar y no leen la ventana cada uno por su lado.
 
-> En la versión 1.3 de esta librería apareció `currentWindowAdaptiveInfoV2()`. Si Android Studio te tacha `currentWindowAdaptiveInfo()` como *deprecated*, pon el cursor encima, **Alt+Enter** y acepta el reemplazo que te sugiere. El resto del código no cambia.
+> Usa `currentWindowAdaptiveInfoV2()`: la versión sin `V2` está deprecada desde Material 3 Adaptive 1.3. Todo sobre las clases de tamaño (alto, ancho, grande y extra grande) está en [Clases de tamaño de ventana](14-clases-tamano-ventana.md).
 
 ---
 
@@ -231,7 +231,7 @@ fun PedidosScreen(
 
 - `ListaPlatos` y `DetallePlato` son **los mismos composables** en los dos casos. Solo cambia cómo se acomodan. Por eso conviene que reciban `modifier` como parámetro.
 - `rememberSaveable`: el plato seleccionado sobrevive al giro de pantalla. Con `remember` se perdería.
-- Material 3 tiene un componente que hace esto con animaciones y el botón atrás incluido (`ListDetailPaneScaffold`, en `material3-adaptive-layout`). Entender esta versión manual primero te ayuda a usarlo después.
+- Material 3 tiene un componente que hace esto con animaciones y el botón atrás incluido. Lo ves paso a paso en [Diseños canónicos](15-disenos-canonicos.md). Entender esta versión manual primero te ayuda a usarlo.
 
 ### Bonus: la barra de navegación que cambia de lugar
 
@@ -250,7 +250,7 @@ if (esAncha) {
 }
 ```
 
-(Existe `NavigationSuiteScaffold`, en `material3-adaptive-navigation-suite`, que hace este cambio solo.)
+`NavigationSuiteScaffold` hace este cambio solo. Lo ves en [Navegación adaptable](16-navegacion-adaptable.md).
 
 ---
 
@@ -290,7 +290,7 @@ Gira la pantalla y abre la app en pantalla dividida. Si algo se corta o se ve va
 
 ## Errores comunes
 
-- **Bloquear la orientación** (`android:screenOrientation="portrait"`) para "no tener que pensar en horizontal": desde Android 16, en pantallas grandes el sistema ignora ese bloqueo. Hay que adaptarse.
+- **Bloquear la orientación** (`android:screenOrientation="portrait"`) para "no tener que pensar en horizontal": desde Android 16, en pantallas grandes el sistema ignora ese bloqueo. Detalles en [Fundamentos](13-adaptables-fundamentos.md).
 - **Usar `LocalConfiguration.current.screenWidthDp`** para decidir el diseño: da el tamaño de la pantalla, no el de tu ventana. Usa la clase de tamaño.
 - **Tamaños fijos en dp grandes** (`width(380.dp)`, `height(600.dp)`): usa `weight`, `fillMaxWidth` o `widthIn(max = ...)`.
 - **Perder el estado al girar**: lo que el usuario escribió o seleccionó va en `rememberSaveable` o en el ViewModel, no en `remember`.

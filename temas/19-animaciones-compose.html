@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animaciones en Compose: entrar, salir y cambiar · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link active" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 2 · Interfaz con Compose <span>/</span> Animaciones</p><h1>Animaciones en Compose: entrar, salir y cambiar</h1>
+<blockquote>
+<p>Compose trae animaciones listas para usar: con una línea un plato <strong>aparece</strong> deslizándose, <strong>desaparece</strong> desvaneciéndose o su barra de progreso <strong>avanza suave</strong>.
+Ejemplo: la app de cocina (<code>Plato</code>, <code>CocinaViewModel</code>, <code>CocinaUiState</code>).
+No necesitas ninguna dependencia nueva: todo está en <code>androidx.compose.animation</code>, que ya viene con Compose.</p>
+</blockquote>
+<p>¿Cuál uso? Esta tabla es el mapa de todo el tema:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Usa</th>
+<th>Punto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que algo <strong>aparezca o desaparezca</strong></td>
+<td><code>AnimatedVisibility</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Que los elementos de una <strong>lista</strong> entren, salgan o se reordenen</td>
+<td><code>Modifier.animateItem()</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Cambiar</strong> un contenido por otro (texto, pantalla, icono)</td>
+<td><code>AnimatedContent</code> / <code>Crossfade</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Que <strong>un valor</strong> cambie suave (progreso, color, tamaño)</td>
+<td><code>animate*AsState</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Que un bloque <strong>crezca o encoja</strong> suave</td>
+<td><code>Modifier.animateContentSize()</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>Algo que se <strong>repite</strong> sin parar (latido, parpadeo)</td>
+<td><code>rememberInfiniteTransition</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>Una animación que <strong>lanzo yo</strong> (sacudir un botón)</td>
+<td><code>Animatable</code></td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-entrada-y-salida-animatedvisibility">1. Entrada y salida: <code>AnimatedVisibility</code><a class="anchor" href="#1-entrada-y-salida-animatedvisibility" aria-label="Enlace a esta sección">#</a></h2>
+<p>Es como un <code>if</code>, pero animado. Cuando <code>visible</code> pasa de <code>false</code> a <code>true</code>, el contenido <strong>entra</strong>; al revés, <strong>sale</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonBandejaLista</span><span class="p">(</span><span class="n">bandejaLista</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">,</span><span class="w"> </span><span class="n">onEntregar</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">AnimatedVisibility</span><span class="p">(</span><span class="n">visible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bandejaLista</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onEntregar</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"¡Bandeja lista! Entregar"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Sin decir nada más, entra con <strong>aparecer + crecer</strong> y sale con <strong>desvanecer + encoger</strong>. Compara con un <code>if (bandejaLista) { Button(...) }</code>: ahí el botón aparece de golpe.</p>
+<h3 id="elegir-como-entra-y-como-sale">Elegir cómo entra y cómo sale<a class="anchor" href="#elegir-como-entra-y-como-sale" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">AnimatedVisibility</span><span class="p">(</span>
+<span class="w">    </span><span class="n">visible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bandejaLista</span><span class="p">,</span>
+<span class="w">    </span><span class="n">enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slideInVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">alto</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">alto</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">(),</span><span class="w">      </span><span class="c1">// sube desde abajo</span>
+<span class="w">    </span><span class="n">exit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slideOutVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">alto</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">alto</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeOut</span><span class="p">(),</span><span class="w">     </span><span class="c1">// baja y se va</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onEntregar</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"¡Bandeja lista! Entregar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>Las animaciones se <strong>suman</strong> con <code>+</code>: <code>slideInVertically() + fadeIn()</code> = sube y aparece a la vez.</li>
+<li><code>{ alto -&gt; alto }</code> dice desde dónde empieza: <code>alto</code> = desde abajo (su propia altura), <code>-alto</code> = desde arriba. Para la mitad: <code>{ it / 2 }</code>.</li>
+</ul>
+<h3 id="todas-las-entradas-y-salidas">Todas las entradas y salidas<a class="anchor" href="#todas-las-entradas-y-salidas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entrada (<code>enter</code>)</th>
+<th>Salida (<code>exit</code>)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fadeIn()</code></td>
+<td><code>fadeOut()</code></td>
+<td>Aparece / desaparece (transparencia)</td>
+</tr>
+<tr>
+<td><code>slideInVertically { }</code></td>
+<td><code>slideOutVertically { }</code></td>
+<td>Se desliza arriba o abajo</td>
+</tr>
+<tr>
+<td><code>slideInHorizontally { }</code></td>
+<td><code>slideOutHorizontally { }</code></td>
+<td>Se desliza a los lados</td>
+</tr>
+<tr>
+<td><code>scaleIn()</code></td>
+<td><code>scaleOut()</code></td>
+<td>Crece / encoge desde el centro (zoom)</td>
+</tr>
+<tr>
+<td><code>expandVertically()</code></td>
+<td><code>shrinkVertically()</code></td>
+<td>Se despliega como una persiana (empuja lo de abajo)</td>
+</tr>
+<tr>
+<td><code>expandHorizontally()</code></td>
+<td><code>shrinkHorizontally()</code></td>
+<td>Igual, a lo ancho</td>
+</tr>
+<tr>
+<td><code>expandIn()</code></td>
+<td><code>shrinkOut()</code></td>
+<td>Se despliega desde una esquina</td>
+</tr>
+</tbody>
+</table></div>
+<p>Diferencia clave: <code>slideIn</code> <strong>mueve</strong> el contenido, pero el espacio ya está reservado. <code>expandVertically</code> hace <strong>crecer el espacio</strong>, así que lo de abajo se aparta suave. En listas y tarjetas casi siempre quieres <code>expandVertically</code> + <code>fadeIn</code>.</p>
+<h3 id="ejemplo-la-descripcion-del-plato-se-despliega">Ejemplo: la descripción del plato se despliega<a class="anchor" href="#ejemplo-la-descripcion-del-plato-se-despliega" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PlatoCard</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">verDescripcion</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberSaveable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Card</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">verDescripcion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">verDescripcion</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">name</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">AnimatedVisibility</span><span class="p">(</span>
+<span class="w">                </span><span class="n">visible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">verDescripcion</span><span class="p">,</span>
+<span class="w">                </span><span class="n">enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expandVertically</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">(),</span>
+<span class="w">                </span><span class="n">exit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">shrinkVertically</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeOut</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">plato</span><span class="p">.</span><span class="na">description</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodyMedium</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="animar-al-aparecer-la-pantalla-por-primera-vez">Animar al aparecer la pantalla por primera vez<a class="anchor" href="#animar-al-aparecer-la-pantalla-por-primera-vez" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>AnimatedVisibility(visible = true)</code> <strong>no</strong> anima al abrir la pantalla, porque ya empieza en <code>true</code> y no hay cambio. Para que entre animado desde el principio usa <code>MutableTransitionState</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MutableTransitionState</span><span class="p">(</span><span class="kc">false</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">targetState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">AnimatedVisibility</span><span class="p">(</span>
+<span class="w">    </span><span class="n">visibleState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">,</span>
+<span class="w">    </span><span class="n">enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slideInVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">(),</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Pedidos de hoy"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineSmall</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p>Empieza en <code>false</code> y enseguida se le pide <code>true</code>: eso es un cambio, así que anima.</p>
+<h3 id="animar-cada-hijo-distinto">Animar cada hijo distinto<a class="anchor" href="#animar-cada-hijo-distinto" aria-label="Enlace a esta sección">#</a></h3>
+<p>Dentro de <code>AnimatedVisibility</code> puedes darle a cada hijo su propia animación con <code>Modifier.animateEnterExit</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">AnimatedVisibility</span><span class="p">(</span><span class="n">visible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bandejaLista</span><span class="p">,</span><span class="w"> </span><span class="n">enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">(),</span><span class="w"> </span><span class="n">exit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fadeOut</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// El fondo solo aparece; la tarjeta además sube</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">Black</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.4f</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Card</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Modifier</span>
+<span class="w">                </span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">Alignment</span><span class="p">.</span><span class="na">BottomCenter</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">animateEnterExit</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slideInVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="n">exit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slideOutVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Bandeja lista"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="2-velocidad-y-forma-las-specs">2. Velocidad y forma: las <em>specs</em><a class="anchor" href="#2-velocidad-y-forma-las-specs" aria-label="Enlace a esta sección">#</a></h2>
+<p>Casi todas las funciones aceptan un <code>animationSpec</code> que dice <strong>cuánto dura</strong> y <strong>cómo acelera</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">fadeIn</span><span class="p">(</span><span class="n">animationSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tween</span><span class="p">(</span><span class="n">durationMillis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">500</span><span class="p">))</span>
+<span class="n">slideInVertically</span><span class="p">(</span><span class="n">animationSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spring</span><span class="p">(</span><span class="n">dampingRatio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Spring</span><span class="p">.</span><span class="na">DampingRatioMediumBouncy</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Qué hace</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tween(300)</code></td>
+<td>Dura exactamente 300 ms, con aceleración suave</td>
+<td>Aparecer y desaparecer, colores</td>
+</tr>
+<tr>
+<td><code>tween(300, easing = LinearEasing)</code></td>
+<td>Velocidad constante</td>
+<td>Barras de progreso</td>
+</tr>
+<tr>
+<td><code>tween(300, delayMillis = 100)</code></td>
+<td>Espera 100 ms antes de empezar</td>
+<td>Escalonar varios elementos</td>
+</tr>
+<tr>
+<td><code>spring()</code></td>
+<td>Física de muelle: no tiene duración fija y se siente natural</td>
+<td>Por defecto en casi todo; movimientos</td>
+</tr>
+<tr>
+<td><code>spring(dampingRatio = Spring.DampingRatioMediumBouncy)</code></td>
+<td>Muelle con rebote</td>
+<td>Algo "divertido": un plato que llega</td>
+</tr>
+<tr>
+<td><code>spring(stiffness = Spring.StiffnessLow)</code></td>
+<td>Muelle más lento</td>
+<td>Movimientos suaves y largos</td>
+</tr>
+<tr>
+<td><code>keyframes { }</code></td>
+<td>Tú marcas valores en momentos concretos</td>
+<td>Animaciones a medida</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regla práctica: si no sabes cuál elegir, <strong>no pongas nada</strong> (Compose usa <code>spring</code>, que casi siempre queda bien). Para fades y colores, <code>tween(300)</code>.</p>
+<h3 id="escalonar-platos-que-entran-uno-detras-de-otro">Escalonar: platos que entran uno detrás de otro<a class="anchor" href="#escalonar-platos-que-entran-uno-detras-de-otro" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">listPedidos</span><span class="p">.</span><span class="na">forEachIndexed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MutableTransitionState</span><span class="p">(</span><span class="kc">false</span><span class="p">).</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">targetState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">AnimatedVisibility</span><span class="p">(</span>
+<span class="w">        </span><span class="n">visibleState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">,</span>
+<span class="w">        </span><span class="n">enter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">(</span><span class="n">tween</span><span class="p">(</span><span class="m">300</span><span class="p">,</span><span class="w"> </span><span class="n">delayMillis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">80</span><span class="p">))</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                </span><span class="n">slideInVertically</span><span class="p">(</span><span class="n">tween</span><span class="p">(</span><span class="m">300</span><span class="p">,</span><span class="w"> </span><span class="n">delayMillis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">80</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PlatoCard</span><span class="p">(</span><span class="n">plato</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Cada plato espera 80 ms más que el anterior: entran "en cascada".</p>
+<hr />
+<h2 id="3-listas-modifieranimateitem">3. Listas: <code>Modifier.animateItem()</code><a class="anchor" href="#3-listas-modifieranimateitem" aria-label="Enlace a esta sección">#</a></h2>
+<p>En una <code>LazyColumn</code> no envuelvas cada elemento en <code>AnimatedVisibility</code>. Usa <code>animateItem()</code> y Compose anima solo cuando un elemento <strong>se añade</strong>, <strong>se quita</strong> o <strong>cambia de posición</strong>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ListaPedidos</span><span class="p">(</span><span class="n">platos</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Plato</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">onCancelar</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LazyColumn</span><span class="p">(</span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">items</span><span class="p">(</span>
+<span class="w">            </span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">platos</span><span class="p">,</span>
+<span class="w">            </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">},</span><span class="w">        </span><span class="c1">// ¡obligatorio para que sepa quién es quién!</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">plato</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">PlatoFila</span><span class="p">(</span>
+<span class="w">                </span><span class="n">plato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">,</span>
+<span class="w">                </span><span class="n">onCancelar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onCancelar</span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">animateItem</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><strong>Sin <code>key</code> no funciona bien</strong>: Compose no sabe que el plato 2 sigue siendo el plato 2 cuando cambia de posición.</li>
+<li>El <code>modifier</code> se lo pasas al composable del elemento, y este lo pone en su contenedor de fuera (como siempre hacemos con <code>modifier</code>).</li>
+<li>Si ordenas la lista (por ejemplo, los terminados al final), los platos <strong>se deslizan</strong> a su nuevo sitio.</li>
+</ul>
+<p>Para cambiar cómo entra, sale o se mueve:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Modifier</span><span class="p">.</span><span class="na">animateItem</span><span class="p">(</span>
+<span class="w">    </span><span class="n">fadeInSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tween</span><span class="p">(</span><span class="m">250</span><span class="p">),</span>
+<span class="w">    </span><span class="n">placementSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spring</span><span class="p">(</span><span class="n">stiffness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Spring</span><span class="p">.</span><span class="na">StiffnessMediumLow</span><span class="p">),</span>
+<span class="w">    </span><span class="n">fadeOutSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tween</span><span class="p">(</span><span class="m">150</span><span class="p">),</span>
+<span class="p">)</span></code></pre></div>
+<p>Pon <code>null</code> en uno de ellos para desactivarlo (por ejemplo, <code>fadeOutSpec = null</code>).</p>
+<hr />
+<h2 id="4-cambiar-un-contenido-por-otro-animatedcontent">4. Cambiar un contenido por otro: <code>AnimatedContent</code><a class="anchor" href="#4-cambiar-un-contenido-por-otro-animatedcontent" aria-label="Enlace a esta sección">#</a></h2>
+<p>Cuando lo que se muestra <strong>cambia según un valor</strong> (estado del pedido, número, pantalla), <code>AnimatedContent</code> saca lo viejo y mete lo nuevo animado.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">EtiquetaEstado</span><span class="p">(</span><span class="n">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StatusPedido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">AnimatedContent</span><span class="p">(</span><span class="n">targetState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"estado"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">StatusPedido</span><span class="p">.</span><span class="na">CREADO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AssistChip</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Creado"</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+<span class="w">            </span><span class="n">StatusPedido</span><span class="p">.</span><span class="na">PREPARANDO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AssistChip</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Preparando…"</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+<span class="w">            </span><span class="n">StatusPedido</span><span class="p">.</span><span class="na">TERMINADO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AssistChip</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Listo ✓"</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+<span class="w">            </span><span class="n">StatusPedido</span><span class="p">.</span><span class="na">CANCELADO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AssistChip</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Cancelado"</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Muy importante: usa <strong>el parámetro de la lambda</strong> (<code>e</code>), no <code>estado</code>. Si usas <code>estado</code>, el contenido viejo se dibujaría con el valor nuevo mientras sale.</p>
+<h3 id="elegir-la-animacion-transitionspec">Elegir la animación: <code>transitionSpec</code><a class="anchor" href="#elegir-la-animacion-transitionspec" aria-label="Enlace a esta sección">#</a></h3>
+<p>Un contador de platos que <strong>sube</strong> cuando aumenta y <strong>baja</strong> cuando disminuye:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ContadorPlatos</span><span class="p">(</span><span class="n">cantidad</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">AnimatedContent</span><span class="p">(</span>
+<span class="w">        </span><span class="n">targetState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cantidad</span><span class="p">,</span>
+<span class="w">        </span><span class="n">transitionSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">targetState</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">initialState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// aumenta: el nuevo entra desde abajo y el viejo se va por arriba</span>
+<span class="w">                </span><span class="p">(</span><span class="n">slideInVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">())</span><span class="w"> </span><span class="n">togetherWith</span><span class="w"> </span><span class="p">(</span><span class="n">slideOutVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">-</span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeOut</span><span class="p">())</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// disminuye: al revés</span>
+<span class="w">                </span><span class="p">(</span><span class="n">slideInVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">-</span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeIn</span><span class="p">())</span><span class="w"> </span><span class="n">togetherWith</span><span class="w"> </span><span class="p">(</span><span class="n">slideOutVertically</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fadeOut</span><span class="p">())</span>
+<span class="w">            </span><span class="p">}.</span><span class="na">using</span><span class="p">(</span><span class="n">SizeTransform</span><span class="p">(</span><span class="n">clip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">))</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"contador"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">$</span><span class="n">n</span><span class="s"> platos"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleLarge</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>entrada togetherWith salida</code>: las dos ocurren a la vez.</li>
+<li><code>targetState</code> es el valor nuevo e <code>initialState</code> el viejo. Así decides la dirección.</li>
+<li><code>SizeTransform(clip = false)</code> anima el cambio de tamaño y deja que el texto se vea al salir del recuadro.</li>
+</ul>
+<h3 id="cargando-contenido-error">Cargando → contenido → error<a class="anchor" href="#cargando-contenido-error" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">AnimatedContent</span><span class="p">(</span><span class="n">targetState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uiState</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pantalla"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">UiState</span><span class="p">.</span><span class="na">Cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CircularProgressIndicator</span><span class="p">()</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">UiState</span><span class="p">.</span><span class="na">Exito</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ListaPedidos</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">platos</span><span class="p">,</span><span class="w"> </span><span class="n">onCancelar</span><span class="p">)</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">UiState</span><span class="p">.</span><span class="na">Error</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">mensaje</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Por defecto hace un <strong>fundido</strong> entre uno y otro. Es el uso más común de todos.</p>
+<p>Ojo: aquí <code>targetState = uiState</code> anima <strong>cada vez que cambia algo</strong> del estado (también al avanzar el progreso). Si solo quieres animar cuando cambia el <strong>tipo</strong>, usa <code>contentKey</code>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">AnimatedContent</span><span class="p">(</span>
+<span class="w">    </span><span class="n">targetState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uiState</span><span class="p">,</span>
+<span class="w">    </span><span class="n">contentKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="o">::</span><span class="kd">class</span><span class="w"> </span><span class="err">},   // </span><span class="nc">solo</span><span class="w"> </span><span class="n">anima</span><span class="w"> </span><span class="n">cuando</span><span class="w"> </span><span class="n">pasa</span><span class="w"> </span><span class="n">de</span><span class="w"> </span><span class="n">Cargando</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">Exito</span><span class="p">,</span><span class="w"> </span><span class="n">etc</span><span class="p">.</span>
+<span class="w">    </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pantalla"</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="crossfade-la-version-simple"><code>Crossfade</code>: la versión simple<a class="anchor" href="#crossfade-la-version-simple" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si solo quieres un fundido, sin elegir nada más:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Crossfade</span><span class="p">(</span><span class="n">targetState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">listo</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"icono"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">listo</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">Icon</span><span class="p">(</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">listo</span><span class="p">)</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">CheckCircle</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Restaurant</span><span class="p">,</span>
+<span class="w">        </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="5-un-valor-que-cambia-suave-animateasstate">5. Un valor que cambia suave: <code>animate*AsState</code><a class="anchor" href="#5-un-valor-que-cambia-suave-animateasstate" aria-label="Enlace a esta sección">#</a></h2>
+<p>Es la animación más usada. Tú cambias el valor de golpe y Compose <strong>lo recorre suave</strong> hasta el nuevo.</p>
+<h3 id="la-barra-de-progreso-del-plato">La barra de progreso del plato<a class="anchor" href="#la-barra-de-progreso-del-plato" aria-label="Enlace a esta sección">#</a></h3>
+<p>En tu app, <code>progreso</code> sube de 2 en 2 cada 100 ms y la barra va a saltitos. Así queda fluida:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ProgresoPlato</span><span class="p">(</span><span class="n">plato</span><span class="p">:</span><span class="w"> </span><span class="n">Plato</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">progresoAnimado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateFloatAsState</span><span class="p">(</span>
+<span class="w">        </span><span class="n">targetValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">factor</span><span class="p">,</span><span class="w">                     </span><span class="c1">// 0f..1f</span>
+<span class="w">        </span><span class="n">animationSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tween</span><span class="p">(</span><span class="n">durationMillis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="n">easing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LinearEasing</span><span class="p">),</span>
+<span class="w">        </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"progreso"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">LinearProgressIndicator</span><span class="p">(</span>
+<span class="w">        </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">progresoAnimado</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">(),</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>progress = { }</code> recibe una <strong>lambda</strong>: así solo se redibuja la barra, no toda la tarjeta.</li>
+<li>La duración (100 ms) coincide con el <code>delay(100)</code> del ViewModel, así que cada paso llega justo cuando empieza el siguiente.</li>
+</ul>
+<h3 id="color-segun-el-estado">Color según el estado<a class="anchor" href="#color-segun-el-estado" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">colorFondo</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateColorAsState</span><span class="p">(</span>
+<span class="w">    </span><span class="n">targetValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">plato</span><span class="p">.</span><span class="na">listo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primaryContainer</span>
+<span class="w">        </span><span class="n">plato</span><span class="p">.</span><span class="na">cocinando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">tertiaryContainer</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">surfaceContainer</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="n">animationSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tween</span><span class="p">(</span><span class="m">400</span><span class="p">),</span>
+<span class="w">    </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"colorPlato"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">Card</span><span class="p">(</span><span class="n">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CardDefaults</span><span class="p">.</span><span class="na">cardColors</span><span class="p">(</span><span class="n">containerColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">colorFondo</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="tamano-giro-y-transparencia">Tamaño, giro y transparencia<a class="anchor" href="#tamano-giro-y-transparencia" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Al tocar "favorito", el corazón crece un poco con rebote</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">escala</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateFloatAsState</span><span class="p">(</span>
+<span class="w">    </span><span class="n">targetValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">favorito</span><span class="p">)</span><span class="w"> </span><span class="m">1.2f</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span>
+<span class="w">    </span><span class="n">animationSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spring</span><span class="p">(</span><span class="n">dampingRatio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Spring</span><span class="p">.</span><span class="na">DampingRatioHighBouncy</span><span class="p">),</span>
+<span class="w">    </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"escala"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Favorite</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">graphicsLayer</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scaleX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">escala</span><span class="p">;</span><span class="w"> </span><span class="n">scaleY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">escala</span><span class="w"> </span><span class="p">})</span>
+
+<span class="c1">// La flecha de "ver más" gira 180°</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">giro</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateFloatAsState</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">abierto</span><span class="p">)</span><span class="w"> </span><span class="m">180f</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"giro"</span><span class="p">)</span>
+<span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">ExpandMore</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">rotate</span><span class="p">(</span><span class="n">giro</span><span class="p">))</span>
+
+<span class="c1">// Un plato cancelado se ve medio transparente</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">alfa</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateFloatAsState</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cancelado</span><span class="p">)</span><span class="w"> </span><span class="m">0.4f</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"alfa"</span><span class="p">)</span>
+<span class="n">Row</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">alpha</span><span class="p">(</span><span class="n">alfa</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Margen que cambia</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">margen</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateDpAsState</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">seleccionado</span><span class="p">)</span><span class="w"> </span><span class="m">24.</span><span class="n">dp</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"margen"</span><span class="p">)</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animateFloatAsState</code></td>
+<td><code>Float</code> (progreso, escala, giro, alfa)</td>
+</tr>
+<tr>
+<td><code>animateDpAsState</code></td>
+<td><code>Dp</code> (márgenes, tamaños, esquinas)</td>
+</tr>
+<tr>
+<td><code>animateColorAsState</code></td>
+<td><code>Color</code></td>
+</tr>
+<tr>
+<td><code>animateIntAsState</code></td>
+<td><code>Int</code> (un número que "cuenta")</td>
+</tr>
+<tr>
+<td><code>animateOffsetAsState</code></td>
+<td><code>Offset</code> (posición)</td>
+</tr>
+<tr>
+<td><code>animateIntOffsetAsState</code></td>
+<td><code>IntOffset</code> (para <code>Modifier.offset { }</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="el-precio-que-cuenta-hasta-el-total">El precio que "cuenta" hasta el total<a class="anchor" href="#el-precio-que-cuenta-hasta-el-total" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">total</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateIntAsState</span><span class="p">(</span>
+<span class="w">    </span><span class="n">targetValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">platos</span><span class="p">.</span><span class="na">sumOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">price</span><span class="w"> </span><span class="p">}.</span><span class="na">toInt</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">animationSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tween</span><span class="p">(</span><span class="m">600</span><span class="p">),</span>
+<span class="w">    </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"total"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">Text</span><span class="p">(</span><span class="s">"Total: </span><span class="err">$</span><span class="s"> </span><span class="si">$</span><span class="n">total</span><span class="s">"</span><span class="p">)</span></code></pre></div>
+<p>Al añadir un plato, el total va subiendo número a número hasta el nuevo valor.</p>
+<hr />
+<h2 id="6-crecer-y-encoger-suave-animatecontentsize">6. Crecer y encoger suave: <code>animateContentSize</code><a class="anchor" href="#6-crecer-y-encoger-suave-animatecontentsize" aria-label="Enlace a esta sección">#</a></h2>
+<p>Si un <code>Text</code> o un <code>Column</code> cambia de tamaño (más líneas, más hijos), añade un modifier y el cambio es suave:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">var</span><span class="w"> </span><span class="nv">expandido</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">Text</span><span class="p">(</span>
+<span class="w">    </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plato</span><span class="p">.</span><span class="na">description</span><span class="p">,</span>
+<span class="w">    </span><span class="n">maxLines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">expandido</span><span class="p">)</span><span class="w"> </span><span class="kt">Int</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">overflow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TextOverflow</span><span class="p">.</span><span class="na">Ellipsis</span><span class="p">,</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="w">        </span><span class="p">.</span><span class="na">animateContentSize</span><span class="p">()</span><span class="w">          </span><span class="c1">// ← ponlo ANTES de padding o size</span>
+<span class="w">        </span><span class="p">.</span><span class="na">clickable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">expandido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">expandido</span><span class="w"> </span><span class="p">},</span>
+<span class="p">)</span></code></pre></div>
+<p>Diferencia con <code>AnimatedVisibility</code>: <code>animateContentSize</code> anima el <strong>tamaño</strong> de algo que ya está. <code>AnimatedVisibility</code> hace <strong>entrar o salir</strong> algo que no estaba.</p>
+<p>El orden importa: <code>animateContentSize()</code> va antes de <code>padding</code>/<code>size</code> para que mida bien.</p>
+<hr />
+<h2 id="7-repetir-sin-parar-rememberinfinitetransition">7. Repetir sin parar: <code>rememberInfiniteTransition</code><a class="anchor" href="#7-repetir-sin-parar-rememberinfinitetransition" aria-label="Enlace a esta sección">#</a></h2>
+<p>Para un indicador de "cocinando…" que late mientras el plato está en el fuego:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">IndicadorCocinando</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">infinita</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberInfiniteTransition</span><span class="p">(</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cocinando"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">alfa</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">infinita</span><span class="p">.</span><span class="na">animateFloat</span><span class="p">(</span>
+<span class="w">        </span><span class="n">initialValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3f</span><span class="p">,</span>
+<span class="w">        </span><span class="n">targetValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span>
+<span class="w">        </span><span class="n">animationSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">infiniteRepeatable</span><span class="p">(</span>
+<span class="w">            </span><span class="n">animation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tween</span><span class="p">(</span><span class="m">600</span><span class="p">),</span>
+<span class="w">            </span><span class="n">repeatMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RepeatMode</span><span class="p">.</span><span class="na">Reverse</span><span class="p">,</span><span class="w">   </span><span class="c1">// va y vuelve</span>
+<span class="w">        </span><span class="p">),</span>
+<span class="w">        </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"latido"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">Row</span><span class="p">(</span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">LocalFireDepartment</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">alpha</span><span class="p">(</span><span class="n">alfa</span><span class="p">))</span>
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">4.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Cocinando…"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Uso: solo existe mientras cocina, así que solo late mientras cocina</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plato</span><span class="p">.</span><span class="na">cocinando</span><span class="p">)</span><span class="w"> </span><span class="n">IndicadorCocinando</span><span class="p">()</span></code></pre></div>
+<p><code>RepeatMode.Restart</code> vuelve a empezar desde el principio; <code>Reverse</code> va y vuelve (mejor para latidos).</p>
+<hr />
+<h2 id="8-animaciones-que-lanzas-tu-animatable">8. Animaciones que lanzas tú: <code>Animatable</code><a class="anchor" href="#8-animaciones-que-lanzas-tu-animatable" aria-label="Enlace a esta sección">#</a></h2>
+<p>Las anteriores reaccionan a un <strong>estado</strong>. A veces quieres disparar una animación <strong>por un evento</strong>, por ejemplo <strong>sacudir</strong> el botón si intentas cocinar un plato cancelado. Para eso existe <code>Animatable</code>, que se anima dentro de una corrutina.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonCocinar</span><span class="p">(</span><span class="n">cancelado</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">,</span><span class="w"> </span><span class="n">onCocinar</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">desplazamiento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Animatable</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span>
+<span class="w">        </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cancelado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="c1">// izquierda, derecha, izquierda… y al centro</span>
+<span class="w">                    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="o">-</span><span class="m">20f</span><span class="p">,</span><span class="w"> </span><span class="m">20f</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">12f</span><span class="p">,</span><span class="w"> </span><span class="m">12f</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="m">6f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">desplazamiento</span><span class="p">.</span><span class="na">animateTo</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">tween</span><span class="p">(</span><span class="m">50</span><span class="p">))</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">onCocinar</span><span class="p">()</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">offset</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">IntOffset</span><span class="p">(</span><span class="n">desplazamiento</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">roundToInt</span><span class="p">(),</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Cocinar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>animateTo</code> es <code>suspend</code>: espera a que termine cada paso. Por eso los pasos van en orden.</li>
+<li>Necesita una corrutina: <code>rememberCoroutineScope()</code> en un <code>onClick</code>, o <code>LaunchedEffect</code> si reacciona a un cambio. Lo vemos a fondo en <a href="20-corrutinas.html">Corrutinas</a>.</li>
+<li><code>snapTo(valor)</code> salta sin animar (para reiniciar).</li>
+</ul>
+<hr />
+<h2 id="9-animar-entre-pantallas-navigation-3">9. Animar entre pantallas (Navigation 3)<a class="anchor" href="#9-animar-entre-pantallas-navigation-3" aria-label="Enlace a esta sección">#</a></h2>
+<p><code>NavDisplay</code> ya hace un fundido entre pantallas. Para cambiarlo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">NavDisplay</span><span class="p">(</span>
+<span class="w">    </span><span class="n">backStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">backStack</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onBack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">backStack</span><span class="p">.</span><span class="na">removeLastOrNull</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="c1">// Ir hacia delante: la nueva entra por la derecha</span>
+<span class="w">    </span><span class="n">transitionSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">slideInHorizontally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">togetherWith</span><span class="w"> </span><span class="n">slideOutHorizontally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">-</span><span class="nb">it</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="c1">// Volver: la anterior entra por la izquierda</span>
+<span class="w">    </span><span class="n">popTransitionSpec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">slideInHorizontally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">-</span><span class="nb">it</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">togetherWith</span><span class="w"> </span><span class="n">slideOutHorizontally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="n">entryProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entryProvider</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">},</span>
+<span class="p">)</span></code></pre></div>
+<p>Es la misma idea <code>entrada togetherWith salida</code> de <code>AnimatedContent</code>. También existe <code>predictivePopTransitionSpec</code> para el gesto de atrás predictivo. Ver <a href="07-navegacion.html">Navegación</a>.</p>
+<p><strong>Siguiente nivel:</strong> las <em>transiciones de elemento compartido</em> (<code>SharedTransitionLayout</code> + <code>Modifier.sharedElement</code>) hacen que la foto de un plato "vuele" de la lista al detalle. Son más avanzadas; empieza por dominar lo de este tema.</p>
+<hr />
+<h2 id="10-reglas-para-que-se-vea-bien">10. Reglas para que se vea bien<a class="anchor" href="#10-reglas-para-que-se-vea-bien" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Haz</th>
+<th>No hagas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duraciones cortas: 150–400 ms</td>
+<td>Animaciones de 1 segundo o más para cosas comunes</td>
+</tr>
+<tr>
+<td>Una animación con sentido (el plato listo cambia de color)</td>
+<td>Animar todo a la vez</td>
+</tr>
+<tr>
+<td><code>key = { it.id }</code> en listas animadas</td>
+<td>Usar <code>animateItem()</code> sin <code>key</code></td>
+</tr>
+<tr>
+<td><code>label = "..."</code> en cada animación</td>
+<td>Dejarlas sin nombre (el inspector de Android Studio las muestra por su label)</td>
+</tr>
+<tr>
+<td>Lambdas en <code>progress = { }</code> y <code>graphicsLayer { }</code></td>
+<td>Leer valores animados en el cuerpo del composable si puedes evitarlo</td>
+</tr>
+<tr>
+<td>Probar con <em>Escala de animación</em> a 5x en Opciones de desarrollador</td>
+<td>Probar solo a velocidad normal (no ves los fallos)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accesibilidad:</strong> algunas personas desactivan las animaciones en <em>Ajustes → Accesibilidad → Quitar animaciones</em>. Las animaciones de Compose se vuelven instantáneas solas, así que nunca escondas información <strong>solo</strong> dentro de una animación.</p>
+<p><strong>Ver las animaciones despacio:</strong> en Android Studio, en la Preview, el botón <em>Start Animation Preview</em> deja mover cada animación fotograma a fotograma (por eso sirve el <code>label</code>).</p>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Usar el valor de fuera en <code>AnimatedContent</code></strong> en vez del parámetro de la lambda: el contenido que sale se ve con datos nuevos.</li>
+<li><strong><code>AnimatedVisibility(visible = true)</code> y esperar que anime al abrir</strong>: no hay cambio. Usa <code>MutableTransitionState</code>.</li>
+<li><strong>Listas sin <code>key</code></strong>: los elementos se animan "cambiados" o no se animan.</li>
+<li><strong>Meter <code>AnimatedVisibility</code> dentro de <code>LazyColumn</code> para quitar elementos</strong>: el elemento sigue ocupando su sitio. Quítalo de la lista y usa <code>animateItem()</code>.</li>
+<li><strong><code>animateContentSize()</code> después de <code>padding</code></strong>: mide mal y salta.</li>
+<li><strong>Cambiar <code>progreso</code> con <code>var</code> dentro del objeto</strong> en vez de <code>copy</code>: el estado no cambia y no hay nada que animar. Ver <a href="10-estado-en-compose.html">Estado del ViewModel a la pantalla</a>.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Entrada y salida.</strong> Haz que el botón "¡Bandeja lista!" entre deslizándose desde abajo cuando <code>bandejaLista</code> sea <code>true</code>.</li>
+<li><strong>Progreso fluido.</strong> Cambia la barra de cada plato por la versión con <code>animateFloatAsState</code>. Compara con la de antes.</li>
+<li><strong>Color.</strong> La tarjeta cambia a <code>primaryContainer</code> cuando el plato está listo, con <code>animateColorAsState</code>.</li>
+<li><strong>Lista.</strong> Añade un botón "Cancelar" que quite el plato de la lista con <code>animateItem()</code>. ¿Qué pasa si quitas el <code>key</code>?</li>
+<li><strong>Estado.</strong> Muestra el <code>StatusPedido</code> con <code>AnimatedContent</code>, y que "Listo ✓" entre con rebote (<code>spring</code>).</li>
+<li><strong>Reto.</strong> Haz el indicador "Cocinando…" que late y sacude el botón de un plato cancelado.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/compose/animation/introduction" target="_blank" rel="noopener">Animaciones en Compose (inicio)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/animation/choose-api" target="_blank" rel="noopener">Elegir una API de animación</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/animation/value-based" target="_blank" rel="noopener">Animaciones de valores (<code>animate*AsState</code>)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/animation/composables-modifiers" target="_blank" rel="noopener">Animaciones de composables (<code>AnimatedVisibility</code>, <code>AnimatedContent</code>)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/lists#item-animations" target="_blank" rel="noopener">Animar elementos de listas</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/animation/customize" target="_blank" rel="noopener">Personalizar animaciones (specs)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/animation/shared-elements" target="_blank" rel="noopener">Transiciones de elemento compartido</a></li>
+</ul><nav class="pager"><a class="prev" href="23-canvas.html"><small>← Anterior</small><span>Canvas: dibujar</span></a><a class="next" href="01-estructura-mvvm.html"><small>Siguiente →</small><span>Estructura de carpetas (MVVM)</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-entrada-y-salida-animatedvisibility">1. Entrada y salida: AnimatedVisibility</a><a class="lvl-3" href="#elegir-como-entra-y-como-sale">Elegir cómo entra y cómo sale</a><a class="lvl-3" href="#todas-las-entradas-y-salidas">Todas las entradas y salidas</a><a class="lvl-3" href="#ejemplo-la-descripcion-del-plato-se-despliega">Ejemplo: la descripción del plato se despliega</a><a class="lvl-3" href="#animar-al-aparecer-la-pantalla-por-primera-vez">Animar al aparecer la pantalla por primera vez</a><a class="lvl-3" href="#animar-cada-hijo-distinto">Animar cada hijo distinto</a><a class="lvl-2" href="#2-velocidad-y-forma-las-specs">2. Velocidad y forma: las specs</a><a class="lvl-3" href="#escalonar-platos-que-entran-uno-detras-de-otro">Escalonar: platos que entran uno detrás de otro</a><a class="lvl-2" href="#3-listas-modifieranimateitem">3. Listas: Modifier.animateItem()</a><a class="lvl-2" href="#4-cambiar-un-contenido-por-otro-animatedcontent">4. Cambiar un contenido por otro: AnimatedContent</a><a class="lvl-3" href="#elegir-la-animacion-transitionspec">Elegir la animación: transitionSpec</a><a class="lvl-3" href="#cargando-contenido-error">Cargando → contenido → error</a><a class="lvl-3" href="#crossfade-la-version-simple">Crossfade: la versión simple</a><a class="lvl-2" href="#5-un-valor-que-cambia-suave-animateasstate">5. Un valor que cambia suave: animate*AsState</a><a class="lvl-3" href="#la-barra-de-progreso-del-plato">La barra de progreso del plato</a><a class="lvl-3" href="#color-segun-el-estado">Color según el estado</a><a class="lvl-3" href="#tamano-giro-y-transparencia">Tamaño, giro y transparencia</a><a class="lvl-3" href="#el-precio-que-cuenta-hasta-el-total">El precio que &quot;cuenta&quot; hasta el total</a><a class="lvl-2" href="#6-crecer-y-encoger-suave-animatecontentsize">6. Crecer y encoger suave: animateContentSize</a><a class="lvl-2" href="#7-repetir-sin-parar-rememberinfinitetransition">7. Repetir sin parar: rememberInfiniteTransition</a><a class="lvl-2" href="#8-animaciones-que-lanzas-tu-animatable">8. Animaciones que lanzas tú: Animatable</a><a class="lvl-2" href="#9-animar-entre-pantallas-navigation-3">9. Animar entre pantallas (Navigation 3)</a><a class="lvl-2" href="#10-reglas-para-que-se-vea-bien">10. Reglas para que se vea bien</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

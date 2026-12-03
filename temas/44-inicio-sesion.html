@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio de sesión: contraseñas, Google y passkeys · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">4</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link active" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 11 · Identidad, seguridad y nube <span>/</span> Inicio de sesión</p><h1>Inicio de sesión: contraseñas, Google y passkeys</h1>
+<blockquote>
+<p>Casi toda app real necesita saber <strong>quién</strong> la usa. En Android moderno todo el inicio de sesión pasa por una sola API: <strong>Credential Manager</strong>. Con ella el usuario elige en una hoja del sistema su <strong>contraseña guardada</strong>, su <strong>cuenta de Google</strong> o una <strong>passkey</strong> (llave de acceso que se desbloquea con la huella o la cara).
+Vemos los conceptos (autenticación, token, sesión), las piezas de Credential Manager, iniciar y guardar sesión con <strong>contraseña</strong>, <strong>Iniciar sesión con Google</strong>, <strong>passkeys</strong>, cerrar sesión, guardar la sesión en <a href="06-datastore.html">DataStore</a> y cómo organizarlo todo con MVVM.
+Al final, el <strong>login de TatisNela</strong>: una pantalla que ofrece las tres opciones, recuerda la sesión, protege las pantallas privadas y cierra sesión.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Dependencia</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential Manager</td>
+<td><code>androidx.credentials:credentials</code></td>
+<td>1.6.0</td>
+</tr>
+<tr>
+<td>Soporte en Android 13 o anterior</td>
+<td><code>androidx.credentials:credentials-play-services-auth</code></td>
+<td>1.6.0</td>
+</tr>
+<tr>
+<td>Iniciar sesión con Google</td>
+<td><code>com.google.android.libraries.identity.googleid:googleid</code></td>
+<td>1.2.1</td>
+</tr>
+<tr>
+<td>Guardar la sesión</td>
+<td><code>androidx.datastore:datastore-preferences</code></td>
+<td>1.2.1 (ya la tienes)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lo que ya no se usa:</strong> <code>GoogleSignInClient</code>, <code>GoogleSignIn.getSignedInAccountFromIntent</code>, One Tap (<code>Identity.getSignInClient</code>) y Smart Lock for Passwords. Están obsoletos. Si un tutorial los usa, es viejo.</p>
+</blockquote>
+<hr />
+<h2 id="1-conceptos-antes-del-codigo">1. Conceptos antes del código<a class="anchor" href="#1-conceptos-antes-del-codigo" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Autenticación</strong></td>
+<td>Comprobar <strong>quién eres</strong> (login)</td>
+</tr>
+<tr>
+<td><strong>Autorización</strong></td>
+<td>Decidir <strong>qué puedes hacer</strong> (un cocinero no puede borrar el menú)</td>
+</tr>
+<tr>
+<td><strong>Credencial</strong></td>
+<td>Lo que demuestra quién eres: contraseña, token de Google, passkey</td>
+</tr>
+<tr>
+<td><strong>Token</strong></td>
+<td>Un texto que el servidor te da tras el login. Lo mandas en cada petición para decir "soy yo"</td>
+</tr>
+<tr>
+<td><strong>Sesión</strong></td>
+<td>El periodo en que la app recuerda que ya entraste</td>
+</tr>
+<tr>
+<td><strong>ID token</strong></td>
+<td>Un token firmado por Google que dice "este es fulano@gmail.com". <strong>Tu servidor</strong> debe verificarlo</td>
+</tr>
+<tr>
+<td><strong>Passkey</strong></td>
+<td>Un par de llaves criptográficas. La privada no sale nunca del móvil; la pública la guarda tu servidor</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="el-flujo-de-siempre">El flujo de siempre<a class="anchor" href="#el-flujo-de-siempre" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>App                         Credential Manager                Tu servidor
+ │  getCredential() ─────────────►│                                │
+ │                                │ (el usuario elige y            │
+ │                                │  confirma con huella)          │
+ │◄──────────── credencial ───────│                                │
+ │  enviar credencial ────────────────────────────────────────────►│ verifica
+ │◄──────────────────────────────────────────── token de sesión ───│
+ │  guardar token (DataStore)                                      │</code></pre></div>
+<blockquote>
+<p><strong>La app nunca decide sola que el login es válido.</strong> Credential Manager te da la credencial; quien la comprueba es <strong>tu servidor</strong> (o <a href="46-firebase.html">Firebase Auth</a>). Si la app aceptara cualquier cosa, cualquiera podría saltarse el login.</p>
+</blockquote>
+<hr />
+<h2 id="2-credential-manager-en-una-tabla">2. Credential Manager en una tabla<a class="anchor" href="#2-credential-manager-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Petición</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iniciar sesión</td>
+<td><code>GetCredentialRequest(opciones)</code></td>
+<td><code>GetCredentialResponse.credential</code></td>
+</tr>
+<tr>
+<td>…con contraseña guardada</td>
+<td><code>GetPasswordOption()</code></td>
+<td><code>PasswordCredential(id, password)</code></td>
+</tr>
+<tr>
+<td>…con Google</td>
+<td><code>GetGoogleIdOption</code> o <code>GetSignInWithGoogleOption</code></td>
+<td><code>CustomCredential</code> → <code>GoogleIdTokenCredential</code></td>
+</tr>
+<tr>
+<td>…con passkey</td>
+<td><code>GetPublicKeyCredentialOption(json)</code></td>
+<td><code>PublicKeyCredential(authenticationResponseJson)</code></td>
+</tr>
+<tr>
+<td>Guardar una contraseña</td>
+<td><code>CreatePasswordRequest(id, password)</code></td>
+<td><code>CreatePasswordResponse</code></td>
+</tr>
+<tr>
+<td>Crear una passkey</td>
+<td><code>CreatePublicKeyCredentialRequest(json)</code></td>
+<td><code>CreatePublicKeyCredentialResponse</code></td>
+</tr>
+<tr>
+<td>Cerrar sesión</td>
+<td><code>ClearCredentialStateRequest()</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las dos llamadas importantes son <code>suspend</code>, así que encajan con <a href="20-corrutinas.html">corrutinas</a>:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">credentialManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">credentialManager</span><span class="p">.</span><span class="na">getCredential</span><span class="p">(</span><span class="n">activityContext</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p">)</span>
+<span class="n">credentialManager</span><span class="p">.</span><span class="na">createCredential</span><span class="p">(</span><span class="n">activityContext</span><span class="p">,</span><span class="w"> </span><span class="n">createRequest</span><span class="p">)</span>
+<span class="n">credentialManager</span><span class="p">.</span><span class="na">clearCredentialState</span><span class="p">(</span><span class="n">ClearCredentialStateRequest</span><span class="p">())</span></code></pre></div>
+<blockquote>
+<p>Necesitan un <strong>contexto de Activity</strong> (para mostrar la hoja del sistema encima de tu pantalla). Por eso <strong>no</strong> se pueden llamar desde el ViewModel. Lo resolvemos en la sección 7.</p>
+</blockquote>
+<h3 id="dependencias">Dependencias<a class="anchor" href="#dependencias" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># libs.versions.toml</span>
+<span class="k">[versions]</span>
+<span class="n">credentials</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.6.0"</span>
+<span class="n">googleid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.2.1"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-credentials</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.credentials"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"credentials"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"credentials"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">androidx-credentials-play</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.credentials"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"credentials-play-services-auth"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"credentials"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">googleid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"com.google.android.libraries.identity.googleid"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"googleid"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"googleid"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// app/build.gradle.kts</span>
+<span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">credentials</span><span class="p">)</span>
+<span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">credentials</span><span class="p">.</span><span class="na">play</span><span class="p">)</span>
+<span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">googleid</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p><code>credentials-play-services-auth</code> hace que todo funcione también en Android 13 y anteriores (usa Google Play Services por debajo). En Android 14+ el propio sistema hace el trabajo.</p>
+</blockquote>
+<hr />
+<h2 id="3-contrasenas">3. Contraseñas<a class="anchor" href="#3-contrasenas" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="31-iniciar-sesion-con-una-contrasena-guardada">3.1 Iniciar sesión con una contraseña guardada<a class="anchor" href="#31-iniciar-sesion-con-una-contrasena-guardada" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pedirContrasenaGuardada</span><span class="p">(</span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">):</span><span class="w"> </span><span class="n">PasswordCredential?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetCredentialRequest</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">GetPasswordOption</span><span class="p">()))</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">).</span><span class="na">getCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p">)</span>
+<span class="w">        </span><span class="n">respuesta</span><span class="p">.</span><span class="na">credential</span><span class="w"> </span><span class="k">as?</span><span class="w"> </span><span class="n">PasswordCredential</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">NoCredentialException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">null</span><span class="w">                        </span><span class="c1">// no hay contraseñas guardadas: muestra el formulario</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">GetCredentialCancellationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">null</span><span class="w">                        </span><span class="c1">// el usuario cerró la hoja</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Con la credencial, llamas a tu servidor:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">cred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedirContrasenaGuardada</span><span class="p">(</span><span class="n">activity</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cred</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">authRepository</span><span class="p">.</span><span class="na">loginConContrasena</span><span class="p">(</span><span class="n">cred</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="n">cred</span><span class="p">.</span><span class="na">password</span><span class="p">)</span></code></pre></div>
+<h3 id="32-guardar-la-contrasena-tras-un-login-manual">3.2 Guardar la contraseña tras un login manual<a class="anchor" href="#32-guardar-la-contrasena-tras-un-login-manual" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si el usuario escribió su correo y contraseña en tu formulario <strong>y el servidor dijo que sí</strong>, ofrécele guardarla:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardarContrasena</span><span class="p">(</span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">correo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">contrasena</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">).</span><span class="na">createCredential</span><span class="p">(</span>
+<span class="w">            </span><span class="n">activity</span><span class="p">,</span>
+<span class="w">            </span><span class="n">CreatePasswordRequest</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">correo</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">contrasena</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">CreateCredentialCancellationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// dijo "No, gracias": no pasa nada</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">CreateCredentialException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Log</span><span class="p">.</span><span class="na">w</span><span class="p">(</span><span class="s">"Login"</span><span class="p">,</span><span class="w"> </span><span class="s">"No se pudo guardar la contraseña"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="33-que-el-autocompletado-funcione-en-tu-formulario">3.3 Que el autocompletado funcione en tu formulario<a class="anchor" href="#33-que-el-autocompletado-funcione-en-tu-formulario" aria-label="Enlace a esta sección">#</a></h3>
+<p>Aunque no uses Credential Manager, ayuda al gestor de contraseñas a reconocer los campos:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">correo</span><span class="p">,</span><span class="w"> </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onCorreo</span><span class="p">,</span>
+<span class="w">    </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Correo"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">keyboardOptions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyboardOptions</span><span class="p">(</span><span class="n">keyboardType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyboardType</span><span class="p">.</span><span class="na">Email</span><span class="p">,</span><span class="w"> </span><span class="n">imeAction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImeAction</span><span class="p">.</span><span class="na">Next</span><span class="p">),</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">semantics</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">contentType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentType</span><span class="p">.</span><span class="na">Username</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ContentType</span><span class="p">.</span><span class="na">EmailAddress</span><span class="w"> </span><span class="p">},</span>
+<span class="p">)</span>
+<span class="n">OutlinedTextField</span><span class="p">(</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">contrasena</span><span class="p">,</span><span class="w"> </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onContrasena</span><span class="p">,</span>
+<span class="w">    </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Contraseña"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">visualTransformation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PasswordVisualTransformation</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">keyboardOptions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyboardOptions</span><span class="p">(</span><span class="n">keyboardType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KeyboardType</span><span class="p">.</span><span class="na">Password</span><span class="p">,</span><span class="w"> </span><span class="n">imeAction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ImeAction</span><span class="p">.</span><span class="na">Done</span><span class="p">),</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">semantics</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">contentType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentType</span><span class="p">.</span><span class="na">Password</span><span class="w"> </span><span class="p">},</span>
+<span class="p">)</span></code></pre></div>
+<hr />
+<h2 id="4-iniciar-sesion-con-google">4. Iniciar sesión con Google<a class="anchor" href="#4-iniciar-sesion-con-google" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="41-preparar-google-cloud-una-sola-vez">4.1 Preparar Google Cloud (una sola vez)<a class="anchor" href="#41-preparar-google-cloud-una-sola-vez" aria-label="Enlace a esta sección">#</a></h3>
+<ol>
+<li>Entra en <strong>Google Cloud Console</strong> (o en tu proyecto de Firebase, que ya es un proyecto de Google Cloud).</li>
+<li><strong>APIs y servicios → Pantalla de consentimiento de OAuth</strong>: pon nombre, logo y correo de soporte.</li>
+<li><strong>Credenciales → Crear credenciales → ID de cliente de OAuth</strong>:
+   - Uno de tipo <strong>Android</strong>, con el paquete (<code>com.example.tatisnelaexcercise</code>) y la huella <strong>SHA-1</strong> (<code>./gradlew signingReport</code>). Haz uno para debug y otro para la huella de Play (ver <a href="48-publicar-play.html">Publicar</a>).
+   - Uno de tipo <strong>Aplicación web</strong>. Su <strong>ID de cliente</strong> es el que pones en el código como <code>serverClientId</code>.</li>
+</ol>
+<blockquote>
+<p><strong>Sí, el de tipo "web"</strong>, aunque tu app sea Android. Es el destinatario del ID token: tu servidor lo verifica contra ese ID. El de tipo Android solo sirve para que Google reconozca tu app; no se pone en el código.</p>
+</blockquote>
+<p>Guarda el ID web en <code>local.properties</code> y léelo con el <strong>Secrets Gradle Plugin</strong>, como la clave de <a href="34-mapas-ubicacion.html">Mapas</a>, o en <code>strings.xml</code> (no es secreto):</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;string</span><span class="w"> </span><span class="na">name=</span><span class="s">"google_web_client_id"</span><span class="w"> </span><span class="na">translatable=</span><span class="s">"false"</span><span class="nt">&gt;</span>1234567890-abc.apps.googleusercontent.com<span class="nt">&lt;/string&gt;</span></code></pre></div>
+<h3 id="42-dos-formas-de-mostrarlo">4.2 Dos formas de mostrarlo<a class="anchor" href="#42-dos-formas-de-mostrarlo" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Cómo se ve</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetGoogleIdOption</code></td>
+<td>Hoja inferior con las cuentas de Google del móvil</td>
+<td>Al abrir la app, para entrar en un toque</td>
+</tr>
+<tr>
+<td><code>GetSignInWithGoogleOption</code></td>
+<td>Diálogo del botón "Iniciar sesión con Google"</td>
+<td>Cuando el usuario <strong>pulsa</strong> tu botón de Google</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-hoja-inferior-recomendado-al-empezar">4.3 Hoja inferior (recomendado al empezar)<a class="anchor" href="#43-hoja-inferior-recomendado-al-empezar" aria-label="Enlace a esta sección">#</a></h3>
+<p>Primero se intenta solo con cuentas <strong>que ya entraron antes</strong> (<code>setFilterByAuthorizedAccounts(true)</code>). Si no hay, se repite mostrando todas:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">opcionGoogle</span><span class="p">(</span><span class="n">webClientId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">soloConocidas</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">GetGoogleIdOption</span><span class="p">.</span><span class="na">Builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setServerClientId</span><span class="p">(</span><span class="n">webClientId</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setFilterByAuthorizedAccounts</span><span class="p">(</span><span class="n">soloConocidas</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setAutoSelectEnabled</span><span class="p">(</span><span class="n">soloConocidas</span><span class="p">)</span><span class="w">     </span><span class="c1">// entra solo si hay una única cuenta conocida</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setNonce</span><span class="p">(</span><span class="n">UUID</span><span class="p">.</span><span class="na">randomUUID</span><span class="p">().</span><span class="na">toString</span><span class="p">())</span><span class="w">  </span><span class="c1">// mejor: un nonce que te dé tu servidor</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+
+<span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">loginGoogle</span><span class="p">(</span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">webClientId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">GoogleIdTokenCredential</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">credencial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cm</span><span class="p">.</span><span class="na">getCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">GetCredentialRequest</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">opcionGoogle</span><span class="p">(</span><span class="n">webClientId</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)))).</span><span class="na">credential</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">NoCredentialException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cm</span><span class="p">.</span><span class="na">getCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">GetCredentialRequest</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">opcionGoogle</span><span class="p">(</span><span class="n">webClientId</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)))).</span><span class="na">credential</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">aGoogle</span><span class="p">(</span><span class="n">credencial</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">aGoogle</span><span class="p">(</span><span class="n">credencial</span><span class="p">:</span><span class="w"> </span><span class="n">Credential</span><span class="p">):</span><span class="w"> </span><span class="n">GoogleIdTokenCredential</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">credencial</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">CustomCredential</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">        </span><span class="n">credencial</span><span class="p">.</span><span class="na">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">GoogleIdTokenCredential</span><span class="p">.</span><span class="na">TYPE_GOOGLE_ID_TOKEN_CREDENTIAL</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">GoogleIdTokenCredential</span><span class="p">.</span><span class="na">createFrom</span><span class="p">(</span><span class="n">credencial</span><span class="p">.</span><span class="na">data</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">error</span><span class="p">(</span><span class="s">"Credencial inesperada: </span><span class="si">${</span><span class="n">credencial</span><span class="p">.</span><span class="na">type</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="44-boton-iniciar-sesion-con-google">4.4 Botón "Iniciar sesión con Google"<a class="anchor" href="#44-boton-iniciar-sesion-con-google" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">botonGoogle</span><span class="p">(</span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">webClientId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">GoogleIdTokenCredential</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">opcion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetSignInWithGoogleOption</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">serverClientId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">webClientId</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setNonce</span><span class="p">(</span><span class="n">UUID</span><span class="p">.</span><span class="na">randomUUID</span><span class="p">().</span><span class="na">toString</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">getCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">GetCredentialRequest</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">opcion</span><span class="p">)))</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">aGoogle</span><span class="p">(</span><span class="n">respuesta</span><span class="p">.</span><span class="na">credential</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Respeta la <strong>guía de marca</strong> de Google para el botón (logo "G", texto "Iniciar sesión con Google", colores). Google ofrece los recursos oficiales.</p>
+</blockquote>
+<h3 id="45-que-trae-googleidtokencredential">4.5 Qué trae <code>GoogleIdTokenCredential</code><a class="anchor" href="#45-que-trae-googleidtokencredential" aria-label="Enlace a esta sección">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>idToken</code></td>
+<td><code>eyJhbGciOiJSUzI1NiIs...</code> (lo que mandas al servidor)</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>santiago@gmail.com</code></td>
+</tr>
+<tr>
+<td><code>displayName</code></td>
+<td><code>Santiago Velasco</code></td>
+</tr>
+<tr>
+<td><code>givenName</code>, <code>familyName</code></td>
+<td><code>Santiago</code>, <code>Velasco</code></td>
+</tr>
+<tr>
+<td><code>profilePictureUri</code></td>
+<td>Foto de perfil (para mostrar con <a href="03-retrofit.html">Coil</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Manda solo el <code>idToken</code> al servidor.</strong> El servidor lo verifica con las librerías de Google (comprueba firma, <code>aud</code> = tu ID web y caducidad) y saca de ahí el correo. No mandes <code>id</code> o <code>displayName</code> sueltos: cualquiera podría inventarlos.</p>
+</blockquote>
+<hr />
+<h2 id="5-passkeys-llaves-de-acceso">5. Passkeys (llaves de acceso)<a class="anchor" href="#5-passkeys-llaves-de-acceso" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="51-que-son">5.1 Qué son<a class="anchor" href="#51-que-son" aria-label="Enlace a esta sección">#</a></h3>
+<p>Una <strong>passkey</strong> sustituye a la contraseña:</p>
+<ul>
+<li>Al <strong>registrarse</strong>, el móvil crea dos llaves. La <strong>privada</strong> queda guardada en el Gestor de contraseñas de Google (u otro gestor) y la <strong>pública</strong> va a tu servidor.</li>
+<li>Al <strong>entrar</strong>, el servidor manda un reto (un texto al azar), el móvil lo <strong>firma</strong> con la llave privada tras pedir huella, cara o PIN, y el servidor comprueba la firma con la pública.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Contraseña</th>
+<th>Passkey</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Se puede adivinar?</td>
+<td>Sí, si es débil</td>
+<td>No</td>
+</tr>
+<tr>
+<td>¿Sirve para phishing?</td>
+<td>Sí, la escribes en una web falsa</td>
+<td>No, solo funciona en tu dominio</td>
+</tr>
+<tr>
+<td>¿Se filtra si hackean el servidor?</td>
+<td>Sí (aunque esté cifrada)</td>
+<td>No, el servidor solo tiene la pública</td>
+</tr>
+<tr>
+<td>¿Qué pide al usuario?</td>
+<td>Recordar y escribir</td>
+<td>Huella o cara</td>
+</tr>
+</tbody>
+</table></div>
+<p>Funcionan en Android 9 o superior con Google Play Services.</p>
+<h3 id="52-requisito-vincular-la-app-con-tu-web">5.2 Requisito: vincular la app con tu web<a class="anchor" href="#52-requisito-vincular-la-app-con-tu-web" aria-label="Enlace a esta sección">#</a></h3>
+<p>Las passkeys pertenecen a un <strong>dominio</strong> (<code>tatisnela.com</code>). Para que tu app pueda usarlas, el <code>assetlinks.json</code> que ya creaste para los <a href="42-deep-links.html">App Links</a> debe incluir también esta relación:</p>
+<div class="code"><div class="code-head"><span>json</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"relation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"delegate_permission/common.handle_all_urls"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"delegate_permission/common.get_login_creds"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"namespace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"android_app"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"package_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"com.example.tatisnelaexcercise"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"sha256_cert_fingerprints"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"AA:BB:...:FF"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span></code></pre></div>
+<blockquote>
+<p><code>get_login_creds</code> también hace que las <strong>contraseñas</strong> guardadas en la web <code>tatisnela.com</code> aparezcan en la app.</p>
+</blockquote>
+<h3 id="53-el-servidor-hace-la-parte-dificil">5.3 El servidor hace la parte difícil<a class="anchor" href="#53-el-servidor-hace-la-parte-dificil" aria-label="Enlace a esta sección">#</a></h3>
+<p>Las passkeys siguen el estándar <strong>WebAuthn</strong>. Tu servidor genera unos JSON y verifica otros. La app solo los <strong>pasa</strong>:</p>
+<div class="code"><div class="code-head"><span>texto</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code>Registro:   servidor → JSON de opciones → app → createCredential → JSON de respuesta → servidor
+Login:      servidor → JSON de reto     → app → getCredential    → JSON firmado      → servidor</code></pre></div>
+<p>No escribas la verificación a mano: usa una librería de servidor (por ejemplo <code>java-webauthn-server</code>, <code>SimpleWebAuthn</code> en Node o el soporte de tu proveedor de autenticación).</p>
+<h3 id="54-crear-una-passkey">5.4 Crear una passkey<a class="anchor" href="#54-crear-una-passkey" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">crearPasskey</span><span class="p">(</span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">opcionesJson</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreatePublicKeyCredentialRequest</span><span class="p">(</span><span class="n">requestJson</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opcionesJson</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">).</span><span class="na">createCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">respuesta</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">CreatePublicKeyCredentialResponse</span><span class="p">).</span><span class="na">registrationResponseJson</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En el repositorio</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">opciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">empezarRegistroPasskey</span><span class="p">()</span><span class="w">          </span><span class="c1">// JSON del servidor</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">crearPasskey</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">opciones</span><span class="p">)</span><span class="w">      </span><span class="c1">// el usuario pone la huella</span>
+<span class="n">api</span><span class="p">.</span><span class="na">terminarRegistroPasskey</span><span class="p">(</span><span class="n">resultado</span><span class="p">)</span><span class="w">                </span><span class="c1">// el servidor guarda la llave pública</span></code></pre></div>
+<h3 id="55-entrar-con-passkey-o-contrasena-o-google-en-una-sola-hoja">5.5 Entrar con passkey (o contraseña, o Google) en una sola hoja<a class="anchor" href="#55-entrar-con-passkey-o-contrasena-o-google-en-una-sola-hoja" aria-label="Enlace a esta sección">#</a></h3>
+<p>Lo bonito de Credential Manager: <strong>una sola petición</strong> con todas las opciones, y el usuario elige:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pedirCualquierCredencial</span><span class="p">(</span>
+<span class="w">    </span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="w">    </span><span class="n">retoPasskeyJson</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">webClientId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="p">):</span><span class="w"> </span><span class="n">Credential</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetCredentialRequest</span><span class="p">(</span>
+<span class="w">        </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">            </span><span class="n">GetPublicKeyCredentialOption</span><span class="p">(</span><span class="n">requestJson</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">retoPasskeyJson</span><span class="p">),</span>
+<span class="w">            </span><span class="n">GetPasswordOption</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">opcionGoogle</span><span class="p">(</span><span class="n">webClientId</span><span class="p">,</span><span class="w"> </span><span class="n">soloConocidas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">).</span><span class="na">getCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p">).</span><span class="na">credential</span>
+<span class="p">}</span></code></pre></div>
+<p>Y luego miras <strong>qué</strong> eligió:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">credencial</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">PublicKeyCredential</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">loginPasskey</span><span class="p">(</span><span class="n">credencial</span><span class="p">.</span><span class="na">authenticationResponseJson</span><span class="p">)</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">PasswordCredential</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">loginContrasena</span><span class="p">(</span><span class="n">credencial</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="n">credencial</span><span class="p">.</span><span class="na">password</span><span class="p">)</span>
+<span class="w">    </span><span class="k">is</span><span class="w"> </span><span class="n">CustomCredential</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">loginGoogle</span><span class="p">(</span><span class="n">aGoogle</span><span class="p">(</span><span class="n">credencial</span><span class="p">).</span><span class="na">idToken</span><span class="p">)</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="s">"Tipo no soportado"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="6-errores-de-credential-manager">6. Errores de Credential Manager<a class="anchor" href="#6-errores-de-credential-manager" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Excepción</th>
+<th>Significa</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetCredentialCancellationException</code></td>
+<td>El usuario cerró la hoja</td>
+<td>Nada. No muestres un error</td>
+</tr>
+<tr>
+<td><code>NoCredentialException</code></td>
+<td>No hay ninguna credencial que ofrecer</td>
+<td>Muestra el formulario o el botón de Google sin filtro</td>
+</tr>
+<tr>
+<td><code>GetCredentialInterruptedException</code></td>
+<td>Se interrumpió (por ejemplo, otra hoja)</td>
+<td>Reintenta una vez</td>
+</tr>
+<tr>
+<td><code>GetCredentialProviderConfigurationException</code></td>
+<td>Falta <code>credentials-play-services-auth</code></td>
+<td>Añade la dependencia</td>
+</tr>
+<tr>
+<td><code>CreateCredentialCancellationException</code></td>
+<td>No quiso guardar</td>
+<td>Nada</td>
+</tr>
+<tr>
+<td><code>GoogleIdTokenParsingException</code></td>
+<td>La respuesta de Google no es válida</td>
+<td>Error genérico</td>
+</tr>
+<tr>
+<td><code>GetCredentialException</code> (cualquier otra)</td>
+<td>Otro fallo</td>
+<td>Mensaje genérico y registra el tipo</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Un error frecuente con Google es <strong>"[16] Account reauth failed"</strong> o <strong>"Developer console is not set up correctly"</strong>: la huella SHA-1 o el paquete del ID de cliente Android no coinciden, o pusiste el ID de cliente <strong>Android</strong> en <code>setServerClientId</code> en vez del <strong>web</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="7-organizarlo-con-mvvm">7. Organizarlo con MVVM<a class="anchor" href="#7-organizarlo-con-mvvm" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="71-el-problema-del-contexto">7.1 El problema del contexto<a class="anchor" href="#71-el-problema-del-contexto" aria-label="Enlace a esta sección">#</a></h3>
+<p>Credential Manager necesita un <strong>contexto de Activity</strong>. El ViewModel no debe guardar una Activity (se filtraría memoria al girar). Solución en tres capas:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Hace</th>
+<th>Sabe de Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CredencialesProvider</code></td>
+<td>Habla con Credential Manager. Recibe la Activity <strong>como parámetro</strong></td>
+<td>Sí (solo durante la llamada)</td>
+</tr>
+<tr>
+<td><code>AuthRepository</code></td>
+<td>Habla con el servidor y guarda la sesión</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>LoginViewModel</code></td>
+<td>Estado de la pantalla y decisiones</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Pantalla</td>
+<td>Pide la credencial con la Activity y se la pasa al ViewModel</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-la-sesion-en-datastore">7.2 La sesión en DataStore<a class="anchor" href="#72-la-sesion-en-datastore" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Sesion</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">correo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">fotoUrl</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">)</span>
+
+<span class="nd">@Singleton</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">SesionStore</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">dataStore</span><span class="p">:</span><span class="w"> </span><span class="n">DataStore</span><span class="o">&lt;</span><span class="n">Preferences</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Claves</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">TOKEN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringPreferencesKey</span><span class="p">(</span><span class="s">"sesion_token"</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">NOMBRE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringPreferencesKey</span><span class="p">(</span><span class="s">"sesion_nombre"</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">CORREO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringPreferencesKey</span><span class="p">(</span><span class="s">"sesion_correo"</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">FOTO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringPreferencesKey</span><span class="p">(</span><span class="s">"sesion_foto"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sesion</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">Sesion?</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">data</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">TOKEN</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="nd">@map</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">        </span><span class="n">Sesion</span><span class="p">(</span><span class="n">token</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">NOMBRE</span><span class="o">]</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">CORREO</span><span class="o">]</span><span class="p">.</span><span class="na">orEmpty</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">FOTO</span><span class="o">]</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardar</span><span class="p">(</span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="n">Sesion</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">edit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">p</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">TOKEN</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">token</span>
+<span class="w">        </span><span class="n">p</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">NOMBRE</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">nombre</span>
+<span class="w">        </span><span class="n">p</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">CORREO</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">correo</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">fotoUrl</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="n">Claves</span><span class="p">.</span><span class="na">FOTO</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">fotoUrl</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">Claves</span><span class="p">.</span><span class="na">FOTO</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">borrar</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataStore</span><span class="p">.</span><span class="na">edit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">clear</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>¿Es seguro guardar el token en DataStore?</strong> El archivo vive en la carpeta privada de la app; otras apps no lo leen. Para más protección, cifra el token con una llave del <strong>Android Keystore</strong> (lo vemos en <a href="45-biometria.html">Biometría</a>). La librería <code>security-crypto</code> (<code>EncryptedSharedPreferences</code>) está <strong>obsoleta</strong>; no empieces con ella.</p>
+</blockquote>
+<h3 id="73-el-repositorio">7.3 El repositorio<a class="anchor" href="#73-el-repositorio" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">CredencialLogin</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Contrasena</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">correo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">contrasena</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Google</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">idToken</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Passkey</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">respuestaJson</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span>
+<span class="p">}</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nc">AuthRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sesion</span><span class="p">:</span><span class="w"> </span><span class="n">Flow</span><span class="o">&lt;</span><span class="n">Sesion?</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">retoPasskey</span><span class="p">():</span><span class="w"> </span><span class="kt">String</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">iniciarSesion</span><span class="p">(</span><span class="n">credencial</span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cerrarSesion</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">AuthRepositoryImpl</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">api</span><span class="p">:</span><span class="w"> </span><span class="n">AuthApi</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Retrofit (o Firebase Auth, ver tema 46)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">store</span><span class="p">:</span><span class="w"> </span><span class="n">SesionStore</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AuthRepository</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="na">sesion</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">retoPasskey</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">retoPasskey</span><span class="p">().</span><span class="na">json</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">iniciarSesion</span><span class="p">(</span><span class="n">credencial</span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">credencial</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Contrasena</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">loginContrasena</span><span class="p">(</span><span class="n">LoginBody</span><span class="p">(</span><span class="n">credencial</span><span class="p">.</span><span class="na">correo</span><span class="p">,</span><span class="w"> </span><span class="n">credencial</span><span class="p">.</span><span class="na">contrasena</span><span class="p">))</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Google</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">loginGoogle</span><span class="p">(</span><span class="n">GoogleBody</span><span class="p">(</span><span class="n">credencial</span><span class="p">.</span><span class="na">idToken</span><span class="p">))</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Passkey</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">loginPasskey</span><span class="p">(</span><span class="n">PasskeyBody</span><span class="p">(</span><span class="n">credencial</span><span class="p">.</span><span class="na">respuestaJson</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">store</span><span class="p">.</span><span class="na">guardar</span><span class="p">(</span><span class="n">Sesion</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">token</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">correo</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">foto</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cerrarSesion</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">api</span><span class="p">.</span><span class="na">logout</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// si falla la red, igual cerramos en el móvil</span>
+<span class="w">        </span><span class="n">store</span><span class="p">.</span><span class="na">borrar</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="74-el-proveedor-de-credenciales">7.4 El proveedor de credenciales<a class="anchor" href="#74-el-proveedor-de-credenciales" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">CredencialesProvider</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ApplicationContext</span><span class="w"> </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">appContext</span><span class="p">:</span><span class="w"> </span><span class="n">Context</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">webClientId</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">appContext</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">string</span><span class="p">.</span><span class="na">google_web_client_id</span><span class="p">)</span>
+
+<span class="w">    </span><span class="cm">/** Hoja con todas las opciones. Devuelve null si el usuario cancela o no hay nada. */</span>
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">pedir</span><span class="p">(</span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Activity</span><span class="p">,</span><span class="w"> </span><span class="n">retoPasskey</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="p">):</span><span class="w"> </span><span class="n">CredencialLogin?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">opciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildList</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">retoPasskey</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">GetPublicKeyCredentialOption</span><span class="p">(</span><span class="n">retoPasskey</span><span class="p">))</span>
+<span class="w">            </span><span class="n">add</span><span class="p">(</span><span class="n">GetPasswordOption</span><span class="p">())</span>
+<span class="w">            </span><span class="n">add</span><span class="p">(</span><span class="n">opcionGoogle</span><span class="p">(</span><span class="n">webClientId</span><span class="p">,</span><span class="w"> </span><span class="n">soloConocidas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">).</span><span class="na">getCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">GetCredentialRequest</span><span class="p">(</span><span class="n">opciones</span><span class="p">)).</span><span class="na">credential</span>
+<span class="w">            </span><span class="n">aCredencialLogin</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">GetCredentialCancellationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kc">null</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">NoCredentialException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kc">null</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">botonGoogle</span><span class="p">(</span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Activity</span><span class="p">):</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Google</span><span class="o">?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">opcion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetSignInWithGoogleOption</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="n">webClientId</span><span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">).</span><span class="na">getCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">GetCredentialRequest</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">opcion</span><span class="p">))).</span><span class="na">credential</span>
+<span class="w">        </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Google</span><span class="p">(</span><span class="n">aGoogle</span><span class="p">(</span><span class="n">c</span><span class="p">).</span><span class="na">idToken</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">GetCredentialCancellationException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">ofrecerGuardar</span><span class="p">(</span><span class="n">activity</span><span class="p">:</span><span class="w"> </span><span class="n">Activity</span><span class="p">,</span><span class="w"> </span><span class="n">correo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">contrasena</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">activity</span><span class="p">).</span><span class="na">createCredential</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">CreatePasswordRequest</span><span class="p">(</span><span class="n">correo</span><span class="p">,</span><span class="w"> </span><span class="n">contrasena</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">olvidar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">CredentialManager</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">appContext</span><span class="p">).</span><span class="na">clearCredentialState</span><span class="p">(</span><span class="n">ClearCredentialStateRequest</span><span class="p">())</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">aCredencialLogin</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="n">Credential</span><span class="p">):</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">PublicKeyCredential</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Passkey</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">authenticationResponseJson</span><span class="p">)</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">PasswordCredential</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Contrasena</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">password</span><span class="p">)</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Google</span><span class="p">(</span><span class="n">aGoogle</span><span class="p">(</span><span class="n">c</span><span class="p">).</span><span class="na">idToken</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>clearCredentialState</code> no necesita Activity: no muestra nada, solo avisa a los proveedores de que se cerró la sesión (así Google no vuelve a entrar automáticamente).</p>
+</blockquote>
+<hr />
+<h2 id="8-proteger-las-pantallas-privadas">8. Proteger las pantallas privadas<a class="anchor" href="#8-proteger-las-pantallas-privadas" aria-label="Enlace a esta sección">#</a></h2>
+<p>Con <a href="07-navegacion.html">Navigation 3</a>, la pila depende de si hay sesión. Un ViewModel "raíz" observa la sesión:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">EstadoApp</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Cargando</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoApp</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">SinSesion</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoApp</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">ConSesion</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">sesion</span><span class="p">:</span><span class="w"> </span><span class="n">Sesion</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoApp</span>
+<span class="p">}</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">AppViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="n">auth</span><span class="p">:</span><span class="w"> </span><span class="n">AuthRepository</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">EstadoApp</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">auth</span><span class="p">.</span><span class="na">sesion</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">EstadoApp</span><span class="p">.</span><span class="na">SinSesion</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">EstadoApp</span><span class="p">.</span><span class="na">ConSesion</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">WhileSubscribed</span><span class="p">(</span><span class="m">5</span><span class="n">_000</span><span class="p">),</span><span class="w"> </span><span class="n">EstadoApp</span><span class="p">.</span><span class="na">Cargando</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">RaizApp</span><span class="p">(</span><span class="n">vm</span><span class="p">:</span><span class="w"> </span><span class="n">AppViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">().</span><span class="na">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">EstadoApp</span><span class="p">.</span><span class="na">Cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">PantallaCarga</span><span class="p">()</span>
+<span class="w">        </span><span class="n">EstadoApp</span><span class="p">.</span><span class="na">SinSesion</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">LoginScreen</span><span class="p">()</span>
+<span class="w">        </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoApp</span><span class="p">.</span><span class="na">ConSesion</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AppNavigation</span><span class="p">(</span><span class="n">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">sesion</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Así, al cerrar sesión (se borra DataStore) la app vuelve sola al login, desde cualquier pantalla. Y al entrar, aparece la app. Nadie tiene que "navegar al login" a mano.</p>
+<p><strong>Pantalla de carga sin parpadeo:</strong> usa la <strong>Splash Screen API</strong> (<code>installSplashScreen().setKeepOnScreenCondition { vm.estado.value == EstadoApp.Cargando }</code>) para que el logo se mantenga hasta saber si hay sesión.</p>
+</blockquote>
+<h3 id="81-token-caducado">8.1 Token caducado<a class="anchor" href="#81-token-caducado" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si el servidor responde <strong>401</strong>, el token ya no vale. Un interceptor de OkHttp borra la sesión y la app vuelve al login sola:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">AuthInterceptor</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">store</span><span class="p">:</span><span class="w"> </span><span class="n">SesionStore</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Interceptor</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">intercept</span><span class="p">(</span><span class="n">chain</span><span class="p">:</span><span class="w"> </span><span class="n">Interceptor</span><span class="p">.</span><span class="na">Chain</span><span class="p">):</span><span class="w"> </span><span class="n">Response</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runBlocking</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="na">sesion</span><span class="p">.</span><span class="na">first</span><span class="p">()</span><span class="o">?.</span><span class="na">token</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">peticion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chain</span><span class="p">.</span><span class="na">request</span><span class="p">().</span><span class="na">newBuilder</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">token</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">header</span><span class="p">(</span><span class="s">"Authorization"</span><span class="p">,</span><span class="w"> </span><span class="s">"Bearer </span><span class="si">$</span><span class="n">token</span><span class="s">"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}.</span><span class="na">build</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chain</span><span class="p">.</span><span class="na">proceed</span><span class="p">(</span><span class="n">peticion</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">respuesta</span><span class="p">.</span><span class="na">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">401</span><span class="p">)</span><span class="w"> </span><span class="n">runBlocking</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="na">borrar</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">respuesta</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><code>runBlocking</code> dentro de un interceptor es aceptable porque OkHttp ya corre en un hilo de fondo. Mira <a href="12-retrofit-parametros.html">Retrofit con parámetros</a> para añadir interceptores.</p>
+</blockquote>
+<hr />
+<h2 id="9-proyecto-login-de-tatisnela">9. Proyecto: login de TatisNela<a class="anchor" href="#9-proyecto-login-de-tatisnela" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="91-que-vamos-a-hacer">9.1 Qué vamos a hacer<a class="anchor" href="#91-que-vamos-a-hacer" aria-label="Enlace a esta sección">#</a></h3>
+<ul>
+<li>Al abrir la pantalla de login, aparece <strong>sola</strong> la hoja con passkeys, contraseñas y cuentas de Google conocidas.</li>
+<li>Si el usuario la cierra, ve el formulario: correo, contraseña, botón <strong>Entrar</strong>, botón <strong>Iniciar sesión con Google</strong> y enlace <strong>Crear passkey</strong> (tras entrar).</li>
+<li>Tras un login con formulario correcto, se ofrece <strong>guardar la contraseña</strong>.</li>
+<li>La sesión se recuerda; el botón <strong>Cerrar sesión</strong> del perfil vuelve al login.</li>
+</ul>
+<h3 id="92-estado">9.2 Estado<a class="anchor" href="#92-estado" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">LoginUiState</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">correo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">contrasena</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cargando</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">error</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/** Pide a la pantalla que ofrezca guardar la contraseña (necesita Activity). */</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">ofrecerGuardar</span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Contrasena</span><span class="o">?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">hojaAutomaticaMostrada</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">puedeEntrar</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">correo</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"@"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">contrasena</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">cargando</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="93-viewmodel">9.3 ViewModel<a class="anchor" href="#93-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">LoginViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">auth</span><span class="p">:</span><span class="w"> </span><span class="n">AuthRepository</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span><span class="n">LoginUiState</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCorreo</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">correo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="na">trim</span><span class="p">(),</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onContrasena</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">contrasena</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">hojaAutomaticaMostrada</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">hojaAutomaticaMostrada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">retoPasskey</span><span class="p">():</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">auth</span><span class="p">.</span><span class="na">retoPasskey</span><span class="p">()</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrNull</span><span class="p">()</span>
+
+<span class="w">    </span><span class="cm">/** Llega de la hoja del sistema o del botón de Google. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">entrarCon</span><span class="p">(</span><span class="n">credencial</span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entrar</span><span class="p">(</span><span class="n">credencial</span><span class="p">,</span><span class="w"> </span><span class="n">ofrecerGuardar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+
+<span class="w">    </span><span class="cm">/** Llega del formulario. */</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">entrarConFormulario</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">value</span>
+<span class="w">        </span><span class="n">entrar</span><span class="p">(</span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Contrasena</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">correo</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">contrasena</span><span class="p">),</span><span class="w"> </span><span class="n">ofrecerGuardar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">entrar</span><span class="p">(</span><span class="n">credencial</span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">,</span><span class="w"> </span><span class="n">ofrecerGuardar</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">auth</span><span class="p">.</span><span class="na">iniciarSesion</span><span class="p">(</span><span class="n">credencial</span><span class="p">)</span>
+<span class="w">                </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">ofrecerGuardar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">credencial</span><span class="w"> </span><span class="k">as?</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Contrasena</span><span class="p">)</span><span class="o">?.</span><span class="na">takeIf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ofrecerGuardar</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="c1">// No navegamos: AppViewModel ve la sesión y cambia de pantalla.</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">HttpException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">code</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">401</span><span class="p">)</span><span class="w"> </span><span class="s">"Correo o contraseña incorrectos"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Error del servidor (</span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">code</span><span class="p">()</span><span class="si">}</span><span class="s">)"</span>
+<span class="w">                </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">IOException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cargando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sin conexión"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">guardadoOfrecido</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_estado</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">ofrecerGuardar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="94-pantalla">9.4 Pantalla<a class="anchor" href="#94-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">LoginScreen</span><span class="p">(</span>
+<span class="w">    </span><span class="n">vm</span><span class="p">:</span><span class="w"> </span><span class="n">LoginViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hiltViewModel</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">credenciales</span><span class="p">:</span><span class="w"> </span><span class="n">CredencialesProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCredencialesProvider</span><span class="p">(),</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">activity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalActivity</span><span class="p">.</span><span class="na">current</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberCoroutineScope</span><span class="p">()</span>
+
+<span class="w">    </span><span class="c1">// 1. Hoja automática al entrar (una sola vez)</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">estado</span><span class="p">.</span><span class="na">hojaAutomaticaMostrada</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">vm</span><span class="p">.</span><span class="na">hojaAutomaticaMostrada</span><span class="p">()</span>
+<span class="w">            </span><span class="n">credenciales</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">retoPasskey</span><span class="p">())</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">vm</span><span class="o">::</span><span class="n">entrarCon</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 2. Ofrecer guardar la contraseña cuando el ViewModel lo pide</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">ofrecerGuardar</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">estado</span><span class="p">.</span><span class="na">ofrecerGuardar</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">credenciales</span><span class="p">.</span><span class="na">ofrecerGuardar</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">correo</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">contrasena</span><span class="p">)</span>
+<span class="w">            </span><span class="n">vm</span><span class="p">.</span><span class="na">guardadoOfrecido</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">).</span><span class="na">imePadding</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Bienvenido a TatisNela"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineMedium</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span>
+
+<span class="w">        </span><span class="n">CamposLogin</span><span class="p">(</span>
+<span class="w">            </span><span class="n">correo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">correo</span><span class="p">,</span><span class="w"> </span><span class="n">contrasena</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">contrasena</span><span class="p">,</span>
+<span class="w">            </span><span class="n">onCorreo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="o">::</span><span class="n">onCorreo</span><span class="p">,</span><span class="w"> </span><span class="n">onContrasena</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="o">::</span><span class="n">onContrasena</span><span class="p">,</span>
+<span class="w">            </span><span class="n">onListo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">puedeEntrar</span><span class="p">)</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">entrarConFormulario</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">estado</span><span class="p">.</span><span class="na">error</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="nb">it</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">error</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span>
+<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="o">::</span><span class="n">entrarConFormulario</span><span class="p">,</span>
+<span class="w">            </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">.</span><span class="na">puedeEntrar</span><span class="p">,</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">(),</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estado</span><span class="p">.</span><span class="na">cargando</span><span class="p">)</span><span class="w"> </span><span class="n">CircularProgressIndicator</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">20.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">strokeWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Entrar"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">OutlinedButton</span><span class="p">(</span>
+<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">credenciales</span><span class="p">.</span><span class="na">botonGoogle</span><span class="p">(</span><span class="n">activity</span><span class="p">)</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">vm</span><span class="o">::</span><span class="n">entrarCon</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">estado</span><span class="p">.</span><span class="na">cargando</span><span class="p">,</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">(),</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Icon</span><span class="p">(</span><span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ic_google</span><span class="p">),</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">tint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Unspecified</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Iniciar sesión con Google"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">TextButton</span><span class="p">(</span>
+<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">credenciales</span><span class="p">.</span><span class="na">pedir</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">retoPasskey</span><span class="p">())</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">vm</span><span class="o">::</span><span class="n">entrarCon</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">),</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Usar una passkey o contraseña guardada"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">private</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">rememberCredencialesProvider</span><span class="p">():</span><span class="w"> </span><span class="n">CredencialesProvider</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalContext</span><span class="p">.</span><span class="na">current</span><span class="p">.</span><span class="na">applicationContext</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">CredencialesProvider</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p>Si prefieres que Hilt cree <code>CredencialesProvider</code>, inyéctalo en el ViewModel y exponlo con una propiedad; el resultado es el mismo. Lo importante es que la <strong>Activity</strong> se pase en cada llamada y no se guarde.</p>
+</blockquote>
+<h3 id="95-cerrar-sesion">9.5 Cerrar sesión<a class="anchor" href="#95-cerrar-sesion" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PerfilViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">auth</span><span class="p">:</span><span class="w"> </span><span class="n">AuthRepository</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">credenciales</span><span class="p">:</span><span class="w"> </span><span class="n">CredencialesProvider</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cerrarSesion</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModelScope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">auth</span><span class="p">.</span><span class="na">cerrarSesion</span><span class="p">()</span>
+<span class="w">        </span><span class="n">credenciales</span><span class="p">.</span><span class="na">olvidar</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p><code>CredencialesProvider</code> solo usa <code>@ApplicationContext</code> en <code>olvidar()</code>, así que aquí sí se puede inyectar en el ViewModel.</p>
+<h3 id="96-crear-una-passkey-desde-el-perfil">9.6 Crear una passkey desde el perfil<a class="anchor" href="#96-crear-una-passkey-desde-el-perfil" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// En PerfilScreen</span>
+<span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">scope</span><span class="p">.</span><span class="na">launch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">opciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">opcionesRegistroPasskey</span><span class="p">()</span><span class="w">                  </span><span class="c1">// del servidor</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">resultado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">crearPasskey</span><span class="p">(</span><span class="n">activity</span><span class="p">,</span><span class="w"> </span><span class="n">opciones</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrNull</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">resultado</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">terminarRegistroPasskey</span><span class="p">(</span><span class="n">resultado</span><span class="p">)</span><span class="w">  </span><span class="c1">// al servidor</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Crear passkey"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<h3 id="97-probarlo-sin-servidor">9.7 Probarlo sin servidor<a class="anchor" href="#97-probarlo-sin-servidor" aria-label="Enlace a esta sección">#</a></h3>
+<p>Haz un <code>FakeAuthRepository</code> que acepte cualquier credencial con un token falso y bíndealo en un módulo de Hilt de debug. Así pruebas toda la UI hoy, y en <a href="46-firebase.html">Firebase</a> lo cambias por Firebase Auth sin tocar la pantalla. También te servirá en <a href="47-pruebas.html">Pruebas</a>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">FakeAuthRepository</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">store</span><span class="p">:</span><span class="w"> </span><span class="n">SesionStore</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AuthRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="na">sesion</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">retoPasskey</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">UnsupportedOperationException</span><span class="p">(</span><span class="s">"Sin servidor"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">iniciarSesion</span><span class="p">(</span><span class="n">credencial</span><span class="p">:</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">delay</span><span class="p">(</span><span class="m">800</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">correo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">credencial</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="n">CredencialLogin</span><span class="p">.</span><span class="na">Contrasena</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">credencial</span><span class="p">.</span><span class="na">correo</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"demo@tatisnela.com"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">store</span><span class="p">.</span><span class="na">guardar</span><span class="p">(</span><span class="n">Sesion</span><span class="p">(</span><span class="s">"token-falso"</span><span class="p">,</span><span class="w"> </span><span class="n">correo</span><span class="p">.</span><span class="na">substringBefore</span><span class="p">(</span><span class="s">"@"</span><span class="p">),</span><span class="w"> </span><span class="n">correo</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cerrarSesion</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="na">borrar</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una API para todo el login</td>
+<td><code>CredentialManager.create(context)</code></td>
+</tr>
+<tr>
+<td>Mostrar contraseñas guardadas</td>
+<td><code>GetPasswordOption()</code></td>
+</tr>
+<tr>
+<td>Guardar una contraseña</td>
+<td><code>CreatePasswordRequest(correo, contrasena)</code></td>
+</tr>
+<tr>
+<td>Google en hoja inferior</td>
+<td><code>GetGoogleIdOption</code> (primero <code>filterByAuthorizedAccounts(true)</code>)</td>
+</tr>
+<tr>
+<td>Botón de Google</td>
+<td><code>GetSignInWithGoogleOption</code></td>
+</tr>
+<tr>
+<td>Leer la respuesta de Google</td>
+<td><code>GoogleIdTokenCredential.createFrom(credential.data)</code></td>
+</tr>
+<tr>
+<td>Passkey: crear</td>
+<td><code>CreatePublicKeyCredentialRequest(json del servidor)</code></td>
+</tr>
+<tr>
+<td>Passkey: entrar</td>
+<td><code>GetPublicKeyCredentialOption(json del servidor)</code></td>
+</tr>
+<tr>
+<td>Permitir passkeys en la app</td>
+<td><code>get_login_creds</code> en <code>assetlinks.json</code></td>
+</tr>
+<tr>
+<td>Cerrar sesión</td>
+<td>Borrar DataStore + <code>clearCredentialState</code></td>
+</tr>
+<tr>
+<td>Verificar el login</td>
+<td><strong>Siempre en el servidor</strong></td>
+</tr>
+<tr>
+<td>Proteger pantallas</td>
+<td>Observar la sesión y mostrar login o app</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>"Developer console is not set up correctly" / error 10 o 16</strong>: SHA-1 o paquete mal en el ID de cliente Android, o usaste el ID <strong>Android</strong> en vez del <strong>web</strong> en <code>setServerClientId</code>.</li>
+<li><strong>Funciona en debug y falla en Play</strong>: falta un ID de cliente Android con la SHA-1 de <strong>Firma de apps de Play</strong>.</li>
+<li><strong><code>NoCredentialException</code> siempre con Google</strong>: dejaste <code>setFilterByAuthorizedAccounts(true)</code> y el usuario nunca entró. Repite con <code>false</code>.</li>
+<li><strong><code>GetCredentialProviderConfigurationException</code></strong> en Android 13 o menos: falta <code>credentials-play-services-auth</code>.</li>
+<li><strong>Llamar desde el ViewModel con <code>applicationContext</code></strong>: la hoja no se muestra o falla. Necesita la Activity.</li>
+<li><strong>Mostrar un error cuando el usuario cancela</strong>: <code>GetCredentialCancellationException</code> no es un error.</li>
+<li><strong>Confiar en el correo que da la app</strong>: el servidor debe verificar el <code>idToken</code>.</li>
+<li><strong>Passkeys que no aparecen</strong>: falta <code>get_login_creds</code> en <code>assetlinks.json</code> o la huella no coincide.</li>
+<li><strong>Al cerrar sesión, Google vuelve a entrar solo</strong>: no llamaste a <code>clearCredentialState</code>.</li>
+<li><strong>Usar <code>GoogleSignInClient</code> o One Tap</strong>: obsoletos.</li>
+</ul>
+<hr />
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Recordar el último método.</strong> Guarda en DataStore si el usuario entró con Google, contraseña o passkey, y muestra "La última vez entraste con Google" en el login.</li>
+<li><strong>Mostrar el perfil.</strong> En el perfil, muestra el nombre y la foto (<code>profilePictureUri</code>) con Coil en un círculo.</li>
+<li><strong>Roles.</strong> Añade <code>rol</code> a <code>Sesion</code> (<code>cliente</code>, <code>cocinero</code>, <code>admin</code>) y oculta la pantalla "Grabar mesas" de <a href="43-nfc.html">NFC</a> a quien no sea admin.</li>
+<li><strong>Pruebas del ViewModel.</strong> Con <code>FakeAuthRepository</code>, comprueba que un 401 muestra "Correo o contraseña incorrectos" (ver <a href="47-pruebas.html">Pruebas</a>).</li>
+<li><strong>Splash.</strong> Integra <code>installSplashScreen()</code> para que no se vea el login medio segundo antes de entrar a la app con sesión.</li>
+</ol>
+<hr />
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/identity/credential-manager" target="_blank" rel="noopener">Credential Manager (Android Developers)</a></li>
+<li><a href="https://developer.android.com/identity/sign-in/credential-manager" target="_blank" rel="noopener">Iniciar sesión con Credential Manager</a></li>
+<li><a href="https://developer.android.com/identity/sign-in/credential-manager-siwg-implementation" target="_blank" rel="noopener">Implementar "Iniciar sesión con Google"</a></li>
+<li><a href="https://developer.android.com/identity/passkeys" target="_blank" rel="noopener">Passkeys en Android</a></li>
+<li><a href="https://developer.android.com/identity/sign-in/credential-manager#add-support-dal" target="_blank" rel="noopener">Vincular la app y el sitio web (Digital Asset Links)</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/credentials" target="_blank" rel="noopener">Notas de versión de androidx.credentials</a></li>
+<li><a href="https://developers.google.com/identity/android-credential-manager/releases" target="_blank" rel="noopener">Notas de versión de googleid</a></li>
+<li><a href="https://developer.android.com/identity/sign-in/legacy-gsi-migration" target="_blank" rel="noopener">Migrar desde Google Sign-In heredado</a></li>
+<li><a href="https://developers.google.com/identity/gsi/web/guides/verify-google-id-token" target="_blank" rel="noopener">Verificar el ID token de Google en el servidor</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/launch/splash-screen" target="_blank" rel="noopener">Splash Screen API</a></li>
+</ul><nav class="pager"><a class="prev" href="43-nfc.html"><small>← Anterior</small><span>NFC</span></a><a class="next" href="45-biometria.html"><small>Siguiente →</small><span>Biometría</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-conceptos-antes-del-codigo">1. Conceptos antes del código</a><a class="lvl-3" href="#el-flujo-de-siempre">El flujo de siempre</a><a class="lvl-2" href="#2-credential-manager-en-una-tabla">2. Credential Manager en una tabla</a><a class="lvl-3" href="#dependencias">Dependencias</a><a class="lvl-2" href="#3-contrasenas">3. Contraseñas</a><a class="lvl-3" href="#31-iniciar-sesion-con-una-contrasena-guardada">3.1 Iniciar sesión con una contraseña guardada</a><a class="lvl-3" href="#32-guardar-la-contrasena-tras-un-login-manual">3.2 Guardar la contraseña tras un login manual</a><a class="lvl-3" href="#33-que-el-autocompletado-funcione-en-tu-formulario">3.3 Que el autocompletado funcione en tu formulario</a><a class="lvl-2" href="#4-iniciar-sesion-con-google">4. Iniciar sesión con Google</a><a class="lvl-3" href="#41-preparar-google-cloud-una-sola-vez">4.1 Preparar Google Cloud (una sola vez)</a><a class="lvl-3" href="#42-dos-formas-de-mostrarlo">4.2 Dos formas de mostrarlo</a><a class="lvl-3" href="#43-hoja-inferior-recomendado-al-empezar">4.3 Hoja inferior (recomendado al empezar)</a><a class="lvl-3" href="#44-boton-iniciar-sesion-con-google">4.4 Botón &quot;Iniciar sesión con Google&quot;</a><a class="lvl-3" href="#45-que-trae-googleidtokencredential">4.5 Qué trae GoogleIdTokenCredential</a><a class="lvl-2" href="#5-passkeys-llaves-de-acceso">5. Passkeys (llaves de acceso)</a><a class="lvl-3" href="#51-que-son">5.1 Qué son</a><a class="lvl-3" href="#52-requisito-vincular-la-app-con-tu-web">5.2 Requisito: vincular la app con tu web</a><a class="lvl-3" href="#53-el-servidor-hace-la-parte-dificil">5.3 El servidor hace la parte difícil</a><a class="lvl-3" href="#54-crear-una-passkey">5.4 Crear una passkey</a><a class="lvl-3" href="#55-entrar-con-passkey-o-contrasena-o-google-en-una-sola-hoja">5.5 Entrar con passkey (o contraseña, o Google) en una sola hoja</a><a class="lvl-2" href="#6-errores-de-credential-manager">6. Errores de Credential Manager</a><a class="lvl-2" href="#7-organizarlo-con-mvvm">7. Organizarlo con MVVM</a><a class="lvl-3" href="#71-el-problema-del-contexto">7.1 El problema del contexto</a><a class="lvl-3" href="#72-la-sesion-en-datastore">7.2 La sesión en DataStore</a><a class="lvl-3" href="#73-el-repositorio">7.3 El repositorio</a><a class="lvl-3" href="#74-el-proveedor-de-credenciales">7.4 El proveedor de credenciales</a><a class="lvl-2" href="#8-proteger-las-pantallas-privadas">8. Proteger las pantallas privadas</a><a class="lvl-3" href="#81-token-caducado">8.1 Token caducado</a><a class="lvl-2" href="#9-proyecto-login-de-tatisnela">9. Proyecto: login de TatisNela</a><a class="lvl-3" href="#91-que-vamos-a-hacer">9.1 Qué vamos a hacer</a><a class="lvl-3" href="#92-estado">9.2 Estado</a><a class="lvl-3" href="#93-viewmodel">9.3 ViewModel</a><a class="lvl-3" href="#94-pantalla">9.4 Pantalla</a><a class="lvl-3" href="#95-cerrar-sesion">9.5 Cerrar sesión</a><a class="lvl-3" href="#96-crear-una-passkey-desde-el-perfil">9.6 Crear una passkey desde el perfil</a><a class="lvl-3" href="#97-probarlo-sin-servidor">9.7 Probarlo sin servidor</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
