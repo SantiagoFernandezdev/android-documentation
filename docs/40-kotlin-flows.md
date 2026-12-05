@@ -721,6 +721,214 @@ Lo que hace cada pieza:
 
 > `combine` acepta hasta 5 flows con lambda tipada. Para más, agrúpalos (como `pedido` y `mensaje` en un `Pair`) o usa la versión que recibe una lista.
 
+### Paso a paso: qué hace cada línea del ViewModel
+
+La idea general primero: este ViewModel es una **tubería**. Arriba están las cosas que cambia el usuario (filtros, pedido…), en el medio se transforman, y abajo sale **un solo estado** (`ui`) que la pantalla dibuja. La pantalla nunca calcula nada: solo lee `ui` y llama a las acciones.
+
+![Tubería del buscador: filtros se divide en rama A y rama B, combine las junta, flatMapLatest consulta, y todo se junta en ui para la pantalla](../assets/img/flow-buscador-tuberia.svg)
+
+> **Cómo leer los diagramas de abajo (diagramas de canicas).** Cada línea horizontal es un Flow y el tiempo avanza hacia la derecha. Cada canica es un valor que emite. La barra oscura es el operador. Lo que sale debajo de la barra es lo que ese operador deja pasar. Una canica gris punteada es un valor que **no** pasa, una ✕ es un error o una cancelación, y una raya vertical `|` es el final del Flow.
+
+#### El encabezado
+
+```kotlin
+@OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
+@HiltViewModel
+class MenuViewModel @Inject constructor(private val repo: MenuRepository) : ViewModel()
+```
+
+- `@OptIn(…)`: `debounce` está marcado como *preview* y `flatMapLatest` como *experimental*. Con `@OptIn` le dices a Kotlin "sé que pueden cambiar, úsalas igual". Sin esto sale una advertencia.
+- `@HiltViewModel` + `@Inject constructor`: Hilt crea el ViewModel y le pasa el `MenuRepository` solo. En la pantalla lo pides con `hiltViewModel()`, nunca con `MenuViewModel(repo)`.
+- `: ViewModel()`: sobrevive a la rotación y te da `viewModelScope`.
+
+#### 1. Las cajas que cambia el usuario
+
+```kotlin
+private val filtros = MutableStateFlow(Filtros())
+private val pedido = MutableStateFlow<List<Plato>>(emptyList())
+private val mensaje = MutableStateFlow<String?>(null)
+private val buscando = MutableStateFlow(true)
+```
+
+Cuatro `MutableStateFlow`: cajas que **siempre tienen un valor** y avisan cuando cambian.
+
+| Caja | Guarda | Valor inicial |
+|---|---|---|
+| `filtros` | Texto, categoría, solo disponibles, orden | `Filtros()` (los valores por defecto de la data class) |
+| `pedido` | Los platos que el cliente añadió | Lista vacía |
+| `mensaje` | Un aviso para el Snackbar | `null` = no hay aviso |
+| `buscando` | Si está cargando | `true`: al abrir todavía no hay resultados |
+
+Son `private` porque solo el ViewModel las cambia. La pantalla las ve a través de `ui`.
+
+#### 2. Rama A: los filtros sin el texto, al instante
+
+El problema: si el usuario escribe "ajiaco", sin cuidado filtrarías 6 veces (a, aj, aji…). Pero cuando toca una categoría, quiere el cambio **ya**. Por eso `filtros` se divide en dos ramas que luego se vuelven a juntar.
+
+```kotlin
+filtros
+    .map { it.copy(texto = "") }
+    .distinctUntilChanged()
+```
+
+![Diagrama de canicas: map pone el texto vacío y distinctUntilChanged deja pasar solo los filtros distintos](../assets/img/flow-map-distinct.svg)
+
+- **`map { it.copy(texto = "") }`** transforma cada valor: copia los filtros con el texto vacío. Uno entra, uno sale.
+- **`distinctUntilChanged()`** deja pasar un valor solo si es **distinto del anterior** (compara con `==`, que en una `data class` compara todos los campos). Como el texto siempre es `""`, escribir produce valores iguales y se descartan. Cambiar la categoría sí produce un valor distinto, y pasa al instante.
+
+#### 3. Rama B: solo el texto, con espera
+
+```kotlin
+filtros.map { it.texto.trim() }.debounce(300).distinctUntilChanged()
+```
+
+![Diagrama de canicas: debounce de 300 ms convierte a, aj, aji en un solo aji; distinctUntilChanged descarta el segundo aji](../assets/img/flow-debounce.svg)
+
+- **`map { it.texto.trim() }`** se queda solo con el texto, sin espacios a los lados.
+- **`debounce(300)`** es un cronómetro. Cada valor nuevo lo reinicia. Solo cuando pasan **300 ms sin valores nuevos**, deja pasar el último. Por eso "a", "aj", "aji" escritos rápido producen un solo "aji".
+- **`distinctUntilChanged()`** evita repetir. Si el usuario escribe un espacio al final, `trim` lo deja igual ("aji") y no se vuelve a buscar.
+
+#### 4. `combine`: juntar las dos ramas
+
+```kotlin
+    .combine(
+        filtros.map { it.texto.trim() }.debounce(300).distinctUntilChanged()
+    ) { f, texto -> f.copy(texto = texto) }
+```
+
+Aquí hay **dos** flows, aunque dentro del paréntesis solo se vea uno. Este `.combine(…)` es una **función de extensión**: se llama *sobre* el flow de la izquierda del punto (la rama A, que viene encadenada desde arriba) y recibe el otro como parámetro (la rama B).
+
+```kotlin
+ramaA.combine(ramaB) { f, texto -> … }
+//  ↑            ↑
+//  1.er flow    2.º flow
+```
+
+- `f` es el último valor de la **rama A**: un `Filtros` con `texto = ""`.
+- `texto` es el último valor de la **rama B**: un `String`.
+
+Los nombres los eliges tú. Kotlin los asigna **por orden**: el primero del lambda es el valor del flow de la izquierda y el segundo, el del flow de dentro. Es como `5.plus(3)`, que usa el `5` aunque dentro del paréntesis solo esté el `3`.
+
+![Diagrama de canicas: combine junta el último valor de la rama A y de la rama B cada vez que cualquiera emite](../assets/img/flow-combine.svg)
+
+**`combine`** emite cada vez que **cualquiera** de las dos ramas emite, y junta el último valor de cada una: `f.copy(texto = texto)` arma los filtros completos. Así la categoría responde al instante y el texto con 300 ms de espera. Al principio no emite nada hasta que **las dos** ramas han emitido una vez.
+
+> `ramaA.combine(ramaB) { … }` y `combine(ramaA, ramaB) { … }` hacen lo mismo. La primera forma es cómoda cuando vienes encadenando operadores. La segunda se usa más abajo en `ui`, donde son 5 flows y se leen mejor todos juntos.
+
+#### 5. Los resultados: `onEach`, `flatMapLatest` y `catch`
+
+```kotlin
+private val resultados: Flow<List<Plato>> = filtrosEfectivos
+    .onEach { buscando.value = true }
+    .flatMapLatest { f -> repo.platos().map { lista -> aplicar(lista, f) } }
+    .onEach { buscando.value = false }
+    .catch { e -> mensaje.value = "Error: ${e.message}"; emit(emptyList()) }
+```
+
+![Diagrama de canicas: flatMapLatest cancela la consulta del primer filtro cuando llega el segundo; onEach pone buscando en true y luego en false](../assets/img/flow-flatmaplatest.svg)
+
+- **`onEach { buscando.value = true }`** hace algo con cada valor **sin cambiarlo**. Llegaron filtros nuevos, así que se marca "cargando".
+- **`flatMapLatest { f -> … }`**: por cada filtro abre un **Flow nuevo**, que es la consulta. `repo.platos()` emite la lista de platos (en una app real, desde Room, que vuelve a emitir cuando cambia la tabla), y `.map { aplicar(it, f) }` la filtra y ordena con `f`. Si llega otro filtro mientras tanto, **cancela** la consulta vieja y empieza la nueva. Nunca llegan a la pantalla resultados de una búsqueda que ya no importa.
+- Como la consulta sigue **abierta**, si cambia la disponibilidad de un plato en la base de datos, la lista se actualiza sola, sin buscar de nuevo.
+- **`onEach { buscando.value = false }`**: llegó una lista, así que se quita el "cargando".
+
+| Variante | Si llega otro valor mientras la consulta sigue viva… |
+|---|---|
+| `flatMapLatest` | Cancela la anterior (lo normal en pantallas) |
+| `flatMapConcat` | Hace cola: espera a que termine la anterior |
+| `flatMapMerge` | Deja correr las dos a la vez y mezcla resultados |
+
+![Diagrama de canicas: catch convierte el error en una lista vacía y después el flujo termina](../assets/img/flow-catch.svg)
+
+- **`catch { … }`** atrapa una excepción de **arriba** (de cualquier operador anterior), pone el mensaje de error y emite una lista vacía para que la pantalla no se quede colgada. Ojo: después del error el Flow **termina**, y la búsqueda deja de funcionar hasta que se vuelva a crear el ViewModel. Para que sobreviva, pon el `catch` **dentro** del `flatMapLatest` (ejercicio 7).
+
+#### 6. Todo junto en un solo estado: `combine` de 5 y `stateIn`
+
+```kotlin
+val ui: StateFlow<MenuUiState> = combine(
+    filtros, repo.categorias(), resultados, buscando, combine(pedido, mensaje, ::Pair)
+) { f, cats, platos, cargando, (ped, msg) ->
+    MenuUiState(f, cats, platos, cargando, ped, msg)
+}.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MenuUiState())
+```
+
+- `combine` de varios flows: cada vez que **cualquiera** cambia, toma el último valor de todos y construye un `MenuUiState` nuevo.
+- `filtros` entra **directo, sin debounce**. Así el `TextField` muestra cada letra al instante, aunque la búsqueda espere 300 ms.
+- **¿Por qué `combine(pedido, mensaje, ::Pair)`?** La versión de `combine` con un parámetro por flow, bien tipado, llega hasta **5**. Aquí hay 6 cosas, así que dos se juntan en un `Pair` para quedar en 5. `::Pair` es una referencia al constructor: equivale a `{ p, m -> Pair(p, m) }`.
+- `(ped, msg)` **desestructura** ese `Pair` en dos variables, directamente en los parámetros del lambda.
+
+![Línea de tiempo de stateIn con WhileSubscribed de 5 segundos: sigue trabajando al rotar y se apaga 5 segundos después de pasar a segundo plano](../assets/img/flow-statein.svg)
+
+**`stateIn(…)`** convierte el `Flow` en un `StateFlow`, que la pantalla lee con `collectAsStateWithLifecycle()`:
+
+- `viewModelScope`: la tubería vive mientras viva el ViewModel.
+- `WhileSubscribed(5_000)`: solo trabaja mientras alguien la observa. Cuando la pantalla deja de mirar, espera **5 segundos** antes de apagarse. Una rotación dura menos que eso, así que no se repite nada. En segundo plano se apaga y no gasta batería.
+- `MenuUiState()`: el valor inicial mientras llega el primero de verdad.
+
+#### 7. `aplicar`: filtrar y ordenar con una secuencia
+
+```kotlin
+private fun aplicar(lista: List<Plato>, f: Filtros): List<Plato> = lista
+    .asSequence()
+    .filter { f.texto.isEmpty() || it.nombre.contains(f.texto, ignoreCase = true) }
+    .filter { f.categoria == "Todas" || it.categoria == f.categoria }
+    .filter { !f.soloDisponibles || it.disponible }
+    .let { s ->
+        when (f.orden) {
+            Orden.NOMBRE -> s.sortedBy { it.nombre }
+            Orden.PRECIO_ASC -> s.sortedBy { it.precio }
+            Orden.PRECIO_DESC -> s.sortedByDescending { it.precio }
+        }
+    }
+    .toList()
+```
+
+- `asSequence()` pasa los platos **uno por uno** por todos los filtros, sin crear una lista intermedia en cada paso.
+- Los tres `filter` usan el mismo truco: "**si el filtro está apagado, deja pasar todo; si está encendido, comprueba**". Sin texto, pasa. Con "Todas", pasa. Sin el switch, pasa.
+- `let { s -> when (…) }` toma la secuencia ya filtrada y elige cómo ordenarla. El `when` no necesita `else` porque cubre todo el `enum`: si mañana añades `Orden.POPULAR`, el compilador te avisa.
+- `toList()`: hasta aquí la secuencia no había hecho nada (es *perezosa*). Esta línea ejecuta todo y devuelve la lista.
+
+#### 8. Las acciones
+
+```kotlin
+fun buscar(texto: String) = filtros.update { it.copy(texto = texto) }
+fun categoria(c: String) = filtros.update { it.copy(categoria = c) }
+fun soloDisponibles(si: Boolean) = filtros.update { it.copy(soloDisponibles = si) }
+fun ordenar(o: Orden) = filtros.update { it.copy(orden = o) }
+```
+
+- `update { }` toma el valor actual, lo cambia y lo guarda de forma **segura entre hilos**. Es mejor que `filtros.value = filtros.value.copy(…)`, que puede perder un cambio si llegan dos a la vez.
+- Estas funciones **solo** cambian `filtros`. Todo lo demás (debounce, consulta, nuevo `ui`) pasa solo, por la tubería.
+
+```kotlin
+fun agregar(p: Plato) {
+    if (!p.disponible) { mensaje.value = "${p.nombre} está agotado"; return }
+    pedido.update { it + p }
+    mensaje.value = "${p.nombre} añadido"
+}
+```
+
+- Si está agotado, avisa y sale con `return`.
+- `it + p` crea una lista **nueva** con el plato al final. No modifica la anterior, y por eso el `StateFlow` detecta el cambio.
+
+```kotlin
+fun cambiarDisponible(p: Plato) = viewModelScope.launch { repo.cambiarDisponible(p.id) }
+fun mensajeMostrado() { mensaje.value = null }
+```
+
+- `cambiarDisponible` guarda el cambio en el repositorio y **no toca ningún estado a mano**: `repo.platos()` vuelve a emitir y la consulta abierta del paso 5 refresca la pantalla.
+- `mensajeMostrado` la llama la pantalla después de mostrar el Snackbar, para que no vuelva a salir al rotar.
+
+#### De punta a punta: el usuario escribe "aji"
+
+1. `buscar()` se llama 3 veces y `filtros` cambia 3 veces.
+2. `ui` se actualiza 3 veces con el texto, así que el campo muestra cada letra.
+3. La **rama A** no deja pasar nada, porque solo cambió el texto.
+4. La **rama B** espera 300 ms de silencio y deja pasar "aji" **una vez**.
+5. `combine` arma `Filtros(texto = "aji", …)`.
+6. `buscando = true`, después `flatMapLatest` consulta y filtra, y después `buscando = false`.
+7. `ui` sale con la lista nueva y la pantalla se redibuja.
+
 ### `presentation/menu/MenuScreen.kt`
 
 ```kotlin
@@ -865,6 +1073,7 @@ Prueba esto en la app y observa el Flow en acción:
 4. **Combinar.** Haz dos flows: `velocidadCocina` (1, 2, 3 cada segundo) y `platosEnCola` (5, 4, 3, 2, 1 cada 700 ms). Con `combine`, imprime "Terminamos en X s" (`platos / velocidad`).
 5. **Proyecto.** Añade al buscador un `StateFlow<Int>` con el número de búsquedas hechas (cuenta cada vez que `filtrosEfectivos` emite) y muéstralo en la pantalla.
 6. **Turbine.** Escribe un test para `MenuViewModel` que compruebe que al elegir la categoría "Bebidas" solo quedan 2 platos.
+7. **Errores que no rompen la tubería.** Mueve el `catch` del buscador **dentro** del `flatMapLatest` y simula un fallo en `repo.platos()` con `throw` en la primera consulta. Comprueba que, después del error, una nueva búsqueda vuelve a mostrar resultados.
 
 ---
 
