@@ -112,7 +112,7 @@
       {
         "archivo": "07-navegacion",
         "titulo": "Navegación (Navigation 3)",
-        "desc": "Back stack, argumentos, ViewModel por pantalla y pestañas."
+        "desc": "Back stack, argumentos al ViewModel, estado, resultados y menús: barra, riel y cajón."
       }
     ]
   },

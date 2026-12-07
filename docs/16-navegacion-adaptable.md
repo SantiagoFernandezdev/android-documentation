@@ -225,7 +225,7 @@ Hay un color por cada tipo, porque cada uno se ve distinto. Toma siempre colores
 
 ## 7. Juntarlo con Navigation 3
 
-En [Navegación (Navigation 3)](07-navegacion.md) vimos pestañas con un back stack. Aquí la idea es la misma: el scaffold dibuja los botones y `NavDisplay` dibuja la pantalla.
+En [Navegación (Navigation 3)](07-navegacion.md) vimos pestañas, menús (barra, riel y cajón) y un back stack por pestaña. Aquí la idea es la misma: el scaffold dibuja los botones y `NavDisplay` dibuja la pantalla.
 
 ```kotlin
 @Serializable data object PerrosKey : NavKey
