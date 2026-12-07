@@ -506,7 +506,9 @@ Las dos alternativas clásicas siguen valiendo:
 | **Cajón fijo** | `PermanentNavigationDrawer` + `PermanentDrawerSheet` | Pantallas muy anchas (escritorio, tablet horizontal) |
 | **Menú de tres puntos** | `DropdownMenu` + `DropdownMenuItem` en `TopAppBar` | Acciones de **una** pantalla (Compartir, Ajustes, Cerrar sesión) |
 
-Los cuatro primeros hacen lo mismo: cambiar de **sección**. Por eso compartimos el código: una lista de pestañas y un back stack por pestaña. Solo cambia el componente que dibuja los botones.
+> ¿Te parece mucho? Empieza por [Menús de navegación: versión básica](68-menus-navegacion-basico.md): un solo back stack, cada menú paso a paso y cómo manejar el estado. Aquí está la versión completa.
+
+Los cuatro primeros menús hacen lo mismo: cambiar de **sección**. Por eso compartimos el código: una lista de pestañas y un back stack por pestaña. Solo cambia el componente que dibuja los botones.
 
 ### 10.1 Las pestañas como enum
 

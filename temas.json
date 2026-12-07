@@ -113,6 +113,11 @@
         "archivo": "07-navegacion",
         "titulo": "Navegación (Navigation 3)",
         "desc": "Back stack, argumentos al ViewModel, estado, resultados y menús: barra, riel y cajón."
+      },
+      {
+        "archivo": "68-menus-navegacion-basico",
+        "titulo": "Menús de navegación: versión básica",
+        "desc": "Barra inferior, riel y cajón paso a paso con un solo back stack, y cómo manejar el estado."
       }
     ]
   },
