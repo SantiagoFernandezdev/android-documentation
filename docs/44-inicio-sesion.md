@@ -539,7 +539,7 @@ fun RaizApp(vm: AppViewModel = hiltViewModel()) {
 
 > Así, al cerrar sesión (se borra DataStore) la app vuelve sola al login, desde cualquier pantalla. Y al entrar, aparece la app. Nadie tiene que "navegar al login" a mano.
 
-> **Pantalla de carga sin parpadeo:** usa la **Splash Screen API** (`installSplashScreen().setKeepOnScreenCondition { vm.estado.value == EstadoApp.Cargando }`) para que el logo se mantenga hasta saber si hay sesión.
+> **Pantalla de carga sin parpadeo:** usa la **Splash Screen API** (`installSplashScreen().setKeepOnScreenCondition { vm.estado.value == EstadoApp.Cargando }`) para que el logo se mantenga hasta saber si hay sesión. Paso a paso en [Splash Screen](69-splash-screen.md).
 
 ### 8.1 Token caducado
 

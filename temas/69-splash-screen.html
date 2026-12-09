@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splash Screen desde cero · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+<li><a class="nav-link active" href="../temas/69-splash-screen.html"><span class="txt">Splash Screen</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+<li><a class="nav-link" href="../temas/68-menus-navegacion-basico.html"><span class="txt">Menús de navegación: versión básica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 2 · Interfaz con Compose <span>/</span> Splash Screen</p><h1>Splash Screen desde cero</h1>
+<blockquote>
+<p>La <strong>pantalla de inicio</strong> (<em>splash screen</em>) es lo primero que ve el usuario al tocar el icono de tu app: un fondo de color con tu logo en el centro, mientras la app arranca. Desde Android 12 <strong>todas</strong> las apps tienen una, aunque no hagas nada. En este tema aprendes a configurarla desde cero con la librería oficial <code>core-splashscreen</code>. Verás:
+- fondo, icono y colores (claro y oscuro);
+- un <strong>icono animado</strong>;
+- mantenerla en pantalla <strong>mientras cargas datos</strong> (sesión, ajustes de DataStore);
+- una <strong>animación de salida</strong> propia;
+- cómo migrar si ya tienes una <code>SplashActivity</code> vieja.</p>
+<p>Al final montamos la splash de TatisNela: logo de olla animado, espera a saber si hay sesión y decide si abrir el login o el menú.
+Revisado contra la documentación oficial el 9 de diciembre de 2026.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Librería</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>androidx.core:core-splashscreen</code></td>
+<td><strong>1.2.0</strong> (estable). Funciona desde <strong>API 23</strong> (Android 6)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes conviene haber leído <a href="11-tema-y-colores.html">Tema y colores</a> y <a href="02-viewmodel.html">ViewModel</a>.</p>
+<hr />
+<h2 id="1-que-es-y-cuando-aparece">1. Qué es y cuándo aparece<a class="anchor" href="#1-que-es-y-cuando-aparece" aria-label="Enlace a esta sección">#</a></h2>
+<figure class="diagrama"><img src="../assets/img/splash-linea-tiempo.svg" alt="Línea de tiempo de un arranque en frío: el sistema pinta la splash, la app hace onCreate y carga datos, y la splash se va con su animación de salida cuando la app está lista" loading="lazy"><figcaption>Línea de tiempo de un arranque en frío: el sistema pinta la splash, la app hace onCreate y carga datos, y la splash se va con su animación de salida cuando la app está lista</figcaption></figure>
+<p>La splash <strong>no es una pantalla de tu app</strong>. Es una <strong>ventana que pinta el sistema</strong> encima de tu Activity, con los colores e icono que le digas en el tema. Por eso aparece al instante, antes incluso de que se ejecute tu código.</p>
+<p>Cuándo se ve:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo de arranque</th>
+<th>Qué pasa</th>
+<th>¿Se ve la splash?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>En frío</strong> (<em>cold start</em>)</td>
+<td>La app no estaba abierta: Android crea el proceso desde cero</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Templado</strong> (<em>warm start</em>)</td>
+<td>El proceso existía, pero la Activity se había destruido</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>En caliente</strong> (<em>hot start</em>)</td>
+<td>La app estaba en segundo plano y vuelves a ella</td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuándo se va: por defecto, <strong>en cuanto tu app pinta su primer frame</strong>. Si ese frame es un círculo de carga, el usuario ve logo → círculo → contenido. Con <code>setKeepOnScreenCondition</code> (punto 5) haces que el logo se quede hasta que todo esté listo.</p>
+<blockquote>
+<p><strong>Android 12+ ya pone una splash.</strong> Si no configuras nada, el sistema usa tu icono del launcher y el color de fondo del tema. Por eso, si tienes una <code>SplashActivity</code> propia de antes, en Android 12 el usuario ve <strong>dos</strong> splashes seguidas. En el punto 8 vemos cómo arreglarlo.</p>
+</blockquote>
+<h2 id="2-partes-de-la-splash">2. Partes de la splash<a class="anchor" href="#2-partes-de-la-splash" aria-label="Enlace a esta sección">#</a></h2>
+<figure class="diagrama"><img src="../assets/img/splash-anatomia.svg" alt="Anatomía de la splash: fondo de un solo color, icono centrado dentro de un círculo, fondo opcional del icono y una imagen de marca opcional abajo" loading="lazy"><figcaption>Anatomía de la splash: fondo de un solo color, icono centrado dentro de un círculo, fondo opcional del icono y una imagen de marca opcional abajo</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Atributo del tema</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fondo</strong></td>
+<td><code>windowSplashScreenBackground</code></td>
+<td>Un solo color, sin transparencia</td>
+</tr>
+<tr>
+<td><strong>Icono</strong></td>
+<td><code>windowSplashScreenAnimatedIcon</code></td>
+<td>Un vector (estático o animado). Por defecto, el icono del launcher</td>
+</tr>
+<tr>
+<td><strong>Fondo del icono</strong></td>
+<td><code>windowSplashScreenIconBackgroundColor</code></td>
+<td>Un círculo detrás del icono. Útil si el icono no contrasta con el fondo</td>
+</tr>
+<tr>
+<td><strong>Imagen de marca</strong></td>
+<td><code>android:windowSplashScreenBrandingImage</code></td>
+<td>Abajo del todo, 200 × 80 dp. Google <strong>recomienda no usarla</strong></td>
+</tr>
+<tr>
+<td><strong>Tema de después</strong></td>
+<td><code>postSplashScreenTheme</code></td>
+<td>El tema normal de tu app, que se aplica al quitar la splash</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tamanos-del-icono">Tamaños del icono<a class="anchor" href="#tamanos-del-icono" aria-label="Enlace a esta sección">#</a></h3>
+<p>El icono sigue las mismas medidas que el <strong>icono adaptable</strong> del launcher. Solo se ve lo que cae dentro de un círculo; lo de fuera se recorta:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Tamaño del lienzo</th>
+<th>Círculo visible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin fondo de icono</td>
+<td>288 × 288 dp</td>
+<td>192 dp de diámetro</td>
+</tr>
+<tr>
+<td>Con fondo de icono</td>
+<td>240 × 240 dp</td>
+<td>160 dp de diámetro</td>
+</tr>
+</tbody>
+</table></div>
+<p>En la práctica: usa el <strong>mismo vector</strong> que la capa de delante de tu icono adaptable (<code>ic_launcher_foreground</code>, de 108 × 108 dp) y deja el dibujo dentro del centro. Si el logo se ve cortado, hazlo más pequeño dentro del vector.</p>
+<blockquote>
+<p>Tiene que ser un <strong>vector</strong> (<code>VectorDrawable</code> o <code>AnimatedVectorDrawable</code>). Un PNG no sirve como icono de la splash.</p>
+</blockquote>
+<h2 id="3-configuracion-paso-a-paso">3. Configuración paso a paso<a class="anchor" href="#3-configuracion-paso-a-paso" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="paso-1-la-dependencia">Paso 1: la dependencia<a class="anchor" href="#paso-1-la-dependencia" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>toml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">[versions]</span>
+<span class="n">splashscreen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.2.0"</span>
+
+<span class="k">[libraries]</span>
+<span class="n">androidx-core-splashscreen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.core:core-splashscreen"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"splashscreen"</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// app/build.gradle.kts</span>
+<span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">core</span><span class="p">.</span><span class="na">splashscreen</span><span class="p">)</span></code></pre></div>
+<h3 id="paso-2-los-colores">Paso 2: los colores<a class="anchor" href="#paso-2-los-colores" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>res/values/colors.xml</code></p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;resources&gt;</span>
+<span class="w">    </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">name=</span><span class="s">"splash_fondo"</span><span class="nt">&gt;</span>#FF188038<span class="nt">&lt;/color&gt;</span><span class="w">       </span><span class="cm">&lt;!-- verde TatisNela --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">name=</span><span class="s">"splash_fondo_icono"</span><span class="nt">&gt;</span>#FFFFFFFF<span class="nt">&lt;/color&gt;</span>
+<span class="nt">&lt;/resources&gt;</span></code></pre></div>
+<p><code>res/values-night/colors.xml</code> (modo oscuro)</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;resources&gt;</span>
+<span class="w">    </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">name=</span><span class="s">"splash_fondo"</span><span class="nt">&gt;</span>#FF0B1F14<span class="nt">&lt;/color&gt;</span>
+<span class="w">    </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">name=</span><span class="s">"splash_fondo_icono"</span><span class="nt">&gt;</span>#FF1E3A2A<span class="nt">&lt;/color&gt;</span>
+<span class="nt">&lt;/resources&gt;</span></code></pre></div>
+<p>Android elige el archivo según el modo del teléfono. No tienes que escribir ningún <code>if</code>.</p>
+<h3 id="paso-3-el-tema-de-la-splash">Paso 3: el tema de la splash<a class="anchor" href="#paso-3-el-tema-de-la-splash" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>res/values/themes.xml</code></p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;resources&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- 1. El tema normal de tu app (Compose usa muy poco de aquí) --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;style</span><span class="w"> </span><span class="na">name=</span><span class="s">"Theme.TatisNela"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"android:Theme.Material.Light.NoActionBar"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- 2. El tema de la splash --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;style</span><span class="w"> </span><span class="na">name=</span><span class="s">"Theme.TatisNela.Splash"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"Theme.SplashScreen"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenBackground"</span><span class="nt">&gt;</span>@color/splash_fondo<span class="nt">&lt;/item&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenAnimatedIcon"</span><span class="nt">&gt;</span>@drawable/ic_launcher_foreground<span class="nt">&lt;/item&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"postSplashScreenTheme"</span><span class="nt">&gt;</span>@style/Theme.TatisNela<span class="nt">&lt;/item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/style&gt;</span>
+<span class="nt">&lt;/resources&gt;</span></code></pre></div>
+<ul>
+<li><strong><code>parent="Theme.SplashScreen"</code></strong>: viene de la librería. Es lo que hace funcionar la splash también en Android 6 a 11.</li>
+<li><strong>Los atributos van sin <code>android:</code></strong> (<code>windowSplashScreenBackground</code>, no <code>android:windowSplashScreenBackground</code>). Así la librería los lee en todas las versiones.</li>
+<li><strong><code>postSplashScreenTheme</code></strong> es obligatorio: si falta, la app se cae al arrancar.</li>
+</ul>
+<p>Si quieres el <strong>círculo de fondo</strong> detrás del icono, cambia el padre:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;style</span><span class="w"> </span><span class="na">name=</span><span class="s">"Theme.TatisNela.Splash"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"Theme.SplashScreen.IconBackground"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenBackground"</span><span class="nt">&gt;</span>@color/splash_fondo<span class="nt">&lt;/item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenIconBackgroundColor"</span><span class="nt">&gt;</span>@color/splash_fondo_icono<span class="nt">&lt;/item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenAnimatedIcon"</span><span class="nt">&gt;</span>@drawable/ic_launcher_foreground<span class="nt">&lt;/item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"postSplashScreenTheme"</span><span class="nt">&gt;</span>@style/Theme.TatisNela<span class="nt">&lt;/item&gt;</span>
+<span class="nt">&lt;/style&gt;</span></code></pre></div>
+<h3 id="paso-4-el-manifest">Paso 4: el manifest<a class="anchor" href="#paso-4-el-manifest" aria-label="Enlace a esta sección">#</a></h3>
+<p>La splash se configura en el tema de la <strong>Activity que arranca la app</strong> (la del <code>LAUNCHER</code>), o en el de toda la aplicación:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;application</span>
+<span class="w">    </span><span class="na">android:theme=</span><span class="s">"@style/Theme.TatisNela.Splash"</span>
+<span class="w">    </span><span class="err">...</span><span class="w"> </span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;activity</span>
+<span class="w">        </span><span class="na">android:name=</span><span class="s">".MainActivity"</span>
+<span class="w">        </span><span class="na">android:exported=</span><span class="s">"true"</span>
+<span class="w">        </span><span class="na">android:theme=</span><span class="s">"@style/Theme.TatisNela.Splash"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;intent-filter&gt;</span>
+<span class="w">            </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.action.MAIN"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;category</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"android.intent.category.LAUNCHER"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/intent-filter&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/activity&gt;</span>
+<span class="nt">&lt;/application&gt;</span></code></pre></div>
+<h3 id="paso-5-installsplashscreen-en-la-activity">Paso 5: <code>installSplashScreen()</code> en la Activity<a class="anchor" href="#paso-5-installsplashscreen-en-la-activity" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">MainActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">installSplashScreen</span><span class="p">()</span><span class="w">                    </span><span class="c1">// 1.º: ANTES de super.onCreate</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+<span class="w">        </span><span class="n">enableEdgeToEdge</span><span class="p">()</span>
+
+<span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TatisNelaTheme</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">AppNavigation</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Import: <code>androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen</code>.</p>
+<p><code>installSplashScreen()</code> hace dos cosas: en Android 6 a 11 dibuja la splash compatible, y cuando termina cambia el tema por <code>postSplashScreenTheme</code>. Si la llamas <strong>después</strong> de <code>super.onCreate</code>, la app se cae o el tema no cambia.</p>
+<p>Con esto ya tienes splash: fondo verde y tu logo. Prueba cerrando la app del todo (quítala de Recientes) y abriéndola desde el icono.</p>
+<blockquote>
+<p><strong>No se ve el icono al ejecutar desde Android Studio.</strong> Es un comportamiento conocido: cuando Android Studio lanza la app, a veces la splash sale sin icono. Ciérrala y ábrela <strong>desde el launcher</strong> del teléfono para ver la de verdad.</p>
+</blockquote>
+<h2 id="4-icono-animado">4. Icono animado<a class="anchor" href="#4-icono-animado" aria-label="Enlace a esta sección">#</a></h2>
+<p>El icono puede ser un <strong><code>AnimatedVectorDrawable</code></strong> (AVD): un vector con una animación encima. Por ejemplo, la olla de TatisNela que aparece creciendo con un pequeño rebote.</p>
+<figure class="diagrama"><img src="../assets/img/splash-icono-animado.svg" alt="El icono animado: la olla empieza pequeña y transparente, crece con un rebote y queda en su tamaño final en unos 800 ms" loading="lazy"><figcaption>El icono animado: la olla empieza pequeña y transparente, crece con un rebote y queda en su tamaño final en unos 800 ms</figcaption></figure>
+<p><code>res/drawable/splash_icono_animado.xml</code></p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;animated-vector</span>
+<span class="w">    </span><span class="na">xmlns:android=</span><span class="s">"http://schemas.android.com/apk/res/android"</span>
+<span class="w">    </span><span class="na">xmlns:aapt=</span><span class="s">"http://schemas.android.com/aapt"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- El dibujo: un vector de 108 × 108 dp, como el icono adaptable --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;aapt:attr</span><span class="w"> </span><span class="na">name=</span><span class="s">"android:drawable"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;vector</span>
+<span class="w">            </span><span class="na">android:width=</span><span class="s">"108dp"</span>
+<span class="w">            </span><span class="na">android:height=</span><span class="s">"108dp"</span>
+<span class="w">            </span><span class="na">android:viewportWidth=</span><span class="s">"108"</span>
+<span class="w">            </span><span class="na">android:viewportHeight=</span><span class="s">"108"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="cm">&lt;!-- El grupo "olla" gira y escala alrededor del centro (54, 54) --&gt;</span>
+<span class="w">            </span><span class="nt">&lt;group</span>
+<span class="w">                </span><span class="na">android:name=</span><span class="s">"olla"</span>
+<span class="w">                </span><span class="na">android:pivotX=</span><span class="s">"54"</span>
+<span class="w">                </span><span class="na">android:pivotY=</span><span class="s">"54"</span><span class="nt">&gt;</span>
+<span class="w">                </span><span class="cm">&lt;!-- tapa --&gt;</span>
+<span class="w">                </span><span class="nt">&lt;path</span><span class="w"> </span><span class="na">android:fillColor=</span><span class="s">"#FFFFFF"</span>
+<span class="w">                      </span><span class="na">android:pathData=</span><span class="s">"M38,44 h32 a4,4 0 0 1 0,6 h-32 a4,4 0 0 1 0,-6 z M50,38 h8 v6 h-8 z"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                </span><span class="cm">&lt;!-- cuerpo --&gt;</span>
+<span class="w">                </span><span class="nt">&lt;path</span><span class="w"> </span><span class="na">android:fillColor=</span><span class="s">"#FFFFFF"</span>
+<span class="w">                      </span><span class="na">android:pathData=</span><span class="s">"M36,52 h36 v14 a10,10 0 0 1 -10,10 h-16 a10,10 0 0 1 -10,-10 z"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/group&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/vector&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/aapt:attr&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- La animación del grupo "olla" --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;target</span><span class="w"> </span><span class="na">android:name=</span><span class="s">"olla"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;aapt:attr</span><span class="w"> </span><span class="na">name=</span><span class="s">"android:animation"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;set</span><span class="w"> </span><span class="na">android:ordering=</span><span class="s">"together"</span><span class="nt">&gt;</span>
+<span class="w">                </span><span class="nt">&lt;objectAnimator</span>
+<span class="w">                    </span><span class="na">android:propertyName=</span><span class="s">"scaleX"</span>
+<span class="w">                    </span><span class="na">android:valueFrom=</span><span class="s">"0.4"</span><span class="w"> </span><span class="na">android:valueTo=</span><span class="s">"1"</span>
+<span class="w">                    </span><span class="na">android:duration=</span><span class="s">"800"</span>
+<span class="w">                    </span><span class="na">android:interpolator=</span><span class="s">"@android:anim/overshoot_interpolator"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                </span><span class="nt">&lt;objectAnimator</span>
+<span class="w">                    </span><span class="na">android:propertyName=</span><span class="s">"scaleY"</span>
+<span class="w">                    </span><span class="na">android:valueFrom=</span><span class="s">"0.4"</span><span class="w"> </span><span class="na">android:valueTo=</span><span class="s">"1"</span>
+<span class="w">                    </span><span class="na">android:duration=</span><span class="s">"800"</span>
+<span class="w">                    </span><span class="na">android:interpolator=</span><span class="s">"@android:anim/overshoot_interpolator"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                </span><span class="nt">&lt;objectAnimator</span>
+<span class="w">                    </span><span class="na">android:propertyName=</span><span class="s">"rotation"</span>
+<span class="w">                    </span><span class="na">android:valueFrom=</span><span class="s">"-20"</span><span class="w"> </span><span class="na">android:valueTo=</span><span class="s">"0"</span>
+<span class="w">                    </span><span class="na">android:duration=</span><span class="s">"800"</span>
+<span class="w">                    </span><span class="na">android:interpolator=</span><span class="s">"@android:anim/overshoot_interpolator"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/set&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/aapt:attr&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/target&gt;</span>
+<span class="nt">&lt;/animated-vector&gt;</span></code></pre></div>
+<p>Y en el tema:</p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenAnimatedIcon"</span><span class="nt">&gt;</span>@drawable/splash_icono_animado<span class="nt">&lt;/item&gt;</span>
+<span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenAnimationDuration"</span><span class="nt">&gt;</span>800<span class="nt">&lt;/item&gt;</span></code></pre></div>
+<p>Cómo se lee:</p>
+<ul>
+<li><strong><code>&lt;animated-vector&gt;</code></strong> junta un <strong>dibujo</strong> (<code>android:drawable</code>) y una o varias <strong>animaciones</strong> (<code>&lt;target&gt;</code>).</li>
+<li><strong><code>&lt;group android:name="olla"&gt;</code></strong>: le pones nombre a una parte del dibujo para poder animarla. <code>pivotX</code>/<code>pivotY</code> es el punto alrededor del cual escala y gira (el centro).</li>
+<li><strong><code>&lt;target android:name="olla"&gt;</code></strong>: anima ese grupo. Las propiedades de un grupo que se pueden animar son <code>scaleX</code>, <code>scaleY</code>, <code>rotation</code>, <code>translateX</code>, <code>translateY</code>. De un <code>path</code> se pueden animar <code>fillColor</code>, <code>fillAlpha</code>, <code>strokeColor</code>, <code>trimPathEnd</code> (para "dibujar" una línea) y <code>pathData</code>.</li>
+<li><strong><code>overshoot_interpolator</code></strong>: se pasa un poco del final y vuelve (el rebote).</li>
+<li><strong><code>windowSplashScreenAnimationDuration</code></strong>: solo hace falta si tu app apunta a API 32. Desde Android 13 el sistema lo saca del propio AVD. <strong>No</strong> cambia cuánto dura la splash, solo informa la duración del icono.</li>
+</ul>
+<p>Reglas de Google para el icono animado:</p>
+<ul>
+<li>Duración <strong>recomendada: 1000 ms como máximo</strong> en teléfonos.</li>
+<li>El retraso antes de empezar no puede pasar de <strong>166 ms</strong>.</li>
+<li>La animación puede <strong>cortarse</strong> si la app está lista antes. Que no cuente nada importante: es decoración.</li>
+<li>En Android 6 a 11 (con la librería compat) el icono <strong>no se anima</strong>: se ve el primer frame quieto.</li>
+</ul>
+<blockquote>
+<p><strong>Herramientas.</strong> Escribir <code>pathData</code> a mano es difícil. Dibuja el logo en Figma o Inkscape, expórtalo como SVG, impórtalo en Android Studio (<strong>File → New → Vector Asset</strong>) y luego envuélvelo en el <code>&lt;animated-vector&gt;</code>. Para animaciones complejas existe <a href="https://shapeshifter.design/" target="_blank" rel="noopener">Shape Shifter</a>, que exporta el AVD listo.</p>
+</blockquote>
+<h2 id="5-mantener-la-splash-mientras-carga-la-app">5. Mantener la splash mientras carga la app<a class="anchor" href="#5-mantener-la-splash-mientras-carga-la-app" aria-label="Enlace a esta sección">#</a></h2>
+<p>Lo más útil de la librería. Ejemplo: al arrancar, TatisNela tiene que leer de DataStore si hay sesión. Si no esperas, el usuario ve la splash, luego el <strong>login medio segundo</strong>, y luego salta al menú. Con <code>setKeepOnScreenCondition</code> la splash se queda hasta saberlo.</p>
+<figure class="diagrama"><img src="../assets/img/splash-keep-condicion.svg" alt="La splash se queda mientras el estado es Cargando; cuando el ViewModel pasa a Listo con o sin sesión, la splash se va y se ve directamente el menú o el login" loading="lazy"><figcaption>La splash se queda mientras el estado es Cargando; cuando el ViewModel pasa a Listo con o sin sesión, la splash se va y se ve directamente el menú o el login</figcaption></figure>
+<h3 id="el-viewmodel">El ViewModel<a class="anchor" href="#el-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">EstadoInicio</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Cargando</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoInicio</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Listo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">haySesion</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoInicio</span>
+<span class="p">}</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">InicioViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="n">sesionStore</span><span class="p">:</span><span class="w"> </span><span class="n">SesionStore</span><span class="w">            </span><span class="c1">// DataStore, ver el tema de Inicio de sesión</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">EstadoInicio</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sesionStore</span><span class="p">.</span><span class="na">sesion</span>
+<span class="w">        </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sesion</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Listo</span><span class="p">(</span><span class="n">haySesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sesion</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">Eagerly</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Cargando</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>Empieza en <code>Cargando</code> (el <code>initialValue</code> de <code>stateIn</code>).</li>
+<li>Cuando DataStore responde, pasa a <code>Listo</code>.</li>
+<li><code>SharingStarted.Eagerly</code>: empieza a leer <strong>ya</strong>, sin esperar a que la pantalla lo observe. Así la lectura arranca mientras se ve la splash.</li>
+</ul>
+<h3 id="la-activity">La Activity<a class="anchor" href="#la-activity" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MainActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">inicioVm</span><span class="p">:</span><span class="w"> </span><span class="n">InicioViewModel</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModels</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">splash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">installSplashScreen</span><span class="p">()</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">splash</span><span class="p">.</span><span class="na">setKeepOnScreenCondition</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">inicioVm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Cargando</span><span class="w">    </span><span class="c1">// true = sigue la splash</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">enableEdgeToEdge</span><span class="p">()</span>
+<span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TatisNelaTheme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">inicioVm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">                </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w">                 </span><span class="c1">// no se ve: la tapa la splash</span>
+<span class="w">                    </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Listo</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">haySesion</span><span class="p">)</span><span class="w"> </span><span class="n">AppNavigation</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">LoginScreen</span><span class="p">()</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Cómo funciona:</p>
+<ul>
+<li>El sistema llama a tu lambda <strong>antes de cada frame</strong>. Mientras devuelva <code>true</code>, la splash sigue.</li>
+<li>Por eso la lambda tiene que ser <strong>rapidísima</strong>: solo leer un valor (<code>.value</code>). Nunca leer de la base de datos ni hacer red ahí dentro.</li>
+<li>El ViewModel se crea con <code>by viewModels()</code> porque estás en la Activity (no en un composable). Con Hilt, la Activity necesita <code>@AndroidEntryPoint</code>.</li>
+<li>Mientras está en <code>Cargando</code> no pintas nada (<code>Unit</code>). No hace falta un círculo de carga: el usuario ve el logo.</li>
+</ul>
+<blockquote>
+<p><strong>Ponle un límite.</strong> Si DataStore o el servidor tardan mucho, el usuario se queda mirando el logo. Si cargas algo de red, usa un tiempo máximo:
+<code>kotlin
+val estado = flow {
+    val sesion = withTimeoutOrNull(3_000) { sesionStore.sesion.first() }
+    emit(EstadoInicio.Listo(haySesion = sesion != null))
+}.stateIn(viewModelScope, SharingStarted.Eagerly, EstadoInicio.Cargando)</code>
+Para leer la sesión de DataStore no hace falta: responde en milisegundos.</p>
+</blockquote>
+<h3 id="con-navigation-3">Con Navigation 3<a class="anchor" href="#con-navigation-3" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si usas un back stack (<a href="07-navegacion.html">Navegación</a>), la idea es la misma: decide <strong>la primera ruta</strong> cuando el estado ya es <code>Listo</code>.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="k">is</span><span class="w"> </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Listo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">inicio</span><span class="p">:</span><span class="w"> </span><span class="n">Ruta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">haySesion</span><span class="p">)</span><span class="w"> </span><span class="n">Main</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Login</span>
+<span class="w">    </span><span class="n">AppNavigation</span><span class="p">(</span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inicio</span><span class="p">)</span><span class="w">     </span><span class="c1">// rememberNavBackStack(inicio)</span>
+<span class="p">}</span></code></pre></div>
+<h2 id="6-animacion-de-salida-propia">6. Animación de salida propia<a class="anchor" href="#6-animacion-de-salida-propia" aria-label="Enlace a esta sección">#</a></h2>
+<p>Por defecto la splash se va con un fundido corto. Puedes poner tu propia animación con <code>setOnExitAnimationListener</code>. Recibes la vista de la splash y la animas como quieras. <strong>Al terminar tienes que llamar a <code>remove()</code></strong>, o la splash se queda pegada.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">splash</span><span class="p">.</span><span class="na">setOnExitAnimationListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proveedor</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">vista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">proveedor</span><span class="p">.</span><span class="na">view</span><span class="w">            </span><span class="c1">// toda la splash</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">icono</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">proveedor</span><span class="p">.</span><span class="na">iconView</span><span class="w">        </span><span class="c1">// solo el icono</span>
+
+<span class="w">    </span><span class="c1">// El icono se hace grande y transparente; el fondo se desliza hacia arriba</span>
+<span class="w">    </span><span class="n">icono</span><span class="p">.</span><span class="na">animate</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">scaleX</span><span class="p">(</span><span class="m">1.6f</span><span class="p">).</span><span class="na">scaleY</span><span class="p">(</span><span class="m">1.6f</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">alpha</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setDuration</span><span class="p">(</span><span class="m">300L</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">start</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">vista</span><span class="p">.</span><span class="na">animate</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">translationY</span><span class="p">(</span><span class="o">-</span><span class="n">vista</span><span class="p">.</span><span class="na">height</span><span class="p">.</span><span class="na">toFloat</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setInterpolator</span><span class="p">(</span><span class="n">AnticipateInterpolator</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setStartDelay</span><span class="p">(</span><span class="m">150L</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setDuration</span><span class="p">(</span><span class="m">350L</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">withEndAction</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proveedor</span><span class="p">.</span><span class="na">remove</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// ← obligatorio</span>
+<span class="w">        </span><span class="p">.</span><span class="na">start</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>proveedor.view</code>: la splash entera (fondo + icono).</li>
+<li><code>proveedor.iconView</code>: solo el icono, para animarlo aparte.</li>
+<li><code>animate()</code> es la forma corta de animar una <code>View</code>: encadenas lo que cambia y <code>start()</code>.</li>
+<li><code>AnticipateInterpolator</code>: retrocede un poco antes de salir (se ve "elástico").</li>
+<li><code>withEndAction { proveedor.remove() }</code>: quita la splash cuando acaba.</li>
+</ul>
+<h3 id="esperar-a-que-termine-el-icono-animado">Esperar a que termine el icono animado<a class="anchor" href="#esperar-a-que-termine-el-icono-animado" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si la app carga muy rápido, el icono puede estar a mitad de su animación cuando empieza la salida. Puedes calcular cuánto le falta y esperar:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">splash</span><span class="p">.</span><span class="na">setOnExitAnimationListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proveedor</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">falta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">proveedor</span><span class="p">.</span><span class="na">iconAnimationDurationMillis</span><span class="w"> </span><span class="o">-</span>
+<span class="w">        </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">proveedor</span><span class="p">.</span><span class="na">iconAnimationStartMillis</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0L</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">proveedor</span><span class="p">.</span><span class="na">view</span><span class="p">.</span><span class="na">animate</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">alpha</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setStartDelay</span><span class="p">(</span><span class="n">falta</span><span class="p">)</span><span class="w">          </span><span class="c1">// espera a que la olla termine de rebotar</span>
+<span class="w">        </span><span class="p">.</span><span class="na">setDuration</span><span class="p">(</span><span class="m">250L</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">withEndAction</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proveedor</span><span class="p">.</span><span class="na">remove</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">.</span><span class="na">start</span><span class="p">()</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>iconAnimationStartMillis</code>: cuándo empezó la animación del icono (milisegundos desde 1970).</li>
+<li><code>iconAnimationDurationMillis</code>: cuánto dura.</li>
+<li><code>coerceAtLeast(0L)</code>: si ya terminó, no espera nada.</li>
+</ul>
+<blockquote>
+<p><strong>Que sea corta.</strong> El usuario quiere usar la app, no ver tu logo. Entre 200 y 500 ms de salida es suficiente.</p>
+</blockquote>
+<h2 id="7-probar-la-splash">7. Probar la splash<a class="anchor" href="#7-probar-la-splash" aria-label="Enlace a esta sección">#</a></h2>
+<p>Como solo aparece en arranque en frío o templado, para verla tienes que <strong>matar la app</strong> antes:</p>
+<div class="code"><div class="code-head"><span>bash</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1"># Arranque en frío: mata la app y ábrela (cambia por tu applicationId)</span>
+adb<span class="w"> </span>shell<span class="w"> </span>am<span class="w"> </span>force-stop<span class="w"> </span>com.tatisnela.app
+adb<span class="w"> </span>shell<span class="w"> </span>am<span class="w"> </span>start<span class="w"> </span>-W<span class="w"> </span>-n<span class="w"> </span>com.tatisnela.app/.MainActivity</code></pre></div>
+<p><code>-W</code> espera a que la app pinte y te muestra <code>TotalTime</code>: lo que tardó en arrancar. Si pasa de 1 segundo, la splash se verá mucho rato. Revisa qué haces en <code>Application.onCreate()</code> y en el <code>onCreate</code> de la Activity.</p>
+<p>Para ver el modo oscuro: <strong>Ajustes → Pantalla → Tema oscuro</strong> y vuelve a matar y abrir.</p>
+<p>Para ver la versión compat (Android 6 a 11), crea un emulador con API 30 y prueba ahí: la splash debe verse con el icono quieto.</p>
+<h2 id="8-migrar-una-splashactivity-vieja">8. Migrar una <code>SplashActivity</code> vieja<a class="anchor" href="#8-migrar-una-splashactivity-vieja" aria-label="Enlace a esta sección">#</a></h2>
+<p>Antes de Android 12 se hacía una Activity aparte que mostraba el logo y, tras un <code>Handler().postDelayed(...)</code>, abría la principal. En Android 12+ eso produce <strong>dos splashes</strong> y alarga el arranque.</p>
+<p>Cómo migrar:</p>
+<ol>
+<li><strong>Borra</strong> <code>SplashActivity</code> y su layout.</li>
+<li>En el manifest, mueve el <code>intent-filter</code> de <code>LAUNCHER</code> a <code>MainActivity</code>.</li>
+<li>Pon el tema <code>Theme.TatisNela.Splash</code> a <code>MainActivity</code> (punto 3).</li>
+<li>Llama a <code>installSplashScreen()</code> en <code>MainActivity</code>.</li>
+<li>Lo que hacía la <code>SplashActivity</code> mientras esperaba (leer la sesión, cargar ajustes) pásalo a un ViewModel + <code>setKeepOnScreenCondition</code> (punto 5).</li>
+<li><strong>Nunca</strong> uses un <code>delay</code> fijo "para que se vea el logo". La splash debe irse en cuanto la app esté lista.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Antes (SplashActivity)</th>
+<th>Ahora (Splash Screen API)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SplashActivity</code> con layout y logo</td>
+<td>Tema <code>Theme.SplashScreen</code> + <code>installSplashScreen()</code></td>
+</tr>
+<tr>
+<td><code>Handler().postDelayed({ ... }, 2000)</code></td>
+<td><code>setKeepOnScreenCondition { estado == Cargando }</code></td>
+</tr>
+<tr>
+<td><code>startActivity(MainActivity)</code> + <code>finish()</code></td>
+<td>Decides la primera ruta en <code>MainActivity</code></td>
+</tr>
+<tr>
+<td>Animación con <code>ImageView</code></td>
+<td><code>AnimatedVectorDrawable</code> + <code>setOnExitAnimationListener</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Si necesitas una pantalla de bienvenida de verdad (un tutorial, elegir idioma la primera vez), hazla como <strong>una ruta más</strong> de tu navegación, <strong>después</strong> de la splash. No como splash.</p>
+</blockquote>
+<h2 id="9-proyecto-la-splash-de-tatisnela">9. Proyecto: la splash de TatisNela<a class="anchor" href="#9-proyecto-la-splash-de-tatisnela" aria-label="Enlace a esta sección">#</a></h2>
+<p>Juntamos todo:</p>
+<ul>
+<li>Fondo verde (oscuro en modo noche) con la olla blanca.</li>
+<li>La olla aparece con rebote (<code>splash_icono_animado.xml</code>).</li>
+<li>La splash espera a leer la sesión de DataStore (máximo 3 segundos).</li>
+<li>Sale con la olla agrandándose y desvaneciéndose, esperando a que termine su rebote.</li>
+<li>Abre el menú si hay sesión, o el login si no.</li>
+</ul>
+<p><code>res/values/themes.xml</code></p>
+<div class="code"><div class="code-head"><span>xml</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nt">&lt;resources&gt;</span>
+<span class="w">    </span><span class="nt">&lt;style</span><span class="w"> </span><span class="na">name=</span><span class="s">"Theme.TatisNela"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"android:Theme.Material.Light.NoActionBar"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;style</span><span class="w"> </span><span class="na">name=</span><span class="s">"Theme.TatisNela.Splash"</span><span class="w"> </span><span class="na">parent=</span><span class="s">"Theme.SplashScreen"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenBackground"</span><span class="nt">&gt;</span>@color/splash_fondo<span class="nt">&lt;/item&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenAnimatedIcon"</span><span class="nt">&gt;</span>@drawable/splash_icono_animado<span class="nt">&lt;/item&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"windowSplashScreenAnimationDuration"</span><span class="nt">&gt;</span>800<span class="nt">&lt;/item&gt;</span>
+<span class="w">        </span><span class="nt">&lt;item</span><span class="w"> </span><span class="na">name=</span><span class="s">"postSplashScreenTheme"</span><span class="nt">&gt;</span>@style/Theme.TatisNela<span class="nt">&lt;/item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/style&gt;</span>
+<span class="nt">&lt;/resources&gt;</span></code></pre></div>
+<p><code>InicioViewModel.kt</code></p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nc">EstadoInicio</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">object</span><span class="w"> </span><span class="nc">Cargando</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoInicio</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Listo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">haySesion</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">EstadoInicio</span>
+<span class="p">}</span>
+
+<span class="nd">@HiltViewModel</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">InicioViewModel</span><span class="w"> </span><span class="nd">@Inject</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">sesionStore</span><span class="p">:</span><span class="w"> </span><span class="n">SesionStore</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">EstadoInicio</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flow</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">sesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">withTimeoutOrNull</span><span class="p">(</span><span class="m">3</span><span class="n">_000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sesionStore</span><span class="p">.</span><span class="na">sesion</span><span class="p">.</span><span class="na">first</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">emit</span><span class="p">(</span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Listo</span><span class="p">(</span><span class="n">haySesion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sesion</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}.</span><span class="na">stateIn</span><span class="p">(</span><span class="n">viewModelScope</span><span class="p">,</span><span class="w"> </span><span class="n">SharingStarted</span><span class="p">.</span><span class="na">Eagerly</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Cargando</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<p><code>MainActivity.kt</code></p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@AndroidEntryPoint</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MainActivity</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ComponentActivity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">inicioVm</span><span class="p">:</span><span class="w"> </span><span class="n">InicioViewModel</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">viewModels</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">:</span><span class="w"> </span><span class="n">Bundle?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">splash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">installSplashScreen</span><span class="p">()</span>
+<span class="w">        </span><span class="k">super</span><span class="p">.</span><span class="na">onCreate</span><span class="p">(</span><span class="n">savedInstanceState</span><span class="p">)</span>
+
+<span class="w">        </span><span class="c1">// 1. Mantener mientras carga</span>
+<span class="w">        </span><span class="n">splash</span><span class="p">.</span><span class="na">setKeepOnScreenCondition</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">inicioVm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Cargando</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c1">// 2. Salida: la olla crece y se desvanece cuando termina su rebote</span>
+<span class="w">        </span><span class="n">splash</span><span class="p">.</span><span class="na">setOnExitAnimationListener</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proveedor</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">falta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">proveedor</span><span class="p">.</span><span class="na">iconAnimationDurationMillis</span><span class="w"> </span><span class="o">-</span>
+<span class="w">                </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">proveedor</span><span class="p">.</span><span class="na">iconAnimationStartMillis</span><span class="p">))</span>
+<span class="w">                </span><span class="p">.</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0L</span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">proveedor</span><span class="p">.</span><span class="na">iconView</span><span class="p">.</span><span class="na">animate</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">scaleX</span><span class="p">(</span><span class="m">1.5f</span><span class="p">).</span><span class="na">scaleY</span><span class="p">(</span><span class="m">1.5f</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setStartDelay</span><span class="p">(</span><span class="n">falta</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setDuration</span><span class="p">(</span><span class="m">300L</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">start</span><span class="p">()</span>
+
+<span class="w">            </span><span class="n">proveedor</span><span class="p">.</span><span class="na">view</span><span class="p">.</span><span class="na">animate</span><span class="p">()</span>
+<span class="w">                </span><span class="p">.</span><span class="na">alpha</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setStartDelay</span><span class="p">(</span><span class="n">falta</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">100L</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">setDuration</span><span class="p">(</span><span class="m">300L</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">withEndAction</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">proveedor</span><span class="p">.</span><span class="na">remove</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">.</span><span class="na">start</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c1">// 3. Contenido</span>
+<span class="w">        </span><span class="n">enableEdgeToEdge</span><span class="p">()</span>
+<span class="w">        </span><span class="n">setContent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">TatisNelaTheme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">inicioVm</span><span class="p">.</span><span class="na">estado</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+<span class="w">                </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Cargando</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+<span class="w">                    </span><span class="k">is</span><span class="w"> </span><span class="n">EstadoInicio</span><span class="p">.</span><span class="na">Listo</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">AppNavigation</span><span class="p">(</span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">haySesion</span><span class="p">)</span><span class="w"> </span><span class="n">Main</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Login</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Prueba final:</p>
+<ol>
+<li>Inicia sesión, cierra la app desde Recientes y ábrela desde el icono: logo con rebote y entra <strong>directo al menú</strong>, sin ver el login.</li>
+<li>Cierra sesión, mata la app y ábrela: entra al login.</li>
+<li>Activa el modo oscuro y repite: el fondo es verde oscuro.</li>
+<li>Vuelve a la app desde Recientes sin matarla (arranque en caliente): <strong>no</strong> debe salir la splash.</li>
+<li>Prueba en un emulador con API 30: la splash sale con la olla quieta.</li>
+</ol>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Añadir la librería</td>
+<td><code>androidx.core:core-splashscreen:1.2.0</code></td>
+</tr>
+<tr>
+<td>Color de fondo</td>
+<td><code>windowSplashScreenBackground</code></td>
+</tr>
+<tr>
+<td>Icono (estático o animado)</td>
+<td><code>windowSplashScreenAnimatedIcon</code> (un vector o AVD)</td>
+</tr>
+<tr>
+<td>Círculo detrás del icono</td>
+<td>Padre <code>Theme.SplashScreen.IconBackground</code> + <code>windowSplashScreenIconBackgroundColor</code></td>
+</tr>
+<tr>
+<td>Tema de la app después</td>
+<td><code>postSplashScreenTheme</code> (obligatorio)</td>
+</tr>
+<tr>
+<td>Activarla</td>
+<td><code>installSplashScreen()</code> antes de <code>super.onCreate()</code></td>
+</tr>
+<tr>
+<td>Modo oscuro</td>
+<td><code>res/values-night/colors.xml</code></td>
+</tr>
+<tr>
+<td>Mantenerla mientras carga</td>
+<td><code>setKeepOnScreenCondition { vm.estado.value is Cargando }</code></td>
+</tr>
+<tr>
+<td>Animación de salida</td>
+<td><code>setOnExitAnimationListener { ... proveedor.remove() }</code></td>
+</tr>
+<tr>
+<td>Saber cuánto le falta al icono</td>
+<td><code>iconAnimationDurationMillis</code> y <code>iconAnimationStartMillis</code></td>
+</tr>
+<tr>
+<td>Probar arranque en frío</td>
+<td><code>adb shell am force-stop</code> + <code>adb shell am start -W -n …</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La app se cae al arrancar o se queda con el fondo de la splash</td>
+<td>Falta <code>postSplashScreenTheme</code>, o apunta a un tema que no existe</td>
+</tr>
+<tr>
+<td>La splash sale sin icono</td>
+<td>Lanzaste desde Android Studio. Ábrela desde el launcher</td>
+</tr>
+<tr>
+<td>El logo sale cortado</td>
+<td>El dibujo se sale del círculo visible. Hazlo más pequeño dentro del vector</td>
+</tr>
+<tr>
+<td>Se ven dos splashes seguidas</td>
+<td>Todavía tienes una <code>SplashActivity</code> propia. Migra (punto 8)</td>
+</tr>
+<tr>
+<td>El icono no se anima</td>
+<td>Estás en Android 11 o menos (normal), o usaste un PNG en vez de un AVD</td>
+</tr>
+<tr>
+<td>La splash no se va nunca</td>
+<td>Tu <code>setOnExitAnimationListener</code> no llama a <code>proveedor.remove()</code>, o el estado nunca sale de <code>Cargando</code></td>
+</tr>
+<tr>
+<td>Se ve el login medio segundo antes del menú</td>
+<td>No usas <code>setKeepOnScreenCondition</code>, o el <code>initialValue</code> no es <code>Cargando</code></td>
+</tr>
+<tr>
+<td>Los cambios del tema no se ven</td>
+<td>La Activity del <code>LAUNCHER</code> no tiene el tema de la splash en el manifest</td>
+</tr>
+<tr>
+<td>La splash no se comporta bien o el tema no cambia</td>
+<td>Llamaste a <code>installSplashScreen()</code> después de <code>super.onCreate()</code></td>
+</tr>
+<tr>
+<td>La app tarda mucho en arrancar</td>
+<td>Trabajo pesado en <code>onCreate</code> o en la lambda de <code>setKeepOnScreenCondition</code>. La lambda solo debe leer un valor</td>
+</tr>
+<tr>
+<td>La splash no aparece al volver a la app</td>
+<td>Es un arranque en caliente: es lo normal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Lo mínimo.</strong> Añade la librería, el tema y <code>installSplashScreen()</code> a tu app con fondo verde y el icono del launcher. Ábrela desde el launcher.</li>
+<li><strong>Modo oscuro.</strong> Crea <code>values-night/colors.xml</code> con otro fondo. Pruébalo cambiando el tema del teléfono.</li>
+<li><strong>Círculo de fondo.</strong> Cambia el padre a <code>Theme.SplashScreen.IconBackground</code> y pon un círculo blanco detrás del logo.</li>
+<li><strong>Icono animado.</strong> Crea <code>splash_icono_animado.xml</code> con la olla. Cambia la animación para que la tapa baje desde arriba (<code>translateY</code> en un grupo solo para la tapa).</li>
+<li><strong>Esperar la sesión.</strong> Conecta <code>InicioViewModel</code> con la sesión de <a href="44-inicio-sesion.html">Inicio de sesión</a>. Comprueba que ya no se ve el login medio segundo.</li>
+<li><strong>Salida.</strong> Haz que la splash salga deslizándose hacia arriba con <code>AnticipateInterpolator</code>. Luego que espere a que termine el rebote de la olla.</li>
+<li><strong>Medir.</strong> Con <code>adb shell am start -W</code>, anota el <code>TotalTime</code> de tu app. Mete un <code>Thread.sleep(2000)</code> en <code>onCreate</code>, mídelo otra vez y quítalo. ¿Qué ve el usuario mientras tanto?</li>
+</ol>
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/views/launch/splash-screen" target="_blank" rel="noopener">Pantallas de inicio (Splash Screen API)</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/launch/splash-screen/migrate" target="_blank" rel="noopener">Migrar tu splash screen a Android 12</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/core" target="_blank" rel="noopener">Notas de versión de AndroidX Core</a> (<code>core-splashscreen</code> 1.2.0)</li>
+<li><a href="https://developer.android.com/topic/performance/vitals/launch-time" target="_blank" rel="noopener">Tiempo de inicio de la app</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/animations/drawable-animation#AnimVector" target="_blank" rel="noopener">AnimatedVectorDrawable</a></li>
+<li><a href="https://developer.android.com/develop/ui/views/launch/icon_design_adaptive" target="_blank" rel="noopener">Iconos adaptables</a></li>
+</ul><nav class="pager"><a class="prev" href="19-animaciones-compose.html"><small>← Anterior</small><span>Animaciones</span></a><a class="next" href="01-estructura-mvvm.html"><small>Siguiente →</small><span>Estructura de carpetas (MVVM)</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-que-es-y-cuando-aparece">1. Qué es y cuándo aparece</a><a class="lvl-2" href="#2-partes-de-la-splash">2. Partes de la splash</a><a class="lvl-3" href="#tamanos-del-icono">Tamaños del icono</a><a class="lvl-2" href="#3-configuracion-paso-a-paso">3. Configuración paso a paso</a><a class="lvl-3" href="#paso-1-la-dependencia">Paso 1: la dependencia</a><a class="lvl-3" href="#paso-2-los-colores">Paso 2: los colores</a><a class="lvl-3" href="#paso-3-el-tema-de-la-splash">Paso 3: el tema de la splash</a><a class="lvl-3" href="#paso-4-el-manifest">Paso 4: el manifest</a><a class="lvl-3" href="#paso-5-installsplashscreen-en-la-activity">Paso 5: installSplashScreen() en la Activity</a><a class="lvl-2" href="#4-icono-animado">4. Icono animado</a><a class="lvl-2" href="#5-mantener-la-splash-mientras-carga-la-app">5. Mantener la splash mientras carga la app</a><a class="lvl-3" href="#el-viewmodel">El ViewModel</a><a class="lvl-3" href="#la-activity">La Activity</a><a class="lvl-3" href="#con-navigation-3">Con Navigation 3</a><a class="lvl-2" href="#6-animacion-de-salida-propia">6. Animación de salida propia</a><a class="lvl-3" href="#esperar-a-que-termine-el-icono-animado">Esperar a que termine el icono animado</a><a class="lvl-2" href="#7-probar-la-splash">7. Probar la splash</a><a class="lvl-2" href="#8-migrar-una-splashactivity-vieja">8. Migrar una SplashActivity vieja</a><a class="lvl-2" href="#9-proyecto-la-splash-de-tatisnela">9. Proyecto: la splash de TatisNela</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

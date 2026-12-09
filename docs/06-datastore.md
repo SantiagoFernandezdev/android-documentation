@@ -242,7 +242,7 @@ super.onCreate(savedInstanceState)
 splash.setKeepOnScreenCondition { settingsViewModel.ajustes.value == null }
 ```
 
-(Necesita `androidx.core:core-splashscreen`, y que `ajustes` empiece en `null` como en la solución 1.)
+(Necesita `androidx.core:core-splashscreen`, y que `ajustes` empiece en `null` como en la solución 1. Todo sobre la splash en [Splash Screen](69-splash-screen.md).)
 
 ## 8. Errores comunes
 

@@ -79,6 +79,11 @@
         "archivo": "19-animaciones-compose",
         "titulo": "Animaciones",
         "desc": "Entrar y salir, listas, cambios de contenido, valores y specs."
+      },
+      {
+        "archivo": "69-splash-screen",
+        "titulo": "Splash Screen",
+        "desc": "Pantalla de inicio desde cero: tema, icono animado, esperar a que cargue la app y animación de salida."
       }
     ]
   },
