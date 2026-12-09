@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formas, sombras, recortes y arrastrar y soltar · Documentación Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Documentación Android</span></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar en la documentación" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+    <div class="results" id="resultados" hidden></div>
+  </div>
+  <button class="icon-btn" id="temaBtn" aria-label="Cambiar entre claro y oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Temas"><nav><a class="nav-home" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Inicio</span></a>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg><span>Fundamentos de Kotlin</span><small class="count">9</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/36-kotlin-tipos-datos.html"><span class="txt">Variables y tipos de datos</span></a></li>
+<li><a class="nav-link" href="../temas/67-kotlin-textos-formatos.html"><span class="txt">Textos y formatos a fondo</span></a></li>
+<li><a class="nav-link" href="../temas/37-kotlin-control-flujo.html"><span class="txt">Expresiones, control de flujo y bucles</span></a></li>
+<li><a class="nav-link" href="../temas/38-kotlin-funciones.html"><span class="txt">Funciones, lambdas y colecciones</span></a></li>
+<li><a class="nav-link" href="../temas/39-kotlin-excepciones.html"><span class="txt">Excepciones</span></a></li>
+<li><a class="nav-link" href="../temas/59-kotlin-clases.html"><span class="txt">Clases, herencia, data class y sealed</span></a></li>
+<li><a class="nav-link" href="../temas/26-poo-singleton.html"><span class="txt">POO y patrón Singleton</span></a></li>
+<li><a class="nav-link" href="../temas/20-corrutinas.html"><span class="txt">Corrutinas</span></a></li>
+<li><a class="nav-link" href="../temas/40-kotlin-flows.html"><span class="txt">Flows</span></a></li>
+</ul></details>
+<details class="nav-group" open>
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.6-.8 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg><span>Interfaz con Compose</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/11-tema-y-colores.html"><span class="txt">Tema y colores</span></a></li>
+<li><a class="nav-link" href="../temas/09-componentes-material3.html"><span class="txt">Componentes de Material 3</span></a></li>
+<li><a class="nav-link active" href="../temas/70-formas-sombras-arrastrar.html"><span class="txt">Formas, sombras, recortes y arrastrar</span></a></li>
+<li><a class="nav-link" href="../temas/23-canvas.html"><span class="txt">Canvas: dibujar</span></a></li>
+<li><a class="nav-link" href="../temas/19-animaciones-compose.html"><span class="txt">Animaciones</span></a></li>
+<li><a class="nav-link" href="../temas/69-splash-screen.html"><span class="txt">Splash Screen</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Arquitectura MVVM</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/01-estructura-mvvm.html"><span class="txt">Estructura de carpetas (MVVM)</span></a></li>
+<li><a class="nav-link" href="../temas/02-viewmodel.html"><span class="txt">ViewModel</span></a></li>
+<li><a class="nav-link" href="../temas/10-estado-en-compose.html"><span class="txt">Estado del ViewModel a la pantalla</span></a></li>
+<li><a class="nav-link" href="../temas/04-hilt.html"><span class="txt">Hilt + KSP + Coil</span></a></li>
+<li><a class="nav-link" href="../temas/07-navegacion.html"><span class="txt">Navegación (Navigation 3)</span></a></li>
+<li><a class="nav-link" href="../temas/68-menus-navegacion-basico.html"><span class="txt">Menús de navegación: versión básica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Datos: red y almacenamiento local</span><small class="count">6</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/03-retrofit.html"><span class="txt">Retrofit</span></a></li>
+<li><a class="nav-link" href="../temas/12-retrofit-parametros.html"><span class="txt">Parámetros y URLs</span></a></li>
+<li><a class="nav-link" href="../temas/22-infinity-scroll.html"><span class="txt">Infinity scroll</span></a></li>
+<li><a class="nav-link" href="../temas/06-datastore.html"><span class="txt">DataStore</span></a></li>
+<li><a class="nav-link" href="../temas/05-room.html"><span class="txt">Room</span></a></li>
+<li><a class="nav-link" href="../temas/21-room-usuarios-mascotas.html"><span class="txt">Ejemplo: usuarios y mascotas</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="17" y="8" width="5" height="12" rx="1"/><path d="M6 19h6"/></svg><span>Pantallas adaptables</span><small class="count">7</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/13-adaptables-fundamentos.html"><span class="txt">Fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/08-disenos-responsivos.html"><span class="txt">Diseños responsivos</span></a></li>
+<li><a class="nav-link" href="../temas/14-clases-tamano-ventana.html"><span class="txt">Clases de tamaño de ventana</span></a></li>
+<li><a class="nav-link" href="../temas/15-disenos-canonicos.html"><span class="txt">Diseños canónicos</span></a></li>
+<li><a class="nav-link" href="../temas/16-navegacion-adaptable.html"><span class="txt">Navegación adaptable</span></a></li>
+<li><a class="nav-link" href="../temas/17-plegables.html"><span class="txt">Plegables</span></a></li>
+<li><a class="nav-link" href="../temas/18-otros-dispositivos-y-calidad.html"><span class="txt">Otros dispositivos y calidad</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>El dispositivo: permisos, archivos y sensores</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/25-informacion-dispositivo.html"><span class="txt">Información del dispositivo</span></a></li>
+<li><a class="nav-link" href="../temas/27-permisos.html"><span class="txt">Permisos en tiempo de ejecución</span></a></li>
+<li><a class="nav-link" href="../temas/24-almacenamiento.html"><span class="txt">Almacenamiento y archivos</span></a></li>
+<li><a class="nav-link" href="../temas/35-sensores.html"><span class="txt">Sensores</span></a></li>
+<li><a class="nav-link" href="../temas/65-vibracion.html"><span class="txt">Vibración y respuesta háptica</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Multimedia</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/32-camarax-fotos.html"><span class="txt">CameraX: fotos</span></a></li>
+<li><a class="nav-link" href="../temas/33-video-y-audio.html"><span class="txt">Grabar video y audio</span></a></li>
+<li><a class="nav-link" href="../temas/66-escaner-codigos-documentos.html"><span class="txt">Escáner de códigos y documentos</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ubicación y conectividad</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/34-mapas-ubicacion.html"><span class="txt">Mapas y ubicación</span></a></li>
+<li><a class="nav-link" href="../temas/28-bluetooth.html"><span class="txt">Bluetooth clásico y BLE</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Fuera de la app</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/31-notificaciones-push-fcm.html"><span class="txt">Notificaciones y push (FCM)</span></a></li>
+<li><a class="nav-link" href="../temas/29-alarmas-segundo-plano.html"><span class="txt">Alarmas y segundo plano</span></a></li>
+<li><a class="nav-link" href="../temas/30-widgets-glance.html"><span class="txt">Widgets con Glance</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><span>Conectar con otras apps</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/41-intents.html"><span class="txt">Intents</span></a></li>
+<li><a class="nav-link" href="../temas/42-deep-links.html"><span class="txt">Deep links y App Links</span></a></li>
+<li><a class="nav-link" href="../temas/43-nfc.html"><span class="txt">NFC</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Identidad, seguridad y nube</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/44-inicio-sesion.html"><span class="txt">Inicio de sesión</span></a></li>
+<li><a class="nav-link" href="../temas/45-biometria.html"><span class="txt">Biometría</span></a></li>
+<li><a class="nav-link" href="../temas/46-firebase.html"><span class="txt">Firebase</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 5 9.5L15 16H9l-2-3.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 3-1.5M15 16l2 4-3-1.5"/></svg><span>Calidad y publicación</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/47-pruebas.html"><span class="txt">Pruebas</span></a></li>
+<li><a class="nav-link" href="../temas/48-publicar-play.html"><span class="txt">Publicar en Google Play</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Android TV</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/49-tv-fundamentos.html"><span class="txt">TV: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/50-tv-foco-componentes.html"><span class="txt">TV: foco y componentes</span></a></li>
+<li><a class="nav-link" href="../temas/51-tv-pantallas.html"><span class="txt">TV: pantallas de catálogo</span></a></li>
+<li><a class="nav-link" href="../temas/52-tv-reproduccion.html"><span class="txt">TV: reproducir vídeo</span></a></li>
+<li><a class="nav-link" href="../temas/53-tv-integracion-publicar.html"><span class="txt">TV: integración y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l1-4h4l1 4M9 17l1 4h4l1-4"/></svg><span>Wear OS</span><small class="count">5</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/54-wear-fundamentos.html"><span class="txt">Wear OS: fundamentos</span></a></li>
+<li><a class="nav-link" href="../temas/55-wear-interfaz-navegacion.html"><span class="txt">Wear OS: interfaz y navegación</span></a></li>
+<li><a class="nav-link" href="../temas/56-wear-widgets-tiles-complicaciones.html"><span class="txt">Wear OS: widgets, tiles y complicaciones</span></a></li>
+<li><a class="nav-link" href="../temas/57-wear-datos-salud.html"><span class="txt">Wear OS: datos, teléfono y salud</span></a></li>
+<li><a class="nav-link" href="../temas/58-wear-esferas-publicar.html"><span class="txt">Wear OS: esferas y publicación</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>IA y tiempo real</span><small class="count">3</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/60-ia-gemini.html"><span class="txt">IA en la nube con Gemini</span></a></li>
+<li><a class="nav-link" href="../temas/61-ia-en-dispositivo.html"><span class="txt">IA en el teléfono: ML Kit y Gemini Nano</span></a></li>
+<li><a class="nav-link" href="../temas/62-websockets.html"><span class="txt">WebSockets y tiempo real</span></a></li>
+</ul></details>
+<details class="nav-group">
+<summary><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg><span>Audio y Android Auto</span><small class="count">2</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><ul>
+<li><a class="nav-link" href="../temas/63-media3-segundo-plano.html"><span class="txt">Música en segundo plano con Media3</span></a></li>
+<li><a class="nav-link" href="../temas/64-android-auto.html"><span class="txt">Android Auto</span></a></li>
+</ul></details></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <main class="content"><article class="article"><p class="crumb">Etapa 2 · Interfaz con Compose <span>/</span> Formas, sombras, recortes y arrastrar</p><h1>Formas, sombras, recortes y arrastrar y soltar</h1>
+<blockquote>
+<p>Este tema sigue a <a href="09-componentes-material3.html">Componentes de Material 3</a>. Allí vimos <strong>qué</strong> componentes hay; aquí aprendemos a <strong>darles forma</strong>, paso a paso. Al final sabrás hacer cualquier diseño que veas en una app:
+- esquinas redondeadas, círculos y <strong>formas propias</strong> (un ticket, un hexágono);
+- <strong>diseños circulares</strong>: avatar, anillo con degradado, menú en círculo;
+- <strong>sombras</strong>: la de Material (<code>shadow</code>) y las nuevas sombras de color, externas e internas (<code>dropShadow</code>, <code>innerShadow</code>);
+- <strong>recortes</strong>: imagen recortada en forma, y un "agujero" en una capa oscura;
+- <strong>mover</strong> algo con el dedo y <strong>arrastrar y soltar</strong> entre zonas.</p>
+<p>El proyecto final es un <strong>tablero de cocina</strong> para TatisNela: pedidos en tarjetas con sombra que arrastras de "Pendiente" a "En cocina" y a "Listo".
+Revisado contra la documentación oficial el 9 de diciembre de 2026.</p>
+</blockquote>
+<p>Todo viene en las librerías que ya tienes con el <strong>Compose BOM</strong> (<code>foundation</code>, <code>ui</code>, <code>material3</code>). Las sombras <code>dropShadow</code> e <code>innerShadow</code> necesitan una versión de Compose reciente (Compose 1.9 o más nueva). Si <code>dropShadow</code> sale en rojo, actualiza el BOM.</p>
+<hr />
+<h2 id="1-antes-de-todo-el-orden-de-los-modificadores">1. Antes de todo: el orden de los modificadores<a class="anchor" href="#1-antes-de-todo-el-orden-de-los-modificadores" aria-label="Enlace a esta sección">#</a></h2>
+<p>Casi todos los "no me sale el diseño" vienen de aquí. <strong>Los modificadores se aplican en orden, de arriba hacia abajo</strong>, como capas: cada uno trabaja sobre lo que dejó el anterior.</p>
+<figure class="diagrama"><img src="../assets/img/formas-orden-modificadores.svg" alt="El orden importa: con padding antes de background el color no llena el margen; con background antes de padding sí. Con clip antes de background el fondo se recorta; con clip después no" loading="lazy"><figcaption>El orden importa: con padding antes de background el color no llena el margen; con background antes de padding sí. Con clip antes de background el fondo se recorta; con clip después no</figcaption></figure>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// A) padding y luego background: el margen queda SIN color</span>
+<span class="n">Text</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">).</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">Yellow</span><span class="p">))</span>
+
+<span class="c1">// B) background y luego padding: el color llena también el margen</span>
+<span class="n">Text</span><span class="p">(</span><span class="s">"Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">Yellow</span><span class="p">).</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span></code></pre></div>
+<p>Con formas pasa lo mismo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Correcto: primero recorto, luego pinto → el fondo queda redondo</span>
+<span class="n">Modifier</span><span class="p">.</span><span class="na">clip</span><span class="p">(</span><span class="n">CircleShape</span><span class="p">).</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">Green</span><span class="p">)</span>
+
+<span class="c1">// Mal: pinto un cuadrado y después recorto… el contenido, no el fondo ya pintado</span>
+<span class="n">Modifier</span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">Green</span><span class="p">).</span><span class="na">clip</span><span class="p">(</span><span class="n">CircleShape</span><span class="p">)</span></code></pre></div>
+<blockquote>
+<p>En realidad <code>background</code> acepta la forma directamente: <code>Modifier.background(Color.Green, CircleShape)</code>. No necesitas <code>clip</code> para un fondo redondo. Usa <code>clip</code> cuando quieras recortar <strong>el contenido</strong> (una imagen, un texto que se sale).</p>
+</blockquote>
+<p>Regla práctica para una tarjeta, en este orden:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Modifier</span>
+<span class="w">    </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span><span class="w">                 </span><span class="c1">// 1. margen por fuera</span>
+<span class="w">    </span><span class="p">.</span><span class="na">shadow</span><span class="p">(</span><span class="m">6.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">forma</span><span class="p">)</span><span class="w">           </span><span class="c1">// 2. sombra (fuera de la forma)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">clip</span><span class="p">(</span><span class="n">forma</span><span class="p">)</span><span class="w">                   </span><span class="c1">// 3. recortar a la forma</span>
+<span class="w">    </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span><span class="w">       </span><span class="c1">// 4. fondo</span>
+<span class="w">    </span><span class="p">.</span><span class="na">clickable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">                 </span><span class="c1">// 5. el efecto de toque queda dentro de la forma</span>
+<span class="w">    </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span><span class="w">                </span><span class="c1">// 6. margen por dentro</span></code></pre></div>
+<h2 id="2-formas">2. Formas<a class="anchor" href="#2-formas" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una <strong>forma</strong> (<code>Shape</code>) le dice a Compose el contorno de algo. La usan <code>clip</code>, <code>background</code>, <code>border</code>, <code>shadow</code> y el parámetro <code>shape</code> de casi todos los componentes (<code>Card</code>, <code>Button</code>, <code>Surface</code>…).</p>
+<figure class="diagrama"><img src="../assets/img/formas-galeria.svg" alt="Galería de formas: RoundedCornerShape, CircleShape, CutCornerShape, esquinas distintas, porcentaje, ticket con muescas y hexágono" loading="lazy"><figcaption>Galería de formas: RoundedCornerShape, CircleShape, CutCornerShape, esquinas distintas, porcentaje, ticket con muescas y hexágono</figcaption></figure>
+<h3 id="21-las-formas-que-ya-existen">2.1 Las formas que ya existen<a class="anchor" href="#21-las-formas-que-ya-existen" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span><span class="w">                     </span><span class="c1">// las 4 esquinas iguales</span>
+<span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">50</span><span class="p">)</span><span class="w">                        </span><span class="c1">// 50 %: lados totalmente redondos (pastilla)</span>
+<span class="n">RoundedCornerShape</span><span class="p">(</span><span class="n">topStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">topEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24.</span><span class="n">dp</span><span class="p">)</span><span class="w">   </span><span class="c1">// solo arriba (hoja inferior)</span>
+<span class="n">RoundedCornerShape</span><span class="p">(</span><span class="n">topStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">topEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">bottomEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">bottomStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24.</span><span class="n">dp</span><span class="p">)</span>
+<span class="n">CircleShape</span><span class="w">                                   </span><span class="c1">// círculo (si es cuadrado) u óvalo</span>
+<span class="n">CutCornerShape</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">)</span><span class="w">                         </span><span class="c1">// esquinas cortadas en diagonal</span>
+<span class="n">RectangleShape</span><span class="w">                                </span><span class="c1">// sin redondeo</span></code></pre></div>
+<ul>
+<li><code>topStart</code>/<code>topEnd</code> en vez de izquierda/derecha: en idiomas que se leen de derecha a izquierda, la forma se voltea sola.</li>
+<li><code>CircleShape</code> es lo mismo que <code>RoundedCornerShape(50)</code>. En un elemento cuadrado da un círculo; en uno rectangular, una pastilla.</li>
+</ul>
+<p>Ejemplo: una tarjeta de plato con esquinas grandes arriba y pequeñas abajo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Card</span><span class="p">(</span>
+<span class="w">    </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="n">topStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">28.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">topEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">28.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">bottomStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">bottomEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">()</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Bandeja paisa"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">20.</span><span class="n">dp</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>Formas del tema.</strong> Material 3 define 5 tamaños de forma en el tema (<code>MaterialTheme.shapes.extraSmall</code> … <code>extraLarge</code>). Usarlos en vez de números sueltos hace que toda la app sea coherente: <code>shape = MaterialTheme.shapes.large</code>. Se cambian en un solo sitio, igual que los colores (<a href="11-tema-y-colores.html">Tema y colores</a>).</p>
+</blockquote>
+<h3 id="22-una-forma-propia-en-pocas-lineas-genericshape">2.2 Una forma propia en pocas líneas: <code>GenericShape</code><a class="anchor" href="#22-una-forma-propia-en-pocas-lineas-genericshape" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>GenericShape</code> te da el tamaño del elemento y un <code>Path</code> para que dibujes el contorno con líneas. Ejemplo: un <strong>hexágono</strong> para la insignia de "plato del día".</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">Hexagono</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenericShape</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">minOf</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">cy</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="m">6</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">angulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">toRadians</span><span class="p">(</span><span class="m">60.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">30</span><span class="p">)</span><span class="w">          </span><span class="c1">// empieza arriba a la derecha</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">angulo</span><span class="p">).</span><span class="na">toFloat</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cy</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sin</span><span class="p">(</span><span class="n">angulo</span><span class="p">).</span><span class="na">toFloat</span><span class="p">()</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="n">moveTo</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">lineTo</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">close</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="n">Box</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">72.</span><span class="n">dp</span><span class="p">).</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFB06000</span><span class="p">),</span><span class="w"> </span><span class="n">Hexagono</span><span class="p">),</span>
+<span class="w">    </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Hoy"</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Paso a paso:</p>
+<ol>
+<li><code>size</code> es el tamaño real del <code>Box</code> en píxeles. <code>cx</code>, <code>cy</code> es el centro.</li>
+<li>Un hexágono tiene 6 puntas separadas 60°. Con <code>cos</code> y <code>sin</code> sacamos cada punta en un círculo de radio <code>r</code>.</li>
+<li><code>moveTo</code> pone el lápiz en la primera punta; <code>lineTo</code> traza una línea a cada siguiente.</li>
+<li><code>close()</code> cierra el contorno volviendo al inicio.</li>
+</ol>
+<p>Las coordenadas son las del <a href="23-canvas.html">Canvas</a>: <code>(0, 0)</code> arriba a la izquierda, la <code>y</code> crece <strong>hacia abajo</strong>.</p>
+<h3 id="23-una-forma-con-curvas-el-ticket-del-pedido">2.3 Una forma con curvas: el ticket del pedido<a class="anchor" href="#23-una-forma-con-curvas-el-ticket-del-pedido" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para formas más complejas, implementa la interfaz <code>Shape</code>. Ejemplo: un <strong>ticket</strong> con dos muescas redondas a los lados, como las comandas de papel.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">class</span><span class="w"> </span><span class="nc">FormaTicket</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">radioMuesca</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">createOutline</span><span class="p">(</span>
+<span class="w">        </span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="n">Size</span><span class="p">,</span>
+<span class="w">        </span><span class="n">layoutDirection</span><span class="p">:</span><span class="w"> </span><span class="n">LayoutDirection</span><span class="p">,</span>
+<span class="w">        </span><span class="n">density</span><span class="p">:</span><span class="w"> </span><span class="n">Density</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">Outline</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">with</span><span class="p">(</span><span class="n">density</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">radioMuesca</span><span class="p">.</span><span class="na">toPx</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// dp → píxeles</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">medio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">moveTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w">                                </span><span class="c1">// esquina de arriba a la izquierda</span>
+<span class="w">            </span><span class="n">lineTo</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="na">width</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w">                        </span><span class="c1">// borde de arriba</span>
+<span class="w">            </span><span class="n">lineTo</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="na">width</span><span class="p">,</span><span class="w"> </span><span class="n">medio</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w">                 </span><span class="c1">// baja por la derecha hasta la muesca</span>
+<span class="w">            </span><span class="n">arcTo</span><span class="p">(</span><span class="w">                                        </span><span class="c1">// muesca derecha (hacia dentro)</span>
+<span class="w">                </span><span class="n">rect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rect</span><span class="p">(</span><span class="n">center</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Offset</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="na">width</span><span class="p">,</span><span class="w"> </span><span class="n">medio</span><span class="p">),</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">),</span>
+<span class="w">                </span><span class="n">startAngleDegrees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">270f</span><span class="p">,</span>
+<span class="w">                </span><span class="n">sweepAngleDegrees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">180f</span><span class="p">,</span>
+<span class="w">                </span><span class="n">forceMoveTo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">lineTo</span><span class="p">(</span><span class="n">size</span><span class="p">.</span><span class="na">width</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="na">height</span><span class="p">)</span><span class="w">               </span><span class="c1">// sigue bajando</span>
+<span class="w">            </span><span class="n">lineTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">.</span><span class="na">height</span><span class="p">)</span><span class="w">                       </span><span class="c1">// borde de abajo</span>
+<span class="w">            </span><span class="n">lineTo</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">medio</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w">                         </span><span class="c1">// sube por la izquierda</span>
+<span class="w">            </span><span class="n">arcTo</span><span class="p">(</span><span class="w">                                        </span><span class="c1">// muesca izquierda</span>
+<span class="w">                </span><span class="n">rect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rect</span><span class="p">(</span><span class="n">center</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Offset</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">medio</span><span class="p">),</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">),</span>
+<span class="w">                </span><span class="n">startAngleDegrees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">90f</span><span class="p">,</span>
+<span class="w">                </span><span class="n">sweepAngleDegrees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">180f</span><span class="p">,</span>
+<span class="w">                </span><span class="n">forceMoveTo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="n">close</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Outline</span><span class="p">.</span><span class="na">Generic</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Card</span><span class="p">(</span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FormaTicket</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">280.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mesa 4"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"2 × Ajiaco · 1 × Limonada"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Cómo funcionan los arcos (<code>arcTo</code>):</p>
+<ul>
+<li><code>Rect(center, radius)</code> es el cuadrado donde cabe el círculo de la muesca. Su centro está <strong>en el borde</strong> del ticket, así medio círculo queda fuera.</li>
+<li>Los ángulos empiezan a la derecha (0°) y crecen en el sentido del reloj: 90° es abajo, 180° izquierda, 270° arriba.</li>
+<li>Muesca derecha: empieza arriba (270°) y recorre −180° (al revés del reloj) pasando por la izquierda (180°) hasta abajo (90°). Esa es la mitad que "muerde" el ticket.</li>
+<li><code>Outline.Generic(path)</code> le entrega el contorno a Compose. Para rectángulos y redondeos simples existen <code>Outline.Rectangle</code> y <code>Outline.Rounded</code>, más rápidos.</li>
+</ul>
+<p>Como es una <code>Shape</code>, sirve en todas partes: <code>clip(FormaTicket(12.dp))</code>, <code>border(1.dp, Color.Gray, FormaTicket(12.dp))</code>, y la sombra (punto 4) sigue el contorno con muescas.</p>
+<h2 id="3-disenos-circulares">3. Diseños circulares<a class="anchor" href="#3-disenos-circulares" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="31-avatar-circular-con-borde">3.1 Avatar circular con borde<a class="anchor" href="#31-avatar-circular-con-borde" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">AsyncImage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cocinero</span><span class="p">.</span><span class="na">fotoUrl</span><span class="p">,</span>
+<span class="w">    </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cocinero</span><span class="p">.</span><span class="na">nombre</span><span class="p">,</span>
+<span class="w">    </span><span class="n">contentScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentScale</span><span class="p">.</span><span class="na">Crop</span><span class="p">,</span><span class="w">          </span><span class="c1">// llena el círculo sin deformar</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="w">        </span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">64.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">clip</span><span class="p">(</span><span class="n">CircleShape</span><span class="p">)</span><span class="w">                      </span><span class="c1">// recorta la foto en círculo</span>
+<span class="w">        </span><span class="p">.</span><span class="na">border</span><span class="p">(</span><span class="m">3.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF188038</span><span class="p">),</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">)</span>
+<span class="p">)</span></code></pre></div>
+<ul>
+<li><code>size(64.dp)</code>: <strong>cuadrado</strong>. Si el ancho y el alto son distintos, sale un óvalo.</li>
+<li><code>ContentScale.Crop</code>: la foto llena todo el círculo y se recorta lo que sobra. Con <code>Fit</code> quedarían bandas vacías.</li>
+<li><code>border</code> con la misma forma: el borde sigue el círculo.</li>
+</ul>
+<h3 id="32-iniciales-cuando-no-hay-foto">3.2 Iniciales cuando no hay foto<a class="anchor" href="#32-iniciales-cuando-no-hay-foto" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">AvatarIniciales</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">iniciales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">" "</span><span class="p">).</span><span class="na">take</span><span class="p">(</span><span class="m">2</span><span class="p">).</span><span class="na">joinToString</span><span class="p">(</span><span class="s">""</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">take</span><span class="p">(</span><span class="m">1</span><span class="p">).</span><span class="na">uppercase</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">48.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">primaryContainer</span><span class="p">,</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">),</span>
+<span class="w">        </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="n">iniciales</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// AvatarIniciales("Tatiana Nela") → "TN"</span></code></pre></div>
+<h3 id="33-anillo-con-degradado-como-las-historias-de-instagram">3.3 Anillo con degradado (como las historias de Instagram)<a class="anchor" href="#33-anillo-con-degradado-como-las-historias-de-instagram" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">val</span><span class="w"> </span><span class="nv">anillo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Brush</span><span class="p">.</span><span class="na">sweepGradient</span><span class="p">(</span>
+<span class="w">    </span><span class="n">listOf</span><span class="p">(</span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFFFC107</span><span class="p">),</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFE91E63</span><span class="p">),</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF7B2FBF</span><span class="p">),</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFFFC107</span><span class="p">))</span>
+<span class="p">)</span>
+
+<span class="n">Box</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Modifier</span>
+<span class="w">        </span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">76.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">border</span><span class="p">(</span><span class="n">BorderStroke</span><span class="p">(</span><span class="m">3.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">anillo</span><span class="p">),</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">)</span><span class="w">   </span><span class="c1">// anillo de color</span>
+<span class="w">        </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">6.</span><span class="n">dp</span><span class="p">)</span><span class="w">                                       </span><span class="c1">// hueco blanco</span>
+<span class="w">        </span><span class="p">.</span><span class="na">clip</span><span class="p">(</span><span class="n">CircleShape</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">AsyncImage</span><span class="p">(</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fotoUrl</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">contentScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentScale</span><span class="p">.</span><span class="na">Crop</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>Brush.sweepGradient</code> reparte los colores <strong>alrededor</strong> del centro, como las agujas de un reloj. Repite el primer color al final para que no haya salto.</li>
+<li>El <code>padding</code> va <strong>después</strong> del <code>border</code>: deja un espacio entre el anillo y la foto.</li>
+</ul>
+<h3 id="34-boton-circular-y-progreso-circular">3.4 Botón circular y progreso circular<a class="anchor" href="#34-boton-circular-y-progreso-circular" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="c1">// Botón redondo de "+1"</span>
+<span class="n">FilledIconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">sumar</span><span class="p">()</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">56.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">Add</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sumar uno"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Progreso del pedido en un círculo, con el porcentaje en medio</span>
+<span class="n">Box</span><span class="p">(</span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">CircularProgressIndicator</span><span class="p">(</span>
+<span class="w">        </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">progreso</span><span class="w"> </span><span class="p">},</span><span class="w">          </span><span class="c1">// 0f..1f</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">80.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">strokeWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span>
+<span class="w">        </span><span class="n">trackColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">colorScheme</span><span class="p">.</span><span class="na">surfaceVariant</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">"</span><span class="si">${</span><span class="p">(</span><span class="n">progreso</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">).</span><span class="na">toInt</span><span class="p">()</span><span class="si">}</span><span class="s"> %"</span><span class="p">)</span>
+<span class="p">}</span></code></pre></div>
+<h3 id="35-elementos-colocados-en-circulo-un-menu-radial">3.5 Elementos colocados en círculo: un menú radial<a class="anchor" href="#35-elementos-colocados-en-circulo-un-menu-radial" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para poner hijos alrededor de un círculo usamos <code>Layout</code>, que te deja <strong>medir y colocar</strong> cada hijo a mano.</p>
+<figure class="diagrama"><img src="../assets/img/formas-menu-circular.svg" alt="Menú radial: seis botones colocados en un círculo alrededor del botón central, separados 60 grados, el primero arriba" loading="lazy"><figcaption>Menú radial: seis botones colocados en un círculo alrededor del botón central, separados 60 grados, el primero arriba</figcaption></figure>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">EnCirculo</span><span class="p">(</span>
+<span class="w">    </span><span class="n">radio</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="p">,</span>
+<span class="w">    </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">,</span>
+<span class="w">    </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Layout</span><span class="p">(</span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modifier</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">medibles</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="c1">// 1. Medir cada hijo con el tamaño que quiera</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">hijos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">medibles</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">measure</span><span class="p">(</span><span class="n">Constraints</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c1">// 2. Tamaño total: el círculo más el hijo más grande</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">roundToPx</span><span class="p">()</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">mayor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hijos</span><span class="p">.</span><span class="na">maxOfOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">maxOf</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">width</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">height</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">lado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mayor</span>
+
+<span class="w">        </span><span class="c1">// 3. Colocar cada hijo en su ángulo</span>
+<span class="w">        </span><span class="n">layout</span><span class="p">(</span><span class="n">lado</span><span class="p">,</span><span class="w"> </span><span class="n">lado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">centro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lado</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span>
+<span class="w">            </span><span class="n">hijos</span><span class="p">.</span><span class="na">forEachIndexed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">hijo</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">angulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">hijos</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="w">      </span><span class="c1">// −90°: el primero arriba</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">centro</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">angulo</span><span class="p">)).</span><span class="na">roundToInt</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">hijo</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">centro</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sin</span><span class="p">(</span><span class="n">angulo</span><span class="p">)).</span><span class="na">roundToInt</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">hijo</span><span class="p">.</span><span class="na">height</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span>
+<span class="w">                </span><span class="n">hijo</span><span class="p">.</span><span class="na">place</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Box</span><span class="p">(</span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">EnCirculo</span><span class="p">(</span><span class="n">radio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">96.</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">listOf</span><span class="p">(</span><span class="s">"🍲"</span><span class="p">,</span><span class="w"> </span><span class="s">"🥩"</span><span class="p">,</span><span class="w"> </span><span class="s">"🥗"</span><span class="p">,</span><span class="w"> </span><span class="s">"🍹"</span><span class="p">,</span><span class="w"> </span><span class="s">"🍰"</span><span class="p">,</span><span class="w"> </span><span class="s">"☕"</span><span class="p">).</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">emoji</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">Box</span><span class="p">(</span>
+<span class="w">                </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">52.</span><span class="n">dp</span><span class="p">).</span><span class="na">shadow</span><span class="p">(</span><span class="m">4.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">).</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">),</span>
+<span class="w">                </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">emoji</span><span class="p">,</span><span class="w"> </span><span class="n">fontSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24.</span><span class="n">sp</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">FloatingActionButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Menú"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Paso a paso:</p>
+<ol>
+<li><strong>Medir.</strong> <code>measure(Constraints())</code> deja que cada hijo tenga el tamaño que pida.</li>
+<li><strong>Tamaño del <code>Layout</code>.</strong> El diámetro del círculo (<code>2r</code>) más el hijo más grande, para que los de los bordes no se corten.</li>
+<li><strong>Ángulo de cada hijo.</strong> Una vuelta completa son <code>2π</code> radianes. Con 6 hijos, cada uno va <code>2π/6</code> (60°) más allá. Restamos <code>π/2</code> (90°) para que el primero quede <strong>arriba</strong> y no a la derecha.</li>
+<li><strong>Posición.</strong> <code>cos</code> da la <code>x</code> y <code>sin</code> la <code>y</code> sobre el círculo. Restamos la mitad del hijo para centrarlo en ese punto.</li>
+<li><code>place(x, y)</code> lo coloca. Fuera del círculo, el <code>FloatingActionButton</code> queda en el centro gracias al <code>Box</code>.</li>
+</ol>
+<h2 id="4-sombras">4. Sombras<a class="anchor" href="#4-sombras" aria-label="Enlace a esta sección">#</a></h2>
+<figure class="diagrama"><img src="../assets/img/formas-sombras.svg" alt="Tres tipos de sombra: shadow de Material con elevación, dropShadow con color, radio, extensión y desplazamiento, e innerShadow que da efecto hundido" loading="lazy"><figcaption>Tres tipos de sombra: shadow de Material con elevación, dropShadow con color, radio, extensión y desplazamiento, e innerShadow que da efecto hundido</figcaption></figure>
+<h3 id="41-la-sombra-de-material-modifiershadow">4.1 La sombra de Material: <code>Modifier.shadow</code><a class="anchor" href="#41-la-sombra-de-material-modifiershadow" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Box</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Modifier</span>
+<span class="w">        </span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">120.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">shadow</span><span class="p">(</span><span class="n">elevation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="p">)</span></code></pre></div>
+<ul>
+<li><code>elevation</code>: qué tan "alto" flota el elemento. Más elevación, sombra más grande y difusa.</li>
+<li>Simula una luz que viene de arriba, como pide Material. <strong>Solo</strong> puedes cambiar la elevación (y los colores <code>ambientColor</code>/<code>spotColor</code> desde Android 9).</li>
+<li><code>shadow</code> también <strong>recorta</strong> el contenido a la forma (<code>clip = true</code> si la elevación es mayor que 0).</li>
+<li>En <code>Card</code>, <code>Button</code> y <code>Surface</code> no hace falta: tienen el parámetro <code>elevation</code>. Por ejemplo <code>Card(elevation = CardDefaults.cardElevation(defaultElevation = 6.dp))</code>.</li>
+</ul>
+<h3 id="42-sombras-a-tu-gusto-dropshadow">4.2 Sombras a tu gusto: <code>dropShadow</code><a class="anchor" href="#42-sombras-a-tu-gusto-dropshadow" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>dropShadow</code> dibuja una sombra <strong>detrás</strong> del elemento, y controlas todo: color, desenfoque, tamaño y posición.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Box</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Modifier</span>
+<span class="w">        </span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">200.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">120.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">dropShadow</span><span class="p">(</span>
+<span class="w">            </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">20.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">shadow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Shadow</span><span class="p">(</span>
+<span class="w">                </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16.</span><span class="n">dp</span><span class="p">,</span><span class="w">                       </span><span class="c1">// desenfoque: más alto, más suave</span>
+<span class="w">                </span><span class="n">spread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2.</span><span class="n">dp</span><span class="p">,</span><span class="w">                        </span><span class="c1">// crece (+) o encoge (−) la sombra</span>
+<span class="w">                </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">x66188038</span><span class="p">),</span><span class="w">            </span><span class="c1">// verde con transparencia</span>
+<span class="w">                </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpOffset</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span><span class="w"> </span><span class="c1">// la mueve: aquí 8 dp hacia abajo</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">20.</span><span class="n">dp</span><span class="p">))</span>
+<span class="p">)</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parámetro de <code>Shadow</code></th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>radius</code></td>
+<td>Desenfoque. <code>0.dp</code> da una sombra dura, de borde nítido</td>
+</tr>
+<tr>
+<td><code>spread</code></td>
+<td>Agranda la sombra antes de desenfocarla</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Color. Pon transparencia (los dos primeros dígitos de <code>0x66…</code>) o se verá muy fuerte</td>
+</tr>
+<tr>
+<td><code>brush</code></td>
+<td>En vez de <code>color</code>, un degradado (<code>Brush.sweepGradient(...)</code>) para sombras de colores</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>Mueve la sombra. <code>y</code> positivo = luz desde arriba</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td>Opacidad total de la sombra (útil para animarla)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong><code>dropShadow</code> va antes del <code>background</code>.</strong> Es una sombra <strong>detrás</strong>: si la pones después, la pinta encima del fondo.</p>
+</blockquote>
+<p><strong>Sombra dura</strong> estilo "neobrutalismo" (de moda en apps modernas):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Modifier</span>
+<span class="w">    </span><span class="p">.</span><span class="na">dropShadow</span><span class="p">(</span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">Shadow</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Black</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpOffset</span><span class="p">(</span><span class="m">6.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">6.</span><span class="n">dp</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFFFE082</span><span class="p">),</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="na">border</span><span class="p">(</span><span class="m">2.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Black</span><span class="p">,</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span></code></pre></div>
+<p><strong>Brillo de color</strong> (como un neón):</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Modifier</span><span class="p">.</span><span class="na">dropShadow</span><span class="p">(</span>
+<span class="w">    </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">,</span>
+<span class="w">    </span><span class="n">shadow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Shadow</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">24.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">spread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">brush</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Brush</span><span class="p">.</span><span class="na">sweepGradient</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">Cyan</span><span class="p">,</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Magenta</span><span class="p">,</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Cyan</span><span class="p">)))</span>
+<span class="p">)</span></code></pre></div>
+<h3 id="43-sombra-interior-innershadow">4.3 Sombra interior: <code>innerShadow</code><a class="anchor" href="#43-sombra-interior-innershadow" aria-label="Enlace a esta sección">#</a></h3>
+<p><code>innerShadow</code> dibuja la sombra <strong>dentro</strong> del borde, encima del fondo. El elemento parece <strong>hundido</strong>, como un botón presionado o un campo grabado en la superficie.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Box</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Modifier</span>
+<span class="w">        </span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">200.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">64.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFF1F4F2</span><span class="p">),</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">32.</span><span class="n">dp</span><span class="p">))</span><span class="w">   </span><span class="c1">// 1.º el fondo</span>
+<span class="w">        </span><span class="p">.</span><span class="na">innerShadow</span><span class="p">(</span><span class="w">                                                </span><span class="c1">// 2.º la sombra interior</span>
+<span class="w">            </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">32.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">shadow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Shadow</span><span class="p">(</span>
+<span class="w">                </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span>
+<span class="w">                </span><span class="n">spread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2.</span><span class="n">dp</span><span class="p">,</span>
+<span class="w">                </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">x33000000</span><span class="p">),</span>
+<span class="w">                </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpOffset</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">),</span>
+<span class="w">    </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Buscar plato…"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span></code></pre></div>
+<p>Aquí el orden es <strong>al revés</strong> que con <code>dropShadow</code>: primero el fondo, después la sombra interior. Si la pones antes, el fondo la tapa.</p>
+<h3 id="44-boton-que-se-hunde-al-tocarlo">4.4 Botón que se "hunde" al tocarlo<a class="anchor" href="#44-boton-que-se-hunde-al-tocarlo" aria-label="Enlace a esta sección">#</a></h3>
+<p>Juntando las dos: en reposo tiene sombra exterior (flota); al presionar, la exterior desaparece y aparece la interior (se hunde).</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">BotonHundible</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">interaccion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MutableInteractionSource</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">presionado</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">interaccion</span><span class="p">.</span><span class="na">collectIsPressedAsState</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">exterior</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateFloatAsState</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">presionado</span><span class="p">)</span><span class="w"> </span><span class="m">0f</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"exterior"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">interior</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">animateFloatAsState</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">presionado</span><span class="p">)</span><span class="w"> </span><span class="m">1f</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"interior"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">forma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">clickable</span><span class="p">(</span><span class="n">interaccion</span><span class="p">,</span><span class="w"> </span><span class="n">indication</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onClick</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">dropShadow</span><span class="p">(</span><span class="n">forma</span><span class="p">,</span><span class="w"> </span><span class="n">Shadow</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">x40000000</span><span class="p">),</span><span class="w"> </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpOffset</span><span class="p">(</span><span class="m">0.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">6.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exterior</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFE8F7EE</span><span class="p">),</span><span class="w"> </span><span class="n">forma</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">innerShadow</span><span class="p">(</span><span class="n">forma</span><span class="p">,</span><span class="w"> </span><span class="n">Shadow</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">x55000000</span><span class="p">),</span><span class="w"> </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpOffset</span><span class="p">(</span><span class="m">2.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">3.</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interior</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">32.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li><code>MutableInteractionSource</code> + <code>collectIsPressedAsState()</code>: te dice si el dedo está encima, sin escribir gestos.</li>
+<li><code>indication = null</code> quita la onda gris normal: el efecto ahora es la sombra.</li>
+<li><code>animateFloatAsState</code> anima el <code>alpha</code> de cada sombra entre 0 y 1 (<a href="19-animaciones-compose.html">Animaciones</a>).</li>
+</ul>
+<h2 id="5-recortes">5. Recortes<a class="anchor" href="#5-recortes" aria-label="Enlace a esta sección">#</a></h2>
+<p>Recortar = <strong>ocultar lo que se sale</strong> de una forma.</p>
+<figure class="diagrama"><img src="../assets/img/formas-recortes.svg" alt="Recortes: imagen recortada en hexágono, ticket con muescas, clipToBounds que oculta lo que se sale, y una capa oscura con un agujero circular que resalta un botón" loading="lazy"><figcaption>Recortes: imagen recortada en hexágono, ticket con muescas, clipToBounds que oculta lo que se sale, y una capa oscura con un agujero circular que resalta un botón</figcaption></figure>
+<h3 id="51-clip-recortar-a-una-forma">5.1 <code>clip</code>: recortar a una forma<a class="anchor" href="#51-clip-recortar-a-una-forma" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Image</span><span class="p">(</span>
+<span class="w">    </span><span class="n">painter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">painterResource</span><span class="p">(</span><span class="n">R</span><span class="p">.</span><span class="na">drawable</span><span class="p">.</span><span class="na">ajiaco</span><span class="p">),</span>
+<span class="w">    </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ajiaco"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">contentScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ContentScale</span><span class="p">.</span><span class="na">Crop</span><span class="p">,</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">120.</span><span class="n">dp</span><span class="p">).</span><span class="na">clip</span><span class="p">(</span><span class="n">Hexagono</span><span class="p">)</span><span class="w">     </span><span class="c1">// la forma del punto 2.2</span>
+<span class="p">)</span></code></pre></div>
+<p>Funciona con cualquier <code>Shape</code>: <code>CircleShape</code>, <code>FormaTicket(12.dp)</code>, <code>CutCornerShape</code>…</p>
+<h3 id="52-cliptobounds-que-nada-se-salga-del-recuadro">5.2 <code>clipToBounds</code>: que nada se salga del recuadro<a class="anchor" href="#52-cliptobounds-que-nada-se-salga-del-recuadro" aria-label="Enlace a esta sección">#</a></h3>
+<p>Por defecto, si un hijo es más grande que su contenedor (o lo mueves con <code>offset</code>), <strong>se ve fuera</strong>. <code>clipToBounds()</code> lo corta al rectángulo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Box</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">200.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">120.</span><span class="n">dp</span><span class="p">).</span><span class="na">clipToBounds</span><span class="p">().</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFE7EEF2</span><span class="p">))</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Este texto es larguísimo y no cabe en la caja"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">offset</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40.</span><span class="n">dp</span><span class="p">).</span><span class="na">wrapContentWidth</span><span class="p">(</span><span class="n">unbounded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<p>Úsalo en carruseles, mapas y lienzos de dibujo, donde lo de dentro se mueve.</p>
+<h3 id="53-recortar-con-graphicslayer-mas-rapido-si-animas">5.3 Recortar con <code>graphicsLayer</code> (más rápido si animas)<a class="anchor" href="#53-recortar-con-graphicslayer-mas-rapido-si-animas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Modifier</span><span class="p">.</span><span class="na">graphicsLayer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="n">clip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="n">scaleX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">escala</span><span class="w">          </span><span class="c1">// puedes animar escala, giro y transparencia aquí mismo</span>
+<span class="w">    </span><span class="n">scaleY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">escala</span>
+<span class="p">}</span></code></pre></div>
+<p><code>graphicsLayer</code> pone el contenido en una <strong>capa propia</strong>. Cambiar sus valores (escala, giro, <code>alpha</code>) no obliga a volver a medir ni a dibujar el contenido: es lo más eficiente para animaciones.</p>
+<h3 id="54-un-agujero-en-una-capa-resaltar-un-boton">5.4 Un agujero en una capa: resaltar un botón<a class="anchor" href="#54-un-agujero-en-una-capa-resaltar-un-boton" aria-label="Enlace a esta sección">#</a></h3>
+<p>Para un tutorial tipo "toca aquí para tu primer pedido": oscurecemos toda la pantalla menos un círculo.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">Resaltar</span><span class="p">(</span><span class="n">centro</span><span class="p">:</span><span class="w"> </span><span class="n">Offset</span><span class="p">,</span><span class="w"> </span><span class="n">radio</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="p">,</span><span class="w"> </span><span class="n">onCerrar</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">graphicsLayer</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">compositingStrategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CompositingStrategy</span><span class="p">.</span><span class="na">Offscreen</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// 1</span>
+<span class="w">            </span><span class="p">.</span><span class="na">drawBehind</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">drawRect</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">Black</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.7f</span><span class="p">))</span><span class="w">                             </span><span class="c1">// 2</span>
+<span class="w">                </span><span class="n">drawCircle</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Transparent</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">radio</span><span class="p">.</span><span class="na">toPx</span><span class="p">(),</span>
+<span class="w">                    </span><span class="n">center</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">centro</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">blendMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BlendMode</span><span class="p">.</span><span class="na">Clear</span><span class="w">                                      </span><span class="c1">// 3</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">clickable</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onCerrar</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"Toca aquí para crear tu primer pedido"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ol>
+<li><code>CompositingStrategy.Offscreen</code> dibuja la capa aparte. Sin esto, el "borrado" haría un agujero hasta el fondo negro de la ventana.</li>
+<li>Pinta todo de negro al 70 %.</li>
+<li><code>BlendMode.Clear</code> <strong>borra</strong> los píxeles donde dibuja el círculo: queda un agujero por el que se ve el botón.</li>
+</ol>
+<p>Para saber dónde está el botón, guarda su posición con <code>Modifier.onGloballyPositioned { coords -&gt; centro = coords.boundsInRoot().center }</code>.</p>
+<h2 id="6-mover-un-elemento-con-el-dedo">6. Mover un elemento con el dedo<a class="anchor" href="#6-mover-un-elemento-con-el-dedo" aria-label="Enlace a esta sección">#</a></h2>
+<p>Antes de "arrastrar y soltar" entre zonas, lo más simple: que algo <strong>siga al dedo</strong>. Ejemplo: una pegatina de "¡Nuevo!" que el usuario coloca donde quiera sobre la foto del plato.</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PegatinaMovible</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">posicion</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="n">Offset</span><span class="p">.</span><span class="na">Zero</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">300.</span><span class="n">dp</span><span class="p">).</span><span class="na">clipToBounds</span><span class="p">().</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFF1F4F2</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"¡Nuevo!"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span>
+<span class="w">                </span><span class="p">.</span><span class="na">offset</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">IntOffset</span><span class="p">(</span><span class="n">posicion</span><span class="p">.</span><span class="na">x</span><span class="p">.</span><span class="na">roundToInt</span><span class="p">(),</span><span class="w"> </span><span class="n">posicion</span><span class="p">.</span><span class="na">y</span><span class="p">.</span><span class="na">roundToInt</span><span class="p">())</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// 1</span>
+<span class="w">                </span><span class="p">.</span><span class="na">shadow</span><span class="p">(</span><span class="m">6.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFC5221F</span><span class="p">),</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">pointerInput</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">detectDragGestures</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cambio</span><span class="p">,</span><span class="w"> </span><span class="n">arrastre</span><span class="w"> </span><span class="o">-&gt;</span><span class="w">                              </span><span class="c1">// 2</span>
+<span class="w">                        </span><span class="n">cambio</span><span class="p">.</span><span class="na">consume</span><span class="p">()</span><span class="w">                                                  </span><span class="c1">// 3</span>
+<span class="w">                        </span><span class="n">posicion</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">arrastre</span><span class="w">                                              </span><span class="c1">// 4</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ol>
+<li><code>offset { }</code> (la versión con lambda) mueve el elemento <strong>sin</strong> recomponer: lee la posición solo al colocar. Es la forma rápida.</li>
+<li><code>detectDragGestures</code> avisa muchas veces por segundo mientras mueves el dedo.</li>
+<li><code>consume()</code>: "este gesto es mío", para que una lista de fondo no haga scroll a la vez.</li>
+<li><code>arrastre</code> es cuánto se movió el dedo desde el aviso anterior. Lo sumamos a la posición.</li>
+</ol>
+<blockquote>
+<p>Si debe quedarse dentro de la caja, limita la posición: <code>posicion = (posicion + arrastre).let { Offset(it.x.coerceIn(0f, maxX), it.y.coerceIn(0f, maxY)) }</code>.</p>
+</blockquote>
+<p>Esto sirve para mover cosas <strong>dentro</strong> de un mismo componente. Para llevar un dato de una zona a otra (y poder soltarlo, incluso en otra app) se usa arrastrar y soltar.</p>
+<h2 id="7-arrastrar-y-soltar-drag-and-drop">7. Arrastrar y soltar (<em>drag and drop</em>)<a class="anchor" href="#7-arrastrar-y-soltar-drag-and-drop" aria-label="Enlace a esta sección">#</a></h2>
+<figure class="diagrama"><img src="../assets/img/formas-drag-drop.svg" alt="Arrastrar y soltar: la tarjeta del pedido es el origen (dragAndDropSource), al mantenerla presionada se arrastra una copia; la columna En cocina es el destino (dragAndDropTarget), se resalta al entrar y en onDrop lee el id y mueve el pedido" loading="lazy"><figcaption>Arrastrar y soltar: la tarjeta del pedido es el origen (dragAndDropSource), al mantenerla presionada se arrastra una copia; la columna En cocina es el destino (dragAndDropTarget), se resalta al entrar y en onDrop lee el id y mueve el pedido</figcaption></figure>
+<p>Hay dos piezas:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Modificador</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Origen</strong> (lo que arrastras)</td>
+<td><code>Modifier.dragAndDropSource { … }</code></td>
+<td>Al mantenerlo presionado y moverlo, empieza el arrastre y dice <strong>qué dato</strong> lleva</td>
+</tr>
+<tr>
+<td><strong>Destino</strong> (donde sueltas)</td>
+<td><code>Modifier.dragAndDropTarget(…)</code></td>
+<td>Decide si acepta el dato y qué hacer al soltarlo</td>
+</tr>
+</tbody>
+</table></div>
+<p>El dato viaja dentro de un <strong><code>ClipData</code></strong>, el mismo "sobre" que usa el portapapeles de Android. Por eso también funciona entre apps distintas.</p>
+<h3 id="71-el-origen">7.1 El origen<a class="anchor" href="#71-el-origen" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="n">Card</span><span class="p">(</span>
+<span class="w">    </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">dragAndDropSource</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">DragAndDropTransferData</span><span class="p">(</span>
+<span class="w">            </span><span class="n">clipData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ClipData</span><span class="p">.</span><span class="na">newPlainText</span><span class="p">(</span><span class="s">"pedido"</span><span class="p">,</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">id</span><span class="p">.</span><span class="na">toString</span><span class="p">())</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mesa </span><span class="si">${</span><span class="n">pedido</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s"> · </span><span class="si">${</span><span class="n">pedido</span><span class="p">.</span><span class="na">plato</span><span class="si">}</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>El lambda devuelve <strong>qué se lleva</strong>: aquí, el id del pedido como texto.</li>
+<li>Mantén presionada la tarjeta y muévela: Android dibuja una <strong>copia</strong> semitransparente que sigue al dedo. La tarjeta original no se mueve.</li>
+<li>Pasa <strong>ids</strong>, no objetos: el <code>ClipData</code> lleva texto, y el destino buscará el resto en el ViewModel.</li>
+<li>Si Android Studio te pide <code>@OptIn(ExperimentalFoundationApi::class)</code>, añádelo a la función.</li>
+</ul>
+<blockquote>
+<p>Para arrastrar <strong>a otra app</strong> (por ejemplo, el texto del pedido a WhatsApp en pantalla dividida), añade <code>flags = View.DRAG_FLAG_GLOBAL</code> a <code>DragAndDropTransferData</code>.</p>
+</blockquote>
+<h3 id="72-el-destino">7.2 El destino<a class="anchor" href="#72-el-destino" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">ColumnaDestino</span><span class="p">(</span>
+<span class="w">    </span><span class="n">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onSoltar</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="n">ColumnScope</span><span class="p">.()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">resaltada</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">soltar</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">rememberUpdatedState</span><span class="p">(</span><span class="n">onSoltar</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">destino</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">DragAndDropTarget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onEntered</span><span class="p">(</span><span class="n">event</span><span class="p">:</span><span class="w"> </span><span class="n">DragAndDropEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resaltada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onExited</span><span class="p">(</span><span class="n">event</span><span class="p">:</span><span class="w"> </span><span class="n">DragAndDropEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resaltada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onEnded</span><span class="p">(</span><span class="n">event</span><span class="p">:</span><span class="w"> </span><span class="n">DragAndDropEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resaltada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">            </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDrop</span><span class="p">(</span><span class="n">event</span><span class="p">:</span><span class="w"> </span><span class="n">DragAndDropEvent</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">event</span><span class="p">.</span><span class="na">toAndroidDragEvent</span><span class="p">().</span><span class="na">clipData</span><span class="p">.</span><span class="na">getItemAt</span><span class="p">(</span><span class="m">0</span><span class="p">).</span><span class="na">text</span><span class="p">.</span><span class="na">toString</span><span class="p">()</span>
+<span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texto</span><span class="p">.</span><span class="na">toLongOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="w">     </span><span class="c1">// no es un pedido: rechazar</span>
+<span class="w">                </span><span class="n">soltar</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="w">                                         </span><span class="c1">// aceptado</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">260.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">fillMaxHeight</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">background</span><span class="p">(</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">resaltada</span><span class="p">)</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFE8F7EE</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFF1F4F2</span><span class="p">),</span>
+<span class="w">                </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">border</span><span class="p">(</span>
+<span class="w">                </span><span class="m">2.</span><span class="n">dp</span><span class="p">,</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">resaltada</span><span class="p">)</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF188038</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Transparent</span><span class="p">,</span>
+<span class="w">                </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">dragAndDropTarget</span><span class="p">(</span>
+<span class="w">                </span><span class="n">shouldStartDragAndDrop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">event</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="n">event</span><span class="p">.</span><span class="na">mimeTypes</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">ClipDescription</span><span class="p">.</span><span class="na">MIMETYPE_TEXT_PLAIN</span><span class="p">)</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">destino</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="n">titulo</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">titleMedium</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">height</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">        </span><span class="n">content</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Paso a paso:</p>
+<ol>
+<li><strong><code>shouldStartDragAndDrop</code></strong>: cuando empieza <strong>cualquier</strong> arrastre, cada destino decide si le interesa. Aquí solo acepta texto (<code>MIMETYPE_TEXT_PLAIN</code>). Si devuelve <code>false</code>, este destino ignora ese arrastre.</li>
+<li><strong><code>onEntered</code> / <code>onExited</code></strong>: el dedo entra o sale de la columna. Cambiamos <code>resaltada</code> para pintar el borde verde: así el usuario sabe dónde va a caer.</li>
+<li><strong><code>onDrop</code></strong>: el usuario soltó encima. Sacamos el texto del <code>ClipData</code>, lo convertimos a id y llamamos a <code>soltar</code>. Devolver <code>true</code> = "lo acepté"; <code>false</code> = "no es para mí".</li>
+<li><strong><code>onEnded</code></strong>: el arrastre terminó (aquí o en otro sitio). Quitamos el resaltado.</li>
+<li><strong><code>remember { object : DragAndDropTarget { … } }</code></strong>: el objeto se crea una sola vez. Por eso usamos <code>rememberUpdatedState(onSoltar)</code>: si la función cambia, el objeto usa siempre la última.</li>
+</ol>
+<p>Imports clave: <code>android.content.ClipData</code>, <code>android.content.ClipDescription</code>, <code>androidx.compose.foundation.draganddrop.dragAndDropSource</code>, <code>androidx.compose.foundation.draganddrop.dragAndDropTarget</code>, <code>androidx.compose.ui.draganddrop.DragAndDropEvent</code>, <code>DragAndDropTarget</code>, <code>DragAndDropTransferData</code>, <code>mimeTypes</code>, <code>toAndroidDragEvent</code>.</p>
+<h3 id="73-recibir-de-otra-app">7.3 Recibir de otra app<a class="anchor" href="#73-recibir-de-otra-app" aria-label="Enlace a esta sección">#</a></h3>
+<p>Si el dato viene de otra app (una foto desde la galería en pantalla dividida), pide permiso a la Activity antes de leerlo:</p>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDrop</span><span class="p">(</span><span class="n">event</span><span class="p">:</span><span class="w"> </span><span class="n">DragAndDropEvent</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">permiso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">activity</span><span class="p">.</span><span class="na">requestDragAndDropPermissions</span><span class="p">(</span><span class="n">event</span><span class="p">.</span><span class="na">toAndroidDragEvent</span><span class="p">())</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">event</span><span class="p">.</span><span class="na">toAndroidDragEvent</span><span class="p">().</span><span class="na">clipData</span><span class="p">.</span><span class="na">getItemAt</span><span class="p">(</span><span class="m">0</span><span class="p">).</span><span class="na">uri</span>
+<span class="w">    </span><span class="c1">// … leer la imagen con contentResolver</span>
+<span class="w">    </span><span class="n">permiso</span><span class="o">?.</span><span class="na">release</span><span class="p">()</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span></code></pre></div>
+<blockquote>
+<p><strong>Accesibilidad.</strong> Arrastrar es difícil para quien usa TalkBack o tiene poca movilidad. Ofrece siempre otra forma de hacer lo mismo: por ejemplo, un menú "Mover a…" en cada tarjeta (lo hacemos en el proyecto).</p>
+</blockquote>
+<h2 id="8-proyecto-tablero-de-cocina-de-tatisnela">8. Proyecto: tablero de cocina de TatisNela<a class="anchor" href="#8-proyecto-tablero-de-cocina-de-tatisnela" aria-label="Enlace a esta sección">#</a></h2>
+<p>Un tablero con tres columnas (<strong>Pendiente</strong>, <strong>En cocina</strong>, <strong>Listo</strong>). Cada pedido es un <strong>ticket</strong> con sombra, con el <strong>avatar circular</strong> del mesero. Lo arrastras de una columna a otra, o lo mueves con el menú "Mover a…".</p>
+<figure class="diagrama"><img src="../assets/img/formas-tablero-cocina.svg" alt="Boceto del tablero: tres columnas Pendiente, En cocina y Listo con tickets de pedidos; un ticket se está arrastrando hacia En cocina, que aparece resaltada" loading="lazy"><figcaption>Boceto del tablero: tres columnas Pendiente, En cocina y Listo con tickets de pedidos; un ticket se está arrastrando hacia En cocina, que aparece resaltada</figcaption></figure>
+<h3 id="modelo-y-viewmodel">Modelo y ViewModel<a class="anchor" href="#modelo-y-viewmodel" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">EstadoPedido</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">titulo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PENDIENTE</span><span class="p">(</span><span class="s">"Pendiente"</span><span class="p">),</span><span class="w"> </span><span class="n">COCINA</span><span class="p">(</span><span class="s">"En cocina"</span><span class="p">),</span><span class="w"> </span><span class="n">LISTO</span><span class="p">(</span><span class="s">"Listo"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PedidoCocina</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesa</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">plato</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mesero</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">estado</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">PENDIENTE</span>
+<span class="p">)</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">CocinaViewModel</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_pedidos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableStateFlow</span><span class="p">(</span>
+<span class="w">        </span><span class="n">listOf</span><span class="p">(</span>
+<span class="w">            </span><span class="n">PedidoCocina</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="s">"2 × Ajiaco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Tatiana Nela"</span><span class="p">),</span>
+<span class="w">            </span><span class="n">PedidoCocina</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="s">"Bandeja paisa"</span><span class="p">,</span><span class="w"> </span><span class="s">"Luis Gómez"</span><span class="p">),</span>
+<span class="w">            </span><span class="n">PedidoCocina</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"Sancocho"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ana Ruiz"</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">COCINA</span><span class="p">),</span>
+<span class="w">            </span><span class="n">PedidoCocina</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="s">"Limonada de coco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Luis Gómez"</span><span class="p">,</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">LISTO</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="p">:</span><span class="w"> </span><span class="n">StateFlow</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">PedidoCocina</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_pedidos</span><span class="p">.</span><span class="na">asStateFlow</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">mover</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="n">EstadoPedido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_pedidos</span><span class="p">.</span><span class="na">update</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lista</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">lista</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">estado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>En tu app real, <code>mover</code> actualizaría Room (<a href="05-room.html">Room</a>) y la lista vendría de un <code>Flow</code> de la base de datos.</p>
+<h3 id="el-ticket-origen-del-arrastre">El ticket (origen del arrastre)<a class="anchor" href="#el-ticket-origen-del-arrastre" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@OptIn</span><span class="p">(</span><span class="n">ExperimentalFoundationApi</span><span class="o">::</span><span class="n">class</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">TicketPedido</span><span class="p">(</span><span class="n">pedido</span><span class="p">:</span><span class="w"> </span><span class="n">PedidoCocina</span><span class="p">,</span><span class="w"> </span><span class="n">onMover</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">EstadoPedido</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">forma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FormaTicket</span><span class="p">(</span><span class="m">10.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">menuAbierto</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">dropShadow</span><span class="p">(</span><span class="n">forma</span><span class="p">,</span><span class="w"> </span><span class="n">Shadow</span><span class="p">(</span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">x33000000</span><span class="p">),</span><span class="w"> </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DpOffset</span><span class="p">(</span><span class="m">0.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">)))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">background</span><span class="p">(</span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span><span class="w"> </span><span class="n">forma</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">dragAndDropSource</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">DragAndDropTransferData</span><span class="p">(</span><span class="n">ClipData</span><span class="p">.</span><span class="na">newPlainText</span><span class="p">(</span><span class="s">"pedido"</span><span class="p">,</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">id</span><span class="p">.</span><span class="na">toString</span><span class="p">()))</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">14.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">AvatarIniciales</span><span class="p">(</span><span class="n">pedido</span><span class="p">.</span><span class="na">mesero</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">36.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">width</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mesa </span><span class="si">${</span><span class="n">pedido</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">labelLarge</span><span class="p">)</span>
+<span class="w">                </span><span class="n">Text</span><span class="p">(</span><span class="n">pedido</span><span class="p">.</span><span class="na">plato</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">bodyLarge</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">Box</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">IconButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">menuAbierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Icon</span><span class="p">(</span><span class="n">Icons</span><span class="p">.</span><span class="na">Default</span><span class="p">.</span><span class="na">MoreVert</span><span class="p">,</span><span class="w"> </span><span class="n">contentDescription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Mover pedido de la mesa </span><span class="si">${</span><span class="n">pedido</span><span class="p">.</span><span class="na">mesa</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">DropdownMenu</span><span class="p">(</span><span class="n">expanded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">menuAbierto</span><span class="p">,</span><span class="w"> </span><span class="n">onDismissRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">menuAbierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">entries</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">estado</span><span class="w"> </span><span class="p">}.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">destino</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                        </span><span class="n">DropdownMenuItem</span><span class="p">(</span>
+<span class="w">                            </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mover a </span><span class="si">${</span><span class="n">destino</span><span class="p">.</span><span class="na">titulo</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">menuAbierto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="n">onMover</span><span class="p">(</span><span class="n">destino</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Fíjate en el orden: <code>dropShadow</code> → <code>background</code> → <code>dragAndDropSource</code> → <code>padding</code>. La sombra queda detrás del ticket con muescas, y el área que se arrastra es el ticket entero.</p>
+<blockquote>
+<p><code>AvatarIniciales</code> hace <code>modifier.size(48.dp)</code>. Como el tamaño que llega de fuera va <strong>primero</strong> en la cadena, <code>Modifier.size(36.dp)</code> gana: el primer <code>size</code> es el que manda. Otra vez el orden de los modificadores.</p>
+</blockquote>
+<h3 id="la-pantalla">La pantalla<a class="anchor" href="#la-pantalla" aria-label="Enlace a esta sección">#</a></h3>
+<div class="code"><div class="code-head"><span>kotlin</span><button class="copy" type="button" aria-label="Copiar código">Copiar</button></div><pre><code><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">TableroCocinaScreen</span><span class="p">(</span><span class="n">vm</span><span class="p">:</span><span class="w"> </span><span class="n">CocinaViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pedidos</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">pedidos</span><span class="p">.</span><span class="na">collectAsStateWithLifecycle</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Row</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Modifier</span>
+<span class="w">            </span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">horizontalScroll</span><span class="p">(</span><span class="n">rememberScrollState</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">EstadoPedido</span><span class="p">.</span><span class="na">entries</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">deEstaColumna</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedidos</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">estado</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">estado</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="n">ColumnaDestino</span><span class="p">(</span>
+<span class="w">                </span><span class="n">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span><span class="si">${</span><span class="n">estado</span><span class="p">.</span><span class="na">titulo</span><span class="si">}</span><span class="s"> (</span><span class="si">${</span><span class="n">deEstaColumna</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s">)"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">onSoltar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">mover</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">estado</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">LazyColumn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">items</span><span class="p">(</span><span class="n">deEstaColumna</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pedido</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                        </span><span class="n">TicketPedido</span><span class="p">(</span>
+<span class="w">                            </span><span class="n">pedido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedido</span><span class="p">,</span>
+<span class="w">                            </span><span class="n">onMover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">destino</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">mover</span><span class="p">(</span><span class="n">pedido</span><span class="p">.</span><span class="na">id</span><span class="p">,</span><span class="w"> </span><span class="n">destino</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<ul>
+<li>Cada columna es un destino; al soltar, llama a <code>vm.mover(id, estado)</code> con <strong>su</strong> estado.</li>
+<li>El ViewModel cambia la lista; Compose vuelve a dibujar y el ticket aparece en la nueva columna.</li>
+<li><code>key = { it.id }</code> en <code>items</code>: Compose sabe qué ticket es cuál y no se confunde al moverlos. Si añades <code>Modifier.animateItem()</code> al ticket, entra y sale con animación.</li>
+<li><code>horizontalScroll</code>: en el teléfono las columnas no caben; se desliza de lado. En tablet se ven las tres.</li>
+</ul>
+<p>Prueba final:</p>
+<ol>
+<li>Mantén presionado el ticket "Mesa 4" y arrástralo a <strong>En cocina</strong>: la columna se pone verde al entrar y el ticket aparece allí al soltar.</li>
+<li>Arrástralo fuera de las columnas y suelta: no pasa nada (ningún destino lo aceptó).</li>
+<li>Usa el menú ⋮ → "Mover a Listo": funciona sin arrastrar.</li>
+<li>Gira el teléfono: los pedidos siguen donde los dejaste (están en el ViewModel).</li>
+</ol>
+<hr />
+<h2 id="resumen-en-una-tabla">Resumen en una tabla<a class="anchor" href="#resumen-en-una-tabla" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esquinas redondeadas</td>
+<td><code>RoundedCornerShape(16.dp)</code></td>
+</tr>
+<tr>
+<td>Círculo o pastilla</td>
+<td><code>CircleShape</code> / <code>RoundedCornerShape(50)</code></td>
+</tr>
+<tr>
+<td>Esquinas cortadas</td>
+<td><code>CutCornerShape(12.dp)</code></td>
+</tr>
+<tr>
+<td>Forma propia con líneas</td>
+<td><code>GenericShape { size, _ -&gt; moveTo; lineTo; close() }</code></td>
+</tr>
+<tr>
+<td>Forma propia con curvas</td>
+<td><code>class X : Shape { createOutline(...) = Outline.Generic(path) }</code></td>
+</tr>
+<tr>
+<td>Fondo con forma</td>
+<td><code>Modifier.background(color, forma)</code></td>
+</tr>
+<tr>
+<td>Recortar contenido</td>
+<td><code>Modifier.clip(forma)</code></td>
+</tr>
+<tr>
+<td>Que nada se salga</td>
+<td><code>Modifier.clipToBounds()</code></td>
+</tr>
+<tr>
+<td>Borde con degradado</td>
+<td><code>Modifier.border(BorderStroke(3.dp, Brush.sweepGradient(...)), CircleShape)</code></td>
+</tr>
+<tr>
+<td>Hijos en círculo</td>
+<td><code>Layout { … place(centro + r·cos, centro + r·sin) }</code></td>
+</tr>
+<tr>
+<td>Sombra de Material</td>
+<td><code>Modifier.shadow(8.dp, forma)</code> o <code>elevation</code> del componente</td>
+</tr>
+<tr>
+<td>Sombra de color / dura / desplazada</td>
+<td><code>Modifier.dropShadow(forma, Shadow(radius, spread, color, offset))</code> (antes del fondo)</td>
+</tr>
+<tr>
+<td>Efecto hundido</td>
+<td><code>Modifier.innerShadow(forma, Shadow(...))</code> (después del fondo)</td>
+</tr>
+<tr>
+<td>Agujero en una capa</td>
+<td><code>graphicsLayer(Offscreen)</code> + <code>drawCircle(blendMode = BlendMode.Clear)</code></td>
+</tr>
+<tr>
+<td>Seguir al dedo</td>
+<td><code>offset { }</code> + <code>pointerInput { detectDragGestures { … } }</code></td>
+</tr>
+<tr>
+<td>Arrastrar un dato</td>
+<td><code>Modifier.dragAndDropSource { DragAndDropTransferData(ClipData…) }</code></td>
+</tr>
+<tr>
+<td>Recibir al soltar</td>
+<td><code>Modifier.dragAndDropTarget(shouldStartDragAndDrop, target)</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-comunes">Errores comunes<a class="anchor" href="#errores-comunes" aria-label="Enlace a esta sección">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El fondo no es redondo</td>
+<td>Pusiste <code>background</code> antes de <code>clip</code>. Usa <code>background(color, forma)</code> o recorta primero</td>
+</tr>
+<tr>
+<td>El color no llena el margen</td>
+<td><code>padding</code> va antes de <code>background</code>. Cambia el orden</td>
+</tr>
+<tr>
+<td>La foto circular sale ovalada</td>
+<td>El tamaño no es cuadrado. Usa <code>size(64.dp)</code> y no <code>size(64.dp, 48.dp)</code></td>
+</tr>
+<tr>
+<td>La foto deja bandas vacías dentro del círculo</td>
+<td>Falta <code>contentScale = ContentScale.Crop</code></td>
+</tr>
+<tr>
+<td>La sombra no se ve</td>
+<td>La pusiste después de <code>background</code> (con <code>dropShadow</code>) o el elemento no tiene fondo</td>
+</tr>
+<tr>
+<td>La sombra interior no se ve</td>
+<td><code>innerShadow</code> va <strong>después</strong> del <code>background</code></td>
+</tr>
+<tr>
+<td><code>dropShadow</code> sale en rojo</td>
+<td>Tu versión de Compose es antigua. Actualiza el BOM</td>
+</tr>
+<tr>
+<td>La sombra sale cuadrada en un botón redondo</td>
+<td>No le pasaste la forma: <code>shadow(8.dp, CircleShape)</code></td>
+</tr>
+<tr>
+<td>El efecto de toque (onda) se sale de la forma</td>
+<td>Pon <code>clip(forma)</code> antes de <code>clickable</code></td>
+</tr>
+<tr>
+<td>El agujero de la capa se ve negro</td>
+<td>Falta <code>compositingStrategy = CompositingStrategy.Offscreen</code></td>
+</tr>
+<tr>
+<td>Al mover la pegatina, la lista hace scroll</td>
+<td>Falta <code>cambio.consume()</code></td>
+</tr>
+<tr>
+<td>No empieza el arrastre</td>
+<td>Hay que <strong>mantener presionado</strong> y luego mover. Un toque rápido no lo inicia</td>
+</tr>
+<tr>
+<td><code>onDrop</code> nunca se llama</td>
+<td><code>shouldStartDragAndDrop</code> devuelve <code>false</code> (tipo MIME distinto) o el destino no tiene tamaño</td>
+</tr>
+<tr>
+<td>La columna se queda verde</td>
+<td>Falta quitar el resaltado en <code>onEnded</code></td>
+</tr>
+<tr>
+<td>Se mueve el pedido equivocado</td>
+<td>Las tarjetas de <code>LazyColumn</code> no tienen <code>key</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ejercicios">Ejercicios<a class="anchor" href="#ejercicios" aria-label="Enlace a esta sección">#</a></h2>
+<ol>
+<li><strong>Orden.</strong> Escribe los ejemplos A y B del punto 1 y comprueba la diferencia. Haz lo mismo con <code>clip</code> antes y después de <code>background</code>.</li>
+<li><strong>Formas.</strong> Crea una tarjeta con <code>RoundedCornerShape</code> solo arriba, un chip con <code>CutCornerShape</code> y una insignia <code>Hexagono</code> con "Hoy".</li>
+<li><strong>Ticket.</strong> Cambia <code>FormaTicket</code> para que las muescas estén arriba y abajo (en el centro horizontal) en vez de a los lados.</li>
+<li><strong>Avatar.</strong> Haz un avatar con foto (<code>AsyncImage</code>) y anillo <code>sweepGradient</code>. Si la URL falla, muestra <code>AvatarIniciales</code>.</li>
+<li><strong>Menú radial.</strong> Usa <code>EnCirculo</code> con 8 categorías y anima su <code>radio</code> de 0 a 96 dp al tocar el botón central.</li>
+<li><strong>Sombras.</strong> Haz tres tarjetas iguales: una con <code>shadow</code>, una con <code>dropShadow</code> verde suave y una con sombra dura negra. Luego el <code>BotonHundible</code>.</li>
+<li><strong>Resaltar.</strong> Muestra la capa con agujero sobre el botón "Nuevo pedido" la primera vez que se abre la app (guarda en DataStore que ya se vio, ver <a href="06-datastore.html">DataStore</a>).</li>
+<li><strong>Proyecto.</strong> Monta el tablero de cocina. Añade una cuarta columna "Entregado" y <code>Modifier.animateItem()</code> a los tickets.</li>
+</ol>
+<h2 id="fuentes">Fuentes<a class="anchor" href="#fuentes" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><a href="https://developer.android.com/develop/ui/compose/graphics/draw/shapes" target="_blank" rel="noopener">Formas en Compose (<code>Shape</code>, <code>clip</code>)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/graphics/draw/shadows" target="_blank" rel="noopener">Sombras en Compose (<code>shadow</code>, <code>dropShadow</code>, <code>innerShadow</code>)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/graphics/draw/modifiers" target="_blank" rel="noopener">Modificadores gráficos (<code>clip</code>, <code>graphicsLayer</code>, <code>CompositingStrategy</code>)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/modifiers#order-modifier-matters" target="_blank" rel="noopener">Orden de los modificadores</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/layouts/custom" target="_blank" rel="noopener">Layouts personalizados (<code>Layout</code>)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/touch-input/pointer-input/drag-swipe-fling" target="_blank" rel="noopener">Arrastrar (<code>detectDragGestures</code>, <code>draggable</code>)</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/touch-input/user-interactions/drag-and-drop" target="_blank" rel="noopener">Arrastrar y soltar en Compose</a></li>
+</ul><nav class="pager"><a class="prev" href="09-componentes-material3.html"><small>← Anterior</small><span>Componentes de Material 3</span></a><a class="next" href="23-canvas.html"><small>Siguiente →</small><span>Canvas: dibujar</span></a></nav></article></main>
+  <aside class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><a class="lvl-2" href="#1-antes-de-todo-el-orden-de-los-modificadores">1. Antes de todo: el orden de los modificadores</a><a class="lvl-2" href="#2-formas">2. Formas</a><a class="lvl-3" href="#21-las-formas-que-ya-existen">2.1 Las formas que ya existen</a><a class="lvl-3" href="#22-una-forma-propia-en-pocas-lineas-genericshape">2.2 Una forma propia en pocas líneas: GenericShape</a><a class="lvl-3" href="#23-una-forma-con-curvas-el-ticket-del-pedido">2.3 Una forma con curvas: el ticket del pedido</a><a class="lvl-2" href="#3-disenos-circulares">3. Diseños circulares</a><a class="lvl-3" href="#31-avatar-circular-con-borde">3.1 Avatar circular con borde</a><a class="lvl-3" href="#32-iniciales-cuando-no-hay-foto">3.2 Iniciales cuando no hay foto</a><a class="lvl-3" href="#33-anillo-con-degradado-como-las-historias-de-instagram">3.3 Anillo con degradado (como las historias de Instagram)</a><a class="lvl-3" href="#34-boton-circular-y-progreso-circular">3.4 Botón circular y progreso circular</a><a class="lvl-3" href="#35-elementos-colocados-en-circulo-un-menu-radial">3.5 Elementos colocados en círculo: un menú radial</a><a class="lvl-2" href="#4-sombras">4. Sombras</a><a class="lvl-3" href="#41-la-sombra-de-material-modifiershadow">4.1 La sombra de Material: Modifier.shadow</a><a class="lvl-3" href="#42-sombras-a-tu-gusto-dropshadow">4.2 Sombras a tu gusto: dropShadow</a><a class="lvl-3" href="#43-sombra-interior-innershadow">4.3 Sombra interior: innerShadow</a><a class="lvl-3" href="#44-boton-que-se-hunde-al-tocarlo">4.4 Botón que se &quot;hunde&quot; al tocarlo</a><a class="lvl-2" href="#5-recortes">5. Recortes</a><a class="lvl-3" href="#51-clip-recortar-a-una-forma">5.1 clip: recortar a una forma</a><a class="lvl-3" href="#52-cliptobounds-que-nada-se-salga-del-recuadro">5.2 clipToBounds: que nada se salga del recuadro</a><a class="lvl-3" href="#53-recortar-con-graphicslayer-mas-rapido-si-animas">5.3 Recortar con graphicsLayer (más rápido si animas)</a><a class="lvl-3" href="#54-un-agujero-en-una-capa-resaltar-un-boton">5.4 Un agujero en una capa: resaltar un botón</a><a class="lvl-2" href="#6-mover-un-elemento-con-el-dedo">6. Mover un elemento con el dedo</a><a class="lvl-2" href="#7-arrastrar-y-soltar-drag-and-drop">7. Arrastrar y soltar (drag and drop)</a><a class="lvl-3" href="#71-el-origen">7.1 El origen</a><a class="lvl-3" href="#72-el-destino">7.2 El destino</a><a class="lvl-3" href="#73-recibir-de-otra-app">7.3 Recibir de otra app</a><a class="lvl-2" href="#8-proyecto-tablero-de-cocina-de-tatisnela">8. Proyecto: tablero de cocina de TatisNela</a><a class="lvl-3" href="#modelo-y-viewmodel">Modelo y ViewModel</a><a class="lvl-3" href="#el-ticket-origen-del-arrastre">El ticket (origen del arrastre)</a><a class="lvl-3" href="#la-pantalla">La pantalla</a><a class="lvl-2" href="#resumen-en-una-tabla">Resumen en una tabla</a><a class="lvl-2" href="#errores-comunes">Errores comunes</a><a class="lvl-2" href="#ejercicios">Ejercicios</a><a class="lvl-2" href="#fuentes">Fuentes</a></aside>
+</div>
+<script>window.PREFIJO = "../";</script>
+<script src="../assets/js/busqueda.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

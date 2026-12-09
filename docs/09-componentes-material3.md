@@ -519,6 +519,8 @@ Button(
 
 Mejor todavía: define los colores en tu tema (`ui/theme/Theme.kt`) y no los pongas botón por botón.
 
+> Formas propias, diseños circulares, sombras de color, recortes y arrastrar y soltar están en [Formas, sombras, recortes y arrastrar](70-formas-sombras-arrastrar.md).
+
 ---
 
 ## 7. Extras que vas a necesitar

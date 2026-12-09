@@ -71,6 +71,11 @@
         "desc": "Campos de texto, checkbox, radios, dropdown, botones y switch."
       },
       {
+        "archivo": "70-formas-sombras-arrastrar",
+        "titulo": "Formas, sombras, recortes y arrastrar",
+        "desc": "Formas propias, diseños circulares, sombras de color, recortes y una app de arrastrar y soltar."
+      },
+      {
         "archivo": "23-canvas",
         "titulo": "Canvas: dibujar",
         "desc": "Formas, Path, degradados, texto, gestos y una pizarra con MVVM que se guarda como imagen."
