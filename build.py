@@ -18,6 +18,7 @@ import unicodedata
 from pathlib import Path
 
 import markdown
+import mapas
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
@@ -145,8 +146,27 @@ def convertir(md_texto, enlaces):
     return cuerpo, indice
 
 
+def visor_mapa(svg, datos, descarga, ayuda="Arrastra para moverte · Ctrl + rueda o los botones para el zoom · toca un recuadro con … para leer más"):
+    datos_json = json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<div class="mm"><div class="mm-barra">'
+            f'<button type="button" data-mm="menos" aria-label="Alejar">−</button>'
+            f'<button type="button" data-mm="mas" aria-label="Acercar">+</button>'
+            f'<button type="button" data-mm="ajustar">Ver todo</button>'
+            f'<button type="button" data-mm="completa">⛶ Pantalla completa</button>'
+            f'<a href="{descarga}" download>⬇ Imagen</a></div>'
+            f'<div class="mm-lienzo">{svg}</div><p class="mm-ayuda">{ayuda}</p>'
+            f'<script type="application/json" class="mm-datos">{datos_json}</script></div>')
+
+
+def svg_suelto(svg):
+    """El SVG como archivo independiente (para descargar o ver en otra pestaña)."""
+    estilo = "<style>@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&amp;display=swap');</style>"
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + re.sub(r"(<svg[^>]*>)", r"\1" + estilo, svg, count=1)
+
+
 def menu(grupos, activo, prefijo):
-    partes = [f'<a class="nav-home{" active" if activo == "" else ""}" href="{prefijo}index.html">{icono("home")}<span>Inicio</span></a>']
+    partes = [f'<a class="nav-home{" active" if activo == "" else ""}" href="{prefijo}index.html">{icono("home")}<span>Inicio</span></a>',
+              f'<a class="nav-home nav-mapas{" active" if activo == "mapas" else ""}" href="{prefijo}mapas.html">{icono("sparkle")}<span>Mapas mentales</span></a>']
     for g in grupos:
         abierto = " open" if any(t["archivo"] == activo for t in g["temas"]) else ""
         partes.append(f'<details class="nav-group"{abierto}>')
@@ -168,7 +188,7 @@ def plantilla(titulo, cuerpo, grupos, activo, prefijo, indice_html=""):
 <title>{html.escape(titulo)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefijo}assets/css/styles.css">
 <link rel="icon" href="{prefijo}assets/favicon.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("menu")==="oculto"&&innerWidth>880)document.documentElement.classList.add("menu-oculto")}}catch(e){{}}</script>
@@ -194,6 +214,7 @@ def plantilla(titulo, cuerpo, grupos, activo, prefijo, indice_html=""):
 <script>window.PREFIJO = "{prefijo}";</script>
 <script src="{prefijo}assets/js/busqueda.js"></script>
 <script src="{prefijo}assets/js/site.js"></script>
+<script src="{prefijo}assets/js/mapas.js"></script>
 </body>
 </html>
 """
@@ -229,8 +250,16 @@ def main():
             pager += f'<a class="next" href="{sig["archivo"]}.html"><small>Siguiente →</small><span>{html.escape(sig["titulo"])}</span></a>'
         pager += "</nav>"
 
+        svg_mapa, datos_mapa = mapas.mapa_tema(md_texto, t["archivo"])
+        (RAIZ / "assets" / "mapas" / f'{t["archivo"]}.svg').write_text(svg_suelto(svg_mapa), encoding="utf-8")
+        seccion_mapa = (f'<section class="mapa-mental"><h2 id="mapa-mental">Mapa mental'
+                        f'<a class="anchor" href="#mapa-mental" aria-label="Enlace a esta sección">#</a></h2>'
+                        f'<p>Todo el tema en una imagen, paso a paso. Empieza en el centro y sigue las ramas en el sentido del reloj. '
+                        f'Toca los recuadros con <strong>…</strong> para leer una explicación corta, y usa <strong>Pantalla completa</strong> para verlo grande.</p>'
+                        + visor_mapa(svg_mapa, datos_mapa, f'../assets/mapas/{t["archivo"]}.svg') + "</section>")
+        indice.append((2, "mapa-mental", "Mapa mental"))
         articulo = (f'<article class="article"><p class="crumb">{html.escape(grupo)} <span>/</span> {html.escape(t["titulo"])}</p>'
-                    f"{cuerpo}{pager}</article>")
+                    f"{cuerpo}{seccion_mapa}{pager}</article>")
         indice_html = ""
         if len(indice) > 1:
             indice_html = '<p class="toc-title">En esta página</p>' + "".join(
@@ -290,10 +319,31 @@ def main():
     portada = (f'<div class="article home"><section class="hero">{ANDROID}<div><h1>{TITULO_SITIO}</h1>'
                f'<p>Una <strong>ruta de aprendizaje</strong> de Android con Kotlin y Jetpack Compose, ordenada de lo básico a lo avanzado. '
                f'Sigue las etapas en orden: cada tema empieza desde cero y termina con un proyecto.</p>'
-               f'<div class="chips">{chips}</div></div></section>'
+               f'<div class="chips">{chips}</div>'
+               f'<p style="margin-top:14px"><a class="card-go" href="mapas.html">{icono("sparkle")} Ver todo en mapas mentales {icono("arrow")}</a></p></div></section>'
                f'<section class="ruta"><h2>{icono("route")}La ruta en {len(grupos)} etapas</h2><div class="pasos">{mapa}</div></section>'
                f"{tarjetas}</div>")
     (RAIZ / "index.html").write_text(plantilla(TITULO_SITIO, portada, grupos, "", ""), encoding="utf-8")
+
+    # Página central de mapas mentales
+    svg_g, datos_g = mapas.mapa_general(grupos)
+    (RAIZ / "assets" / "mapas" / "ruta-completa.svg").write_text(svg_suelto(svg_g), encoding="utf-8")
+    tarjetas_m = ""
+    for g in grupos:
+        tarjetas_m += (f'<h2 id="mapas-etapa-{g.get("etapa", "")}">{icono(g["icono"])} Etapa {g.get("etapa", "")} · {html.escape(g["grupo"])}</h2>'
+                       '<div class="mapas-grid">')
+        for t in g["temas"]:
+            tarjetas_m += (f'<a class="mapa-card" href="temas/{t["archivo"]}.html#mapa-mental">'
+                           f'<img src="assets/mapas/{t["archivo"]}.svg" alt="Mapa mental de {html.escape(t["titulo"])}" loading="lazy">'
+                           f'<span>{t["n"]:02d} · {html.escape(t["titulo"])}<small>{html.escape(t["desc"])}</small></span></a>')
+        tarjetas_m += "</div>"
+    pagina_mapas = (f'<article class="article"><h1 id="mapas-mentales">Mapas mentales</h1>'
+                    f'<p>Toda la documentación resumida en mapas dibujados a mano. Arriba está el mapa de la ruta completa: '
+                    f'toca una etapa para ver de qué trata, o un tema para abrir su mapa. Abajo, el mapa de cada tema.</p>'
+                    + visor_mapa(svg_g, datos_g, "assets/mapas/ruta-completa.svg",
+                                 "Arrastra para moverte · Ctrl + rueda o los botones para el zoom · toca un tema para abrir su mapa")
+                    + tarjetas_m + "</article>")
+    (RAIZ / "mapas.html").write_text(plantilla("Mapas mentales · " + TITULO_SITIO, pagina_mapas, grupos, "mapas", ""), encoding="utf-8")
     print(f"Listo: {len(orden)} temas en {SALIDA.name}/ e index.html")
 
 
