@@ -245,6 +245,11 @@
         "archivo": "65-vibracion",
         "titulo": "Vibración y respuesta háptica",
         "desc": "Háptica en Compose, Vibrator, patrones, efectos predefinidos, primitivas, atributos y envolventes."
+      },
+      {
+        "archivo": "71-sonidos-sistema",
+        "titulo": "Sonidos del sistema",
+        "desc": "Clic, Enter, borrar, atrás y navegación: sonidos automáticos de Compose, playSoundEffect, AudioManager, el ajuste Sonidos al tocar y SoundPool."
       }
     ]
   },

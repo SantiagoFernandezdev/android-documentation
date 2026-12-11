@@ -1,7 +1,7 @@
 # Componentes de Material 3 en Compose
 
 > Campos de texto, checkbox, radios, selects (dropdown), botones y switch, con ejemplos de tu app de cocina. Al final, un formulario completo de "Nuevo pedido" conectado a un ViewModel.
-> Revisado contra la documentación oficial el 18 de octubre de 2026.
+> Revisado contra la documentación oficial el 18 de octubre de 2026. Acciones del teclado con `TextFieldState` (punto 1.6): 11 de diciembre de 2026.
 
 Dependencia: `androidx.compose.material3:material3`, que ya tienes con tu Compose BOM. No hay que agregar nada.
 
@@ -105,6 +105,8 @@ OutlinedTextField(
 
 ### 1.3 El botón "Siguiente" o "Listo" del teclado
 
+Esta es la forma con `value` + `onValueChange` (usa `keyboardActions`). Si tu campo usa `state = …` (`TextFieldState`), el parámetro se llama distinto: míralo en el punto 1.6.
+
 ```kotlin
 val focusManager = LocalFocusManager.current
 
@@ -169,6 +171,194 @@ Text("Escribiste: ${nombre.text}")
 - En un ViewModel: `val nombre = TextFieldState()` como propiedad, y la pantalla hace `OutlinedTextField(state = vm.nombre)`.
 
 Cuál usar: los dos funcionan. La forma `value` + `onValueChange` es la que vas a ver en casi todos los tutoriales y la que encaja directo con tu `UiState`. La de `state` es la nueva. Si Android Studio no encuentra `rememberTextFieldState` o el parámetro `state`, tu versión de Material 3 es anterior; sigue con `value`.
+
+### 1.6 Acciones del teclado con `TextFieldState`
+
+Con la versión `state`, **no existe** `keyboardActions = KeyboardActions(onDone = …)`. En su lugar hay **un solo** parámetro: `onKeyboardAction`.
+
+| | Con `value` + `onValueChange` | Con `state` (`TextFieldState`) |
+|---|---|---|
+| Qué botón muestra el teclado | `keyboardOptions = KeyboardOptions(imeAction = …)` | **Igual** |
+| Qué pasa al pulsarlo | `keyboardActions = KeyboardActions(onDone = { … }, onSearch = { … })` | `onKeyboardAction = { accionPorDefecto -> … }` |
+| Una línea | `singleLine = true` | `lineLimits = TextFieldLineLimits.SingleLine` |
+
+#### Cómo funciona
+
+`onKeyboardAction` recibe un `KeyboardActionHandler`, una interfaz con una sola función:
+
+```kotlin
+fun interface KeyboardActionHandler {
+    fun onKeyboardAction(performDefaultAction: () -> Unit)
+}
+```
+
+Como es `fun interface`, la escribes como lambda. El parámetro (`performDefaultAction`, o `it` si no le pones nombre) es **lo que el campo habría hecho solo**. Tú decides si llamarlo:
+
+```kotlin
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+
+val mesa = rememberTextFieldState()
+
+OutlinedTextField(
+    state = mesa,
+    label = { Text("Mesa") },
+    lineLimits = TextFieldLineLimits.SingleLine,
+    keyboardOptions = KeyboardOptions(
+        keyboardType = KeyboardType.Number,
+        imeAction = ImeAction.Next                 // el teclado muestra "Siguiente"
+    ),
+    onKeyboardAction = { accionPorDefecto ->
+        guardarMesa(mesa.text.toString())
+        accionPorDefecto()                         // y además pasa al siguiente campo
+    }
+)
+```
+
+Qué hace la **acción por defecto** de cada `ImeAction`:
+
+| `imeAction` | Botón del teclado | Acción por defecto |
+|---|---|---|
+| `ImeAction.Next` | Siguiente → | Mueve el foco al **siguiente** campo |
+| `ImeAction.Previous` | Anterior ← | Mueve el foco al **anterior** |
+| `ImeAction.Done` | Listo ✓ | **Cierra** el teclado |
+| `ImeAction.Search` | Lupa 🔍 | **Nada** |
+| `ImeAction.Go` / `ImeAction.Send` | Ir / Enviar | **Nada** |
+
+Cosas que hay que saber:
+
+- **Un campo, una acción.** El teclado muestra **un** botón, el de `imeAction`, así que `onKeyboardAction` no necesita saber cuál fue: es siempre ese.
+- **Si pasas `onKeyboardAction`, reemplazas lo de por defecto.** Con `ImeAction.Done`, si no llamas a `accionPorDefecto()`, el teclado **no** se cierra.
+- **Si no pasas `onKeyboardAction`** (o lo dejas en `null`), el campo hace la acción por defecto solo.
+- Con **Search, Go y Send** no hay acción por defecto. Si quieres cerrar el teclado, hazlo tú:
+  ```kotlin
+  val teclado = LocalSoftwareKeyboardController.current
+  // …
+  onKeyboardAction = {
+      viewModel.buscar()
+      teclado?.hide()
+  }
+  ```
+- **Enter de un teclado físico**: en un campo de **una línea** (`TextFieldLineLimits.SingleLine`), Enter también llama a `onKeyboardAction`. En un campo de varias líneas, Enter solo hace un salto de línea.
+
+#### Tu buscador de Pokémon
+
+En `Pokedex2` lo tienes así, y está bien:
+
+```kotlin
+OutlinedTextField(
+    state = state,
+    lineLimits = TextFieldLineLimits.SingleLine,
+    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+    onKeyboardAction = {
+        onDone()
+        it()            // la acción por defecto de Done: cerrar el teclado
+    }
+)
+```
+
+Para un buscador queda mejor `ImeAction.Search`: el teclado muestra la **lupa**. Como Search no cierra el teclado, lo cierras tú:
+
+```kotlin
+@Composable
+fun MainFilter(
+    state: TextFieldState,
+    onBuscar: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val teclado = LocalSoftwareKeyboardController.current
+
+    OutlinedTextField(
+        state = state,
+        modifier = modifier.fillMaxWidth().padding(20.dp),
+        label = { Text("Buscar Pokémon por ID o nombre") },
+        lineLimits = TextFieldLineLimits.SingleLine,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        onKeyboardAction = {
+            onBuscar()
+            teclado?.hide()
+        }
+    )
+}
+```
+
+#### Un formulario: Siguiente, Siguiente, Listo
+
+```kotlin
+val nombre = rememberTextFieldState()
+val mesa = rememberTextFieldState()
+val notas = rememberTextFieldState()
+
+Column {
+    OutlinedTextField(
+        state = nombre,
+        label = { Text("Nombre") },
+        lineLimits = TextFieldLineLimits.SingleLine,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)
+        // sin onKeyboardAction: la acción por defecto ya pasa al siguiente
+    )
+    OutlinedTextField(
+        state = mesa,
+        label = { Text("Mesa") },
+        lineLimits = TextFieldLineLimits.SingleLine,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next)
+    )
+    OutlinedTextField(
+        state = notas,
+        label = { Text("Notas") },
+        lineLimits = TextFieldLineLimits.SingleLine,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        onKeyboardAction = { cerrarTeclado ->
+            viewModel.guardar(nombre.text.toString(), mesa.text.toString(), notas.text.toString())
+            cerrarTeclado()
+        }
+    )
+}
+```
+
+#### Teclas físicas: `onPreviewKeyEvent`
+
+`onKeyboardAction` solo se entera del **botón de acción** (y de Enter). Para otras teclas de un **teclado físico** (Esc, flechas, Ctrl+algo) usa el modificador `onPreviewKeyEvent`:
+
+```kotlin
+import androidx.compose.ui.input.key.*
+
+OutlinedTextField(
+    state = buscar,
+    modifier = Modifier.onPreviewKeyEvent { evento ->
+        if (evento.type == KeyEventType.KeyDown && evento.key == Key.Escape) {
+            buscar.clearText()
+            true            // ya la manejé
+        } else {
+            false           // que el campo la reciba normal
+        }
+    },
+    lineLimits = TextFieldLineLimits.SingleLine
+)
+```
+
+- Filtra por `KeyEventType.KeyDown`; si no, la tecla llega dos veces (al bajar y al subir).
+- El **teclado en pantalla** casi nunca manda eventos de tecla, así que esto es para teclados físicos (Bluetooth, tablet con funda, Chromebook, el teclado del computador en el emulador).
+- Para leer o cambiar el texto del estado: `state.text`, `state.clearText()`, `state.setTextAndPlaceCursorAtEnd("pikachu")`, o `state.edit { append("!") }`.
+
+#### Con sonido
+
+Para que suene el "Enter" del sistema al buscar:
+
+```kotlin
+val view = LocalView.current
+val audio = remember { view.context.getSystemService(AudioManager::class.java) }
+
+onKeyboardAction = {
+    audio.playSoundEffect(AudioManager.FX_KEYPRESS_RETURN)   // respeta "Sonidos al tocar"
+    onBuscar()
+    teclado?.hide()
+}
+```
+
+Todo sobre estos sonidos (clic, Enter, borrar, inválido, atrás, navegación) y el buscador de Pokémon completo con sonidos está en [Sonidos del sistema](71-sonidos-sistema.md).
 
 ---
 
@@ -759,6 +949,9 @@ Fíjate:
 | El dropdown no se abre | Falta `Modifier.menuAnchor(...)` en el campo |
 | `menuAnchor` o `ExposedDropdownMenuAnchorType` en rojo | Tu versión usa `MenuAnchorType` (o `menuAnchor()` sin parámetro) |
 | El texto se borra al girar el teléfono | Estado en `remember`; usa el ViewModel, `rememberSaveable` o `rememberTextFieldState()` |
+| `keyboardActions` no existe en `OutlinedTextField(state = …)` | Con `TextFieldState` se usa `onKeyboardAction = { … }` (punto 1.6) |
+| Pulso "Listo" y el teclado no se cierra | Pasaste `onKeyboardAction` y no llamaste a la acción por defecto (`it()`) |
+| Pulso la lupa y el teclado no se cierra | `ImeAction.Search` no tiene acción por defecto: llama a `LocalSoftwareKeyboardController.current?.hide()` |
 | El teclado tapa el botón de guardar | Falta `verticalScroll` en la columna (y `enableEdgeToEdge()`, que ya tienes, con `Scaffold`) |
 | `Icons` en rojo | Falta `material-icons-core` (nota del punto 0) |
 | `Icons.Default.X` no existe, pero otros sí | Ese ícono está en `material-icons-extended` (pesada); mejor descarga el ícono como drawable en **File → New → Vector Asset** |
@@ -776,4 +969,7 @@ Fíjate:
 
 - [Campos de texto: entrada del usuario](https://developer.android.com/develop/ui/compose/text/user-input)
 - [Menús](https://developer.android.com/develop/ui/compose/components/menu)
+- [Configurar campos de texto (`TextFieldState`, `onKeyboardAction`)](https://developer.android.com/develop/ui/compose/text/user-input)
+- [`KeyboardActionHandler`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/KeyboardActionHandler)
+- [Manejar acciones del teclado (`onPreviewKeyEvent`)](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/commands)
 - [Referencia de `androidx.compose.material3`](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
